@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23070b14'/%3E%3Ccircle cx='64' cy='64' r='52' fill='none' stroke='%2310b981' stroke-width='6'/%3E%3Ccircle cx='64' cy='54' r='22' fill='%23fbd3b1'/%3E%3Cpath d='M36 108 Q44 82 64 81 Q84 82 92 108 Z' fill='%23172338'/%3E%3C/svg%3E">
+<title>NIRA — Personal Executive AI Avatar V3.0.1 Live</title>
+<style>
+:root { --bg-dark: #070b14; --card-bg: #101726; --card-alt: #141e33; --border-color: #1e2d4a; --accent-green: #10b981; --accent-gold: #f59e0b; --accent-blue: #3b82f6; --accent-red: #ef4444; --text-main: #f1f5f9; --text-muted: #94a3b8; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; width: 100%; overflow: hidden; background-color: var(--bg-dark); color: var(--text-main); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif; }
+body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(16,23,38,0.96); border-bottom: 1px solid var(--border-color); flex-shrink: 0; }
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.status-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: var(--accent-green); box-shadow: 0 0 8px var(--accent-green); transition: background 0.25s, box-shadow 0.25s; }
+.status-dot.offline { background: var(--accent-red); box-shadow: 0 0 8px var(--accent-red); }
+.status-dot.live { background: #22c55e; box-shadow: 0 0 12px #22c55e; animation: pulseDot 1.2s infinite; }
+@keyframes pulseDot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(1.25); } }
+.brand-title { font-size: 13.5px; font-weight: 700; color: var(--accent-gold); letter-spacing: 0.4px; }
+.brand-sub { font-size: 10px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-actions { display: flex; gap: 5px; flex-shrink: 0; }
+.btn-icon { background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 6px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; }
+.btn-icon:active { transform: scale(0.96); background: var(--card-alt); }
+.live-bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 12px; background: rgba(59,130,246,0.12); border-bottom: 1px solid rgba(59,130,246,0.28); font-size: 11px; color: #93c5fd; flex-shrink: 0; gap: 8px; transition: all 0.25s; }
+.live-bar.live-on { background: rgba(16,185,129,0.15); border-bottom-color: rgba(16,185,129,0.45); color: #a7f3d0; }
+.live-bar.live-speak { background: rgba(245,158,11,0.15); border-bottom-color: rgba(245,158,11,0.45); color: #fde68a; }
+.live-bar.live-err { background: rgba(239,68,68,0.16); border-bottom-color: rgba(239,68,68,0.5); color: #fecaca; }
+#liveStatusLabel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.live-controls { display: flex; gap: 6px; flex-shrink: 0; align-items: center; }
+.btn-live { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 5px 11px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 10px rgba(16,185,129,0.35); }
+.btn-live.active { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 2px 12px rgba(239,68,68,0.45); }
+.btn-live:active { transform: scale(0.96); }
+.btn-mute-mini { background: var(--card-alt); color: #e2e8f0; border: 1px solid var(--border-color); padding: 4px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 600; cursor: pointer; }
+main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 7px 12px 6px; overflow-y: auto; gap: 7px; min-height: 0; }
+.avatar-stage { position: relative; width: 128px; height: 128px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ring-outer { position: absolute; inset: 0; border-radius: 50%; border: 3px solid var(--accent-green); box-shadow: 0 0 18px rgba(16,185,129,0.45), inset 0 0 14px rgba(16,185,129,0.2); transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; pointer-events: none; }
+.ring-outer.state-ready { border-color: var(--accent-green); box-shadow: 0 0 18px rgba(16,185,129,0.45), inset 0 0 14px rgba(16,185,129,0.2); }
+.ring-outer.state-listening { border-color: var(--accent-blue); box-shadow: 0 0 26px rgba(59,130,246,0.85), inset 0 0 16px rgba(59,130,246,0.35); animation: auraPulse 1.1s ease-in-out infinite; }
+.ring-outer.state-speaking { border-color: var(--accent-gold); box-shadow: 0 0 28px rgba(245,158,11,0.88), inset 0 0 16px rgba(245,158,11,0.32); transform: scale(1.04); }
+.ring-outer.state-emergency { border-color: var(--accent-red); box-shadow: 0 0 30px rgba(239,68,68,0.9), inset 0 0 18px rgba(239,68,68,0.35); animation: auraPulse 0.85s ease-in-out infinite; }
+@keyframes auraPulse { 0% { transform: scale(1.01); opacity: 0.92; } 50% { transform: scale(1.055); opacity: 1; } 100% { transform: scale(1.01); opacity: 0.92; } }
+#avatarCanvas { width: 114px; height: 114px; border-radius: 50%; display: block; z-index: 2; background: #0d1526; }
+.status-row { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; flex-wrap: wrap; flex-shrink: 0; }
+.status-pill { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); padding: 4px 10px; border-radius: 20px; font-size: 11px; color: #a7f3d0; display: flex; align-items: center; gap: 5px; transition: all 0.2s ease; }
+.status-pill.state-listening { background: rgba(59,130,246,0.15); border-color: rgba(59,130,246,0.5); color: #bfdbfe; }
+.status-pill.state-speaking { background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.5); color: #fde68a; }
+.status-pill.state-emergency { background: rgba(239,68,68,0.18); border-color: rgba(239,68,68,0.65); color: #fecaca; }
+.btn-sync-tg { background: rgba(59,130,246,0.16); border: 1px solid rgba(59,130,246,0.45); color: #93c5fd; padding: 4px 9px; border-radius: 20px; font-size: 10.5px; font-weight: 600; cursor: pointer; }
+.btn-sync-tg:active { transform: scale(0.95); }
+.quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; width: 100%; flex-shrink: 0; }
+.quick-btn { background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 7.5px 9px; border-radius: 9px; font-size: 11.5px; font-weight: 600; text-align: left; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.quick-btn:active { background: #1a263d; transform: scale(0.97); }
+.quick-btn.exec { border-color: rgba(59,130,246,0.45); color: #bfdbfe; }
+.quick-btn.warn { border-color: rgba(245,158,11,0.45); color: #fde68a; }
+.quick-btn.danger { border-color: rgba(239,68,68,0.55); color: #fca5a5; }
+.console-box { width: 100%; flex: 1; min-height: 82px; background: #0b111e; border: 1px solid var(--border-color); border-radius: 10px; padding: 8px 9px; overflow-y: auto; font-size: 11.5px; line-height: 1.45; display: flex; flex-direction: column; gap: 6px; }
+.msg { padding: 6px 9px; border-radius: 8px; max-width: 92%; word-wrap: break-word; }
+.msg.nira { background: rgba(16,185,129,0.12); border-left: 3px solid var(--accent-green); align-self: flex-start; }
+.msg.tg { background: rgba(59,130,246,0.14); border-left: 3px solid var(--accent-blue); align-self: flex-start; }
+.msg.user { background: rgba(59,130,246,0.22); border-right: 3px solid var(--accent-blue); align-self: flex-end; }
+.msg.sys { background: rgba(245,158,11,0.12); color: #fcd34d; font-size: 11px; align-self: center; text-align: center; }
+.msg.alert { background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.45); color: #fca5a5; font-size: 11px; align-self: center; text-align: center; }
+footer { padding: 7px 10px calc(56px + env(safe-area-inset-bottom, 0px)); background: var(--card-bg); border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+@media (display-mode: standalone) { footer { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); } }
+.mic-helper-bar { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--text-muted); padding: 0 2px; gap: 6px; }
+.mic-mode-badge { display: flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wave-dots { display: none; align-items: center; gap: 2px; height: 12px; }
+.wave-dots.active { display: inline-flex; }
+.wave-dots i { display: block; width: 2.5px; height: 6px; border-radius: 2px; background: var(--accent-blue); animation: waveBar 0.65s ease-in-out infinite alternate; }
+.wave-dots i:nth-child(2) { animation-delay: 0.15s; height: 11px; }
+.wave-dots i:nth-child(3) { animation-delay: 0.3s; height: 8px; }
+@keyframes waveBar { from { transform: scaleY(0.45); } to { transform: scaleY(1.25); } }
+.autosend-toggle { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; background: var(--bg-dark); border: 1px solid var(--border-color); padding: 2px 7px; border-radius: 12px; color: #cbd5e1; font-size: 10px; flex-shrink: 0; }
+.autosend-toggle input { accent-color: var(--accent-green); }
+.input-row { display: flex; gap: 7px; align-items: center; width: 100%; }
+.btn-mic { width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--accent-gold); color: #000; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 2px 10px rgba(245,158,11,0.35); }
+.btn-mic.listening { background: var(--accent-blue); color: #fff; animation: pulseMic 1s infinite; }
+.btn-mic.live-active { background: var(--accent-green); color: #fff; animation: pulseMic 1.2s infinite; }
+@keyframes pulseMic { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.cmd-input { flex: 1; background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px 11px; border-radius: 9px; font-size: 13px; outline: none; min-width: 0; }
+.cmd-input:focus { border-color: var(--accent-blue); }
+.btn-send { background: var(--accent-blue); color: #fff; border: none; padding: 10px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+.btn-send:active { opacity: 0.88; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.84); display: none; align-items: center; justify-content: center; z-index: 50; padding: 14px; }
+.modal-backdrop.open { display: flex; }
+.modal { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; width: 100%; max-width: 400px; max-height: 88vh; overflow-y: auto; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+.modal h3 { font-size: 14.5px; color: var(--accent-gold); }
+.section-sep { font-size: 11px; font-weight: 700; color: #93c5fd; border-top: 1px solid var(--border-color); padding-top: 8px; margin-top: 2px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 11px; color: var(--text-muted); }
+.field input, .field textarea, .field select { background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 10px; border-radius: 8px; font-size: 12.5px; }
+.field input[readonly] { opacity: 0.8; border-style: dashed; color: #a7f3d0; }
+.hint-box { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.25); border-radius: 8px; padding: 7px 9px; font-size: 10.5px; color: #a7f3d0; line-height: 1.45; }
+.cmd-badge { background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.45); color: #fecaca; padding: 6px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 600; }
+.sched-row { display: flex; gap: 6px; }
+.sched-row input[type="time"] { width: 104px; flex-shrink: 0; }
+.sched-row input[type="text"] { flex: 1; min-width: 0; }
+.sched-list { display: flex; flex-direction: column; gap: 6px; max-height: 210px; overflow-y: auto; }
+.sched-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--bg-dark); border: 1px solid var(--border-color); padding: 7px 9px; border-radius: 8px; font-size: 11.5px; }
+.sched-item.done span { text-decoration: line-through; color: var(--text-muted); }
+.sched-actions { display: flex; gap: 5px; flex-shrink: 0; }
+.btn-mini { background: var(--card-alt); border: 1px solid var(--border-color); color: var(--text-main); padding: 3px 7px; border-radius: 6px; font-size: 10.5px; cursor: pointer; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="status-dot" id="netDot"></div>
+    <div>
+      <div class="brand-title">NIRA EXECUTIVE AI</div>
+      <div class="brand-sub" id="netText">V3.0.1 Live Voice • HTTPS PWA &amp; APK</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button type="button" class="btn-icon" onclick="openSchedule()">📅 นัด</button>
+    <button type="button" class="btn-icon" onclick="openNotes()">📝 โน้ต</button>
+    <button type="button" class="btn-icon" onclick="openSettings()">⚙️ ตั้งค่า</button>
+  </div>
+</header>
+<div class="live-bar" id="liveBar">
+  <span id="liveStatusLabel">⚪ โหมดพิมพ์ / พร้อมเริ่มคุยสด (LIVE)</span>
+  <div class="live-controls">
+    <button type="button" class="btn-mute-mini" id="btnBargeCut" onclick="manualInterruptAI()" style="display:none;">✋ พูดแทรก</button>
+    <button type="button" class="btn-live" id="btnLiveToggle" onclick="toggleLiveCall()">📞 เริ่มคุยสด (LIVE)</button>
+  </div>
+</div>
+<main>
+  <div class="avatar-stage" id="avatarWrap">
+    <div class="ring-outer state-ready" id="avatarRing"></div>
+    <canvas id="avatarCanvas" width="228" height="228" aria-label="NIRA 2D Live Avatar"></canvas>
+  </div>
+  <div class="status-row">
+    <div class="status-pill" id="statusPill">🟢 สถานะ: พร้อมสนทนา (V3.0.1 Live)</div>
+    <button type="button" class="btn-sync-tg" onclick="syncTelegramNow()">🔄 เช็กข้อความเข้า</button>
+  </div>
+  <div class="quick-grid">
+    <button type="button" class="quick-btn" onclick="sendCommand('/report', 'กำลังดึงรายงานสถานะพอร์ตล่าสุดครับ')">📊 1. เช็กสถานะพอร์ต</button>
+    <button type="button" class="quick-btn" onclick="sendCommand('/status', 'กำลังตรวจสอบสถานะบอทและเซิร์ฟเวอร์ครับ')">🤖 2. เช็กสถานะบอท</button>
+    <button type="button" class="quick-btn" onclick="sendCommand('/plan', 'กำลังดึงแผนกลยุทธ์เปิดตลาดครับ')">📅 3. แผนเปิดตลาด</button>
+    <button type="button" class="quick-btn warn" onclick="sendCommand('/pause', 'สั่งพักการเปิดออเดอร์ใหม่ชั่วคราวครับ')">⏸️ 4. พักการเทรด</button>
+    <button type="button" class="quick-btn" onclick="trigger2FA('/unlock', 'ปลดล็อกพอร์ต')">🔓 5. ปลดล็อก (2FA)</button>
+    <button type="button" class="quick-btn danger" onclick="trigger2FA('/kill', 'ล็อกฉุกเฉิน (Kill Switch)')">🔴 6. ล็อกฉุกเฉิน (2FA)</button>
+    <button type="button" class="quick-btn exec" onclick="runExecutiveSummary()">📋 7. สรุปงานวันนี้</button>
+    <button type="button" class="quick-btn danger" onclick="trigger2FA('/reset_sec', 'รีเซ็ตระบบนิรภัย (NSA)')">🛡️ 8. รีเซ็ตระบบ (2FA)</button>
+  </div>
+  <div class="console-box" id="consoleBox">
+    <div class="msg nira">สวัสดีครับคุณนิกร <b>NIRA V3.0.1 Live</b> พร้อมสนทนาสดแบบ Full-Duplex (กรอง Thought Trace ภาษาอังกฤษออกจากแชทแล้ว) และเชื่อม Audio-Driven Lip-Sync เรียบร้อยครับ กด <b>📞 เริ่มคุยสด (LIVE)</b> เพื่อพูดคุยได้เลยครับ</div>
+  </div>
+</main>
+<footer>
+  <div class="mic-helper-bar">
+    <div class="mic-mode-badge">
+      <span class="wave-dots" id="waveDots"><i></i><i></i><i></i></span>
+      <span id="micModeText">🎤 แตะเริ่มคุยสด (LIVE) หรือใช้ไมค์คีย์บอร์ด vivo</span>
+    </div>
+    <label class="autosend-toggle" title="ส่งอัตโนมัติหลังหยุดพูด/พิมพ์ 1.8 วินาที (โหมดคีย์บอร์ด)">
+      <input type="checkbox" id="chkAutoSend" onchange="toggleAutoSendSetting()"> Auto-ส่ง 1.8วิ
+    </label>
+  </div>
+  <div class="input-row">
+    <button type="button" class="btn-mic" id="btnMic" onclick="toggleMic()" title="คุยสด / โหมดไมค์คีย์บอร์ด vivo">🎤</button>
+    <input type="text" class="cmd-input" id="cmdInput" placeholder="พิมพ์หรือพูดสั่งงาน NIRA (ส่งข้อความเข้า Live หรือพอร์ต)..." oninput="handleDraftInput()" onkeydown="if(event.key==='Enter') handleInputSend()">
+    <button type="button" class="btn-send" onclick="handleInputSend()">ส่ง</button>
+  </div>
+</footer>
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <h3>⚙️ ตั้งค่า NIRA V3.0.1 Live &amp; ความปลอดภัย</h3>
+    <div class="section-sep">🎙️ Live Voice Engine (Real-Time Speech-to-Speech)</div>
+    <div class="field">
+      <label>ผู้ให้บริการ Live API (Provider)</label>
+      <select id="cfgLiveProvider">
+        <option value="gemini">Gemini Live API (WebSocket Native Audio — แนะนำ)</option>
+        <option value="openai">OpenAI Realtime API (WebRTC Full-Duplex)</option>
+      </select>
+    </div>
+    <div class="field"><label>Live API Key (Gemini AI Studio Key หรือ OpenAI Key — เก็บใน 3-Layer Vault)</label><input type="password" id="cfgLiveKey" placeholder="วาง API Key ที่นี่ (ห้ามแชร์)..." autocomplete="off"></div>
+    <div class="field"><label>ชื่อโมเดล Live (เว้นว่างเพื่อใช้ค่าเริ่มต้นของ Provider)</label><input type="text" id="cfgLiveModel" placeholder="เช่น gemini-2.5-flash-native-audio-preview-12-2025"></div>
+    <div class="field">
+      <label>เสียงพูดของ NIRA (Voice Preset)</label>
+      <select id="cfgLiveVoice">
+        <option value="Aoede">Aoede (นุ่มนวล สุภาพ — Gemini)</option>
+        <option value="Kore">Kore (คมชัด มืออาชีพ — Gemini)</option>
+        <option value="Puck">Puck (กระฉับกระเฉง — Gemini)</option>
+        <option value="Charon">Charon (สุขุม ทุ้ม — Gemini)</option>
+        <option value="alloy">alloy (OpenAI Realtime)</option>
+        <option value="shimmer">shimmer (OpenAI Realtime)</option>
+        <option value="verse">verse (OpenAI Realtime)</option>
+      </select>
+    </div>
+    <div class="section-sep">🛡️ Telegram Bridge &amp; Security Vault (Zero-Touch)</div>
+    <div class="field"><label>Telegram Bot Token (nikornbot) — เก็บในเครื่องเท่านั้น</label><input type="password" id="cfgToken" placeholder="วางรหัส Bot Token ที่นี่..." autocomplete="off"></div>
+    <div class="field"><label>Admin Chat ID (Strict Identity Whitelist — Exact Match)</label><input type="text" id="cfgChatId" value="9088107711" readonly></div>
+    <div class="field"><label>รหัสยืนยันความปลอดภัย 2FA PIN (/kill, /unlock, /reset_sec)</label><input type="password" id="cfgPin" value="2026" maxlength="8" inputmode="numeric"></div>
+    <div class="field"><label>Optional Read-Only Telemetry Bridge URL (ดึงรายงาน NSA — เว้นว่างได้)</label><input type="url" id="cfgTelemetryUrl" placeholder="URL JSON Read-Only เช่น {message, updated_at}"></div>
+    <div class="hint-box" id="bridgeStatusInfo">กำลังตรวจสอบระบบ...</div>
+    <div class="modal-actions">
+      <button type="button" class="btn-icon" onclick="closeModal('settingsModal')">ยกเลิก</button>
+      <button type="button" class="btn-send" onclick="saveSettings()">บันทึก</button>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="notesModal">
+  <div class="modal">
+    <h3>📝 สมุดบันทึกผู้บริหาร (Zero-Touch Local Vault)</h3>
+    <div class="field"><textarea id="quickNoteArea" rows="7" placeholder="จดบันทึกแผนเทรด มติงาน หรือคำสั่งสำคัญ..."></textarea></div>
+    <div class="modal-actions">
+      <button type="button" class="btn-icon" onclick="closeModal('notesModal')">ปิด</button>
+      <button type="button" class="btn-send" onclick="saveNotes()">บันทึกโน้ต</button>
+    </div>
+  </div>
+</div>
+<div class="modal-backdrop" id="scheduleModal">
+  <div class="modal">
+    <h3>📅 ตารางนัดหมายผู้บริหาร</h3>
+    <div class="sched-row">
+      <input type="time" id="schedTime" value="09:00">
+      <input type="text" id="schedTitle" placeholder="ระบุหัวข้อนัดหมาย..." onkeydown="if(event.key==='Enter') addScheduleItem()">
+    </div>
+    <div class="modal-actions" style="justify-content:flex-start;"><button type="button" class="btn-send" onclick="addScheduleItem()">+ เพิ่มนัดหมาย</button></div>
+    <div class="sched-list" id="scheduleList"></div>
+    <div class="modal-actions"><button type="button" class="btn-icon" onclick="closeModal('scheduleModal')">ปิด</button></div>
+  </div>
+</div>
+<div class="modal-backdrop" id="pinModal">
+  <div class="modal">
+    <h3 id="pinTitle">🔐 ยืนยันรหัส 2FA PIN</h3>
+    <div class="cmd-badge" id="pinCmdBadge">คำสั่งวิกฤต: -</div>
+    <div class="field">
+      <label>กรอกรหัส 2FA PIN เพื่อยืนยันการส่งคำสั่งด้วยมือ</label>
+      <input type="password" id="pinVerifyInput" placeholder="กรอกรหัส PIN..." inputmode="numeric" maxlength="8" onkeydown="if(event.key==='Enter') confirm2FA()">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn-icon" onclick="closeModal('pinModal')">ยกเลิก</button>
+      <button type="button" class="btn-send" onclick="confirm2FA()">ยืนยันคำสั่ง</button>
+    </div>
+  </div>
+</div>
+<audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
+<script>
+/* ============================================================================
+   NIRA EXECUTIVE AI AVATAR V3.0.1 LIVE — NIRA-SPEC-2026-V30-LIVE-VOICE-01
+   Delivery File: index_V3.0.1.html (Runtime: index.html) | Package: com.htmltoapk.nira
+   Version Code: 9 | Version Name: 3.0.1 Live | Patch: Thought Trace Filter & Persona Lock
+   Modules:
+   1. NiraVault (3-Layer Persistence: localStorage + IndexedDB + memStore)
+   2. SecurityGuard (Admin 9088107711 Exact Match, 2FA 2026, Safe Tool Isolation)
+   3. AvatarEngine (60fps Canvas + Real-Time Web Audio AnalyserNode Lip-Sync)
+   4. LiveVoiceEngine (Gemini Live WS + OpenAI Realtime WebRTC + 3-Layer Thought Filter)
+   5. FallbackVoice & Cloud Base64 Audio (Zero Free TTS Mirror)
+   6. Safe Tool Executor, Executive Assistant & Non-Conflict 2-Way Telegram Bridge
+   ============================================================================ */
+function escapeHtml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/* --- V3.0.1 THOUGHT TRACE & DISPLAY SANITIZER (3-LAYER CLEAN CHAT GUARD) --- */
+function sanitizeAssistantDisplayText(rawText) {
+  let txt = String(rawText || '');
+  if (!txt.trim()) return '';
+  // Remove markdown thought-header paragraphs (**English Heading** ... up to paragraph break or Thai sentence after a period)
+  txt = txt.replace(/(?:^|\n)\s*\*\*[A-Za-z][^*\n]{1,90}\*\*[^\n]*(?:\n|$)/g, (m) => {
+    const tail = m.match(/\.\s*([ก-๛][\s\S]*)$/);
+    return tail ? (tail[1] + '\n') : '';
+  });
+  // Filter out pure-English internal reasoning lines referencing model state or tools
+  const lines = txt.split(/\r?\n/).filter((line) => {
+    const s = line.trim();
+    if (!s) return false;
+    const hasThai = /[ก-๛]/.test(s);
+    if (!hasThai && /(\*\*|I've\b|I have\b|I will\b|I'll\b|I am\b|The user\b|user's\b|Analyzing\b|determined\b|clarified\b|toolset\b|send_readonly_command|request_2fa_critical_command|save_note|read_notes|add_schedule|list_schedule)/i.test(s)) {
+      return false;
+    }
+    return true;
+  });
+  return lines.join('\n').replace(/\*\*/g, '').replace(/[ \t]{2,}/g, ' ').trim();
+}
+
+/* --- MODULE 1: 3-LAYER ZERO-TOUCH PERSISTENCE --- */
+const NiraVault = (() => { const DB_NAME = 'NiraPersistentDB', STORE_NAME = 'kv_vault', memStore = {}; let idb = null;
+  function openIDB() { return new Promise((resolve) => { try { if (!('indexedDB' in window)) return resolve(null);
+        const req = window.indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => { if (!e.target.result.objectStoreNames.contains(STORE_NAME)) e.target.result.createObjectStore(STORE_NAME); };
+        req.onsuccess = (e) => { idb = e.target.result; resolve(idb); }; req.onerror = () => resolve(null); } catch (e) { resolve(null); }
+    }); }
+  function writeIDB(key, val) { if (!idb) return;
+    try { idb.transaction(STORE_NAME, 'readwrite').objectStore(STORE_NAME).put(String(val), key); } catch (e) {} }
+  function hydrateFromIDB() { return new Promise((resolve) => { if (!idb) return resolve(false); try {
+        const req = idb.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).openCursor(); req.onsuccess = (e) => {
+          const cur = e.target.result; if (cur) { if (memStore[cur.key] === undefined) memStore[cur.key] = cur.value;
+            try { if (window.localStorage.getItem(cur.key) === null) window.localStorage.setItem(cur.key, cur.value); } catch (err) {}
+            cur.continue(); } else { resolve(true); } }; req.onerror = () => resolve(false);
+      } catch (e) { resolve(false); } }); }
+  function syncLocalToIDB() { const keys = [
+      'nira_token', 'nira_chat_id', 'nira_pin', 'nira_notes', 'nira_schedule',
+      'nira_emergency_locked', 'nira_seen_tg_ids', 'nira_autosend', 'nira_telemetry_url',
+      'nira_live_provider', 'nira_live_key', 'nira_live_model', 'nira_live_voice', 'nira_ai_key'
+    ]; keys.forEach((k) => { try { const v = window.localStorage.getItem(k); if (v !== null) { memStore[k] = v; writeIDB(k, v); } } catch (e) {}
+    }); }
+  return { async init() { await openIDB(); await hydrateFromIDB(); syncLocalToIDB(); }, get(key, fallback) {
+      try { const v = window.localStorage.getItem(key); if (v !== null) { memStore[key] = v; return v; } } catch (e) {}
+      return memStore[key] !== undefined ? memStore[key] : fallback; }, set(key, val) {
+      const s = String(val); memStore[key] = s; try { window.localStorage.setItem(key, s); } catch (e) {}
+      writeIDB(key, s); },
+    getJSON(key, fallback) { try { const r = this.get(key, ''); return r ? JSON.parse(r) : fallback; } catch (e) { return fallback; } },
+    setJSON(key, obj) { try { this.set(key, JSON.stringify(obj)); } catch (e) {} }, hasIDB() { return !!idb; }
+  }; })();
+
+/* --- MODULE 2: SECURITY GUARD (WHITELIST, 2FA, STRICT TOOL ISOLATION) --- */
+const SecurityGuard = (() => { const AUTHORIZED_ADMIN_CHAT_ID = '9088107711';
+  const CRITICAL_2FA_COMMANDS = ['/kill', '/unlock', '/reset_sec', '/lock']; const ALLOWED_LIVE_READONLY_CMDS = ['/report', '/status', '/plan'];
+  const BLOCKED_PARAM_REGEX = /^\/(set|lot|risk|param|config|trade|buy|sell|closeall)\b/i; return { AUTHORIZED_ADMIN_CHAT_ID,
+    verifyAdminIdentity(chatId) { return String(chatId || '').trim() === AUTHORIZED_ADMIN_CHAT_ID; },
+    isCriticalCommand(cmd) { return CRITICAL_2FA_COMMANDS.includes(String(cmd || '').trim().toLowerCase().split(/\s+/)[0]); },
+    isAllowedLiveReadOnly(cmd) { return ALLOWED_LIVE_READONLY_CMDS.includes(String(cmd || '').trim().toLowerCase()); },
+    isBlockedParameterCommand(cmd) { return BLOCKED_PARAM_REGEX.test(String(cmd || '').trim()); } }; })();
+
+/* --- MODULE 3: 60FPS 2D LIVE CANVAS AVATAR + AUDIO-DRIVEN LIP-SYNC --- */
+const AvatarEngine = (() => { const canvas = document.getElementById('avatarCanvas'), ctx = canvas.getContext('2d');
+  const ring = document.getElementById('avatarRing'), pill = document.getElementById('statusPill');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), SIZE = 114;
+  canvas.width = Math.round(SIZE * dpr); canvas.height = Math.round(SIZE * dpr); ctx.scale(dpr, dpr);
+  const AURA = { ready:     { hex: '#10b981', glow: 'rgba(16,185,129,0.35)', label: '🟢 สถานะ: พร้อมสนทนา (V3.0.1 Live)' },
+    listening: { hex: '#3b82f6', glow: 'rgba(59,130,246,0.50)', label: '🔵 สถานะ: กำลังฟังเสียงพูด (Live Mic)' },
+    speaking:  { hex: '#f59e0b', glow: 'rgba(245,158,11,0.50)', label: '🟡 สถานะ: NIRA กำลังพูด / รายงาน' },
+    emergency: { hex: '#ef4444', glow: 'rgba(239,68,68,0.58)',  label: '🔴 สถานะ: ล็อกระบบฉุกเฉิน (Emergency)' }
+  }; let state = 'ready', emergencyLocked = false, speakingActive = false;
+  let mouthOpen = 0.04, targetMouthOpen = 0.04, mouthWidth = 1.0, targetMouthWidth = 1.0;
+  let blinkVal = 0, nextBlinkAt = performance.now() + 2600, blinkClosing = false; let visemeTimeline = [], visemeStartAt = 0;
+  let boundAnalyser = null, timeBuf = null, freqBuf = null; const particles = Array.from({ length: 8 }, (_, i) => ({
+    angle: (Math.PI * 2 * i) / 8, radius: 43 + (i % 3) * 4, speed: 0.0005 + (i % 2) * 0.00025, size: 1.4 + (i % 3) * 0.45
+  })); function bindAnalyser(analyserNode) { boundAnalyser = analyserNode || null;
+    if (boundAnalyser) { timeBuf = new Uint8Array(boundAnalyser.fftSize); freqBuf = new Uint8Array(boundAnalyser.frequencyBinCount); }
+  }
+  function buildThaiVisemeTimeline(text) { const frames = [], chars = Array.from(String(text || '')); let t = 0;
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i]; if (/[\s,.!?-]/.test(ch)) { frames.push({ at: t, open: 0.05, width: 0.95 }); t += 105; }
+      else if (/[าแโอะอำ]/.test(ch)) { frames.push({ at: t, open: 0.90, width: 1.12 }); t += 88; }
+      else if (/[ุูอว]/.test(ch)) { frames.push({ at: t, open: 0.60, width: 0.72 }); t += 84; }
+      else if (/[ิีึืเไใย]/.test(ch)) { frames.push({ at: t, open: 0.46, width: 1.22 }); t += 78; }
+      else if (/[มปพฟบภ]/.test(ch)) { frames.push({ at: t, open: 0.12, width: 0.88 }); t += 58; }
+      else if (/[\u0E31\u0E47-\u0E4E]/.test(ch)) { continue; }
+      else { frames.push({ at: t, open: 0.52 + ((i % 3) * 0.14), width: 1.0 }); t += 72; } }
+    frames.push({ at: t + 75, open: 0.04, width: 1.0 }); return frames; }
+  function applyUIState(visualState, customLabel) {
+    const cfg = AURA[visualState] || AURA.ready; ring.className = 'ring-outer state-' + visualState;
+    pill.className = 'status-pill' + (visualState === 'ready' ? '' : ' state-' + visualState); pill.textContent = customLabel || cfg.label; }
+  function setState(nextState, customLabel) {
+    if (nextState === 'emergency') { emergencyLocked = true; state = 'emergency'; NiraVault.set('nira_emergency_locked', '1'); applyUIState('emergency', customLabel); return; }
+    state = emergencyLocked ? 'emergency' : nextState; applyUIState(state, customLabel); }
+  function clearEmergencyLock() { emergencyLocked = false; NiraVault.set('nira_emergency_locked', '0'); setState(speakingActive ? 'speaking' : 'ready'); }
+  function startAudioDrivenLipSync() { speakingActive = true; visemeTimeline = [];
+    if (!emergencyLocked) { state = 'speaking'; applyUIState('speaking'); } }
+  function startVisemeLipSync(text) { speakingActive = true; visemeTimeline = buildThaiVisemeTimeline(text); visemeStartAt = performance.now();
+    if (!emergencyLocked) { state = 'speaking'; applyUIState('speaking'); } }
+  function stopLipSync(nextState) { speakingActive = false; visemeTimeline = []; targetMouthOpen = 0.04; targetMouthWidth = 1.0;
+    const fallback = nextState || 'ready'; state = emergencyLocked ? 'emergency' : fallback; applyUIState(state); }
+  function updateLipSync(now) {
+    // Priority 1: Real-time Web Audio AnalyserNode (RMS Amplitude + Frequency Band Modulation)
+    if (boundAnalyser && timeBuf && freqBuf) { try { boundAnalyser.getByteTimeDomainData(timeBuf); let sumSq = 0;
+        for (let i = 0; i < timeBuf.length; i++) { const v = (timeBuf[i] - 128) / 128; sumSq += v * v;
+        }
+        const rms = Math.sqrt(sumSq / timeBuf.length); if (rms > 0.014) {
+          boundAnalyser.getByteFrequencyData(freqBuf); let lowMid = 0, highMid = 0;
+          for (let i = 2; i < 14; i++) lowMid += freqBuf[i]; for (let i = 14; i < 36; i++) highMid += freqBuf[i];
+          const ampNorm = Math.min(1.0, Math.pow(rms * 5.2, 0.85));
+          const ratio = (highMid + 1) / (lowMid + 1); targetMouthOpen = Math.max(0.08, ampNorm);
+          targetMouthWidth = Math.max(0.75, Math.min(1.28, 0.88 + ratio * 0.28)); if (!speakingActive && !emergencyLocked) {
+            speakingActive = true; state = 'speaking'; applyUIState('speaking'); }
+          return; } } catch (e) {}
+    }
+    if (!speakingActive) { targetMouthOpen = 0.04; targetMouthWidth = 1.0; return; }
+    if (visemeTimeline.length > 0) { const elapsed = now - visemeStartAt;
+      const totalDur = visemeTimeline[visemeTimeline.length - 1].at || 1000;
+      const loopTime = elapsed % Math.max(380, totalDur); for (let i = visemeTimeline.length - 1; i >= 0; i--) {
+        if (loopTime >= visemeTimeline[i].at) { targetMouthOpen = visemeTimeline[i].open; targetMouthWidth = visemeTimeline[i].width; return; } }
+    } else { targetMouthOpen = 0.06; targetMouthWidth = 1.0; }
+  }
+  function drawFrame(now) { const visual = emergencyLocked ? 'emergency' : state, theme = AURA[visual] || AURA.ready, cx = SIZE / 2;
+    const breathY = Math.sin(now * 0.0022) * 1.2;
+    const headTilt = visual === 'listening' ? 0.055 + Math.sin(now * 0.003) * 0.015 : (speakingActive ? Math.sin(now * 0.0055) * 0.025 : Math.sin(now * 0.0014) * 0.014);
+    const nodY = speakingActive ? Math.sin(now * 0.007) * 1.0 : 0; if (now >= nextBlinkAt && !blinkClosing) blinkClosing = true;
+    if (blinkClosing) { blinkVal += 0.24; if (blinkVal >= 1) { blinkVal = 1; blinkClosing = false; } }
+    else if (blinkVal > 0) { blinkVal = Math.max(0, blinkVal - 0.18); if (blinkVal === 0) nextBlinkAt = now + 2400 + Math.random() * 2800; }
+    updateLipSync(now); mouthOpen += (targetMouthOpen - mouthOpen) * 0.42;
+    mouthWidth += (targetMouthWidth - mouthWidth) * 0.34; ctx.clearRect(0, 0, SIZE, SIZE);
+    const bgGrad = ctx.createRadialGradient(cx, cx - 8, 8, cx, cx, cx + 2); bgGrad.addColorStop(0, '#1a2744'); bgGrad.addColorStop(1, '#090f1d');
+    ctx.fillStyle = bgGrad; ctx.beginPath(); ctx.arc(cx, cx, cx - 1, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = theme.glow; ctx.lineWidth = 1.2 + mouthOpen * 0.9;
+    ctx.beginPath(); ctx.arc(cx, cx, cx - 6 + Math.sin(now * 0.004) * 1.1, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = theme.hex; particles.forEach((p) => { const a = p.angle + now * p.speed * (speakingActive ? 2.2 : 1);
+      ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * p.radius, cx + Math.sin(a) * p.radius, p.size, 0, Math.PI * 2); ctx.fill();
+    }); ctx.globalAlpha = 1; ctx.save(); ctx.translate(0, breathY);
+    ctx.fillStyle = '#172338'; ctx.beginPath(); ctx.moveTo(18, 112); ctx.quadraticCurveTo(24, 79, cx, 78); ctx.quadraticCurveTo(90, 79, 96, 112); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.moveTo(47, 79); ctx.lineTo(cx, 100); ctx.lineTo(67, 79); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = visual === 'emergency' ? '#ef4444' : '#f59e0b';
+    ctx.beginPath(); ctx.moveTo(54, 81); ctx.lineTo(60, 81); ctx.lineTo(59, 102); ctx.lineTo(cx, 106); ctx.lineTo(55, 102); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#f3c6a5'; ctx.fillRect(50, 66, 14, 15); ctx.restore();
+    ctx.save(); ctx.translate(cx, 51 + breathY * 0.6 + nodY); ctx.rotate(headTilt);
+    ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.ellipse(Math.sin(now * 0.0024) * 0.4, -2, 26.5, 28.5, 0, 0, Math.PI * 2); ctx.fill();
+    const faceGrad = ctx.createRadialGradient(-4, -5, 4, 0, 0, 25); faceGrad.addColorStop(0, '#ffe4c8'); faceGrad.addColorStop(1, '#f4c59e');
+    ctx.fillStyle = faceGrad; ctx.beginPath(); ctx.ellipse(0, 0, 21.2, 23, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(244,114,114,0.16)'; ctx.beginPath(); ctx.ellipse(-10.5, 4.8, 4.0, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(10.5, 4.8, 4.0, 2.2, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#0f172a'; ctx.beginPath();
+    ctx.moveTo(-23, -4); ctx.quadraticCurveTo(-22.2, -27, 0, -27); ctx.quadraticCurveTo(22.2, -27, 23, -4);
+    ctx.quadraticCurveTo(12, -12.5, 3.8, -9); ctx.quadraticCurveTo(-5.5, -13.5, -14, -8); ctx.quadraticCurveTo(-19, -6, -23, -4); ctx.fill();
+    const browLift = visual === 'listening' ? -1.7 : (speakingActive ? -0.9 - mouthOpen * 0.8 : 0), browTilt = visual === 'emergency' ? 2.0 : 0;
+    ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1.7; ctx.lineCap = 'round'; ctx.beginPath();
+    ctx.moveTo(-12.8, -7.2 + browLift - browTilt * 0.4); ctx.lineTo(-4.5, -7.9 + browLift + browTilt);
+    ctx.moveTo(4.5, -7.9 + browLift + browTilt); ctx.lineTo(12.8, -7.2 + browLift - browTilt * 0.4); ctx.stroke();
+    const eyeH = Math.max(0.7, 3.9 * (1 - blinkVal)), gazeX = Math.sin(now * 0.0012) * 0.6; [-8.7, 8.7].forEach((ex) => { if (blinkVal > 0.82) {
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(ex - 3.6, -2); ctx.quadraticCurveTo(ex, 0.4, ex + 3.6, -2); ctx.stroke();
+      } else { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, -2, 4.0, eyeH, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = visual === 'emergency' ? '#7f1d1d' : '#0f172a'; ctx.beginPath(); ctx.arc(ex + gazeX, -2, Math.min(2.4, eyeH * 0.85), 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex + gazeX - 0.8, -2.9, 0.8, 0, Math.PI * 2); ctx.fill(); } });
+    ctx.strokeStyle = 'rgba(180,120,88,0.55)'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.moveTo(0, 1.0); ctx.lineTo(-0.7, 4.0); ctx.stroke();
+    const mW = 5.7 * mouthWidth, mH = 1.1 + mouthOpen * 5.6; if (mouthOpen < 0.11) {
+      ctx.strokeStyle = visual === 'emergency' ? '#991b1b' : '#b94a48'; ctx.lineWidth = 1.7; ctx.beginPath();
+      if (visual === 'emergency') { ctx.moveTo(-5.0, 10.6); ctx.lineTo(5.0, 10.6); }
+      else { ctx.moveTo(-5.4, 9.6); ctx.quadraticCurveTo(0, 12.3, 5.4, 9.6); }
+      ctx.stroke(); } else { ctx.fillStyle = '#7f1d1d'; ctx.beginPath(); ctx.ellipse(0, 10.3, mW, mH, 0, 0, Math.PI * 2); ctx.fill();
+      if (mouthOpen > 0.36) { ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.ellipse(0, 10.3 - mH * 0.55, mW * 0.65, Math.min(1.5, mH * 0.35), 0, 0, Math.PI); ctx.fill(); }
+      ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.1; ctx.beginPath(); ctx.ellipse(0, 10.3, mW, mH, 0, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.1; ctx.beginPath(); ctx.moveTo(-21.8, -1); ctx.quadraticCurveTo(-24.4, 11.4, -10, 12.6); ctx.stroke();
+    ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.ellipse(-21.8, -1, 2.8, 5.3, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = visual === 'listening' ? '#3b82f6' : (speakingActive ? '#f59e0b' : theme.hex);
+    ctx.beginPath(); ctx.arc(-9.5, 12.6, 2.5, 0, Math.PI * 2); ctx.fill(); ctx.restore(); requestAnimationFrame(drawFrame); }
+  requestAnimationFrame(drawFrame);
+  return { setState, clearEmergencyLock, bindAnalyser, startAudioDrivenLipSync, startVisemeLipSync, stopLipSync, isEmergencyLocked() { return emergencyLocked; } };
+})();
+
+/* --- MODULE 4: FULL-DUPLEX LIVE VOICE ENGINE (GEMINI LIVE WS + OPENAI WEBRTC) --- */
+const NIRA_SYSTEM_PROMPT =
+  'คุณคือ NIRA (นิร่า) เลขาผู้ช่วยส่วนตัวชายระดับผู้บริหารของคุณนิกร พูดและตอบกลับเป็นภาษาไทยเท่านั้นด้วยน้ำเสียงสุภาพ กระชับ ฉับไว เป็นธรรมชาติ (ไม่เกิน 2-3 ประโยคต่อรอบ ห้ามทวนคำแข็งๆ) ' +
+  'ต้องใช้คำลงท้ายว่า "ครับ" ทุกประโยคอย่างสม่ำเสมอ ห้ามใช้ "ค่ะ" หรือ "นะคะ" และห้ามแสดงกระบวนการคิด (Thought/Reasoning) หรือภาษาอังกฤษปนในคำตอบ ' +
+  'คุณสามารถใช้เครื่องมือ save_note, read_notes, add_schedule, list_schedule และ send_readonly_command (เฉพาะ /report, /status, /plan เท่านั้น) ' +
+  'กฎนิรภัยเด็ดขาด: หากคุณนิกรพูดคำสั่งวิกฤต (/kill, /unlock, /reset_sec หรือ ล็อกฉุกเฉิน/ปลดล็อก/รีเซ็ตระบบ) ห้ามส่งคำสั่งเองเด็ดขาด ให้เรียกเครื่องมือ request_2fa_critical_command เพื่อเปิดหน้าต่างยืนยัน 2FA PIN ให้คุณนิกรกดยืนยันด้วยมือเท่านั้น';
+
+const LIVE_TOOL_SPECS = [
+  { name: 'save_note', description: 'บันทึกข้อความสำคัญลงสมุดบันทึกในเครื่องของคุณนิกร', parameters: { type: 'object', properties: { content: { type: 'string', description: 'เนื้อหาที่ต้องการจดบันทึก' } }, required: ['content'] } },
+  { name: 'read_notes', description: 'อ่านรายการบันทึกล่าสุดจากสมุดบันทึกในเครื่อง', parameters: { type: 'object', properties: {} } },
+  { name: 'add_schedule', description: 'เพิ่มนัดหมายใหม่ลงในตารางนัดหมายผู้บริหาร', parameters: { type: 'object', properties: { time: { type: 'string', description: 'เวลา เช่น 14:30' }, title: { type: 'string', description: 'หัวข้อนัดหมาย' } }, required: ['title'] } },
+  { name: 'list_schedule', description: 'ดูรายการตารางนัดหมายที่ค้างอยู่', parameters: { type: 'object', properties: {} } },
+  { name: 'send_readonly_command', description: 'ส่งคำสั่งอ่านสถานะ (Read-Only เท่านั้น) ไปยัง Telegram Bot nikornbot', parameters: { type: 'object', properties: { command: { type: 'string', enum: ['/report', '/status', '/plan'] } }, required: ['command'] } },
+  { name: 'request_2fa_critical_command', description: 'เปิดหน้าต่างขอรหัส 2FA PIN ให้คุณนิกรยืนยันคำสั่งวิกฤตด้วยมือ (ไม่ยิงคำสั่งเอง)', parameters: { type: 'object', properties: { command: { type: 'string', enum: ['/kill', '/unlock', '/reset_sec'] } }, required: ['command'] } }
+];
+
+const LiveVoiceEngine = (() => { let active = false, provider = 'gemini', ws = null, pc = null, dc = null;
+  let micStream = null, inCtx = null, workletNode = null, scriptNode = null;
+  let outCtx = null, analyser = null, nextPlayTime = 0, activeSources = [], stopSpeakTimer = null;
+  let userTranscriptBuf = '', aiTranscriptBuf = '', aiLiveBubble = null, userLiveBubble = null;
+  let turnHasOutputTranscription = false;
+
+  function ensureOutputAudio() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!outCtx) {
+      outCtx = new AudioCtx({ sampleRate: 24000 }); analyser = outCtx.createAnalyser();
+      analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.45; analyser.connect(outCtx.destination); AvatarEngine.bindAnalyser(analyser);
+    }
+    if (outCtx.state === 'suspended') outCtx.resume(); return outCtx; }
+  function updateLiveBar(cls, text, btnActive) { const bar = document.getElementById('liveBar');
+    const lbl = document.getElementById('liveStatusLabel'); const btn = document.getElementById('btnLiveToggle');
+    const cut = document.getElementById('btnBargeCut');
+    const dot = document.getElementById('netDot'); bar.className = 'live-bar' + (cls ? ' ' + cls : '');
+    lbl.textContent = text; btn.className = 'btn-live' + (btnActive ? ' active' : '');
+    btn.textContent = btnActive ? '📵 วางสาย (END LIVE)' : '📞 เริ่มคุยสด (LIVE)';
+    cut.style.display = btnActive ? 'inline-block' : 'none'; dot.classList.toggle('live', !!btnActive); }
+  function cutOutputBuffer(reason) { clearTimeout(stopSpeakTimer);
+    activeSources.forEach((src) => { try { src.stop(); } catch (e) {} }); activeSources = [];
+    if (outCtx) nextPlayTime = outCtx.currentTime; if (active) { AvatarEngine.stopLipSync('listening');
+      updateLiveBar('live-on', '🔵 LIVE • กำลังฟังคุณนิกร' + (reason ? ' (' + reason + ')' : ''), true); } else {
+      AvatarEngine.stopLipSync('ready'); } }
+  function enqueuePCM24kBase64(b64) { const ctx = ensureOutputAudio();
+    const bin = atob(b64); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const pcm16 = new Int16Array(bytes.buffer);
+    const floats = new Float32Array(pcm16.length); for (let i = 0; i < pcm16.length; i++) floats[i] = pcm16[i] / 32768.0;
+    const audioBuf = ctx.createBuffer(1, floats.length, 24000); audioBuf.copyToChannel(floats, 0);
+    const src = ctx.createBufferSource(); src.buffer = audioBuf; src.connect(analyser);
+    const startAt = Math.max(ctx.currentTime + 0.015, nextPlayTime); nextPlayTime = startAt + audioBuf.duration;
+    activeSources.push(src); clearTimeout(stopSpeakTimer); AvatarEngine.startAudioDrivenLipSync();
+    if (active) updateLiveBar('live-speak', '🟡 LIVE • NIRA กำลังพูด (พูดแทรกได้)', true); src.onended = () => {
+      activeSources = activeSources.filter((s) => s !== src); if (activeSources.length === 0) {
+        stopSpeakTimer = setTimeout(() => { if (activeSources.length === 0) { if (active) { AvatarEngine.stopLipSync('listening');
+              updateLiveBar('live-on', '🟢 LIVE • เชื่อมต่อแล้ว (กำลังฟัง)', true); } else { AvatarEngine.stopLipSync('ready'); }
+          } }, 280); }
+    }; src.start(startAt); }
+  async function playDecodedBase64Audio(b64, mimeType) { try {
+      const ctx = ensureOutputAudio(); if (mimeType && mimeType.toLowerCase().includes('pcm')) { enqueuePCM24kBase64(b64); return true;
+      }
+      const bin = atob(b64); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const decoded = await ctx.decodeAudioData(bytes.buffer.slice(0)); cutOutputBuffer();
+      const src = ctx.createBufferSource(); src.buffer = decoded; src.connect(analyser); activeSources.push(src);
+      AvatarEngine.startAudioDrivenLipSync(); src.onended = () => {
+        activeSources = activeSources.filter((s) => s !== src); AvatarEngine.stopLipSync(active ? 'listening' : 'ready'); }; src.start(0);
+      return true; } catch (e) { return false; } }
+  function flushLiveTranscript(who) { if (who === 'user' && userTranscriptBuf.trim()) {
+      if (userLiveBubble) userLiveBubble.innerHTML = '🎙️ ' + escapeHtml(userTranscriptBuf.trim());
+      else addLog('🎙️ ' + escapeHtml(userTranscriptBuf.trim()), 'user'); userTranscriptBuf = ''; userLiveBubble = null; }
+    if (who === 'ai') {
+      const cleanAi = sanitizeAssistantDisplayText(aiTranscriptBuf);
+      if (cleanAi) {
+        if (aiLiveBubble) aiLiveBubble.innerHTML = escapeHtml(cleanAi);
+        else addLog(escapeHtml(cleanAi), 'nira');
+      } else if (aiLiveBubble && aiLiveBubble.parentNode) {
+        aiLiveBubble.parentNode.removeChild(aiLiveBubble);
+      }
+      aiTranscriptBuf = ''; aiLiveBubble = null;
+    }
+  }
+  function appendStreamTranscript(who, delta) { if (!delta) return; const box = document.getElementById('consoleBox'); if (who === 'user') {
+      userTranscriptBuf += delta; if (!userLiveBubble) { userLiveBubble = document.createElement('div'); userLiveBubble.className = 'msg user';
+        box.appendChild(userLiveBubble); }
+      userLiveBubble.textContent = '🎙️ ' + userTranscriptBuf; } else {
+      aiTranscriptBuf += delta;
+      const cleanDisplay = sanitizeAssistantDisplayText(aiTranscriptBuf);
+      if (!cleanDisplay) return;
+      if (!aiLiveBubble) { aiLiveBubble = document.createElement('div'); aiLiveBubble.className = 'msg nira'; box.appendChild(aiLiveBubble); }
+      aiLiveBubble.textContent = cleanDisplay; }
+    box.scrollTop = box.scrollHeight; }
+  function downsampleToPCM16kBase64(float32, inputRate) { const targetRate = 16000;
+    const ratio = inputRate / targetRate; const outLen = Math.max(1, Math.floor(float32.length / ratio));
+    const pcm = new Int16Array(outLen); for (let i = 0; i < outLen; i++) {
+      const s = Math.max(-1, Math.min(1, float32[Math.floor(i * ratio)] || 0)); pcm[i] = s < 0 ? s * 0x8000 : s * 0x7fff; }
+    const u8 = new Uint8Array(pcm.buffer); let bin = ''; for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]); return btoa(bin);
+  }
+  async function startMicCaptureForWS(onPCMChunk) { micStream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+    const AudioCtx = window.AudioContext || window.webkitAudioContext; inCtx = new AudioCtx();
+    if (inCtx.state === 'suspended') await inCtx.resume(); const src = inCtx.createMediaStreamSource(micStream);
+    const inRate = inCtx.sampleRate || 48000;
+    // Prefer AudioWorklet (zero UI-thread jitter), fallback cleanly to ScriptProcessorNode
+    if (inCtx.audioWorklet && typeof Blob !== 'undefined') { try { const workletSrc =
+          'class PcmProc extends AudioWorkletProcessor{' +
+          'constructor(){super();this.buf=[];}' +
+          'process(ins){const ch=ins[0]&&ins[0][0];if(ch){for(let i=0;i<ch.length;i++)this.buf.push(ch[i]);' +
+          'if(this.buf.length>=2048){this.port.postMessage(new Float32Array(this.buf));this.buf=[];}}return true;}}' +
+          'registerProcessor("nira-pcm-proc",PcmProc);';
+        const blobUrl = URL.createObjectURL(new Blob([workletSrc], { type: 'application/javascript' }));
+        await inCtx.audioWorklet.addModule(blobUrl); URL.revokeObjectURL(blobUrl);
+        workletNode = new AudioWorkletNode(inCtx, 'nira-pcm-proc'); workletNode.port.onmessage = (ev) => { if (!active) return;
+          const floats = ev.data; let energy = 0; for (let i = 0; i < floats.length; i += 8) energy += floats[i] * floats[i];
+          if (Math.sqrt(energy / (floats.length / 8)) > 0.085 && activeSources.length > 0) cutOutputBuffer('พูดแทรก');
+          onPCMChunk(downsampleToPCM16kBase64(floats, inRate)); }; src.connect(workletNode); return;
+      } catch (e) {} }
+    scriptNode = inCtx.createScriptProcessor(2048, 1, 1); scriptNode.onaudioprocess = (ev) => { if (!active) return;
+      const floats = ev.inputBuffer.getChannelData(0); let energy = 0;
+      for (let i = 0; i < floats.length; i += 8) energy += floats[i] * floats[i];
+      if (Math.sqrt(energy / (floats.length / 8)) > 0.085 && activeSources.length > 0) cutOutputBuffer('พูดแทรก');
+      onPCMChunk(downsampleToPCM16kBase64(floats, inRate)); }; src.connect(scriptNode); scriptNode.connect(inCtx.destination);
+  }
+
+  /* --- PROVIDER 1: GEMINI LIVE API (WEBSOCKET BIDIGENERATECONTENT + V3.0.1 THOUGHT FILTER) --- */
+  async function startGeminiLive(apiKey, modelName, voiceName) {
+    const cleanModel = (modelName || 'gemini-2.5-flash-native-audio-preview-12-2025').replace(/^models\//, '');
+    const wsUrl = 'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=' + encodeURIComponent(apiKey);
+    const geminiVoice = ['Aoede', 'Kore', 'Puck', 'Charon', 'Fenrir'].includes(voiceName) ? voiceName : 'Aoede';
+    turnHasOutputTranscription = false;
+    updateLiveBar('live-speak', '⏳ กำลังเชื่อมต่อ Gemini Live...', true); ws = new WebSocket(wsUrl); ws.onopen = () => {
+      const setupMsg = { setup: { model: 'models/' + cleanModel,
+          generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: geminiVoice } } }
+          }, inputAudioTranscription: {},
+          outputAudioTranscription: {}, systemInstruction: { parts: [{ text: NIRA_SYSTEM_PROMPT }] },
+          tools: [{ functionDeclarations: LIVE_TOOL_SPECS }]
+        } }; ws.send(JSON.stringify(setupMsg));
+    }; ws.onmessage = async (ev) => { let rawText = typeof ev.data === 'string' ? ev.data : await ev.data.text(); let msg;
+      try { msg = JSON.parse(rawText); } catch (e) { return; }
+      if (msg.setupComplete) { updateLiveBar('live-on', '🟢 LIVE • เชื่อมต่อแล้ว (กำลังฟัง)', true); AvatarEngine.setState('listening');
+        setMicIndicator('🟢 LIVE ไมค์เปิดอยู่ — พูดคุยสดภาษาไทยได้เลย (พูดแทรกได้)', true, 'live-active'); try {
+          await startMicCaptureForWS((b64) => { if (ws && ws.readyState === WebSocket.OPEN) {
+              ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64, mimeType: 'audio/pcm;rate=16000' } } })); } }); } catch (micErr) {
+          addLog('⚠️ ไม่สามารถเปิดไมค์สดได้ (' + escapeHtml(micErr.message || 'permission') + ') — สามารถพิมพ์ส่งข้อความเข้าห้อง Live หรือใช้ไมค์คีย์บอร์ด vivo แทนได้ครับ', 'sys');
+          updateLiveBar('live-on', '🟡 LIVE (พิมพ์/ไมค์คีย์บอร์ด — ไม่มีสิทธิ์ไมค์สด)', true); }
+        return; }
+      if (msg.serverContent) { const sc = msg.serverContent;
+        if (sc.interrupted) { cutOutputBuffer('พูดแทรก'); flushLiveTranscript('ai'); turnHasOutputTranscription = false; }
+        if (sc.inputTranscription && sc.inputTranscription.text) appendStreamTranscript('user', sc.inputTranscription.text);
+        if (sc.outputTranscription && sc.outputTranscription.text) {
+          turnHasOutputTranscription = true;
+          flushLiveTranscript('user');
+          appendStreamTranscript('ai', sc.outputTranscription.text);
+        }
+        if (sc.modelTurn && Array.isArray(sc.modelTurn.parts)) { flushLiveTranscript('user'); sc.modelTurn.parts.forEach((part) => {
+            // V3.0.1 Thought Trace Defense: In Native AUDIO mode, ignore part.thought & internal part.text completely;
+            // spoken Thai chat comes strictly from sc.outputTranscription.text while modelTurn plays PCM audio only.
+            if (part.thought) return;
+            if (part.inlineData && part.inlineData.data) { enqueuePCM24kBase64(part.inlineData.data); return; }
+          }); }
+        if (sc.turnComplete) { flushLiveTranscript('user'); flushLiveTranscript('ai'); turnHasOutputTranscription = false; } }
+      if (msg.toolCall && Array.isArray(msg.toolCall.functionCalls)) { const responses = []; for (const fc of msg.toolCall.functionCalls) {
+          const result = await executeSafeLiveTool(fc.name, fc.args || {}); responses.push({ id: fc.id, name: fc.name, response: result }); }
+        if (ws && ws.readyState === WebSocket.OPEN) { ws.send(JSON.stringify({ toolResponse: { functionResponses: responses } })); }
+      } }; ws.onerror = () => {
+      updateLiveBar('live-err', '⚠️ การเชื่อมต่อ Gemini Live ขัดข้อง', false);
+      addLog('❌ เชื่อมต่อ Gemini Live ไม่สำเร็จ (ตรวจสอบ API Key, ชื่อโมเดล หรืออินเทอร์เน็ต)', 'alert'); }; ws.onclose = (ev) => {
+      const wasActive = active; stop(); if (wasActive && ev && ev.code !== 1000) {
+        addLog('ℹ️ วางสาย Live แล้ว (รหัส: ' + ev.code + ' ' + escapeHtml(ev.reason || '') + ')', 'sys'); } }; }
+
+  /* --- PROVIDER 2: OPENAI REALTIME API (WEBRTC FULL-DUPLEX) --- */
+  async function startOpenAIRealtime(apiKey, modelName, voiceName) { const model = modelName || 'gpt-4o-realtime-preview';
+    const oaiVoice = ['alloy', 'shimmer', 'verse', 'ash', 'coral', 'sage'].includes(voiceName) ? voiceName : 'verse';
+    updateLiveBar('live-speak', '⏳ กำลังเชื่อมต่อ OpenAI Realtime (WebRTC)...', true); micStream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); pc = new RTCPeerConnection();
+    micStream.getTracks().forEach((tr) => pc.addTrack(tr, micStream)); pc.ontrack = (ev) => {
+      const remoteStream = ev.streams && ev.streams[0]; if (!remoteStream) return;
+      const audioEl = document.getElementById('rtcRemoteAudio'); audioEl.srcObject = remoteStream; try {
+        const ctx = ensureOutputAudio(); const remoteSrc = ctx.createMediaStreamSource(remoteStream); remoteSrc.connect(analyser);
+      } catch (e) {} }; dc = pc.createDataChannel('oai-events');
+    dc.onopen = () => { updateLiveBar('live-on', '🟢 LIVE (OpenAI WebRTC) • กำลังฟัง', true); AvatarEngine.setState('listening');
+      setMicIndicator('🟢 LIVE WebRTC เปิดอยู่ — พูดคุยสดภาษาไทยได้เลย', true, 'live-active'); dc.send(JSON.stringify({ type: 'session.update',
+        session: { instructions: NIRA_SYSTEM_PROMPT, voice: oaiVoice,
+          input_audio_transcription: { model: 'whisper-1' }, turn_detection: { type: 'server_vad' },
+          tools: LIVE_TOOL_SPECS.map((t) => ({ type: 'function', name: t.name, description: t.description, parameters: t.parameters }))
+        } })); };
+    dc.onmessage = async (ev) => { let evt; try { evt = JSON.parse(ev.data); } catch (e) { return; }
+      if (evt.type === 'input_audio_buffer.speech_started') { AvatarEngine.stopLipSync('listening');
+        updateLiveBar('live-on', '🔵 LIVE • กำลังฟังคุณนิกร (พูดแทรก)', true);
+      } else if (evt.type === 'conversation.item.input_audio_transcription.completed' && evt.transcript) {
+        addLog('🎙️ ' + escapeHtml(evt.transcript.trim()), 'user');
+      } else if (evt.type === 'response.audio_transcript.delta' && evt.delta) { appendStreamTranscript('ai', evt.delta);
+        AvatarEngine.startAudioDrivenLipSync(); updateLiveBar('live-speak', '🟡 LIVE • NIRA กำลังพูด', true);
+      } else if (evt.type === 'response.audio_transcript.done') { flushLiveTranscript('ai');
+      } else if (evt.type === 'response.done') { flushLiveTranscript('ai');
+        if (active) { AvatarEngine.stopLipSync('listening'); updateLiveBar('live-on', '🟢 LIVE (OpenAI WebRTC) • กำลังฟัง', true); }
+      } else if (evt.type === 'response.function_call_arguments.done') { let args = {};
+        try { args = JSON.parse(evt.arguments || '{}'); } catch (e) {}
+        const result = await executeSafeLiveTool(evt.name, args); if (dc && dc.readyState === 'open') {
+          dc.send(JSON.stringify({ type: 'conversation.item.create', item: { type: 'function_call_output', call_id: evt.call_id, output: JSON.stringify(result) } }));
+          dc.send(JSON.stringify({ type: 'response.create' })); } }
+    }; const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
+    let bearer = apiKey; try { const sRes = await fetch('https://api.openai.com/v1/realtime/sessions', { method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + apiKey, 'Content-Type': 'application/json' }, body: JSON.stringify({ model, voice: oaiVoice })
+      }); if (sRes.ok) { const sData = await sRes.json();
+        if (sData && sData.client_secret && sData.client_secret.value) bearer = sData.client_secret.value; } } catch (e) {}
+    const sdpRes = await fetch('https://api.openai.com/v1/realtime?model=' + encodeURIComponent(model), { method: 'POST', body: offer.sdp,
+      headers: { 'Authorization': 'Bearer ' + bearer, 'Content-Type': 'application/sdp' }
+    }); if (!sdpRes.ok) throw new Error('OpenAI SDP HTTP ' + sdpRes.status);
+    await pc.setRemoteDescription({ type: 'answer', sdp: await sdpRes.text() }); }
+
+  async function start() { if (active) return;
+    if (navigator.onLine === false) { updateLiveBar('live-err', '📡 ออฟไลน์ — ใช้โหมดพิมพ์ในเครื่องได้', false);
+      addLog('📡 ไม่สามารถเริ่มคุยสดได้ขณะออฟไลน์ครับ', 'sys'); return; }
+    const apiKey = (NiraVault.get('nira_live_key', '') || NiraVault.get('nira_ai_key', '')).trim(); if (!apiKey) {
+      addLog('🔑 กรุณาใส่ <b>Live API Key</b> (Gemini AI Studio หรือ OpenAI) ในหน้า <b>⚙️ ตั้งค่า</b> ก่อนกดเริ่มคุยสดครับ', 'sys');
+      openSettings(); return; }
+    ensureOutputAudio(); provider = NiraVault.get('nira_live_provider', 'gemini'); const modelName = NiraVault.get('nira_live_model', '').trim();
+    const voiceName = NiraVault.get('nira_live_voice', 'Aoede'); active = true; turnHasOutputTranscription = false;
+    try { if (provider === 'openai') await startOpenAIRealtime(apiKey, modelName, voiceName);
+      else await startGeminiLive(apiKey, modelName, voiceName); } catch (err) {
+      stop(); updateLiveBar('live-err', '⚠️ เชื่อม Live ไม่สำเร็จ — สลับโหมดพิมพ์/คีย์บอร์ด', false);
+      addLog('❌ เริ่มคุยสดไม่สำเร็จ: ' + escapeHtml(err.message || 'ตรวจสอบสิทธิ์ไมค์ HTTPS หรือ API Key'), 'alert'); } }
+  function stop() { active = false; turnHasOutputTranscription = false; flushLiveTranscript('user'); flushLiveTranscript('ai'); cutOutputBuffer();
+    if (workletNode) { try { workletNode.disconnect(); } catch (e) {} workletNode = null; }
+    if (scriptNode) { try { scriptNode.disconnect(); } catch (e) {} scriptNode = null; }
+    if (inCtx) { try { inCtx.close(); } catch (e) {} inCtx = null; }
+    if (micStream) { try { micStream.getTracks().forEach((t) => t.stop()); } catch (e) {} micStream = null; }
+    if (ws) { try { ws.onclose = null; ws.close(1000, 'user_end'); } catch (e) {} ws = null; }
+    if (dc) { try { dc.close(); } catch (e) {} dc = null; }
+    if (pc) { try { pc.close(); } catch (e) {} pc = null; }
+    const rtcEl = document.getElementById('rtcRemoteAudio'); if (rtcEl) rtcEl.srcObject = null;
+    setMicIndicator('🎤 แตะเริ่มคุยสด (LIVE) หรือใช้ไมค์คีย์บอร์ด vivo', false, '');
+    if (!AvatarEngine.isEmergencyLocked()) AvatarEngine.setState('ready');
+    updateLiveBar('', navigator.onLine === false ? '📡 โหมดออฟไลน์' : '⚪ โหมดพิมพ์ / พร้อมเริ่มคุยสด (LIVE)', false); }
+  function sendTextInLive(text) { if (!active) return false;
+    cutOutputBuffer(); turnHasOutputTranscription = false;
+    if (provider === 'gemini' && ws && ws.readyState === WebSocket.OPEN) {
+      ws.send(JSON.stringify({ realtimeInput: { text } })); return true; }
+    if (provider === 'openai' && dc && dc.readyState === 'open') {
+      dc.send(JSON.stringify({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text }] } }));
+      dc.send(JSON.stringify({ type: 'response.create' })); return true; }
+    return false; }
+  return { start, stop, cutOutputBuffer, sendTextInLive, playDecodedBase64Audio, ensureOutputAudio, updateLiveBar, isActive() { return active; }
+  }; })();
+
+/* --- MODULE 5: SECONDARY FALLBACK VOICE (NO FREE TTS MIRROR) --- */
+const FallbackVoice = (() => { let stopTimer = null; function speak(text) { if (LiveVoiceEngine.isActive()) return;
+    const clean = String(text || '').replace(/<[^>]*>?/gm, '').trim().substring(0, 320); if (!clean) return; clearTimeout(stopTimer);
+    const bridge = window.Android || window.AndroidBridge || null; try {
+      if (bridge && (typeof bridge.speakThai === 'function' || typeof bridge.speak === 'function')) {
+        if (typeof bridge.speakThai === 'function') bridge.speakThai(clean); else bridge.speak(clean, 'th-TH');
+        AvatarEngine.startVisemeLipSync(clean);
+        stopTimer = setTimeout(() => AvatarEngine.stopLipSync('ready'), Math.max(1500, clean.length * 88)); return; }
+    } catch (e) {}
+    try { if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') { window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(clean); const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const th = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('th')); if (th) u.voice = th;
+        u.lang = 'th-TH'; u.rate = 1.02; u.volume = 1.0; let started = false;
+        const w = setTimeout(() => { if (!started) AvatarEngine.stopLipSync('ready'); }, 1500); u.onstart = () => {
+          started = true; clearTimeout(w); AvatarEngine.startVisemeLipSync(clean);
+          stopTimer = setTimeout(() => AvatarEngine.stopLipSync('ready'), Math.max(2200, clean.length * 130)); };
+        u.onend = () => { clearTimeout(w); clearTimeout(stopTimer); AvatarEngine.stopLipSync('ready'); };
+        u.onerror = () => { clearTimeout(w); AvatarEngine.stopLipSync('ready'); }; window.speechSynthesis.speak(u); }
+    } catch (e) {} }
+  async function askCloudAIFallback(userText) { const apiKey = (NiraVault.get('nira_live_key', '') || NiraVault.get('nira_ai_key', '')).trim();
+    if (!apiKey || navigator.onLine === false) return false; const prov = NiraVault.get('nira_live_provider', 'gemini');
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 12000); try { if (prov === 'openai') {
+        const res = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: controller.signal,
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+          body: JSON.stringify({ model: 'gpt-4o-mini', max_tokens: 180,
+            messages: [{ role: 'system', content: NIRA_SYSTEM_PROMPT }, { role: 'user', content: userText }]
+          })
+        }); clearTimeout(timer); const data = await res.json();
+        const rawReply = data && data.choices && data.choices[0] && data.choices[0].message ? String(data.choices[0].message.content || '').trim() : '';
+        const reply = sanitizeAssistantDisplayText(rawReply);
+        if (!reply) return false; addLog('🧠 ' + escapeHtml(reply).replace(/\n/g, '<br>'), 'nira');
+        try { const ttsRes = await fetch('https://api.openai.com/v1/audio/speech', {
+            method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+            body: JSON.stringify({ model: 'gpt-4o-mini-tts', voice: 'alloy', input: reply.substring(0, 320), response_format: 'mp3' })
+          }); if (ttsRes.ok) { const arr = new Uint8Array(await ttsRes.arrayBuffer());
+            let bin = ''; for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+            const ok = await LiveVoiceEngine.playDecodedBase64Audio(btoa(bin), 'audio/mpeg'); if (ok) return true; }
+        } catch (e) {}
+        speak(reply); return true; } else {
+        const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+        const res = await fetch(url, { method: 'POST', signal: controller.signal, headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: NIRA_SYSTEM_PROMPT }] },
+            contents: [{ role: 'user', parts: [{ text: userText }] }]
+          })
+        }); clearTimeout(timer); const data = await res.json();
+        const parts = data && data.candidates && data.candidates[0] && data.candidates[0].content ? (data.candidates[0].content.parts || []) : [];
+        let replyText = '', audioPlayed = false; for (const p of parts) {
+          if (p.thought) continue;
+          if (p.text) replyText += p.text;
+          if (p.inlineData && p.inlineData.data) {
+            audioPlayed = await LiveVoiceEngine.playDecodedBase64Audio(p.inlineData.data, p.inlineData.mimeType || 'audio/pcm'); }
+        }
+        replyText = sanitizeAssistantDisplayText(replyText); if (!replyText && !audioPlayed) return false;
+        if (replyText) addLog('🧠 ' + escapeHtml(replyText).replace(/\n/g, '<br>'), 'nira');
+        if (!audioPlayed && replyText) speak(replyText); return true; }
+    } catch (e) { clearTimeout(timer); return false; } }
+  return { speak, askCloudAIFallback }; })();
+
+/* --- MODULE 6: SAFE TOOL EXECUTOR, EXECUTIVE TOOLS & NON-CONFLICT TELEGRAM BRIDGE --- */
+let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
+let pending2FACmd = '', pending2FALabel = '', seenTelegramUpdateIds = new Set(), fallbackReplyIdx = 0; function addLog(text, type) {
+  const box = document.getElementById('consoleBox'), div = document.createElement('div');
+  div.className = 'msg ' + type; div.innerHTML = text; box.appendChild(div); box.scrollTop = box.scrollHeight; }
+function setMicIndicator(modeText, activeWave, btnState) { document.getElementById('micModeText').textContent = modeText;
+  document.getElementById('waveDots').classList.toggle('active', !!activeWave);
+  const btn = document.getElementById('btnMic'); btn.classList.remove('listening', 'live-active'); if (btnState) btn.classList.add(btnState); }
+function updateNetworkStatus() { const online = navigator.onLine !== false;
+  const dot = document.getElementById('netDot'); dot.classList.toggle('offline', !online);
+  document.getElementById('netText').textContent = online ? 'V3.0.1 Live Voice • HTTPS PWA & APK' : 'V3.0.1 • โหมดออฟไลน์ (ใช้โน้ตและนัดหมายได้)';
+  if (!LiveVoiceEngine.isActive()) {
+    LiveVoiceEngine.updateLiveBar(online ? '' : 'live-err', online ? '⚪ โหมดพิมพ์ / พร้อมเริ่มคุยสด (LIVE)' : '📡 โหมดออฟไลน์', false); }
+}
+function toggleLiveCall() { if (LiveVoiceEngine.isActive()) LiveVoiceEngine.stop(); else LiveVoiceEngine.start(); }
+function manualInterruptAI() { LiveVoiceEngine.cutOutputBuffer('กดตัดเสียง'); }
+function toggleAutoSendSetting() { autoSendEnabled = document.getElementById('chkAutoSend').checked;
+  NiraVault.set('nira_autosend', autoSendEnabled ? '1' : '0'); if (!autoSendEnabled) clearTimeout(autoSendTimer); }
+function handleDraftInput() { clearTimeout(autoSendTimer);
+  if (!document.getElementById('cmdInput').value.trim()) return; if (autoSendEnabled && keyboardListenMode) {
+    setMicIndicator('🎙️ รับข้อความแล้ว — ส่งอัตโนมัติใน 1.8 วิ...', true, 'listening'); autoSendTimer = setTimeout(() => {
+      if (document.getElementById('cmdInput').value.trim()) { keyboardListenMode = false; handleInputSend(); } }, 1800); }
+}
+function toggleMic() { LiveVoiceEngine.ensureOutputAudio(); if (LiveVoiceEngine.isActive()) { LiveVoiceEngine.cutOutputBuffer('พูดแทรก');
+    return; }
+  const hasKey = !!(NiraVault.get('nira_live_key', '') || NiraVault.get('nira_ai_key', '')).trim();
+  const isSecure = window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+  if (hasKey && isSecure && navigator.onLine !== false) { LiveVoiceEngine.start(); return; }
+  keyboardListenMode = true; document.getElementById('cmdInput').focus();
+  AvatarEngine.setState('listening', '🔵 โหมดรอรับเสียงจากไมค์คีย์บอร์ด vivo');
+  setMicIndicator('🎙️ แตะไมค์บนคีย์บอร์ด vivo เพื่อพูด' + (autoSendEnabled ? ' (Auto-ส่ง 1.8วิ)' : ''), true, 'listening'); }
+
+/* --- SAFE LIVE TOOL EXECUTOR (STRICT READ-ONLY & MANUAL 2FA GATE) --- */
+async function executeSafeLiveTool(toolName, args) { try { if (toolName === 'save_note') {
+      const content = String(args.content || '').trim();
+      if (!content) return { ok: false, error: 'ไม่มีข้อความสำหรับจดบันทึก' }; appendQuickNote(content, true);
+      return { ok: true, saved: content }; }
+    if (toolName === 'read_notes') { const raw = NiraVault.get('nira_notes', '').trim();
+      const lines = raw ? raw.split('\n').filter(Boolean) : []; return { ok: true, count: lines.length, recent: lines.slice(-5) }; }
+    if (toolName === 'add_schedule') { const title = String(args.title || '').trim();
+      const time = String(args.time || '09:00').trim(); if (!title) return { ok: false, error: 'กรุณาระบุหัวข้อนัดหมาย' };
+      addScheduleItem(title, time, true); return { ok: true, time, title }; }
+    if (toolName === 'list_schedule') { const pending = getSchedule().filter((i) => !i.done);
+      return { ok: true, pending_count: pending.length, items: pending.slice(0, 6) }; }
+    if (toolName === 'send_readonly_command') {
+      const cmd = String(args.command || '').trim().toLowerCase(); if (!SecurityGuard.isAllowedLiveReadOnly(cmd)) {
+        addLog('🛡️ <b>Safe Tool Blocked:</b> ปฏิเสธการส่งคำสั่ง ' + escapeHtml(cmd) + ' จาก AI Live', 'alert');
+        return { ok: false, error: 'ไม่อนุญาตให้ AI ส่งคำสั่งนี้ ใช้ได้เฉพาะ /report, /status, /plan เท่านั้น' }; }
+      const sent = await sendCommandAsync(cmd, '', false, true); return sent; }
+    if (toolName === 'request_2fa_critical_command') { const cmd = String(args.command || '').trim().toLowerCase();
+      if (!SecurityGuard.isCriticalCommand(cmd)) return { ok: false, error: 'ไม่ใช่คำสั่งวิกฤตที่รองรับ' };
+      const label = cmd === '/unlock' ? 'ปลดล็อกพอร์ต' : (cmd === '/reset_sec' ? 'รีเซ็ตระบบนิรภัย (NSA)' : 'ล็อกฉุกเฉิน (Kill Switch)');
+      trigger2FA(cmd, label); return { ok: true, status: 'AWAITING_MANUAL_2FA_PIN_CONFIRMATION', command: cmd }; }
+    return { ok: false, error: 'ไม่รู้จักเครื่องมือ ' + toolName }; } catch (e) { return { ok: false, error: e.message || 'tool_error' }; }
+}
+
+/* --- 2-WAY NON-CONFLICT RECEIVER (TELEGRAM + OPTIONAL READ-ONLY TELEMETRY URL) --- */
+function rememberSeenUpdateId(uid) { seenTelegramUpdateIds.add(uid);
+  if (seenTelegramUpdateIds.size > 80) seenTelegramUpdateIds = new Set(Array.from(seenTelegramUpdateIds).slice(-50));
+  NiraVault.setJSON('nira_seen_tg_ids', Array.from(seenTelegramUpdateIds)); }
+async function pollTelegramIncoming(isManualClick) {
+  const telemetryUrl = NiraVault.get('nira_telemetry_url', '').trim(); if (telemetryUrl && navigator.onLine !== false) { try {
+      const tData = await (await fetch(telemetryUrl)).json();
+      const tMsg = (tData && (tData.message || tData.report || tData.summary || '')).trim();
+      const tKey = 'tel_' + (tData && tData.updated_at ? tData.updated_at : tMsg.slice(0, 40));
+      if (tMsg && (!seenTelegramUpdateIds.has(tKey) || isManualClick)) { rememberSeenUpdateId(tKey);
+        addLog('<b>📡 NSA Telemetry:</b> ' + escapeHtml(tMsg).replace(/\n/g, '<br>'), 'tg');
+        FallbackVoice.speak('รายงานล่าสุดครับ ' + tMsg.substring(0, 120)); return; }
+    } catch (e) {} }
+  const token = NiraVault.get('nira_token', '');
+  if (!token) { if (isManualClick) addLog('⚠️ กรุณาใส่ Bot Token ใน <b>⚙️ ตั้งค่า</b> ก่อนเช็กข้อความ Telegram ครับ', 'sys'); return; }
+  if (navigator.onLine === false) { if (isManualClick) addLog('📡 ขณะนี้ออฟไลน์ ไม่สามารถเช็กข้อความ Telegram ได้ครับ', 'sys'); return; }
+  try { const data = await (await fetch('https://api.telegram.org/bot' + encodeURIComponent(token) + '/getUpdates?limit=10&timeout=0')).json();
+    if (!data || !data.ok || !Array.isArray(data.result)) { if (isManualClick) addLog('⚠️ ไม่สามารถอ่านข้อความจาก Telegram ได้ กรุณาตรวจ Token', 'sys'); return; }
+    let newCount = 0, lastIncoming = ''; for (const upd of data.result) {
+      if (seenTelegramUpdateIds.has(upd.update_id)) continue; rememberSeenUpdateId(upd.update_id);
+      const msgObj = upd.message || upd.edited_message || upd.channel_post; if (!msgObj) continue;
+      const chatId = msgObj.chat && msgObj.chat.id !== undefined ? String(msgObj.chat.id) : '';
+      const fromId = msgObj.from && msgObj.from.id !== undefined ? String(msgObj.from.id) : '';
+      if (!SecurityGuard.verifyAdminIdentity(chatId) && !SecurityGuard.verifyAdminIdentity(fromId)) continue;
+      const text = (msgObj.text || msgObj.caption || '').trim(); if (!text) continue; newCount++; lastIncoming = text;
+      addLog('<b>' + ((msgObj.from && msgObj.from.is_bot) ? '🤖 บอท/ระบบ' : '📩 Telegram (คุณนิกร)') + ':</b> ' + escapeHtml(text).replace(/\n/g, '<br>'), 'tg');
+    }
+    if (newCount > 0 && lastIncoming) FallbackVoice.speak('ข้อความใหม่จากเทเลแกรมครับ ' + lastIncoming.substring(0, 120));
+    else if (isManualClick) addLog('✅ ตรวจ Telegram แล้ว ยังไม่มีข้อความใหม่ในคิวครับ (รายงานของ NSA จะแสดงในห้องแชท Telegram หลักทันที)', 'sys');
+  } catch (e) { if (isManualClick) addLog('❌ เชื่อมต่อ Telegram ไม่สำเร็จ กรุณาเช็กอินเทอร์เน็ตครับ', 'sys'); } }
+function syncTelegramNow() { LiveVoiceEngine.ensureOutputAudio(); pollTelegramIncoming(true); }
+function normalizeThaiSTT(raw) { return String(raw || '').trim()
+    .replace(/สวัสดิ์ดี|สวัสดิ\s*ดี/g, 'สวัสดี')
+    .replace(/เช็ค/g, 'เช็ก').replace(/พอร์ท/g, 'พอร์ต')
+    .replace(/ล็อค/g, 'ล็อก').replace(/โน๊ต/g, 'โน้ต')
+    .replace(/รีเซ็ท/g, 'รีเซ็ต').replace(/นีร่า|นิรา|นีรา/g, 'นิร่า'); }
+function tryOfflineConversationalReply(text) { const t = text.trim(), hour = new Date().getHours();
+  if (/(สวัสดี|สวัสดิ|หวัดดี|วัดดี|ดีครับ|ดีจ้า|ฮัลโหล|อรุณสวัสดิ์|ฝันดี|ราตรีสวัสดิ์|สบายดีไหม|อยู่ไหม|นิร่า)/i.test(t) || /^(hi|hello)\b/i.test(t)) {
+    let reply = '';
+    if (t.includes('ฝันดี') || t.includes('ราตรีสวัสดิ์')) reply = 'ราตรีสวัสดิ์ครับคุณนิกร พักผ่อนให้เต็มที่นะครับ นิร่าและระบบนิรภัยจะเฝ้าดูแลพอร์ตให้ครับ';
+    else if (t.includes('สบายดีไหม')) reply = 'สบายดีและพร้อมเต็มร้อยครับคุณนิกร วันนี้มีแผนงานหรืออยากให้ช่วยเช็กพอร์ตไหมครับ';
+    else if (t.includes('อยู่ไหม') || /^นิร่า$/i.test(t)) reply = 'อยู่ครับคุณนิกร นิร่าพร้อมรับคำสั่งแล้วครับ กดปุ่มเริ่มคุยสดหรือสั่งงานได้เลยครับ';
+    else reply = (hour < 12 ? 'สวัสดีตอนเช้าครับคุณนิกร' : (hour < 17 ? 'สวัสดีตอนบ่ายครับคุณนิกร' : 'สวัสดีตอนเย็นครับคุณนิกร')) + ' วันนี้เริ่มจากดูสรุปงาน เช็กสถานะพอร์ต หรือเริ่มคุยสดดีครับ';
+    addLog(reply, 'nira'); FallbackVoice.speak(reply); return true; }
+  if (/(กี่โมง|เวลาเท่าไหร่|วันนี้วันอะไร|วันที่เท่าไหร่)/i.test(t)) { const now = new Date();
+    const reply = 'ตอนนี้เวลา ' + now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' นาฬิกา วัน' + now.toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' ครับคุณนิกร';
+    addLog('🕒 ' + reply, 'nira'); FallbackVoice.speak(reply); return true; }
+  if (/(สถานะระบบ|ปลอดภัยไหม|สถานะนิรภัย|ล็อกอยู่ไหม)/i.test(t)) { const lockMsg = AvatarEngine.isEmergencyLocked()
+      ? 'ตอนนี้ระบบอยู่ในสถานะล็อกฉุกเฉินครับ หากต้องการปลดล็อกต้องยืนยันรหัส 2FA ก่อนครับ'
+      : 'ระบบทำงานปกติครับ เชื่อมต่อเฉพาะบัญชีของคุณนิกร และระบบยืนยันตัวตน 2FA พร้อมคุ้มครองครบถ้วนครับ';
+    addLog('🛡️ ' + lockMsg, 'nira'); FallbackVoice.speak(lockMsg); return true; }
+  if (/(ขอบคุณ|เก่งมาก|เยี่ยมมาก|ดีมาก|สุดยอด)/i.test(t)) { const r = 'ยินดีมากครับคุณนิกร มีอะไรให้นิร่าช่วยจัดการเพิ่มเติม เรียกได้ตลอดเลยนะครับ'; addLog(r, 'nira'); FallbackVoice.speak(r); return true; }
+  return false; }
+
+/* --- MODALS: SETTINGS, NOTES, SCHEDULE, 2FA --- */
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openSettings() { document.getElementById('cfgLiveProvider').value = NiraVault.get('nira_live_provider', 'gemini');
+  document.getElementById('cfgLiveKey').value = NiraVault.get('nira_live_key', '') || NiraVault.get('nira_ai_key', '');
+  document.getElementById('cfgLiveModel').value = NiraVault.get('nira_live_model', '');
+  document.getElementById('cfgLiveVoice').value = NiraVault.get('nira_live_voice', 'Aoede');
+  document.getElementById('cfgToken').value = NiraVault.get('nira_token', '');
+  document.getElementById('cfgChatId').value = SecurityGuard.AUTHORIZED_ADMIN_CHAT_ID;
+  document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '2026');
+  document.getElementById('cfgTelemetryUrl').value = NiraVault.get('nira_telemetry_url', '');
+  const isHttps = window.isSecureContext ? 'HTTPS / Secure ✓ (รองรับไมค์สด)' : 'Non-HTTPS (โหมดคีย์บอร์ดสำรอง)';
+  const isPwa = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches ? 'PWA Standalone ✓' : 'Browser / WebView';
+  document.getElementById('bridgeStatusInfo').innerHTML =
+    '🛡️ <b>Whitelist:</b> ล็อกเฉพาะ Admin Chat ID <code>9088107711</code> (Exact Match)<br>' +
+    '💾 <b>3-Layer Vault:</b> localStorage + ' + (NiraVault.hasIDB() ? 'IndexedDB Active ✓' : 'RAM Mirror ✓') + '<br>' +
+    '🧹 <b>Patch V3.0.1:</b> Thought Trace Filter Active ✓ | <b>Runtime:</b> ' + isHttps + ' | ' + isPwa;
+  document.getElementById('settingsModal').classList.add('open'); }
+function saveSettings() {
+  const token = document.getElementById('cfgToken').value.trim(), chatId = document.getElementById('cfgChatId').value.trim(), pin = document.getElementById('cfgPin').value.trim() || '2026';
+  if (!SecurityGuard.verifyAdminIdentity(chatId)) { addLog('🚨 ละเมิด Whitelist: ปฏิเสธการบันทึก Chat ID ที่ไม่ใช่ 9088107711', 'alert'); return; }
+  NiraVault.set('nira_live_provider', document.getElementById('cfgLiveProvider').value);
+  NiraVault.set('nira_live_key', document.getElementById('cfgLiveKey').value.trim());
+  NiraVault.set('nira_live_model', document.getElementById('cfgLiveModel').value.trim());
+  NiraVault.set('nira_live_voice', document.getElementById('cfgLiveVoice').value); NiraVault.set('nira_token', token);
+  NiraVault.set('nira_chat_id', SecurityGuard.AUTHORIZED_ADMIN_CHAT_ID); NiraVault.set('nira_pin', pin);
+  NiraVault.set('nira_telemetry_url', document.getElementById('cfgTelemetryUrl').value.trim()); closeModal('settingsModal');
+  addLog('✅ บันทึกการตั้งค่า V3.0.1 Live ลง 3-Layer Vault เรียบร้อยแล้ว', 'sys'); if (token) pollTelegramIncoming(false); }
+function openNotes() { document.getElementById('quickNoteArea').value = NiraVault.get('nira_notes', ''); document.getElementById('notesModal').classList.add('open'); }
+function saveNotes() { NiraVault.set('nira_notes', document.getElementById('quickNoteArea').value); closeModal('notesModal'); addLog('📝 บันทึกข้อความลงสมุดโน้ตเรียบร้อยแล้ว', 'sys'); }
+function appendQuickNote(content, silent) {
+  const prev = NiraVault.get('nira_notes', ''), stamp = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+  NiraVault.set('nira_notes', prev ? (prev + '\n[' + stamp + '] ' + content) : ('[' + stamp + '] ' + content));
+  addLog('📝 จดบันทึกลงเครื่องแล้ว: <b>' + escapeHtml(content) + '</b>', 'nira');
+  if (!silent) FallbackVoice.speak('จดบันทึกเรื่อง ' + content + ' เรียบร้อยแล้วครับ'); }
+function readNotesAloud() { const raw = NiraVault.get('nira_notes', '').trim();
+  if (!raw) { const m = 'ตอนนี้ยังไม่มีข้อความในสมุดบันทึกครับ'; addLog('📝 ' + m, 'nira'); FallbackVoice.speak(m); return; }
+  const lines = raw.split('\n').filter(Boolean);
+  addLog('📝 <b>บันทึกล่าสุด (' + lines.length + ' รายการ):</b><br>' + escapeHtml(lines.slice(-3).join('\n')).replace(/\n/g, '<br>'), 'nira');
+  FallbackVoice.speak('ในสมุดบันทึกมีทั้งหมด ' + lines.length + ' รายการครับ ล่าสุดคือ ' + lines.slice(-3).join(' , ').substring(0, 140)); }
+function getSchedule() { return NiraVault.getJSON('nira_schedule', []); }
+function renderScheduleList() { const list = document.getElementById('scheduleList'), items = getSchedule();
+  if (items.length === 0) { list.innerHTML = '<div class="hint-box">ยังไม่มีตารางนัดหมาย กดเพิ่มด้านบนหรือสั่งด้วยเสียงว่า "นัด..." ได้เลยครับ</div>'; return; }
+  list.innerHTML = items.map((item, idx) => (
+    '<div class="sched-item' + (item.done ? ' done' : '') + '"><span><b>' + escapeHtml(item.time) + '</b> • ' + escapeHtml(item.title) + '</span>' +
+    '<div class="sched-actions"><button type="button" class="btn-mini" onclick="toggleScheduleDone(' + idx + ')">' + (item.done ? 'คืนค่า' : 'เสร็จ') + '</button>' +
+    '<button type="button" class="btn-mini" onclick="deleteScheduleItem(' + idx + ')">ลบ</button></div></div>'
+  )).join(''); }
+function openSchedule() { renderScheduleList(); document.getElementById('scheduleModal').classList.add('open'); }
+function addScheduleItem(customTitle, customTime, silent) {
+  const timeEl = document.getElementById('schedTime'), titleEl = document.getElementById('schedTitle');
+  const title = (customTitle !== undefined ? customTitle : titleEl.value).trim(), time = customTime || timeEl.value || '09:00';
+  if (!title) return; const items = getSchedule(); items.push({ time, title, done: false }); items.sort((a, b) => a.time.localeCompare(b.time));
+  NiraVault.setJSON('nira_schedule', items); if (customTitle === undefined) titleEl.value = '';
+  renderScheduleList(); addLog('📅 เพิ่มนัดหมายเวลา <b>' + escapeHtml(time) + '</b>: ' + escapeHtml(title), 'nira');
+  if (!silent) FallbackVoice.speak('เพิ่มนัดหมายเวลา ' + time + ' เรื่อง ' + title + ' เรียบร้อยแล้วครับ'); }
+function toggleScheduleDone(idx) { const items = getSchedule(); if (!items[idx]) return; items[idx].done = !items[idx].done; NiraVault.setJSON('nira_schedule', items); renderScheduleList(); }
+function deleteScheduleItem(idx) { const items = getSchedule(); items.splice(idx, 1); NiraVault.setJSON('nira_schedule', items); renderScheduleList(); }
+function runExecutiveSummary() { LiveVoiceEngine.ensureOutputAudio();
+  const pending = getSchedule().filter((i) => !i.done), notes = NiraVault.get('nira_notes', '').trim();
+  const noteLines = notes ? notes.split('\n').filter(Boolean).length : 0;
+  const lockText = AvatarEngine.isEmergencyLocked() ? 'ล็อกฉุกเฉินอยู่' : 'ปกติพร้อมทำงาน';
+  const liveText = LiveVoiceEngine.isActive() ? 'LIVE ออนไลน์' : (navigator.onLine !== false ? 'ออนไลน์' : 'ออฟไลน์');
+  let msg = '📋 <b>สรุปงานผู้บริหารวันนี้</b><br>• สถานะระบบ: ' + lockText + ' (' + liveText + ')<br>• นัดหมายค้างอยู่: ' + pending.length + ' รายการ';
+  if (pending.length > 0) msg += ' (ถัดไป ' + escapeHtml(pending[0].time) + ' ' + escapeHtml(pending[0].title) + ')';
+  msg += '<br>• สมุดบันทึก: ' + noteLines + ' บรรทัด'; addLog(msg, 'nira');
+  FallbackVoice.speak('สรุปงานวันนี้ครับ ระบบสถานะ' + lockText + ' มีนัดหมายค้างอยู่ ' + pending.length + ' รายการ' + (pending.length > 0 ? ' นัดถัดไปเวลา ' + pending[0].time + ' เรื่อง ' + pending[0].title : '') + ' และมีบันทึกในเครื่อง ' + noteLines + ' บรรทัดครับ');
+}
+function trigger2FA(cmd, label) { pending2FACmd = cmd; pending2FALabel = label;
+  document.getElementById('pinTitle').textContent = '🔐 ยืนยันรหัส 2FA PIN (Manual Gate)';
+  document.getElementById('pinCmdBadge').textContent = 'คำสั่งวิกฤต: ' + label + ' (' + cmd + ')';
+  document.getElementById('pinVerifyInput').value = ''; document.getElementById('pinModal').classList.add('open');
+  setTimeout(() => document.getElementById('pinVerifyInput').focus(), 100); }
+function confirm2FA() {
+  const entered = document.getElementById('pinVerifyInput').value.trim(); if (entered !== NiraVault.get('nira_pin', '2026')) {
+    addLog('❌ รหัส 2FA PIN ไม่ถูกต้อง ปฏิเสธคำสั่ง <b>' + escapeHtml(pending2FACmd) + '</b>', 'alert');
+    FallbackVoice.speak('รหัสยืนยันไม่ถูกต้อง ยกเลิกคำสั่งครับ'); return; }
+  closeModal('pinModal'); if (pending2FACmd === '/kill' || pending2FACmd === '/lock') AvatarEngine.setState('emergency');
+  else if (pending2FACmd === '/unlock') AvatarEngine.clearEmergencyLock();
+  sendCommand(pending2FACmd, 'ยืนยันรหัสทูเอฟเอสำเร็จ กำลังส่งคำสั่ง ' + pending2FALabel + ' ครับ', true); }
+async function handleInputSend() { LiveVoiceEngine.ensureOutputAudio();
+  clearTimeout(autoSendTimer); keyboardListenMode = false; if (!LiveVoiceEngine.isActive()) {
+    setMicIndicator('🎤 แตะเริ่มคุยสด (LIVE) หรือใช้ไมค์คีย์บอร์ด vivo', false, '');
+    if (!AvatarEngine.isEmergencyLocked()) AvatarEngine.setState('ready'); }
+  const input = document.getElementById('cmdInput'), rawText = input.value.trim(); if (!rawText) return;
+  input.value = ''; addLog(escapeHtml(rawText), 'user');
+  const text = normalizeThaiSTT(rawText); if (SecurityGuard.isBlockedParameterCommand(text)) {
+    addLog('🛡️ <b>Safe Bridge Blocked:</b> ไม่อนุญาตให้แก้ไขพารามิเตอร์พอร์ตเทรดโดยตรงจากแอป NIRA', 'alert');
+    FallbackVoice.speak('คำสั่งนี้ถูกบล็อกตามกรอบนิรภัยครับ'); return; }
+  const lower = text.toLowerCase(); if (SecurityGuard.isCriticalCommand(text) || text.includes('ล็อกฉุกเฉิน') || text.includes('คิลสวิตช์')) {
+    const cmd = lower.startsWith('/unlock') ? '/unlock' : (lower.startsWith('/reset_sec') ? '/reset_sec' : '/kill');
+    trigger2FA(cmd, cmd === '/unlock' ? 'ปลดล็อกพอร์ต' : (cmd === '/reset_sec' ? 'รีเซ็ตระบบนิรภัย (NSA)' : 'ล็อกฉุกเฉิน (Kill Switch)')); return;
+  }
+  if (text.includes('ปลดล็อก')) { trigger2FA('/unlock', 'ปลดล็อกพอร์ต'); return; }
+  if (text.includes('รีเซ็ตระบบ') || text.includes('รีเซ็ตนิรภัย')) { trigger2FA('/reset_sec', 'รีเซ็ตระบบนิรภัย (NSA)'); return; }
+  if (LiveVoiceEngine.isActive() && !text.startsWith('/') && !text.startsWith('ส่ง ')) { if (LiveVoiceEngine.sendTextInLive(rawText)) return; }
+  if (text.startsWith('ส่ง ') || text.startsWith('ส่งข้อความ ')) { const payload = rawText.replace(/^(ส่งข้อความ|ส่ง)\s+/i, '').trim();
+    if (payload) { sendCommand(payload, 'ส่งข้อความไปยังเทเลแกรมเรียบร้อยครับ'); return; } }
+  if (text.startsWith('/')) { sendCommand(text, 'ส่งคำสั่ง ' + text + ' ไปยังบอทเรียบร้อยครับ'); return; }
+  if (/^(จดว่า|จดบันทึก|บันทึก)/i.test(text)) { const noteBody = rawText.replace(/^(จดบันทึก|จดว่า|บันทึก)\s*/i, '').trim();
+    if (noteBody) { appendQuickNote(noteBody); return; }
+    openNotes(); return; }
+  if (text.includes('อ่านโน้ต') || text.includes('อ่านบันทึก')) { readNotesAloud(); return; }
+  if (text.includes('เปิดบันทึก') || text.includes('สมุดโน้ต')) { openNotes(); return; }
+  if (/^(เพิ่มนัดหมาย|เพิ่มนัด|นัดหมาย|นัด)/i.test(text)) { const body = rawText.replace(/^(เพิ่มนัดหมาย|เพิ่มนัด|นัดหมาย|นัด)\s*/i, '').trim();
+    const m = body.match(/(\d{1,2}[:.]\d{2})/), timeStr = m ? m[1].replace('.', ':').padStart(5, '0') : '09:00';
+    const cleanTitle = body.replace(/(\d{1,2}[:.]\d{2})/, '').trim(); if (cleanTitle) { addScheduleItem(cleanTitle, timeStr); return; }
+    openSchedule(); return; }
+  if (/(ดูนัดวันนี้|ตารางนัด|ดูนัด|ปฏิทิน)/i.test(text)) { openSchedule(); return; }
+  if (text.includes('สรุปงาน') || text.includes('สรุปวันนี้')) { runExecutiveSummary(); return; }
+  if (text.includes('เช็กข้อความ') || text.includes('ดูข้อความ') || text.includes('ข้อความเข้า')) { syncTelegramNow(); return; }
+  if (text.includes('เช็กพอร์ต') || text.includes('พอร์ต') || text.includes('รายงาน')) { sendCommand('/report', 'กำลังเช็กสถานะพอร์ตให้ครับ'); return; }
+  if (text.includes('เช็กบอท') || text.includes('สถานะบอท')) { sendCommand('/status', 'กำลังตรวจสอบสถานะบอทครับ'); return; }
+  if (text.includes('ดูแผน') || text.includes('แผนเปิดตลาด') || text.includes('แผนเทรด')) { sendCommand('/plan', 'กำลังดึงแผนกลยุทธ์เปิดตลาดครับ'); return; }
+  if (text.includes('พักการเทรด') || text.includes('พักเทรด')) { sendCommand('/pause', 'สั่งพักการเปิดออเดอร์ใหม่ชั่วคราวครับ'); return; }
+  if (tryOfflineConversationalReply(text)) return; if (await FallbackVoice.askCloudAIFallback(rawText)) return; const fallbacks = [
+    'รับทราบครับคุณนิกร แนะนำให้ใส่ Live API Key ในหน้าตั้งค่าแล้วกด "เริ่มคุยสด (LIVE)" เพื่อสนทนาโต้ตอบเสียงจริง หรือพิมพ์ "จดว่า" / "ส่ง" เพื่อใช้งานในเครื่องได้เลยครับ',
+    'เข้าใจครับคุณนิกร หากต้องการให้ช่วยจดโน้ต เพิ่มนัดหมาย หรือเช็กสถานะพอร์ต สามารถกดปุ่มลัดหรือสั่งได้เลยครับ'
+  ]; const reply = fallbacks[fallbackReplyIdx++ % fallbacks.length]; addLog(reply, 'nira'); FallbackVoice.speak(reply);
+}
+async function sendCommandAsync(cmdText, spokenReply, is2FAVerified, silent) {
+  if (SecurityGuard.isBlockedParameterCommand(cmdText)) { addLog('🛡️ บล็อกคำสั่งแก้ไขพารามิเตอร์พอร์ตเทรดตามหลัก Safe Bridge', 'alert'); return { ok: false, error: 'blocked' }; }
+  if (SecurityGuard.isCriticalCommand(cmdText) && !is2FAVerified) { trigger2FA(cmdText, cmdText); return { ok: false, error: 'requires_2fa' }; }
+  if (!SecurityGuard.verifyAdminIdentity(NiraVault.get('nira_chat_id', SecurityGuard.AUTHORIZED_ADMIN_CHAT_ID))) {
+    AvatarEngine.setState('emergency', '🔴 แจ้งเตือน: พบ Chat ID แปลกปลอม!');
+    addLog('🚨 <b>Security Alert:</b> ปฏิเสธการส่งคำสั่งเนื่องจาก Chat ID ไม่ตรงกับ Whitelist (9088107711)', 'alert');
+    return { ok: false, error: 'whitelist_violation' }; }
+  const token = NiraVault.get('nira_token', '');
+  if (!token) { addLog('⚠️ กรุณากด <b>⚙️ ตั้งค่า</b> เพื่อใส่ Telegram Bot Token ก่อนส่งคำสั่งครับ', 'sys'); return { ok: false, error: 'missing_token' }; }
+  if (navigator.onLine === false) { addLog('📡 อุปกรณ์กำลังออฟไลน์ ไม่สามารถส่งคำสั่ง <b>' + escapeHtml(cmdText) + '</b> ได้ครับ', 'sys'); return { ok: false, error: 'offline' }; }
+  addLog('📡 กำลังส่งคำสั่ง <b>' + escapeHtml(cmdText) + '</b> ไปยัง Chat ID 9088107711 ...', 'sys');
+  if (!silent && spokenReply) FallbackVoice.speak(spokenReply); try {
+    const res = await fetch('https://api.telegram.org/bot' + encodeURIComponent(token) + '/sendMessage', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: SecurityGuard.AUTHORIZED_ADMIN_CHAT_ID, text: cmdText })
+    }); const data = await res.json(); if (data && data.ok) {
+      addLog('✅ ส่งคำสั่ง <b>' + escapeHtml(cmdText) + '</b> เข้า Telegram (nikornbot) สำเร็จ', 'nira');
+      setTimeout(() => pollTelegramIncoming(false), 3500); return { ok: true, command: cmdText }; }
+    addLog('❌ Telegram แจ้งเตือน: ' + escapeHtml((data && data.description) || 'Token ไม่ถูกต้อง'), 'sys');
+    return { ok: false, error: (data && data.description) || 'telegram_error' }; } catch (e) {
+    addLog('❌ เชื่อมต่อเครือข่ายไม่สำเร็จ กรุณาเช็กอินเทอร์เน็ตครับ', 'sys'); return { ok: false, error: 'network_error' }; }
+}
+function sendCommand(cmdText, spokenReply, is2FAVerified) { sendCommandAsync(cmdText, spokenReply, is2FAVerified, false); }
+
+/* --- BOOTSTRAP, PWA SERVICE WORKER & ZERO-TOUCH RESTORE --- */
+(async function bootstrapNiraV301() { updateNetworkStatus();
+  window.addEventListener('online', updateNetworkStatus); window.addEventListener('offline', updateNetworkStatus);
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+  await NiraVault.init(); if (!SecurityGuard.verifyAdminIdentity(NiraVault.get('nira_chat_id', SecurityGuard.AUTHORIZED_ADMIN_CHAT_ID))) {
+    NiraVault.set('nira_chat_id', SecurityGuard.AUTHORIZED_ADMIN_CHAT_ID); }
+  const savedIds = NiraVault.getJSON('nira_seen_tg_ids', []); if (Array.isArray(savedIds)) seenTelegramUpdateIds = new Set(savedIds);
+  autoSendEnabled = NiraVault.get('nira_autosend', '1') !== '0'; document.getElementById('chkAutoSend').checked = autoSendEnabled;
+  if (NiraVault.get('nira_emergency_locked', '0') === '1') AvatarEngine.setState('emergency');
+  try { if ('speechSynthesis' in window) window.speechSynthesis.getVoices(); } catch (e) {}
+  setTimeout(() => pollTelegramIncoming(false), 2500);
+  setInterval(() => { if (document.visibilityState !== 'hidden') pollTelegramIncoming(false); }, 15000); })();
+</script>
+</body>
+</html>
