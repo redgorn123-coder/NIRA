@@ -1,0 +1,26 @@
+{
+  "id": "./index.html",
+  "name": "NIRA — Personal Executive AI Avatar",
+  "short_name": "NIRA AI",
+  "description": "NIRA V3.0 Live — Real-Time Speech-to-Speech Executive AI Avatar (com.htmltoapk.nira)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "lang": "th",
+  "categories": [
+    "productivity",
+    "finance",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><defs><radialGradient id='bg' cx='50%' cy='42%' r='58%'><stop offset='0%' stop-color='%231a2744'/><stop offset='100%' stop-color='%23070b14'/></radialGradient></defs><rect width='512' height='512' rx='112' fill='url(%23bg)'/><circle cx='256' cy='256' r='208' fill='none' stroke='%2310b981' stroke-width='16'/><circle cx='256' cy='256' r='186' fill='none' stroke='%23f59e0b' stroke-width='6' opacity='0.75'/><path d='M138 432 Q160 326 256 322 Q352 326 374 432 Z' fill='%23172338'/><polygon points='242,328 270,328 265,416 256,430 247,416' fill='%23f59e0b'/><circle cx='256' cy='218' r='82' fill='%23fbd3b1'/><path d='M172 204 Q176 112 256 112 Q336 112 340 204 Q300 166 256 178 Q212 164 172 204 Z' fill='%230f172a'/><circle cx='224' cy='214' r='11' fill='%230f172a'/><circle cx='288' cy='214' r='11' fill='%230f172a'/><path d='M234 256 Q256 272 278 256' fill='none' stroke='%23b94a48' stroke-width='8' stroke-linecap='round'/><path d='M172 216 Q160 264 218 270' fill='none' stroke='%23f59e0b' stroke-width='9' stroke-linecap='round'/><circle cx='220' cy='270' r='10' fill='%2310b981'/></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
