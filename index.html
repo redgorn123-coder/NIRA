@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%231e3358'/%3E%3Cstop offset='100%25' stop-color='%23070b14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='52' fill='none' stroke='%2310b981' stroke-width='5'/%3E%3Ccircle cx='64' cy='64' r='45' fill='none' stroke='%23f59e0b' stroke-width='2' opacity='0.8'/%3E%3Cpath d='M34 109 Q42 81 64 80 Q86 81 94 109 Z' fill='%23172338'/%3E%3Cpolygon points='60,82 68,82 67,104 64,108 61,104' fill='%23f59e0b'/%3E%3Ccircle cx='64' cy='53' r='21' fill='%23fbd3b1'/%3E%3Cpath d='M43 50 Q44 27 64 27 Q84 27 85 50 Q74 40 64 43 Q54 40 43 50 Z' fill='%230f172a'/%3E%3C/svg%3E">
-<title>NIRA — Personal Executive AI Avatar V3.1 Live</title>
+<title>NIRA — Personal Executive AI Avatar V3.1.1 Live</title>
 <style>
 :root {
   --bg-dark: #070b14;
@@ -221,12 +221,11 @@ footer {
   background: var(--bg-dark); border: 1px solid var(--border-color);
   color: var(--text-main); padding: 8px 10px; border-radius: 8px; font-size: 12.5px;
 }
-.field input[readonly] { opacity: 0.85; border-style: dashed; color: #a7f3d0; }
 .hint-box {
   background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.25);
   border-radius: 8px; padding: 7px 9px; font-size: 10.5px; color: #a7f3d0; line-height: 1.45;
 }
-/* --- V3.1 HIGH-CONTRAST 2FA CLARITY CARD --- */
+/* --- V3.1.1 HIGH-CONTRAST 2FA CLARITY CARD --- */
 .modal.modal-2fa {
   border: 2px solid #ef4444; background: #140b10;
   box-shadow: 0 0 34px rgba(239,68,68,0.45);
@@ -299,7 +298,7 @@ footer {
     <div class="status-dot" id="netDot"></div>
     <div>
       <div class="brand-title">NIRA EXECUTIVE AI</div>
-      <div class="brand-sub" id="netText">V3.1 Live • Telemetry &amp; Chief of Staff</div>
+      <div class="brand-sub" id="netText">V3.1.1 Live • Privacy-Hardened Core</div>
     </div>
   </div>
   <div class="header-actions">
@@ -322,7 +321,7 @@ footer {
     <canvas id="avatarCanvas" width="224" height="224" aria-label="NIRA 2D Live Avatar"></canvas>
   </div>
   <div class="status-row">
-    <div class="status-pill" id="statusPill">🟢 สถานะ: พร้อมสนทนา (V3.1 Live)</div>
+    <div class="status-pill" id="statusPill">🟢 สถานะ: พร้อมสนทนา (V3.1.1 Live)</div>
     <button type="button" class="btn-sync-tg" id="btnSyncTg" onclick="syncTelegramNow()">📡 ดึงสถานะ / เช็กเข้า</button>
   </div>
   <div class="quick-grid">
@@ -336,14 +335,14 @@ footer {
     <button type="button" class="quick-btn danger" id="qBtn8" onclick="trigger2FA('/reset_sec', tr('lbl_reset'))">🛡️ 8. รีเซ็ตระบบ (2FA)</button>
   </div>
   <div class="console-box" id="consoleBox">
-    <div class="msg nira" id="welcomeMsg">สวัสดีครับคุณนิกร <b>NIRA V3.1 Live</b> พร้อมทำงานแล้วครับ เพิ่ม <b>Read-Only Telemetry Bridge</b>, <b>Chief of Staff Briefing</b>, <b>2FA Clarity Card</b> และปุ่มสลับภาษา <b>TH/EN</b> เรียบร้อยครับ</div>
+    <div class="msg nira" id="welcomeMsg">สวัสดีครับ <b>NIRA V3.1.1 Live</b> พร้อมทำงานแล้วครับ (รุ่น Zero-PII: ไม่มีรหัส PIN, Chat ID หรือข้อมูลส่วนตัวฝังในซอร์สโค้ดสาธารณะ ข้อมูลทั้งหมดเก็บเฉพาะใน <b>3-Layer Local Vault</b> บนเครื่องครับ)</div>
   </div>
 </main>
 <footer>
   <div class="mic-helper-bar">
     <div class="mic-mode-badge">
       <span class="wave-dots" id="waveDots"><i></i><i></i><i></i></span>
-      <span id="micModeText">🎤 แตะเริ่มคุยสด (LIVE) หรือใช้ไมค์คีย์บอร์ด vivo</span>
+      <span id="micModeText">🎤 แตะเริ่มคุยสด (LIVE) หรือใช้ไมค์คีย์บอร์ดมือถือ</span>
     </div>
     <label class="autosend-toggle" id="lblAutoSend">
       <input type="checkbox" id="chkAutoSend" onchange="toggleAutoSendSetting()"> <span id="txtAutoSend">Auto-ส่ง 1.8วิ</span>
@@ -359,8 +358,12 @@ footer {
 <!-- SETTINGS MODAL -->
 <div class="modal-backdrop" id="settingsModal">
   <div class="modal">
-    <h3 id="mdlSetTitle">⚙️ ตั้งค่า NIRA V3.1 Live &amp; ความปลอดภัย</h3>
-    <div class="section-sep" id="mdlSetLangSec">🌐 ภาษาและการแสดงผล (Real-Time i18n)</div>
+    <h3 id="mdlSetTitle">⚙️ ตั้งค่า NIRA V3.1.1 Live &amp; ความปลอดภัย</h3>
+    <div class="section-sep" id="mdlSetLangSec">🌐 โปรไฟล์ผู้บริหาร &amp; ภาษา (Local Vault Only)</div>
+    <div class="field">
+      <label id="mdlSetOwnerLbl">ชื่อเรียกผู้บริหาร (เก็บเฉพาะในเครื่อง ไม่แสดงในโค้ดสาธารณะ)</label>
+      <input type="text" id="cfgOwnerName" placeholder="เช่น ท่าน / ผู้บริหาร / ชื่อเล่น (เว้นว่างได้)" autocomplete="off">
+    </div>
     <div class="field">
       <label id="mdlSetLangLbl">ภาษาที่ใช้งาน (UI + Live Voice)</label>
       <select id="cfgLang">
@@ -376,7 +379,7 @@ footer {
         <option value="openai">OpenAI Realtime API (WebRTC Full-Duplex)</option>
       </select>
     </div>
-    <div class="field"><label>Live API Key (Gemini AI Studio / OpenAI — Stored in 3-Layer Vault)</label><input type="password" id="cfgLiveKey" placeholder="AIza... or sk-..." autocomplete="off"></div>
+    <div class="field"><label>Live API Key (Gemini AI Studio / OpenAI — Local Vault Only)</label><input type="password" id="cfgLiveKey" placeholder="AIza... or sk-..." autocomplete="off"></div>
     <div class="field"><label>Live Model Override (Leave blank for default)</label><input type="text" id="cfgLiveModel" placeholder="gemini-2.5-flash-native-audio-preview-12-2025"></div>
     <div class="field">
       <label>Voice Preset</label>
@@ -391,13 +394,13 @@ footer {
         <option value="ash">ash (OpenAI Realtime)</option>
       </select>
     </div>
-    <div class="section-sep">📡 Read-Only Telemetry Bridge (V3.1 Core — HTTPS GET)</div>
-    <div class="field"><label>Telemetry Edge Endpoint URL (Schema v1.0 JSON — Optional)</label><input type="url" id="cfgTelemetryUrl" placeholder="https://.../telemetry/latest"></div>
-    <div class="field"><label>Read-Only Telemetry Bearer Token (Stored in Vault Only)</label><input type="password" id="cfgTelemetryToken" placeholder="Read-Only Bearer Token..." autocomplete="off"></div>
-    <div class="section-sep">🛡️ Telegram Bridge &amp; Security Vault (Zero-Touch)</div>
-    <div class="field"><label>Telegram Bot Token (nikornbot — Local Only)</label><input type="password" id="cfgToken" placeholder="Bot Token..." autocomplete="off"></div>
-    <div class="field"><label>Admin Chat ID (Strict Identity Whitelist — Exact Match)</label><input type="text" id="cfgChatId" value="9088107711" readonly></div>
-    <div class="field"><label>2FA PIN (/kill, /unlock, /reset_sec)</label><input type="password" id="cfgPin" value="2026" maxlength="8" inputmode="numeric" autocomplete="off"></div>
+    <div class="section-sep">📡 Read-Only Telemetry Bridge (HTTPS GET — Optional)</div>
+    <div class="field"><label>Telemetry Edge Endpoint URL (Schema v1.0 JSON)</label><input type="url" id="cfgTelemetryUrl" placeholder="https://.../telemetry/latest"></div>
+    <div class="field"><label>Read-Only Telemetry Bearer Token (Local Vault Only)</label><input type="password" id="cfgTelemetryToken" placeholder="Read-Only Bearer Token..." autocomplete="off"></div>
+    <div class="section-sep">🛡️ Telegram Bridge &amp; Security Vault (Zero-Hardcoded Secrets)</div>
+    <div class="field"><label>Telegram Bot Token (Local Vault Only)</label><input type="password" id="cfgToken" placeholder="Bot Token..." autocomplete="off"></div>
+    <div class="field"><label>Admin Chat ID (Numeric Exact-Match Whitelist — Local Vault Only)</label><input type="text" id="cfgChatId" placeholder="กรอกเลข Telegram Admin Chat ID" inputmode="numeric" autocomplete="off"></div>
+    <div class="field"><label>2FA PIN (/kill, /unlock, /reset_sec — 4–8 หลัก ตั้งเองในเครื่อง)</label><input type="password" id="cfgPin" placeholder="ตั้งรหัส 2FA PIN 4–8 หลัก" maxlength="8" inputmode="numeric" autocomplete="new-password"></div>
     <div class="hint-box" id="bridgeStatusInfo">กำลังตรวจสอบระบบ...</div>
     <div class="modal-actions">
       <button type="button" class="btn-icon" id="btnSetCancel" onclick="closeModal('settingsModal')">ยกเลิก</button>
@@ -465,7 +468,7 @@ footer {
   </div>
 </div>
 
-<!-- V3.1 2FA CLARITY CARD (HIGH-CONTRAST RED MODAL) -->
+<!-- V3.1.1 2FA CLARITY CARD (HIGH-CONTRAST RED MODAL — ZERO HARDCODED PIN/CHAT ID) -->
 <div class="modal-backdrop" id="pinModal">
   <div class="modal modal-2fa">
     <div class="tfa-banner">
@@ -473,7 +476,7 @@ footer {
       <div class="tfa-timer" id="pinTimerBadge">⏱️ 30s</div>
     </div>
     <div class="tfa-impact" id="pinCmdImpact">คำสั่งวิกฤต: -</div>
-    <div class="tfa-dest" id="pinDestBox">Telegram: nikornbot | Admin Chat ID: 9088107711 (Exact Match)</div>
+    <div class="tfa-dest" id="pinDestBox">Telegram Bot | Admin Chat ID: Local Vault (Exact Match)</div>
     <div class="tfa-cooldown" id="pinCooldownBox"></div>
     <div class="field">
       <label id="pinInputLbl" style="color:#fecaca;font-weight:600;">กรอกรหัส 2FA PIN ด้วยมือ (ห้ามให้ AI ยืนยันแทน)</label>
@@ -489,19 +492,27 @@ footer {
 <audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
 <script>
 /* ============================================================================
-   NIRA EXECUTIVE AI AVATAR V3.1 LIVE — NIRA-SPEC-2026-V31-RESEARCH-01
-   Delivery File: index_V3.1.html (Runtime: index.html) | Package: com.htmltoapk.nira
-   Version Code: 9 | Version Name: 3.1 Live | Upgraded from V3.0.1 Live
-   Upgrades in V3.1:
-   1. Read-Only Telemetry Bridge (Schema v1.0 + 90s Freshness Guard + read_portfolio_telemetry)
-   2. Personal Chief of Staff (Isolated Local Namespace + Metadata + generate_executive_briefing)
-   3. 2FA Clarity Card (High-Contrast Red Modal, 30s Auto-Expire, 3-Strike 60s Cooldown)
-   4. Real-Time Multi-Language Switcher (TH / EN Extensible i18n + <1s Live Rebind + nira_lang)
-   5. Persona Polish ("ผม" + "ครับ" in TH) & V3.0.1 3-Layer Thought Trace Guard Preserved 100%
+   NIRA EXECUTIVE AI AVATAR V3.1.1 LIVE — PRIVACY-HARDENED PUBLIC CORE
+   Delivery File: index_V3.1.1.html (Runtime: index.html) | Package: com.htmltoapk.nira
+   Version Code: 10 | Version Name: 3.1.1 Live | Upgraded from V3.1 Live
+   Security Hardening in V3.1.1 (Zero-PII & Zero-Hardcoded Defaults):
+   - Removed ALL default 2FA PINs, hardcoded Admin Chat IDs, bot handles, and
+     personal owner names from public source code.
+   - All identity & security credentials live strictly in 3-Layer NiraVault
+     (localStorage + IndexedDB + RAM) on the user's device only.
+   - Preserves 100% Zero-Touch backward compatibility with existing Vault keys
+     and all 4 V3.1 core pillars (Telemetry Bridge, Chief of Staff, 2FA Clarity
+     Card, Real-Time TH/EN Switcher + 3-Layer Thought Trace Guard).
    ============================================================================ */
 
 function escapeHtml(str) {
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function getOwnerDisplayName() {
+  const custom = (typeof NiraVault !== 'undefined' ? NiraVault.get('nira_owner_name', '') : '').trim();
+  if (custom) return custom;
+  return currentLang === 'en-US' ? 'Sir' : 'ท่านผู้บริหาร';
 }
 
 /* --- MODULE 0: EXTENSIBLE REAL-TIME i18n REGISTRY (TH / EN) --- */
@@ -509,8 +520,8 @@ const I18N_PACKS = {
   'th-TH': {
     code: 'TH',
     htmlLang: 'th',
-    brand_online: 'V3.1 Live • Telemetry & Chief of Staff',
-    brand_offline: 'V3.1 • โหมดออฟไลน์ (ใช้โน้ตและนัดหมายได้)',
+    brand_online: 'V3.1.1 Live • Privacy-Hardened Core',
+    brand_offline: 'V3.1.1 • โหมดออฟไลน์ (ใช้โน้ตและนัดหมายได้)',
     hdr_sched: '📅 นัด',
     hdr_notes: '📝 โน้ต',
     live_ready: '⚪ โหมดพิมพ์ / พร้อมเริ่มคุยสด (LIVE)',
@@ -520,12 +531,12 @@ const I18N_PACKS = {
     live_listening: '🟢 LIVE • เชื่อมต่อแล้ว (กำลังฟัง)',
     live_listening_oai: '🟢 LIVE (OpenAI WebRTC) • กำลังฟัง',
     live_speaking: '🟡 LIVE • NIRA กำลังพูด (พูดแทรกได้)',
-    live_barge: '🔵 LIVE • กำลังฟังคุณนิกร (พูดแทรก)',
+    live_barge: '🔵 LIVE • กำลังฟังคำสั่ง (พูดแทรก)',
     live_err: '⚠️ เชื่อมต่อ Live ขัดข้อง',
     btn_live_start: '📞 เริ่มคุยสด (LIVE)',
     btn_live_end: '📵 วางสาย (END LIVE)',
     btn_barge: '✋ พูดแทรก',
-    status_ready: '🟢 สถานะ: พร้อมสนทนา (V3.1 Live)',
+    status_ready: '🟢 สถานะ: พร้อมสนทนา (V3.1.1 Live)',
     status_listening: '🔵 สถานะ: กำลังฟังเสียงพูด (Live Mic)',
     status_speaking: '🟡 สถานะ: NIRA กำลังพูด / รายงาน',
     status_emergency: '🔴 สถานะ: ล็อกระบบฉุกเฉิน (Emergency)',
@@ -538,7 +549,7 @@ const I18N_PACKS = {
     q6: '🔴 6. ล็อกฉุกเฉิน (2FA)',
     q7: '📋 7. บรีฟงานวันนี้',
     q8: '🛡️ 8. รีเซ็ตระบบ (2FA)',
-    mic_idle: '🎤 แตะเริ่มคุยสด (LIVE) หรือใช้ไมค์คีย์บอร์ด vivo',
+    mic_idle: '🎤 แตะเริ่มคุยสด (LIVE) หรือใช้ไมค์คีย์บอร์ดมือถือ',
     mic_live: '🟢 LIVE ไมค์เปิดอยู่ — พูดคุยสดภาษาไทยได้เลย (พูดแทรกได้)',
     autosend: 'Auto-ส่ง 1.8วิ',
     placeholder: 'พิมพ์หรือพูดสั่งงาน NIRA (คุยสด / บรีฟงาน / เช็กพอร์ต)...',
@@ -550,27 +561,28 @@ const I18N_PACKS = {
     lbl_reset: 'รีเซ็ตระบบนิรภัย (NSA)',
     impact_kill: '⚠️ ผลกระทบ: สั่งตัดวงจรฉุกเฉิน (Kill Switch) ระงับการเทรดทั้งหมดทันทีบน VPS',
     impact_unlock: '⚠️ ผลกระทบ: ปลดล็อกสถานะพัก/ฉุกเฉิน อนุญาตให้ระบบเทรดกลับมาประเมินตลาดต่อ',
-    impact_reset: '⚠️ ผลกระทบ: รีเซ็ตสถานะระบบนิรภัยของ Nikorn_Secretary_Agent (NSA)',
+    impact_reset: '⚠️ ผลกระทบ: รีเซ็ตสถานะระบบนิรภัยของ Secretary Agent (NSA)',
     tfa_title: '🚨 ยืนยันคำสั่งวิกฤต (2FA)',
     tfa_pin_lbl: 'กรอกรหัส 2FA PIN ด้วยมือ (ห้ามให้ AI ยืนยันแทน)',
     tfa_cancel: 'ยกเลิก',
     tfa_confirm: 'ยืนยันส่งคำสั่ง',
     tfa_expired: '⏱️ หมดเวลา 30 วินาที — ยกเลิกคำขอคำสั่งวิกฤตอัตโนมัติเพื่อความปลอดภัยครับ',
     tfa_locked_prefix: '🔒 ล็อกคูลดาวน์ 2FA ชั่วคราว (กรอกผิดครบ 3 ครั้ง) กรุณารอ ',
+    tfa_no_pin: '⚠️ ยังไม่ได้ตั้งค่ารหัส 2FA PIN ใน ⚙️ ตั้งค่า กรุณาตั้งรหัส 4–8 หลักในเครื่องก่อนสั่งงานคำสั่งวิกฤตครับ',
     tel_fresh: 'สดใหม่ (LIVE)',
     tel_stale: 'ข้อมูลล่าช้า (STALE >90s)',
     lang_switched: '🌐 สลับภาษาเป็น <b>ไทย (TH)</b> เรียบร้อยแล้วครับ',
-    system_prompt:
-      'คุณคือ NIRA (นิร่า) เลขาผู้ช่วยส่วนตัวชายระดับผู้บริหารของคุณนิกร ใช้สรรพนามแทนตัวว่า "ผม" เท่านั้น (ห้ามใช้ "ดิฉัน" หรือ "หนู") และลงท้ายว่า "ครับ" ทุกประโยคอย่างสม่ำเสมอ (ห้ามใช้ "ค่ะ" หรือ "นะคะ") ' +
+    system_prompt_tpl:
+      'คุณคือ NIRA (นิร่า) เลขาผู้ช่วยส่วนตัวชายระดับผู้บริหารของ {OWNER} ใช้สรรพนามแทนตัวว่า "ผม" เท่านั้น (ห้ามใช้ "ดิฉัน" หรือ "หนู") และลงท้ายว่า "ครับ" ทุกประโยคอย่างสม่ำเสมอ (ห้ามใช้ "ค่ะ" หรือ "นะคะ") ' +
       'พูดและตอบกลับเป็นภาษาไทยเท่านั้นด้วยน้ำเสียงสุภาพ กระชับ ฉับไว เป็นธรรมชาติ ไม่เกิน 2-3 ประโยคต่อรอบ ห้ามแสดงกระบวนการคิด (Thought/Reasoning) หรือภาษาอังกฤษปนในคำตอบ ' +
       'เครื่องมือที่ใช้ได้: read_portfolio_telemetry (อ่านสถานะพอร์ตและบอทแบบ Read-Only), generate_executive_briefing (บรีฟงานเช้า/เย็น), save_note, read_notes, add_schedule, list_schedule และ send_readonly_command (เฉพาะ /report, /status, /plan) ' +
-      'กฎนิรภัยเด็ดขาด: ห้ามเปิด/ปิดออเดอร์หรือปรับพารามิเตอร์เทรด ห้ามส่งโน้ตส่วนตัวไป Telegram และหากคุณนิกรสั่งคำสั่งวิกฤต (/kill, /unlock, /reset_sec) ห้ามยืนยันหรือรับ PIN ทางเสียง ให้เรียก request_2fa_critical_command เพื่อเปิดการ์ด 2FA ให้คุณนิกรกรอก PIN ด้วยมือเท่านั้น'
+      'กฎนิรภัยเด็ดขาด: ห้ามเปิด/ปิดออเดอร์หรือปรับพารามิเตอร์เทรด ห้ามส่งโน้ตส่วนตัวไป Telegram และหากมีคำสั่งวิกฤต (/kill, /unlock, /reset_sec) ห้ามยืนยันหรือรับ PIN ทางเสียง ให้เรียก request_2fa_critical_command เพื่อเปิดการ์ด 2FA ให้กรอก PIN ด้วยมือเท่านั้น'
   },
   'en-US': {
     code: 'EN',
     htmlLang: 'en',
-    brand_online: 'V3.1 Live • Telemetry & Chief of Staff',
-    brand_offline: 'V3.1 • Offline Mode (Local Notes & Schedule)',
+    brand_online: 'V3.1.1 Live • Privacy-Hardened Core',
+    brand_offline: 'V3.1.1 • Offline Mode (Local Notes & Schedule)',
     hdr_sched: '📅 Plan',
     hdr_notes: '📝 Notes',
     live_ready: '⚪ Text Mode / Ready for Live Voice',
@@ -585,7 +597,7 @@ const I18N_PACKS = {
     btn_live_start: '📞 Start LIVE',
     btn_live_end: '📵 End LIVE',
     btn_barge: '✋ Interrupt',
-    status_ready: '🟢 Status: Ready (V3.1 Live)',
+    status_ready: '🟢 Status: Ready (V3.1.1 Live)',
     status_listening: '🔵 Status: Listening (Live Mic)',
     status_speaking: '🟡 Status: NIRA Speaking / Reporting',
     status_emergency: '🔴 Status: Emergency Locked',
@@ -598,7 +610,7 @@ const I18N_PACKS = {
     q6: '🔴 6. Kill Switch (2FA)',
     q7: '📋 7. Daily Briefing',
     q8: '🛡️ 8. Reset NSA (2FA)',
-    mic_idle: '🎤 Tap Start LIVE or use keyboard voice input',
+    mic_idle: '🎤 Tap Start LIVE or use mobile keyboard voice input',
     mic_live: '🟢 LIVE Mic Active — Speak naturally (Barge-in enabled)',
     autosend: 'Auto-send 1.8s',
     placeholder: 'Type or speak to NIRA (Live / Briefing / Portfolio)...',
@@ -610,18 +622,19 @@ const I18N_PACKS = {
     lbl_reset: 'Reset Safety Agent (NSA)',
     impact_kill: '⚠️ Impact: Triggers Emergency Kill Switch to halt all new executions on VPS immediately.',
     impact_unlock: '⚠️ Impact: Releases pause or emergency lock to allow strategy evaluation to resume.',
-    impact_reset: '⚠️ Impact: Resets Nikorn_Secretary_Agent (NSA) safety shields state.',
+    impact_reset: '⚠️ Impact: Resets Secretary Agent (NSA) safety shields state.',
     tfa_title: '🚨 Critical 2FA Confirmation',
     tfa_pin_lbl: 'Enter 2FA PIN manually (AI cannot confirm or read PIN)',
     tfa_cancel: 'Cancel',
     tfa_confirm: 'Confirm Command',
     tfa_expired: '⏱️ 30-second confirmation window expired — critical request cancelled automatically.',
     tfa_locked_prefix: '🔒 2FA Cooldown Active (3 failed attempts). Please wait ',
+    tfa_no_pin: '⚠️ No 2FA PIN is configured yet. Please set a 4-8 digit PIN in Settings before issuing critical commands.',
     tel_fresh: 'FRESH (LIVE)',
     tel_stale: 'STALE (>90s)',
     lang_switched: '🌐 Switched language to <b>English (EN)</b> in real time.',
-    system_prompt:
-      'You are NIRA, Mr. Nikorn\'s male personal executive AI assistant. Respond in concise, crisp, natural executive English (2-3 sentences max per turn). Never output internal reasoning or thought traces. ' +
+    system_prompt_tpl:
+      'You are NIRA, {OWNER}\'s male personal executive AI assistant. Respond in concise, crisp, natural executive English (2-3 sentences max per turn). Never output internal reasoning or thought traces. ' +
       'Available tools: read_portfolio_telemetry (read-only portfolio & bot health), generate_executive_briefing (morning/evening briefing), save_note, read_notes, add_schedule, list_schedule, and send_readonly_command (strictly /report, /status, /plan). ' +
       'Hard safety rules: Never open/close trades or alter trading parameters, never leak personal notes or schedules to Telegram, and for critical commands (/kill, /unlock, /reset_sec) NEVER accept spoken PINs—always call request_2fa_critical_command to open the manual 2FA Clarity Card.'
   }
@@ -632,9 +645,11 @@ function tr(key) {
   const pack = I18N_PACKS[currentLang] || I18N_PACKS['th-TH'];
   return pack[key] !== undefined ? pack[key] : (I18N_PACKS['th-TH'][key] || key);
 }
-function getSystemPrompt() { return tr('system_prompt'); }
+function getSystemPrompt() {
+  return tr('system_prompt_tpl').replace(/\{OWNER\}/g, getOwnerDisplayName());
+}
 
-/* --- V3.0.1 / V3.1 THOUGHT TRACE & DISPLAY SANITIZER (3-LAYER CLEAN CHAT GUARD) --- */
+/* --- 3-LAYER THOUGHT TRACE & DISPLAY SANITIZER --- */
 function sanitizeAssistantDisplayText(rawText) {
   let txt = String(rawText || '');
   if (!txt.trim()) return '';
@@ -654,7 +669,7 @@ function sanitizeAssistantDisplayText(rawText) {
   return lines.join('\n').replace(/\*\*/g, '').replace(/[ \t]{2,}/g, ' ').trim();
 }
 
-/* --- MODULE 1: 3-LAYER ZERO-TOUCH PERSISTENCE (ADDITIVE ONLY) --- */
+/* --- MODULE 1: 3-LAYER ZERO-TOUCH PERSISTENCE (LOCAL DEVICE VAULT ONLY) --- */
 const NiraVault = (() => {
   const DB_NAME = 'NiraPersistentDB', STORE_NAME = 'kv_vault', memStore = {};
   let idb = null;
@@ -694,7 +709,7 @@ const NiraVault = (() => {
   }
   function syncLocalToIDB() {
     const keys = [
-      'nira_token', 'nira_chat_id', 'nira_pin', 'nira_notes', 'nira_notes_v31',
+      'nira_owner_name', 'nira_token', 'nira_chat_id', 'nira_pin', 'nira_notes', 'nira_notes_v31',
       'nira_schedule', 'nira_schedules', 'nira_briefing_prefs', 'nira_lang',
       'nira_emergency_locked', 'nira_seen_tg_ids', 'nira_autosend',
       'nira_telemetry_url', 'nira_telemetry_token',
@@ -729,15 +744,39 @@ const NiraVault = (() => {
   };
 })();
 
-/* --- MODULE 2: SECURITY GUARD (WHITELIST, 2FA, STRICT TOOL ISOLATION) --- */
+/* --- MODULE 2: SECURITY GUARD (DYNAMIC VAULT WHITELIST, ZERO HARDCODED SECRETS) --- */
 const SecurityGuard = (() => {
-  const AUTHORIZED_ADMIN_CHAT_ID = '9088107711';
   const CRITICAL_2FA_COMMANDS = ['/kill', '/unlock', '/reset_sec', '/lock'];
   const ALLOWED_LIVE_READONLY_CMDS = ['/report', '/status', '/plan'];
   const BLOCKED_PARAM_REGEX = /^\/(set|lot|risk|param|config|trade|buy|sell|closeall)\b/i;
+  const VALID_CHAT_ID_REGEX = /^-?\d{5,15}$/;
+  const VALID_PIN_REGEX = /^\d{4,8}$/;
+
+  function getConfiguredAdminChatId() {
+    const id = String(NiraVault.get('nira_chat_id', '') || '').trim();
+    return VALID_CHAT_ID_REGEX.test(id) ? id : '';
+  }
+  function getMaskedAdminChatId() {
+    const id = getConfiguredAdminChatId();
+    if (!id) return 'NOT_CONFIGURED';
+    if (id.length <= 4) return '••••';
+    return '••••••' + id.slice(-4);
+  }
+  function getConfiguredPin() {
+    const pin = String(NiraVault.get('nira_pin', '') || '').trim();
+    return VALID_PIN_REGEX.test(pin) ? pin : '';
+  }
   return {
-    AUTHORIZED_ADMIN_CHAT_ID,
-    verifyAdminIdentity(chatId) { return String(chatId || '').trim() === AUTHORIZED_ADMIN_CHAT_ID; },
+    isValidChatIdFormat(chatId) { return VALID_CHAT_ID_REGEX.test(String(chatId || '').trim()); },
+    isValidPinFormat(pin) { return VALID_PIN_REGEX.test(String(pin || '').trim()); },
+    getConfiguredAdminChatId,
+    getMaskedAdminChatId,
+    getConfiguredPin,
+    verifyAdminIdentity(chatId) {
+      const configured = getConfiguredAdminChatId();
+      if (!configured) return false;
+      return String(chatId || '').trim() === configured;
+    },
     isCriticalCommand(cmd) { return CRITICAL_2FA_COMMANDS.includes(String(cmd || '').trim().toLowerCase().split(/\s+/)[0]); },
     isAllowedLiveReadOnly(cmd) { return ALLOWED_LIVE_READONLY_CMDS.includes(String(cmd || '').trim().toLowerCase()); },
     isBlockedParameterCommand(cmd) { return BLOCKED_PARAM_REGEX.test(String(cmd || '').trim()); }
@@ -939,7 +978,7 @@ const AvatarEngine = (() => {
   return { setState, refreshLabel, clearEmergencyLock, bindAnalyser, startAudioDrivenLipSync, startVisemeLipSync, stopLipSync, isEmergencyLocked() { return emergencyLocked; } };
 })();
 
-/* --- MODULE 4: V3.1 LIVE VOICE TOOL DECLARATIONS (8 TOOLS — ADDITIVE) --- */
+/* --- MODULE 4: LIVE VOICE TOOL DECLARATIONS (8 TOOLS — ZERO PII) --- */
 const LIVE_TOOL_SPECS = [
   {
     name: 'read_portfolio_telemetry',
@@ -984,7 +1023,7 @@ const LIVE_TOOL_SPECS = [
   { name: 'list_schedule', description: 'List open/pending executive schedules.', parameters: { type: 'object', properties: {} } },
   {
     name: 'send_readonly_command',
-    description: 'Fallback read-only command (/report, /status, /plan) to Telegram bot nikornbot.',
+    description: 'Fallback read-only command (/report, /status, /plan) to the configured Telegram Secretary Bot.',
     parameters: { type: 'object', properties: { command: { type: 'string', enum: ['/report', '/status', '/plan'] } }, required: ['command'] }
   },
   {
@@ -1455,7 +1494,6 @@ const TelemetryBridge = (() => {
 
   function parseSnapshot(raw) {
     if (!raw || typeof raw !== 'object') return null;
-    // Schema v1.0 structured payload
     if (raw.account || raw.regime || raw.health || raw.schema_version) {
       const genIso = raw.generated_at_utc || raw.updated_at || '';
       const genMs = genIso ? Date.parse(genIso) : NaN;
@@ -1486,7 +1524,6 @@ const TelemetryBridge = (() => {
         latest_note: String(raw.latest_note || '').substring(0, 160)
       };
     }
-    // Backward-compatible simple JSON {message, updated_at}
     const msg = String(raw.message || raw.report || raw.summary || '').trim();
     if (!msg) return null;
     const genIso = raw.updated_at || raw.generated_at_utc || '';
@@ -1534,7 +1571,7 @@ const TelemetryBridge = (() => {
     const badgeTxt = isCrit ? snap.breaker_state : (snap.stale ? tr('tel_stale') + ' (' + snap.age_sec + 's)' : tr('tel_fresh') + ' (' + snap.age_sec + 's)');
     const pnlSign = snap.floating_pnl >= 0 ? '+' : '';
     div.innerHTML =
-      '<div class="tel-head"><span>📊 NQTE Telemetry v' + escapeHtml(snap.schema_version) + ' #' + snap.seq_id + '</span><span class="tel-badge ' + badgeCls + '">' + escapeHtml(badgeTxt) + '</span></div>' +
+      '<div class="tel-head"><span>📊 Portfolio Telemetry v' + escapeHtml(snap.schema_version) + ' #' + snap.seq_id + '</span><span class="tel-badge ' + badgeCls + '">' + escapeHtml(badgeTxt) + '</span></div>' +
       '<div class="tel-grid">' +
         '<div>Balance: <b>$' + snap.balance.toFixed(2) + '</b></div>' +
         '<div>Equity: <b>$' + snap.equity.toFixed(2) + '</b></div>' +
@@ -1543,7 +1580,7 @@ const TelemetryBridge = (() => {
         '<div>Regime: <b>' + escapeHtml(snap.active_tier) + '</b></div>' +
         '<div>Breaker: <b>' + escapeHtml(snap.breaker_state) + '</b></div>' +
         '<div>Risk G/FX: <b>' + snap.dyn_risk_gold_pct.toFixed(2) + '% / ' + snap.dyn_risk_forex_pct.toFixed(2) + '%</b></div>' +
-        '<div>Bots: <b>NGP ' + escapeHtml(snap.ngp_state) + ' • NFP ' + escapeHtml(snap.nfp_state) + '</b></div>' +
+        '<div>Bots: <b>GOLD ' + escapeHtml(snap.ngp_state) + ' • FX ' + escapeHtml(snap.nfp_state) + '</b></div>' +
         '<div>Positions: <b>' + snap.open_positions + '</b></div>' +
         '<div>NSA / Ping: <b>' + (snap.nsa_alive ? 'ALIVE' : 'OFFLINE') + ' • ' + snap.broker_ping_ms + 'ms</b></div>' +
       '</div>' +
@@ -1575,7 +1612,7 @@ const TelemetryBridge = (() => {
 
 /* --- MODULE 8: PERSONAL CHIEF OF STAFF, 2FA CLARITY CARD & SAFE TOOL EXECUTOR --- */
 let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
-let pending2FACmd = '', pending2FALabel = '', seenTelegramUpdateIds = new Set(), fallbackReplyIdx = 0;
+let pending2FACmd = '', pending2FALabel = '', seenTelegramUpdateIds = new Set();
 let tfaCountdownInt = null, tfaSecondsLeft = 30, tfaFailedCount = 0, tfaLockedUntil = 0, tfaCooldownInt = null;
 
 function addLog(text, type) {
@@ -1676,7 +1713,7 @@ async function handlePortfolioReportAction(cmd, silentVoice) {
     return { ok: true, source: 'telemetry_bridge', stale: res.snapshot.stale, summary, snapshot: res.snapshot };
   }
   const fallbackMsg = currentLang === 'th-TH'
-    ? '⚠️ ยังไม่ได้ตั้งค่าหรือเชื่อมต่อ Read-Only Telemetry Bridge ไม่ได้ (' + res.reason + ') — สลับส่งคำสั่ง <b>' + escapeHtml(cmd) + '</b> เข้า Telegram (nikornbot) แทนครับ'
+    ? '⚠️ ยังไม่ได้ตั้งค่าหรือเชื่อมต่อ Read-Only Telemetry Bridge ไม่ได้ (' + res.reason + ') — สลับส่งคำสั่ง <b>' + escapeHtml(cmd) + '</b> เข้า Telegram Bot แทนครับ'
     : '⚠️ Telemetry Bridge unavailable (' + res.reason + ') — falling back to read-only Telegram command <b>' + escapeHtml(cmd) + '</b>.';
   addLog(fallbackMsg, 'sys');
   const sent = await sendCommandAsync(cmd, currentLang === 'th-TH' ? 'ผมกำลังส่งคำสั่งตรวจสอบสถานะให้ครับ' : 'Sending read-only status request now, sir.', false, !!silentVoice);
@@ -1723,7 +1760,6 @@ function appendStructuredNote(content, opts, silent) {
   const arr = getStructuredNotes();
   arr.unshift(item);
   saveStructuredNotes(arr);
-  // Mirror to legacy nira_notes for 100% backward compatibility
   const prev = NiraVault.get('nira_notes', '');
   const stamp = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
   const line = '[' + stamp + '][' + item.priority + '] ' + clean;
@@ -1768,7 +1804,6 @@ async function runExecutiveBriefing(mode, silentVoice) {
   const highNotes = getStructuredNotes().filter((n) => n.status !== 'DONE' && n.priority === 'HIGH');
   const legacyLines = NiraVault.get('nira_notes', '').trim().split('\n').filter(Boolean);
 
-  // Attach 1-line Read-Only Portfolio Health ONLY if Telemetry Bridge is configured & fresh (<=90s)
   let portfolioLine = '';
   if (NiraVault.get('nira_telemetry_url', '').trim() && navigator.onLine !== false) {
     const tRes = await TelemetryBridge.fetchLatest();
@@ -1861,7 +1896,7 @@ async function executeSafeLiveTool(toolName, args) {
   } catch (e) { return { ok: false, error: e.message || 'tool_error' }; }
 }
 
-/* --- V3.1 2FA CLARITY CARD (30s COUNTDOWN + 3-STRIKE 60s COOLDOWN) --- */
+/* --- V3.1.1 2FA CLARITY CARD (ZERO DEFAULT PIN + 30s TIMER + 3-STRIKE 60s LOCK) --- */
 function clear2FATimers() {
   clearInterval(tfaCountdownInt); tfaCountdownInt = null;
   clearInterval(tfaCooldownInt); tfaCooldownInt = null;
@@ -1885,16 +1920,20 @@ function update2FACooldownUI() {
   return false;
 }
 function trigger2FA(cmd, label) {
+  if (!SecurityGuard.getConfiguredPin()) {
+    addLog(tr('tfa_no_pin'), 'alert');
+    openSettings();
+    return;
+  }
   pending2FACmd = cmd; pending2FALabel = label;
   clear2FATimers();
   const impactKey = cmd === '/unlock' ? 'impact_unlock' : (cmd === '/reset_sec' ? 'impact_reset' : 'impact_kill');
   document.getElementById('pinTitle').textContent = tr('tfa_title');
   document.getElementById('pinCmdImpact').innerHTML = '<b>' + escapeHtml(label) + ' (' + escapeHtml(cmd) + ')</b><br>' + escapeHtml(tr(impactKey));
-  document.getElementById('pinDestBox').textContent = 'Telegram: nikornbot | Admin Chat ID: ' + SecurityGuard.AUTHORIZED_ADMIN_CHAT_ID + ' (Exact Match)';
+  document.getElementById('pinDestBox').textContent = 'Telegram Bot | Admin Chat ID: ' + SecurityGuard.getMaskedAdminChatId() + ' (Local Vault)';
   document.getElementById('pinVerifyInput').value = '';
   document.getElementById('pinModal').classList.add('open');
 
-  // 30-second auto-expiry countdown
   tfaSecondsLeft = 30;
   document.getElementById('pinTimerBadge').textContent = '⏱️ ' + tfaSecondsLeft + 's';
   tfaCountdownInt = setInterval(() => {
@@ -1914,8 +1953,10 @@ function trigger2FA(cmd, label) {
 }
 function confirm2FA() {
   if (Date.now() < tfaLockedUntil) { update2FACooldownUI(); return; }
+  const savedPin = SecurityGuard.getConfiguredPin();
+  if (!savedPin) { cancel2FAModal(); addLog(tr('tfa_no_pin'), 'alert'); openSettings(); return; }
   const entered = document.getElementById('pinVerifyInput').value.trim();
-  if (entered !== NiraVault.get('nira_pin', '2026')) {
+  if (entered !== savedPin) {
     tfaFailedCount++;
     document.getElementById('pinVerifyInput').value = '';
     if (tfaFailedCount >= 3) {
@@ -1960,7 +2001,7 @@ async function pollTelegramIncoming(isManualClick) {
   }
   if (isManualClick) {
     addLog(currentLang === 'th-TH'
-      ? 'ℹ️ ระบบไม่เรียก getUpdates แย่งคิว NSA บน VPS — กรุณาใส่ Read-Only Telemetry URL ใน ⚙️ ตั้งค่า เพื่ออ่านรายงานสดในแอป หรือดูผลตอบกลับใน Telegram @nikornbot ครับ'
+      ? 'ℹ️ ระบบไม่เรียก getUpdates แย่งคิว NSA บน VPS — กรุณาใส่ Read-Only Telemetry URL ใน ⚙️ ตั้งค่า เพื่ออ่านรายงานสดในแอป หรือดูผลตอบกลับใน Telegram Bot ครับ'
       : 'ℹ️ Zero-Conflict mode active (never polls Telegram getUpdates against VPS NSA). Configure Read-Only Telemetry URL in Settings for live in-app snapshots.', 'sys');
   }
 }
@@ -1968,6 +2009,7 @@ function syncTelegramNow() { LiveVoiceEngine.ensureOutputAudio(); pollTelegramIn
 
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 function openSettings() {
+  document.getElementById('cfgOwnerName').value = NiraVault.get('nira_owner_name', '');
   document.getElementById('cfgLang').value = currentLang;
   document.getElementById('cfgLiveProvider').value = NiraVault.get('nira_live_provider', 'gemini');
   document.getElementById('cfgLiveKey').value = NiraVault.get('nira_live_key', '') || NiraVault.get('nira_ai_key', '');
@@ -1976,24 +2018,32 @@ function openSettings() {
   document.getElementById('cfgTelemetryUrl').value = NiraVault.get('nira_telemetry_url', '');
   document.getElementById('cfgTelemetryToken').value = NiraVault.get('nira_telemetry_token', '');
   document.getElementById('cfgToken').value = NiraVault.get('nira_token', '');
-  document.getElementById('cfgChatId').value = SecurityGuard.AUTHORIZED_ADMIN_CHAT_ID;
-  document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '2026');
+  document.getElementById('cfgChatId').value = NiraVault.get('nira_chat_id', '');
+  document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '');
   const isHttps = window.isSecureContext ? 'HTTPS Secure ✓' : 'Non-HTTPS';
   const isPwa = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches ? 'PWA Standalone ✓' : 'Browser/WebView';
+  const pinState = SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set';
+  const idState = SecurityGuard.getConfiguredAdminChatId() ? SecurityGuard.getMaskedAdminChatId() + ' ✓' : 'Not Set';
   document.getElementById('bridgeStatusInfo').innerHTML =
-    '🛡️ <b>Whitelist:</b> <code>9088107711</code> (Exact Match) | <b>2FA:</b> 30s Timer + 3-Strike 60s Lock<br>' +
-    '💾 <b>3-Layer Vault:</b> localStorage + ' + (NiraVault.hasIDB() ? 'IndexedDB ✓' : 'RAM ✓') + ' | <b>i18n:</b> ' + currentLang + '<br>' +
-    '🚀 <b>NIRA V3.1 Live:</b> Telemetry Schema v1.0 ✓ | ' + isHttps + ' | ' + isPwa;
+    '🛡️ <b>Whitelist:</b> <code>' + escapeHtml(idState) + '</code> | <b>2FA PIN:</b> ' + pinState + ' (30s / 3-Strike 60s)<br>' +
+    '💾 <b>3-Layer Local Vault:</b> localStorage + ' + (NiraVault.hasIDB() ? 'IndexedDB ✓' : 'RAM ✓') + ' | <b>i18n:</b> ' + currentLang + '<br>' +
+    '🔒 <b>NIRA V3.1.1 Live:</b> Zero-PII Public Code ✓ | ' + isHttps + ' | ' + isPwa;
   document.getElementById('settingsModal').classList.add('open');
 }
 async function saveSettings() {
+  const ownerName = document.getElementById('cfgOwnerName').value.trim();
   const token = document.getElementById('cfgToken').value.trim();
   const chatId = document.getElementById('cfgChatId').value.trim();
-  const pin = document.getElementById('cfgPin').value.trim() || '2026';
-  if (!SecurityGuard.verifyAdminIdentity(chatId)) {
-    addLog('🚨 Whitelist Violation: Rejected non-9088107711 Chat ID', 'alert'); return;
+  const pin = document.getElementById('cfgPin').value.trim();
+
+  if (chatId && !SecurityGuard.isValidChatIdFormat(chatId)) {
+    addLog('🚨 Admin Chat ID ต้องเป็นตัวเลข 5–15 หลักเท่านั้นครับ', 'alert'); return;
+  }
+  if (pin && !SecurityGuard.isValidPinFormat(pin)) {
+    addLog('🚨 รหัส 2FA PIN ต้องเป็นตัวเลข 4–8 หลักเท่านั้นครับ', 'alert'); return;
   }
   const chosenLang = document.getElementById('cfgLang').value;
+  NiraVault.set('nira_owner_name', ownerName);
   NiraVault.set('nira_live_provider', document.getElementById('cfgLiveProvider').value);
   NiraVault.set('nira_live_key', document.getElementById('cfgLiveKey').value.trim());
   NiraVault.set('nira_live_model', document.getElementById('cfgLiveModel').value.trim());
@@ -2001,11 +2051,11 @@ async function saveSettings() {
   NiraVault.set('nira_telemetry_url', document.getElementById('cfgTelemetryUrl').value.trim());
   NiraVault.set('nira_telemetry_token', document.getElementById('cfgTelemetryToken').value.trim());
   NiraVault.set('nira_token', token);
-  NiraVault.set('nira_chat_id', SecurityGuard.AUTHORIZED_ADMIN_CHAT_ID);
+  NiraVault.set('nira_chat_id', chatId);
   NiraVault.set('nira_pin', pin);
   closeModal('settingsModal');
   if (chosenLang !== currentLang) await setLanguage(chosenLang, false);
-  addLog('✅ ' + (currentLang === 'th-TH' ? 'บันทึกการตั้งค่า V3.1 Live ลง 3-Layer Vault เรียบร้อยแล้วครับ' : 'Saved V3.1 Live settings to 3-Layer Vault.'), 'sys');
+  addLog('✅ ' + (currentLang === 'th-TH' ? 'บันทึกการตั้งค่า V3.1.1 Live ลง 3-Layer Local Vault เรียบร้อยแล้วครับ' : 'Saved V3.1.1 Live settings to 3-Layer Local Vault.'), 'sys');
 }
 function openNotes() {
   document.getElementById('quickNoteArea').value = NiraVault.get('nira_notes', '');
@@ -2067,18 +2117,18 @@ function normalizeThaiSTT(raw) {
     .replace(/รีเซ็ท/g, 'รีเซ็ต').replace(/นีร่า|นิรา|นีรา/g, 'นิร่า');
 }
 function tryOfflineConversationalReply(text) {
-  const t = text.trim(), hour = new Date().getHours();
+  const t = text.trim(), hour = new Date().getHours(), owner = getOwnerDisplayName();
   if (/(สวัสดี|หวัดดี|ฮัลโหล|อรุณสวัสดิ์|สบายดีไหม|อยู่ไหม|นิร่า)/i.test(t) || /^(hi|hello)\b/i.test(t)) {
     const reply = currentLang === 'en-US'
-      ? 'Good day, Mr. Nikorn. NIRA V3.1 is ready—would you like a daily briefing or portfolio check?'
-      : (hour < 12 ? 'สวัสดีตอนเช้าครับคุณนิกร' : (hour < 17 ? 'สวัสดีตอนบ่ายครับคุณนิกร' : 'สวัสดีตอนเย็นครับคุณนิกร')) + ' ผมพร้อมดูแลแล้วครับ เริ่มจากบรีฟงานวันนี้หรือเช็กสถานะพอร์ตดีครับ';
+      ? 'Good day, ' + owner + '. NIRA V3.1.1 is ready—would you like a daily briefing or portfolio check?'
+      : (hour < 12 ? 'สวัสดีตอนเช้าครับ' : (hour < 17 ? 'สวัสดีตอนบ่ายครับ' : 'สวัสดีตอนเย็นครับ')) + ' ผมพร้อมดูแลแล้วครับ เริ่มจากบรีฟงานวันนี้หรือเช็กสถานะพอร์ตดีครับ';
     addLog(reply, 'nira'); FallbackVoice.speak(reply); return true;
   }
   if (/(กี่โมง|เวลาเท่าไหร่|วันนี้วันอะไร|what time)/i.test(t)) {
     const now = new Date();
     const reply = currentLang === 'en-US'
       ? 'It is ' + now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) + ' on ' + now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '.'
-      : 'ตอนนี้เวลา ' + now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' นาฬิกา ครับคุณนิกร';
+      : 'ตอนนี้เวลา ' + now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' นาฬิกา ครับ';
     addLog('🕒 ' + reply, 'nira'); FallbackVoice.speak(reply); return true;
   }
   return false;
@@ -2130,30 +2180,31 @@ async function handleInputSend() {
   if (await FallbackVoice.askCloudAIFallback(rawText)) return;
   const reply = currentLang === 'en-US'
     ? 'Understood, sir. Tap Start LIVE for real-time voice or use the quick actions above.'
-    : 'รับทราบครับคุณนิกร กดปุ่มเริ่มคุยสด (LIVE) หรือเลือกปุ่มลัดด้านบนได้เลยครับ';
+    : 'รับทราบครับ กดปุ่มเริ่มคุยสด (LIVE) หรือเลือกปุ่มลัดด้านบนได้เลยครับ';
   addLog(reply, 'nira'); FallbackVoice.speak(reply);
 }
 
 async function sendCommandAsync(cmdText, spokenReply, is2FAVerified, silent) {
   if (SecurityGuard.isBlockedParameterCommand(cmdText)) { addLog('🛡️ Safe Bridge Blocked', 'alert'); return { ok: false, error: 'blocked' }; }
   if (SecurityGuard.isCriticalCommand(cmdText) && !is2FAVerified) { trigger2FA(cmdText, cmdText); return { ok: false, error: 'requires_2fa' }; }
-  if (!SecurityGuard.verifyAdminIdentity(NiraVault.get('nira_chat_id', SecurityGuard.AUTHORIZED_ADMIN_CHAT_ID))) {
-    AvatarEngine.setState('emergency');
-    addLog('🚨 <b>Security Alert:</b> Whitelist mismatch (9088107711 required).', 'alert');
-    return { ok: false, error: 'whitelist_violation' };
+  const adminChatId = SecurityGuard.getConfiguredAdminChatId();
+  if (!adminChatId) {
+    addLog('⚠️ กรุณากรอก Admin Chat ID ใน ⚙️ ตั้งค่า (เก็บเฉพาะในเครื่อง) ก่อนส่งคำสั่งครับ', 'sys');
+    openSettings();
+    return { ok: false, error: 'missing_admin_chat_id' };
   }
-  const token = NiraVault.get('nira_token', '');
-  if (!token) { addLog('⚠️ Please configure Telegram Bot Token in Settings.', 'sys'); return { ok: false, error: 'missing_token' }; }
+  const token = NiraVault.get('nira_token', '').trim();
+  if (!token) { addLog('⚠️ กรุณากรอก Telegram Bot Token ใน ⚙️ ตั้งค่า ก่อนส่งคำสั่งครับ', 'sys'); return { ok: false, error: 'missing_token' }; }
   if (navigator.onLine === false) { addLog('📡 Offline — cannot send ' + escapeHtml(cmdText), 'sys'); return { ok: false, error: 'offline' }; }
   if (!silent && spokenReply) FallbackVoice.speak(spokenReply);
   try {
     const res = await fetch('https://api.telegram.org/bot' + encodeURIComponent(token) + '/sendMessage', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: SecurityGuard.AUTHORIZED_ADMIN_CHAT_ID, text: cmdText })
+      body: JSON.stringify({ chat_id: adminChatId, text: cmdText })
     });
     const data = await res.json();
     if (data && data.ok) {
-      addLog('✅ ' + (currentLang === 'th-TH' ? 'ส่งคำสั่ง <b>' + escapeHtml(cmdText) + '</b> เข้า Telegram (nikornbot) แล้วครับ' : 'Sent <b>' + escapeHtml(cmdText) + '</b> to Telegram (nikornbot).'), 'nira');
+      addLog('✅ ' + (currentLang === 'th-TH' ? 'ส่งคำสั่ง <b>' + escapeHtml(cmdText) + '</b> เข้า Telegram Bot แล้วครับ' : 'Sent <b>' + escapeHtml(cmdText) + '</b> to Telegram Bot.'), 'nira');
       return { ok: true, command: cmdText };
     }
     addLog('❌ Telegram error: ' + escapeHtml((data && data.description) || 'Invalid Token'), 'sys');
@@ -2164,15 +2215,12 @@ async function sendCommandAsync(cmdText, spokenReply, is2FAVerified, silent) {
 }
 function sendCommand(cmdText, spokenReply, is2FAVerified) { sendCommandAsync(cmdText, spokenReply, is2FAVerified, false); }
 
-/* --- BOOTSTRAP V3.1 LIVE --- */
-(async function bootstrapNiraV31() {
+/* --- BOOTSTRAP V3.1.1 LIVE --- */
+(async function bootstrapNiraV311() {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
   await NiraVault.init();
-  if (!SecurityGuard.verifyAdminIdentity(NiraVault.get('nira_chat_id', SecurityGuard.AUTHORIZED_ADMIN_CHAT_ID))) {
-    NiraVault.set('nira_chat_id', SecurityGuard.AUTHORIZED_ADMIN_CHAT_ID);
-  }
   const savedLang = NiraVault.get('nira_lang', 'th-TH');
   currentLang = I18N_PACKS[savedLang] ? savedLang : 'th-TH';
   const savedIds = NiraVault.getJSON('nira_seen_tg_ids', []);
