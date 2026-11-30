@@ -1,10 +1,10 @@
 /* ============================================================================
-   NIRA EXECUTIVE AI AVATAR V3.0 LIVE — Service Worker (sw.js)
-   Directive: NIRA-SPEC-2026-V30-LIVE-VOICE-01
+   NIRA EXECUTIVE AI AVATAR V3.1 LIVE — Service Worker (sw_V3.1.js -> sw.js)
+   Directive: NIRA-SPEC-2026-V31-RESEARCH-01
    Policy: Network-First for same-origin app shell only; NEVER intercept
-           WebSocket, POST, Gemini Live, OpenAI Realtime, or Telegram API.
+   WebSocket, POST, Gemini Live, OpenAI Realtime, Telegram, or Telemetry API.
    ============================================================================ */
-const CACHE_NAME = 'nira-pwa-v30-live';
+const CACHE_NAME = 'nira-pwa-v31-live';
 const APP_SHELL = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
@@ -35,7 +35,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Strictly pass through all cross-origin traffic (Gemini, OpenAI, Telegram, Telemetry)
+  // Strictly pass through all cross-origin traffic (Gemini, OpenAI, Telegram, Telemetry Bridge)
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
