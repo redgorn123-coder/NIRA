@@ -1,21 +1,23 @@
 /* ============================================================================
-   NIRA EXECUTIVE AI AVATAR V3.1 LIVE — Service Worker (sw_V3.1.js -> sw.js)
-   Directive: NIRA-SPEC-2026-V31-RESEARCH-01
-   Policy: Network-First for same-origin app shell only; NEVER intercept
-   WebSocket, POST, Gemini Live, OpenAI Realtime, Telegram, or Telemetry API.
+   NIRA FEMALE VIRTUAL COMPANION V3.2 LIVE — Service Worker (sw_V3.2.js -> sw.js)
+   Directive: NIRA-SPEC-V32-FEMALE-AVATAR-01
+   Policy: Network-First for same-origin app shell & dual-outfit assets (.webp/.jpg);
+   NEVER intercept WebSocket, POST, Gemini Live, OpenAI Realtime, Telegram, or Telemetry.
    ============================================================================ */
-const CACHE_NAME = 'nira-pwa-v31-live';
+const CACHE_NAME = 'nira-pwa-v32-live';
 const APP_SHELL = ['./', './index.html', './manifest.json'];
-
+const OPTIONAL_ASSETS = ['./outfit_exec.webp', './outfit_cyber.webp', './outfit_exec.jpg', './outfit_cyber.jpg'];
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then(async (cache) => {
+        await cache.addAll(APP_SHELL);
+        await Promise.allSettled(OPTIONAL_ASSETS.map((u) => cache.add(u)));
+      })
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );
 });
-
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
@@ -23,21 +25,12 @@ self.addEventListener('activate', (event) => {
       .then(() => self.clients.claim())
   );
 });
-
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
-
   let url;
-  try {
-    url = new URL(req.url);
-  } catch (e) {
-    return;
-  }
-
-  // Strictly pass through all cross-origin traffic (Gemini, OpenAI, Telegram, Telemetry Bridge)
+  try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
-
   event.respondWith(
     fetch(req)
       .then((res) => {
