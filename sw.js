@@ -1,34 +1,28 @@
 /* ============================================================================
-   NIRA FEMALE VIRTUAL COMPANION V3.2.2 FULL-BODY 2.5D LIVE — Service Worker
-   Delivery File: sw_V3.2.2.js (Runtime: sw.js)
-   Directive: NIRA-SPEC-2026-V32-FULLBODY-25D-01
-   Upgraded From: sw_V3.2.js (Modified-Only Stepwise Versioning)
+   NIRA FEMALE VIRTUAL COMPANION V3.2.3 — Asset & Rig Aligned Service Worker
+   Delivery File: sw_V3.2.3.js (Runtime: sw.js)
+   Directive: NIRA-SPEC-2026-V32-3-ASSET-RIG-FIX-01
+   Upgraded From: sw_V3.2.2.js (Modified-Only Stepwise Versioning)
    Policy:
-     - Network-First for same-origin app shell, rig metadata, Tri-Outfit,
-       and 4 Living Sanctuary Scenes (.webp/.jpg).
+     - Network-First for same-origin app shell, nira_rig_metadata.json,
+       3 Tri-Outfit runtime assets (.jpg), and 4 Living Sanctuary Scenes (.jpg)
+       aligned 100% with verified NIRA_Deploy files (Zero 404 precache errors).
      - NEVER intercept WebSocket, POST, Gemini Live, OpenAI Realtime,
        Telegram Bot API, or Read-Only Telemetry Bridge.
      - Audio-Only Background Alert notification display & click focus
        (STRICT PRIVILEGE WALL: NEVER auto-execute critical commands).
    ============================================================================ */
-const CACHE_NAME = 'nira-pwa-v322-fullbody-live';
+const CACHE_NAME = 'nira-pwa-v323-asset-rig-live';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
   './nira_rig_metadata.json'
 ];
-const OPTIONAL_ASSETS = [
-  './outfit_exec.webp',
-  './outfit_cyber.webp',
-  './outfit_tactical.webp',
+const VERIFIED_RUNTIME_ASSETS = [
   './outfit_exec.jpg',
   './outfit_cyber.jpg',
   './outfit_tactical.jpg',
-  './scene_morning.webp',
-  './scene_exec_night.webp',
-  './scene_cozy_night.webp',
-  './scene_tactical.webp',
   './scene_morning.jpg',
   './scene_exec_night.jpg',
   './scene_cozy_night.jpg',
@@ -40,7 +34,7 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME)
       .then(async (cache) => {
         await Promise.allSettled(APP_SHELL.map((u) => cache.add(u)));
-        await Promise.allSettled(OPTIONAL_ASSETS.map((u) => cache.add(u)));
+        await Promise.allSettled(VERIFIED_RUNTIME_ASSETS.map((u) => cache.add(u)));
       })
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
@@ -82,7 +76,7 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-// Pure Additive V3.2.2: Audio-Only Background Alert Notification Bridge (Zero Auto-Execute)
+// Audio-Only Background Alert Notification Bridge (Zero Auto-Execute)
 self.addEventListener('message', (event) => {
   const data = event.data;
   if (!data || data.type !== 'SHOW_BG_ALERT') return;
