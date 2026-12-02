@@ -1,0 +1,307 @@
+{
+  "schema_version": "3.2.4",
+  "directive_id": "NIRA-SPEC-2026-V32-5-QA-REMEDIATION-01",
+  "version_code": 16,
+  "original_ip_certified": true,
+  "content_rating_compliance": "Google Play Store Smart-Sexy Executive Safe",
+  "deploy_bridge_ref": "NIRA_Auto_Deploy_Bridge_V1.3.txt",
+  "canvas_reference": {
+    "aspect_ratio": "9:16",
+    "width": 450,
+    "height": 800,
+    "fullscreen_100dvh": true,
+    "character_fit_mode": "contain_proportional",
+    "scene_fit_mode": "cover_proportional",
+    "pivot_origin": {
+      "x": 225,
+      "y": 400
+    },
+    "safe_bottom_px": 56,
+    "right_dock_safe_margin_px": 56
+  },
+  "layers": [
+    {
+      "id": "L0_ENV",
+      "order": 0,
+      "role": "Full-Screen 9:16 Living Sanctuary Background (Lazy-Load <= 500KB JPEG)",
+      "parallax_factor": 0.06,
+      "gpu_bitmap": true
+    },
+    {
+      "id": "L1_AURA",
+      "order": 1,
+      "role": "Zero-GC Cached Radial Mood Aura & Ambient Particles",
+      "parallax_factor": 0.12,
+      "gpu_bitmap": false
+    },
+    {
+      "id": "L2_BODY",
+      "order": 2,
+      "role": "Full-Body 2.5D Proportional Head-to-Toe Silhouette & Breathing",
+      "parallax_factor": 0.18,
+      "gpu_bitmap": true
+    },
+    {
+      "id": "L3_OUTFIT",
+      "order": 3,
+      "role": "Tri-Outfit Modular Wardrobe (Proportional Native Aspect, Crossfade <= 240ms)",
+      "parallax_factor": 0.18,
+      "gpu_bitmap": true
+    },
+    {
+      "id": "L4_MICRO",
+      "order": 4,
+      "role": "Head Tilt, Blink, Gaze, Sci-Fi Headset LED & Tap Wink",
+      "parallax_factor": 0.24,
+      "gpu_bitmap": false
+    },
+    {
+      "id": "L5_LIPSYNC",
+      "order": 5,
+      "role": "Real-Image EMA Lip-Sync Resonance Overlay & Audio Equalizer (Instant Barge-in Cut)",
+      "parallax_factor": 0.26,
+      "gpu_bitmap": false
+    }
+  ],
+  "pivots": {
+    "root_feet": {
+      "x": 0.5,
+      "y": 0.94
+    },
+    "torso_breath": {
+      "x": 0.5,
+      "y": 0.54
+    },
+    "neck_base": {
+      "x": 0.5,
+      "y": 0.31
+    },
+    "head_center": {
+      "x": 0.5,
+      "y": 0.22
+    },
+    "mouth_center_ratio": {
+      "x": 0.5,
+      "y": 0.235
+    },
+    "headset_led_left_ratio": {
+      "x": 0.415,
+      "y": 0.195
+    },
+    "headset_led_right_ratio": {
+      "x": 0.585,
+      "y": 0.195
+    }
+  },
+  "cameras": {
+    "full_body": {
+      "label": "Full-Screen 100dvh Full-Body Sanctuary",
+      "scale": 1.0,
+      "offset_x": 0.0,
+      "offset_y": 0.0,
+      "transition_ms": 280,
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "focus_bust": {
+      "label": "Chat / LIVE Focus Bust View",
+      "scale": 1.48,
+      "offset_x": 0.0,
+      "offset_y": 0.18,
+      "transition_ms": 280,
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  },
+  "physics_5core": {
+    "dt_max_clamp_sec": 0.05,
+    "target_fps": 60,
+    "zero_gc_cached_gradients": true,
+    "max_decoded_scene_bitmaps": 2,
+    "pause_on_document_hidden": true,
+    "spring_damping": {
+      "breath": {
+        "stiffness": 18.0,
+        "damping": 5.5,
+        "amp_px": 3.0,
+        "freq_hz": 0.34
+      },
+      "head_tilt": {
+        "stiffness": 42.0,
+        "damping": 9.2,
+        "max_rad": 0.045
+      },
+      "hair_sway": {
+        "stiffness": 28.0,
+        "damping": 6.4,
+        "amp_px": 4.2
+      },
+      "tap_bounce": {
+        "stiffness": 120.0,
+        "damping": 12.0,
+        "impulse_px": -14.0
+      }
+    },
+    "state_blending": {
+      "outfit_fade_ms": 240,
+      "scene_fade_ms": 280,
+      "aura_lerp_speed": 6.5,
+      "camera_transition_ms": 280
+    },
+    "ema_lipsync": {
+      "attack_alpha": 0.58,
+      "release_alpha": 0.22,
+      "noise_floor_rms": 0.016,
+      "barge_in_instant_cut": true,
+      "real_image_overlay_enabled": true,
+      "visemes": [
+        "SIL",
+        "AA",
+        "EE",
+        "OO",
+        "MBP"
+      ]
+    }
+  },
+  "outfits": {
+    "exec_suit": {
+      "label": "Executive Suit",
+      "drive_source": "outfit_exec_V3.2.1.jpg",
+      "runtime_file": "outfit_exec.jpg",
+      "assets": [
+        "./outfit_exec.jpg",
+        "./outfit_exec_V3.2.1.jpg"
+      ],
+      "anchor_y_ratio": 0.1,
+      "height_ratio": 0.78,
+      "mouth_y_in_bmp": 0.225,
+      "frame_mode": "feathered_oval",
+      "accent_hex": "#f59e0b",
+      "tie_hex": "#dc2626"
+    },
+    "cyber_quant": {
+      "label": "Cyber Quant",
+      "drive_source": "outfit_cyber_V3.2.1.jpg",
+      "runtime_file": "outfit_cyber.jpg",
+      "assets": [
+        "./outfit_cyber.jpg",
+        "./outfit_cyber_V3.2.1.jpg"
+      ],
+      "anchor_y_ratio": 0.1,
+      "height_ratio": 0.78,
+      "mouth_y_in_bmp": 0.225,
+      "frame_mode": "feathered_oval",
+      "accent_hex": "#38bdf8",
+      "tie_hex": "#fbbf24"
+    },
+    "tactical_guard": {
+      "label": "Tactical Bodyguard",
+      "drive_source": "outfit_tactical_V3.2.2.jpg",
+      "runtime_file": "outfit_tactical.jpg",
+      "assets": [
+        "./outfit_tactical.jpg",
+        "./outfit_tactical_V3.2.2.jpg"
+      ],
+      "anchor_y_ratio": 0.08,
+      "height_ratio": 0.82,
+      "mouth_y_in_bmp": 0.185,
+      "frame_mode": "feathered_full",
+      "accent_hex": "#10b981",
+      "tie_hex": "#f59e0b"
+    }
+  },
+  "scenes": {
+    "morning_coffee": {
+      "label": "Morning Sunlit Executive Office",
+      "drive_source": "scene_morning_V3.2.5.jpg",
+      "runtime_file": "scene_morning.jpg",
+      "assets": [
+        "./scene_morning.jpg",
+        "./scene_morning_V3.2.5.jpg"
+      ],
+      "aspect_ratio": "9:16",
+      "lazy_load": true,
+      "hours": [
+        6,
+        11
+      ],
+      "gradient": [
+        "#1e3a5f",
+        "#7c4a15",
+        "#0b1222"
+      ]
+    },
+    "exec_night": {
+      "label": "High-Rise Executive Office Night",
+      "drive_source": "scene_exec_night_V3.2.5.jpg",
+      "runtime_file": "scene_exec_night.jpg",
+      "assets": [
+        "./scene_exec_night.jpg",
+        "./scene_exec_night_V3.2.5.jpg"
+      ],
+      "aspect_ratio": "9:16",
+      "lazy_load": true,
+      "hours": [
+        12,
+        21
+      ],
+      "gradient": [
+        "#0f1d3a",
+        "#1e3a8a",
+        "#070b14"
+      ]
+    },
+    "cozy_night": {
+      "label": "Cozy Night Lounge & Quant Monitor",
+      "drive_source": "scene_cozy_night_V3.2.5.jpg",
+      "runtime_file": "scene_cozy_night.jpg",
+      "assets": [
+        "./scene_cozy_night.jpg",
+        "./scene_cozy_night_V3.2.5.jpg"
+      ],
+      "aspect_ratio": "9:16",
+      "lazy_load": true,
+      "hours": [
+        22,
+        5
+      ],
+      "gradient": [
+        "#1d1436",
+        "#4a1d48",
+        "#080b14"
+      ]
+    },
+    "tactical_corridor": {
+      "label": "Quant Control Room / Tactical Security",
+      "drive_source": "scene_tactical_V3.2.5.jpg",
+      "runtime_file": "scene_tactical.jpg",
+      "assets": [
+        "./scene_tactical.jpg",
+        "./scene_tactical_V3.2.5.jpg"
+      ],
+      "aspect_ratio": "9:16",
+      "lazy_load": true,
+      "hours": [],
+      "gradient": [
+        "#1a0b12",
+        "#0f2c2b",
+        "#070b14"
+      ]
+    }
+  },
+  "telemetry_quota_policy": {
+    "sidecar_recommended_interval_sec": 120,
+    "stale_threshold_sec": 240,
+    "client_poll_interval_sec": 60,
+    "cloudflare_kv_free_daily_put_limit": 1000
+  },
+  "mood_priority": {
+    "manual_override_lock_ms": 1800000,
+    "manual_lock_respected_on_stale_tier3": true,
+    "force_tactical_only_on_manual_2fa_card": true,
+    "silent_revert_ms": 60000
+  },
+  "telegram_command_bridge": {
+    "primary_mode": "deep_link_handoff_or_sidecar_queue",
+    "zero_getupdates_conflict": true,
+    "bot_to_bot_blocked_avoided": true
+  }
+}
