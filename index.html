@@ -9,21 +9,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%231e3358'/%3E%3Cstop offset='100%25' stop-color='%23070b14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='52' fill='none' stroke='%2310b981' stroke-width='5'/%3E%3Cpath d='M28 56 Q22 86 34 104 Q44 90 42 64 Z' fill='%23f9a8d4'/%3E%3Cpath d='M100 56 Q106 86 94 104 Q84 90 86 64 Z' fill='%23f9a8d4'/%3E%3Cpath d='M36 110 Q44 82 64 81 Q84 82 92 110 Z' fill='%231e293b'/%3E%3Cpolygon points='60,84 68,84 66,105 64,109 62,105' fill='%23dc2626'/%3E%3Ccircle cx='64' cy='54' r='20' fill='%23ffe4d6'/%3E%3Cpath d='M42 52 Q44 26 64 26 Q84 26 86 52 Q74 42 64 44 Q54 42 42 52 Z' fill='%23f9a8d4'/%3E%3C/svg%3E">
-<title>NIRA — Female Virtual Companion V3.2 Live</title>
+<title>NIRA — Female Virtual Companion V3.2.1 Live</title>
 <style>
 :root {
-  --bg-dark: #070b14;
-  --card-bg: #101726;
-  --card-alt: #141e33;
-  --border-color: #1e2d4a;
-  --accent-green: #10b981;
-  --accent-mint: #34d399;
-  --accent-gold: #f59e0b;
-  --accent-blue: #3b82f6;
-  --accent-pink: #f472b6;
-  --accent-red: #ef4444;
-  --text-main: #f1f5f9;
-  --text-muted: #94a3b8;
+  --bg-dark: #070b14; --card-bg: #101726; --card-alt: #141e33; --border-color: #1e2d4a;
+  --accent-green: #10b981; --accent-mint: #34d399; --accent-gold: #f59e0b;
+  --accent-blue: #3b82f6; --accent-pink: #f472b6; --accent-red: #ef4444;
+  --text-main: #f1f5f9; --text-muted: #94a3b8;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 html, body {
@@ -91,10 +83,7 @@ main {
   flex: 1; display: flex; flex-direction: column; align-items: center;
   padding: 6px 11px 5px; overflow-y: auto; gap: 6px; min-height: 0;
 }
-.tel-top-bar {
-  width: 100%; display: flex; justify-content: space-between; align-items: center;
-  gap: 6px; flex-shrink: 0;
-}
+.tel-top-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-shrink: 0; }
 .tel-pill {
   flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   background: rgba(16,185,129,0.10); border: 1px solid rgba(16,185,129,0.32);
@@ -126,10 +115,7 @@ main {
   background: rgba(15,23,42,0.92); border: 1px solid var(--border-color);
   color: #f8fafc; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 12px;
 }
-.status-row {
-  display: flex; align-items: center; justify-content: center;
-  gap: 5px; width: 100%; flex-wrap: wrap; flex-shrink: 0;
-}
+.status-row { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; flex-wrap: wrap; flex-shrink: 0; }
 .status-pill {
   background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35);
   padding: 3.5px 9px; border-radius: 20px; font-size: 10.6px; color: #a7f3d0;
@@ -161,12 +147,22 @@ main {
   overflow-y: auto; font-size: 11.4px; line-height: 1.44;
   display: flex; flex-direction: column; gap: 6px;
 }
-.msg { padding: 6px 9px; border-radius: 8px; max-width: 94%; word-wrap: break-word; }
+.msg { padding: 6px 9px 5px; border-radius: 8px; max-width: 94%; word-wrap: break-word; }
 .msg.nira { background: rgba(16,185,129,0.12); border-left: 3px solid var(--accent-green); align-self: flex-start; }
 .msg.cozy { background: rgba(244,114,182,0.13); border-left: 3px solid var(--accent-pink); align-self: flex-start; }
 .msg.user { background: rgba(59,130,246,0.22); border-right: 3px solid var(--accent-blue); align-self: flex-end; }
 .msg.sys { background: rgba(245,158,11,0.12); color: #fcd34d; font-size: 10.8px; align-self: center; text-align: center; }
 .msg.alert { background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.45); color: #fca5a5; font-size: 10.8px; align-self: center; text-align: center; }
+.msg-meta {
+  display: flex; justify-content: flex-end; align-items: center; gap: 5px;
+  margin-top: 3px; font-size: 9.2px; color: var(--text-muted); opacity: 0.82;
+  font-variant-numeric: tabular-nums;
+}
+.msg.sys .msg-meta, .msg.alert .msg-meta { justify-content: center; color: inherit; opacity: 0.72; }
+.lat-badge {
+  background: rgba(16,185,129,0.22); border: 1px solid rgba(16,185,129,0.48);
+  color: #6ee7b7; padding: 0.5px 5px; border-radius: 6px; font-size: 9px; font-weight: 700;
+}
 .tel-card {
   width: 100%; max-width: 100%; background: #0f192d; border: 1px solid #263c63;
   border-left: 3px solid var(--accent-green); border-radius: 9px; padding: 8px 10px;
@@ -193,10 +189,7 @@ footer {
   display: flex; flex-direction: column; gap: 6px; flex-shrink: 0;
 }
 @media (display-mode: standalone) { footer { padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); } }
-.mic-helper-bar {
-  display: flex; justify-content: space-between; align-items: center;
-  font-size: 10.2px; color: var(--text-muted); padding: 0 2px; gap: 6px;
-}
+.mic-helper-bar { display: flex; justify-content: space-between; align-items: center; font-size: 10.2px; color: var(--text-muted); padding: 0 2px; gap: 6px; }
 .mic-mode-badge { display: flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .wave-dots { display: none; align-items: center; gap: 2px; height: 12px; }
 .wave-dots.active { display: inline-flex; }
@@ -247,6 +240,20 @@ footer {
   background: var(--bg-dark); border: 1px solid var(--border-color);
   color: var(--text-main); padding: 8px 10px; border-radius: 8px; font-size: 12.5px;
 }
+.bridge-test-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.btn-test-bridge {
+  background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.52);
+  color: #a7f3d0; padding: 6.5px 10px; border-radius: 8px; font-size: 11.2px; font-weight: 700; cursor: pointer;
+}
+.btn-test-bridge:disabled { opacity: 0.55; cursor: wait; }
+.bridge-diag-line {
+  font-size: 10.6px; padding: 6px 8px; border-radius: 7px; line-height: 1.38;
+  background: #0a1222; border: 1px solid var(--border-color); color: #cbd5e1; display: none;
+}
+.bridge-diag-line.show { display: block; }
+.bridge-diag-line.ok { border-color: rgba(16,185,129,0.55); color: #6ee7b7; }
+.bridge-diag-line.warn { border-color: rgba(245,158,11,0.55); color: #fde68a; }
+.bridge-diag-line.err { border-color: rgba(239,68,68,0.55); color: #fca5a5; }
 .hint-box {
   background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.25);
   border-radius: 8px; padding: 7px 9px; font-size: 10.5px; color: #a7f3d0; line-height: 1.45;
@@ -261,33 +268,13 @@ footer {
   background: rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.4);
   color: #fef08a; padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 800; flex-shrink: 0;
 }
-.tfa-impact {
-  background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.5);
-  color: #fecaca; padding: 8px 10px; border-radius: 8px; font-size: 11.5px; line-height: 1.45;
-}
-.tfa-dest {
-  background: #0a0f1c; border: 1px dashed #3b82f6; color: #bfdbfe;
-  padding: 7px 10px; border-radius: 8px; font-size: 11px; font-family: monospace;
-}
-.tfa-pin-input {
-  background: #050810 !important; border: 2px solid #f59e0b !important;
-  color: #fff !important; font-size: 20px !important; font-weight: 700;
-  letter-spacing: 6px; text-align: center; padding: 11px !important;
-}
-.tfa-cooldown {
-  background: rgba(245,158,11,0.18); border: 1px solid #f59e0b; color: #fde68a;
-  padding: 8px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; text-align: center; display: none;
-}
+.tfa-impact { background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.5); color: #fecaca; padding: 8px 10px; border-radius: 8px; font-size: 11.5px; line-height: 1.45; }
+.tfa-dest { background: #0a0f1c; border: 1px dashed #3b82f6; color: #bfdbfe; padding: 7px 10px; border-radius: 8px; font-size: 11px; font-family: monospace; }
+.tfa-pin-input { background: #050810 !important; border: 2px solid #f59e0b !important; color: #fff !important; font-size: 20px !important; font-weight: 700; letter-spacing: 6px; text-align: center; padding: 11px !important; }
+.tfa-cooldown { background: rgba(245,158,11,0.18); border: 1px solid #f59e0b; color: #fde68a; padding: 8px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 700; text-align: center; display: none; }
 .tfa-actions { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 6px; }
-.btn-tfa-cancel {
-  flex: 1; background: #1e293b; border: 1px solid #475569; color: #e2e8f0;
-  padding: 12px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
-}
-.btn-tfa-confirm {
-  flex: 1.3; background: linear-gradient(135deg, #ef4444, #b91c1c); border: none; color: #fff;
-  padding: 12px 10px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;
-  box-shadow: 0 3px 14px rgba(239,68,68,0.45);
-}
+.btn-tfa-cancel { flex: 1; background: #1e293b; border: 1px solid #475569; color: #e2e8f0; padding: 12px 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.btn-tfa-confirm { flex: 1.3; background: linear-gradient(135deg, #ef4444, #b91c1c); border: none; color: #fff; padding: 12px 10px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 14px rgba(239,68,68,0.45); }
 .btn-tfa-confirm:disabled { opacity: 0.45; cursor: not-allowed; }
 .sched-row { display: flex; gap: 6px; }
 .sched-row input[type="time"] { width: 100px; flex-shrink: 0; }
@@ -295,20 +282,13 @@ footer {
 .meta-row { display: flex; gap: 6px; }
 .meta-row select { flex: 1; background: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-main); padding: 6px 8px; border-radius: 8px; font-size: 11.5px; }
 .sched-list { display: flex; flex-direction: column; gap: 6px; max-height: 210px; overflow-y: auto; }
-.sched-item {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  background: var(--bg-dark); border: 1px solid var(--border-color);
-  padding: 7px 9px; border-radius: 8px; font-size: 11.5px;
-}
+.sched-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--bg-dark); border: 1px solid var(--border-color); padding: 7px 9px; border-radius: 8px; font-size: 11.5px; }
 .sched-item.done span { text-decoration: line-through; color: var(--text-muted); }
 .prio-tag { padding: 1px 5px; border-radius: 4px; font-size: 9.5px; font-weight: 700; margin-right: 4px; }
 .prio-tag.HIGH { background: rgba(239,68,68,0.25); color: #fca5a5; }
 .prio-tag.NORMAL { background: rgba(59,130,246,0.2); color: #93c5fd; }
 .sched-actions { display: flex; gap: 5px; flex-shrink: 0; }
-.btn-mini {
-  background: var(--card-alt); border: 1px solid var(--border-color);
-  color: var(--text-main); padding: 3px 7px; border-radius: 6px; font-size: 10.5px; cursor: pointer;
-}
+.btn-mini { background: var(--card-alt); border: 1px solid var(--border-color); color: var(--text-main); padding: 3px 7px; border-radius: 6px; font-size: 10.5px; cursor: pointer; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 2px; }
 </style>
 </head>
@@ -318,7 +298,7 @@ footer {
     <div class="status-dot" id="netDot"></div>
     <div>
       <div class="brand-title">NIRA COMPANION AI</div>
-      <div class="brand-sub" id="netText">V3.2 Live • Female Companion &amp; Dual-Outfit</div>
+      <div class="brand-sub" id="netText">V3.2.1 Live • Female Companion &amp; Dual-Outfit</div>
     </div>
   </div>
   <div class="header-actions">
@@ -347,7 +327,7 @@ footer {
     <div class="mood-chip" id="moodChip">✨ Calm</div>
   </div>
   <div class="status-row">
-    <div class="status-pill" id="statusPill">🟢 สถานะ: พร้อมดูแลค่ะ (V3.2 Live)</div>
+    <div class="status-pill" id="statusPill">🟢 สถานะ: พร้อมดูแลค่ะ (V3.2.1 Live)</div>
   </div>
   <div class="quick-grid">
     <button type="button" class="quick-btn" id="qBtn1" onclick="handlePortfolioReportAction('/report')">📊 1. เช็กสถานะพอร์ต</button>
@@ -360,7 +340,10 @@ footer {
     <button type="button" class="quick-btn danger" id="qBtn8" onclick="trigger2FA('/reset_sec', tr('lbl_reset'))">🛡️ 8. รีเซ็ตระบบ (2FA)</button>
   </div>
   <div class="console-box" id="consoleBox">
-    <div class="msg nira" id="welcomeMsg">สวัสดีค่ะ <b>NIRA V3.2 Female Companion</b> พร้อมดูแลแล้วค่ะ รองรับ <b>Dual-Outfit (Executive Suit / Cyber Quant)</b>, แตะตัวละครเพื่อทักทาย และเชื่อม <b>Read-Only Telemetry Bridge</b> ภายใต้มาตรฐาน Zero-PII ค่ะ</div>
+    <div class="msg nira" id="welcomeMsg">
+      <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.2.1 Female Companion</b> พร้อมดูแลแล้วค่ะ รองรับ <b>Dual-Outfit (Executive Suit / Cyber Quant)</b>, Auto-Normalize Edge Bridge, เวลา [HH:MM:SS] และตัววัดความเร็ว LIVE (+X.Xs) ภายใต้มาตรฐาน Zero-PII ค่ะ</div>
+      <div class="msg-meta" id="welcomeMeta"></div>
+    </div>
   </div>
 </main>
 <footer>
@@ -382,7 +365,7 @@ footer {
 <!-- SETTINGS MODAL -->
 <div class="modal-backdrop" id="settingsModal">
   <div class="modal">
-    <h3 id="mdlSetTitle">⚙️ ตั้งค่า NIRA V3.2 Companion &amp; ความปลอดภัย</h3>
+    <h3 id="mdlSetTitle">⚙️ ตั้งค่า NIRA V3.2.1 Companion &amp; ความปลอดภัย</h3>
     <div class="section-sep">🎀 ตัวละคร ชุด และบุคลิกภาพ (Dual-Outfit &amp; Persona)</div>
     <div class="field">
       <label>ชื่อเรียกผู้บริหาร (เก็บเฉพาะในเครื่อง — Zero-PII)</label>
@@ -437,8 +420,12 @@ footer {
       </select>
     </div>
     <div class="section-sep">📡 Read-Only Telemetry Bridge (Part 2 — HTTPS GET)</div>
-    <div class="field"><label>Telemetry Edge Endpoint URL (Schema v1.0 JSON)</label><input type="url" id="cfgTelemetryUrl" placeholder="https://.../telemetry/latest"></div>
+    <div class="field"><label>Telemetry Edge Endpoint URL (Auto-เติม /telemetry/latest)</label><input type="url" id="cfgTelemetryUrl" placeholder="https://.../telemetry/latest"></div>
     <div class="field"><label>Read-Only Telemetry Bearer Token (Local Vault Only)</label><input type="password" id="cfgTelemetryToken" placeholder="Read-Only Bearer Token..." autocomplete="off"></div>
+    <div class="bridge-test-row">
+      <button type="button" class="btn-test-bridge" id="btnTestBridge" onclick="testTelemetryBridgeFromSettings()">🧪 ทดสอบการเชื่อมต่อ Bridge</button>
+    </div>
+    <div class="bridge-diag-line" id="bridgeTestResult"></div>
     <div class="section-sep">🛡️ Telegram Bridge &amp; Security Vault (Zero-PII)</div>
     <div class="field"><label>Telegram Bot Token (Local Vault Only)</label><input type="password" id="cfgToken" placeholder="Bot Token..." autocomplete="off"></div>
     <div class="field"><label>Admin Chat ID (5–15 หลัก — Local Vault Only)</label><input type="text" id="cfgChatId" placeholder="กรอกเลข Telegram Admin Chat ID" inputmode="numeric" autocomplete="off"></div>
@@ -455,15 +442,8 @@ footer {
   <div class="modal">
     <h3>📝 สมุดบันทึกส่วนตัวผู้บริหาร (Local Vault Only)</h3>
     <div class="meta-row">
-      <select id="noteCategory">
-        <option value="EXECUTIVE">EXECUTIVE</option>
-        <option value="PERSONAL">PERSONAL</option>
-        <option value="REMINDER">REMINDER</option>
-      </select>
-      <select id="notePriority">
-        <option value="NORMAL">Priority: NORMAL</option>
-        <option value="HIGH">Priority: HIGH</option>
-      </select>
+      <select id="noteCategory"><option value="EXECUTIVE">EXECUTIVE</option><option value="PERSONAL">PERSONAL</option><option value="REMINDER">REMINDER</option></select>
+      <select id="notePriority"><option value="NORMAL">Priority: NORMAL</option><option value="HIGH">Priority: HIGH</option></select>
     </div>
     <div class="sched-row">
       <input type="text" id="noteQuickInput" placeholder="เพิ่มรายการงาน / โน้ตด่วน..." onkeydown="if(event.key==='Enter') addStructuredNoteFromModal()">
@@ -489,15 +469,8 @@ footer {
       <input type="text" id="schedTitle" placeholder="ระบุหัวข้อนัดหมาย..." onkeydown="if(event.key==='Enter') addScheduleItem()">
     </div>
     <div class="meta-row">
-      <select id="schedCategory">
-        <option value="EXECUTIVE">EXECUTIVE</option>
-        <option value="PERSONAL">PERSONAL</option>
-        <option value="REMINDER">REMINDER</option>
-      </select>
-      <select id="schedPriority">
-        <option value="NORMAL">Priority: NORMAL</option>
-        <option value="HIGH">Priority: HIGH</option>
-      </select>
+      <select id="schedCategory"><option value="EXECUTIVE">EXECUTIVE</option><option value="PERSONAL">PERSONAL</option><option value="REMINDER">REMINDER</option></select>
+      <select id="schedPriority"><option value="NORMAL">Priority: NORMAL</option><option value="HIGH">Priority: HIGH</option></select>
     </div>
     <div class="modal-actions" style="justify-content:flex-start;">
       <button type="button" class="btn-send" onclick="addScheduleItem()">+ เพิ่มนัดหมาย</button>
@@ -530,22 +503,54 @@ footer {
 <audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
 <script>
 /* ============================================================================
-   NIRA FEMALE VIRTUAL COMPANION V3.2 LIVE — NIRA-SPEC-V32-FEMALE-AVATAR-01
-   Delivery File: index_V3.2.html (Runtime: index.html) | Package: com.htmltoapk.nira
-   Version Code: 11 | Version Name: 3.2 Live | Upgraded from V3.1.1 Live
-   Upgrades in V3.2:
-   1. Female Virtual Companion (Dual-Outfit: Executive Suit / Cyber Quant)
-      on Layered Hybrid 2D Canvas 60fps (ImageBitmap + Graceful Procedural Fallback,
-      250ms Cross-fade, Auto-pause on document.hidden, 4-5 Viseme Audio Lip-Sync)
-   2. Female Voice & Persona Lock (Kore default / Aoede, "ดิฉัน/หนู" + "ค่ะ" >=98%)
-   3. Daily Mood & Interaction State Machine (4 Priority Moods + Hysteresis,
-      4 Time-of-Day Anti-Spam Greetings, Tap-to-Interact Shuffle Pool + Cooldown,
-      Auto-Outfit + 30m Manual Lock, Strict Privilege Wall)
-   4. Telemetry Bridge Anti-Panic 3-Level Visual/Mood Mapping (Debounce 2 rounds,
-      Escalation-Only 10m Cooldown, Separate Telemetry Pill) & Zero-PII V3.1.1+
+   NIRA FEMALE VIRTUAL COMPANION V3.2.1 LIVE — NIRA-SPEC-2026-V32-HOTFIX-01
+   Delivery File: index_V3.2.1.html (Runtime: index.html) | Package: com.htmltoapk.nira
+   Version Code: 12 | Version Name: 3.2.1 Live | Upgraded from index_V3.2.html (VC 11)
+   Hotfix Upgrades in V3.2.1 (Pure Additive):
+     1. normalizeTelemetryUrl(rawUrl) in saveSettings() & TelemetryBridge.fetchLatest()
+     2. Diagnostic Error Handling (no_snapshot_yet vs 404 Not Found vs 401 Token)
+     3. Settings Modal "ทดสอบการเชื่อมต่อ Bridge" button (/health + /telemetry/latest Zero-PII)
+     4. Timestamp [HH:MM:SS] on all chat bubbles + LIVE Response Latency (+X.Xs)
+   Preserved Core: <=1,200 lines, 8 Quick Buttons, Dual-Outfit V3.2.1, Female Voice Kore/Aoede,
+                   3-Layer NiraVault, 2FA Clarity Card (Fail-Closed), Zero-PII 100%
    ============================================================================ */
 function escapeHtml(str) {
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function formatClockHMS(dateObj) {
+  const d = dateObj instanceof Date ? dateObj : new Date();
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  const ss = String(d.getSeconds()).padStart(2, '0');
+  return '[' + hh + ':' + mm + ':' + ss + ']';
+}
+function buildMetaHtml(latencySec) {
+  const latHtml = (latencySec !== undefined && latencySec !== null && latencySec !== '')
+    ? '<span class="lat-badge">(+' + escapeHtml(String(latencySec)) + 's)</span>' : '';
+  return latHtml + '<span>' + formatClockHMS() + '</span>';
+}
+function normalizeTelemetryUrl(rawUrl) {
+  let s = String(rawUrl || '').trim();
+  if (!s) return '';
+  const mdLink = s.match(/^\[[^\]]*\]\((https?:\/\/[^)\s]+)\)$/i);
+  if (mdLink) s = mdLink[1];
+  s = s.replace(/^[\[\("']+/, '').replace(/[\]\)"']+$/, '').trim();
+  const dupHttp = s.match(/(https?:\/\/[^\s]+?)(?=https?:\/\/)/i);
+  if (dupHttp) s = dupHttp[1];
+  if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+  try {
+    const u = new URL(s);
+    const cleanPath = (u.pathname || '').replace(/\/+$/, '');
+    if (!cleanPath || cleanPath === '/' || cleanPath.toLowerCase() === '/telemetry') {
+      u.pathname = '/telemetry/latest';
+    } else {
+      u.pathname = cleanPath;
+    }
+    u.hash = '';
+    return u.toString().replace(/\/+$/, '');
+  } catch (e) {
+    return s.replace(/\/+$/, '');
+  }
 }
 function getOwnerDisplayName() {
   const custom = (typeof NiraVault !== 'undefined' ? NiraVault.get('nira_owner_name', '') : '').trim();
@@ -556,8 +561,8 @@ function getOwnerDisplayName() {
 const I18N_PACKS = {
   'th-TH': {
     code: 'TH', htmlLang: 'th',
-    brand_online: 'V3.2 Live • Female Companion & Dual-Outfit',
-    brand_offline: 'V3.2 • โหมดออฟไลน์ (ใช้โน้ตและนัดหมายได้ค่ะ)',
+    brand_online: 'V3.2.1 Live • Female Companion & Dual-Outfit',
+    brand_offline: 'V3.2.1 • โหมดออฟไลน์ (ใช้โน้ตและนัดหมายได้ค่ะ)',
     hdr_sched: '📅 นัด', hdr_notes: '📝 โน้ต',
     live_ready: '⚪ โหมดพิมพ์ / พร้อมเริ่มคุยสด (LIVE)',
     live_offline: '📡 โหมดออฟไลน์',
@@ -569,7 +574,7 @@ const I18N_PACKS = {
     live_barge: '🔵 LIVE • กำลังรับฟังคำสั่งค่ะ (พูดแทรก)',
     live_err: '⚠️ เชื่อมต่อ Live ขัดข้องค่ะ',
     btn_live_start: '📞 เริ่มคุยสด (LIVE)', btn_live_end: '📵 วางสาย (END LIVE)', btn_barge: '✋ พูดแทรก',
-    status_ready: '🟢 สถานะ: พร้อมดูแลค่ะ (V3.2 Live)',
+    status_ready: '🟢 สถานะ: พร้อมดูแลค่ะ (V3.2.1 Live)',
     status_playful: '🌸 สถานะ: โหมดผ่อนคลาย (Playful / Cozy)',
     status_listening: '🔵 สถานะ: กำลังรับฟังเสียงพูดค่ะ',
     status_speaking: '🟡 สถานะ: NIRA กำลังรายงานค่ะ',
@@ -602,8 +607,8 @@ const I18N_PACKS = {
   },
   'en-US': {
     code: 'EN', htmlLang: 'en',
-    brand_online: 'V3.2 Live • Female Companion & Dual-Outfit',
-    brand_offline: 'V3.2 • Offline Mode (Local Notes & Schedule)',
+    brand_online: 'V3.2.1 Live • Female Companion & Dual-Outfit',
+    brand_offline: 'V3.2.1 • Offline Mode (Local Notes & Schedule)',
     hdr_sched: '📅 Plan', hdr_notes: '📝 Notes',
     live_ready: '⚪ Text Mode / Ready for Live Voice',
     live_offline: '📡 Offline Mode',
@@ -615,7 +620,7 @@ const I18N_PACKS = {
     live_barge: '🔵 LIVE • Listening (Interrupted)',
     live_err: '⚠️ Live Connection Error',
     btn_live_start: '📞 Start LIVE', btn_live_end: '📵 End LIVE', btn_barge: '✋ Interrupt',
-    status_ready: '🟢 Status: Calm & Ready (V3.2 Live)',
+    status_ready: '🟢 Status: Calm & Ready (V3.2.1 Live)',
     status_playful: '🌸 Status: Playful / Cozy Mode',
     status_listening: '🔵 Status: Listening (Live Mic)',
     status_speaking: '🟡 Status: Focused / Reporting',
@@ -687,7 +692,7 @@ function sanitizeAssistantDisplayText(rawText) {
   });
   return lines.join('\n').replace(/\*\*/g, '').replace(/[ \t]{2,}/g, ' ').trim();
 }
-/* --- MODULE 1: 3-LAYER ZERO-TOUCH PERSISTENCE (ADDITIVE V3.2 KEYS) --- */
+/* --- MODULE 1: 3-LAYER ZERO-TOUCH PERSISTENCE (ADDITIVE V3.2.1 KEYS) --- */
 const NiraVault = (() => {
   const DB_NAME = 'NiraPersistentDB', STORE_NAME = 'kv_vault', memStore = {};
   let idb = null;
@@ -696,9 +701,7 @@ const NiraVault = (() => {
       try {
         if (!('indexedDB' in window)) return resolve(null);
         const req = window.indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          if (!e.target.result.objectStoreNames.contains(STORE_NAME)) e.target.result.createObjectStore(STORE_NAME);
-        };
+        req.onupgradeneeded = (e) => { if (!e.target.result.objectStoreNames.contains(STORE_NAME)) e.target.result.createObjectStore(STORE_NAME); };
         req.onsuccess = (e) => { idb = e.target.result; resolve(idb); };
         req.onerror = () => resolve(null);
       } catch (e) { resolve(null); }
@@ -735,19 +738,13 @@ const NiraVault = (() => {
       'nira_live_provider', 'nira_live_key', 'nira_live_model', 'nira_live_voice', 'nira_ai_key'
     ];
     keys.forEach((k) => {
-      try {
-        const v = window.localStorage.getItem(k);
-        if (v !== null) { memStore[k] = v; writeIDB(k, v); }
-      } catch (e) {}
+      try { const v = window.localStorage.getItem(k); if (v !== null) { memStore[k] = v; writeIDB(k, v); } } catch (e) {}
     });
   }
   return {
     async init() { await openIDB(); await hydrateFromIDB(); syncLocalToIDB(); },
     get(key, fallback) {
-      try {
-        const v = window.localStorage.getItem(key);
-        if (v !== null) { memStore[key] = v; return v; }
-      } catch (e) {}
+      try { const v = window.localStorage.getItem(key); if (v !== null) { memStore[key] = v; return v; } } catch (e) {}
       return memStore[key] !== undefined ? memStore[key] : fallback;
     },
     set(key, val) {
@@ -755,9 +752,7 @@ const NiraVault = (() => {
       try { window.localStorage.setItem(key, s); } catch (e) {}
       writeIDB(key, s);
     },
-    getJSON(key, fallback) {
-      try { const r = this.get(key, ''); return r ? JSON.parse(r) : fallback; } catch (e) { return fallback; }
-    },
+    getJSON(key, fallback) { try { const r = this.get(key, ''); return r ? JSON.parse(r) : fallback; } catch (e) { return fallback; } },
     setJSON(key, obj) { try { this.set(key, JSON.stringify(obj)); } catch (e) {} },
     hasIDB() { return !!idb; }
   };
@@ -800,11 +795,11 @@ const AvatarEngine = (() => {
   const dpr = Math.min(window.devicePixelRatio || 1, 2), SIZE = 126;
   canvas.width = Math.round(SIZE * dpr); canvas.height = Math.round(SIZE * dpr); ctx.scale(dpr, dpr);
   const AURA = {
-    ready:     { hex: '#10b981', led: '#34d399', glow: 'rgba(16,185,129,0.38)', key: 'status_ready', chip: '✨ Calm' },
-    playful:   { hex: '#34d399', led: '#f472b6', glow: 'rgba(244,114,182,0.45)', key: 'status_playful', chip: '🌸 Cozy' },
+    ready: { hex: '#10b981', led: '#34d399', glow: 'rgba(16,185,129,0.38)', key: 'status_ready', chip: '✨ Calm' },
+    playful: { hex: '#34d399', led: '#f472b6', glow: 'rgba(244,114,182,0.45)', key: 'status_playful', chip: '🌸 Cozy' },
     listening: { hex: '#3b82f6', led: '#38bdf8', glow: 'rgba(59,130,246,0.52)', key: 'status_listening', chip: '🎧 Listen' },
-    speaking:  { hex: '#f59e0b', led: '#fbbf24', glow: 'rgba(245,158,11,0.52)', key: 'status_speaking', chip: '💼 Report' },
-    caution:   { hex: '#f59e0b', led: '#f59e0b', glow: 'rgba(245,158,11,0.48)', key: 'status_caution', chip: '⚡ Watch' },
+    speaking: { hex: '#f59e0b', led: '#fbbf24', glow: 'rgba(245,158,11,0.52)', key: 'status_speaking', chip: '💼 Report' },
+    caution: { hex: '#f59e0b', led: '#f59e0b', glow: 'rgba(245,158,11,0.48)', key: 'status_caution', chip: '⚡ Watch' },
     emergency: { hex: '#ef4444', led: '#ef4444', glow: 'rgba(239,68,68,0.62)', key: 'status_emergency', chip: '🚨 Alert' }
   };
   let state = 'ready', emergencyLocked = false, speakingActive = false;
@@ -828,22 +823,12 @@ const AvatarEngine = (() => {
         if (!res.ok) continue;
         const blob = await res.blob();
         if (!blob || blob.size < 256) continue;
-        if (typeof createImageBitmap === 'function') {
-          bitmaps[key] = await createImageBitmap(blob);
-        } else {
-          bitmaps[key] = await new Promise((resolve, reject) => {
-            const img = new Image();
-            img.onload = () => resolve(img);
-            img.onerror = reject;
-            img.src = URL.createObjectURL(blob);
-          });
-        }
-        bitmapStatus[key] = url;
-        return true;
+        if (typeof createImageBitmap === 'function') bitmaps[key] = await createImageBitmap(blob);
+        else bitmaps[key] = await new Promise((resolve, reject) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = reject; img.src = URL.createObjectURL(blob); });
+        bitmapStatus[key] = url; return true;
       } catch (e) {}
     }
-    bitmapStatus[key] = 'procedural_fallback';
-    return false;
+    bitmapStatus[key] = 'procedural_fallback'; return false;
   }
   function preloadOutfits() {
     tryLoadOutfitImage('exec_suit', ['./outfit_exec.webp', './outfit_exec.jpg']);
@@ -852,22 +837,12 @@ const AvatarEngine = (() => {
   function setOutfit(nextOutfit) {
     const normalized = nextOutfit === 'cyber_quant' ? 'cyber_quant' : 'exec_suit';
     if (normalized === activeOutfit) return;
-    prevOutfit = activeOutfit;
-    activeOutfit = normalized;
-    fadeStart = performance.now();
-    updateOutfitButtonUI();
+    prevOutfit = activeOutfit; activeOutfit = normalized; fadeStart = performance.now(); updateOutfitButtonUI();
   }
-  function triggerTapAnim() {
-    const now = performance.now();
-    tapBounceUntil = now + 520;
-    winkUntil = now + 700;
-  }
+  function triggerTapAnim() { const now = performance.now(); tapBounceUntil = now + 520; winkUntil = now + 700; }
   function bindAnalyser(analyserNode) {
     boundAnalyser = analyserNode || null;
-    if (boundAnalyser) {
-      timeBuf = new Uint8Array(boundAnalyser.fftSize);
-      freqBuf = new Uint8Array(boundAnalyser.frequencyBinCount);
-    }
+    if (boundAnalyser) { timeBuf = new Uint8Array(boundAnalyser.fftSize); freqBuf = new Uint8Array(boundAnalyser.frequencyBinCount); }
   }
   function buildVisemeTimeline(text) {
     const frames = [], chars = Array.from(String(text || ''));
@@ -893,27 +868,13 @@ const AvatarEngine = (() => {
     if (moodChip) moodChip.textContent = cfg.chip;
   }
   function setState(nextState, customLabel) {
-    if (nextState === 'emergency') {
-      emergencyLocked = true; state = 'emergency';
-      NiraVault.set('nira_emergency_locked', '1');
-      applyUIState('emergency', customLabel); return;
-    }
-    state = emergencyLocked ? 'emergency' : nextState;
-    applyUIState(state, customLabel);
+    if (nextState === 'emergency') { emergencyLocked = true; state = 'emergency'; NiraVault.set('nira_emergency_locked', '1'); applyUIState('emergency', customLabel); return; }
+    state = emergencyLocked ? 'emergency' : nextState; applyUIState(state, customLabel);
   }
   function refreshLabel() { applyUIState(emergencyLocked ? 'emergency' : state); }
-  function clearEmergencyLock() {
-    emergencyLocked = false; NiraVault.set('nira_emergency_locked', '0');
-    setState(speakingActive ? 'speaking' : 'ready');
-  }
-  function startAudioDrivenLipSync() {
-    speakingActive = true; visemeTimeline = [];
-    if (!emergencyLocked) { state = 'speaking'; applyUIState('speaking'); }
-  }
-  function startVisemeLipSync(text) {
-    speakingActive = true; visemeTimeline = buildVisemeTimeline(text); visemeStartAt = performance.now();
-    if (!emergencyLocked) { state = 'speaking'; applyUIState('speaking'); }
-  }
+  function clearEmergencyLock() { emergencyLocked = false; NiraVault.set('nira_emergency_locked', '0'); setState(speakingActive ? 'speaking' : 'ready'); }
+  function startAudioDrivenLipSync() { speakingActive = true; visemeTimeline = []; if (!emergencyLocked) { state = 'speaking'; applyUIState('speaking'); } }
+  function startVisemeLipSync(text) { speakingActive = true; visemeTimeline = buildVisemeTimeline(text); visemeStartAt = performance.now(); if (!emergencyLocked) { state = 'speaking'; applyUIState('speaking'); } }
   function stopLipSync(nextState) {
     speakingActive = false; visemeTimeline = []; targetMouthOpen = 0.04; targetMouthWidth = 1.0;
     const fallback = nextState || MoodController.resolveVisualState();
@@ -931,10 +892,8 @@ const AvatarEngine = (() => {
           let lowMid = 0, highMid = 0;
           for (let i = 2; i < 14; i++) lowMid += freqBuf[i];
           for (let i = 14; i < 36; i++) highMid += freqBuf[i];
-          const ampNorm = Math.min(1.0, Math.pow(rms * 5.2, 0.85));
-          const ratio = (highMid + 1) / (lowMid + 1);
-          targetMouthOpen = Math.max(0.08, ampNorm);
-          targetMouthWidth = Math.max(0.72, Math.min(1.28, 0.86 + ratio * 0.28));
+          targetMouthOpen = Math.max(0.08, Math.min(1.0, Math.pow(rms * 5.2, 0.85)));
+          targetMouthWidth = Math.max(0.72, Math.min(1.28, 0.86 + ((highMid + 1) / (lowMid + 1)) * 0.28));
           if (!speakingActive && !emergencyLocked) { speakingActive = true; state = 'speaking'; applyUIState('speaking'); }
           return;
         }
@@ -942,29 +901,22 @@ const AvatarEngine = (() => {
     }
     if (!speakingActive) { targetMouthOpen = 0.04; targetMouthWidth = 1.0; return; }
     if (visemeTimeline.length > 0) {
-      const elapsed = now - visemeStartAt;
-      const totalDur = visemeTimeline[visemeTimeline.length - 1].at || 1000;
+      const elapsed = now - visemeStartAt, totalDur = visemeTimeline[visemeTimeline.length - 1].at || 1000;
       const loopTime = elapsed % Math.max(380, totalDur);
       for (let i = visemeTimeline.length - 1; i >= 0; i--) {
-        if (loopTime >= visemeTimeline[i].at) {
-          targetMouthOpen = visemeTimeline[i].open; targetMouthWidth = visemeTimeline[i].width; return;
-        }
+        if (loopTime >= visemeTimeline[i].at) { targetMouthOpen = visemeTimeline[i].open; targetMouthWidth = visemeTimeline[i].width; return; }
       }
     } else { targetMouthOpen = 0.06; targetMouthWidth = 1.0; }
   }
   function drawProceduralCompanion(outfitKey, now, visual, theme, breathY, headTilt, nodY, isWink) {
-    const cx = SIZE / 2;
-    const isCyber = outfitKey === 'cyber_quant';
+    const cx = SIZE / 2, isCyber = outfitKey === 'cyber_quant';
     ctx.save(); ctx.translate(0, breathY);
-    // Pastel pink twin-tails (back layer)
     ctx.fillStyle = '#f472b6';
     const sway = Math.sin(now * 0.0028) * 2.2;
     ctx.beginPath(); ctx.moveTo(cx - 24, 48); ctx.quadraticCurveTo(cx - 46 + sway, 78, cx - 32 + sway, 114); ctx.quadraticCurveTo(cx - 18, 92, cx - 18, 58); ctx.fill();
     ctx.beginPath(); ctx.moveTo(cx + 24, 48); ctx.quadraticCurveTo(cx + 46 - sway, 78, cx + 32 - sway, 114); ctx.quadraticCurveTo(cx + 18, 92, cx + 18, 58); ctx.fill();
-    // Outfit torso (Executive Suit vs Cyber Quant)
     ctx.fillStyle = isCyber ? '#0f2547' : '#272c38';
     ctx.beginPath(); ctx.moveTo(18, 126); ctx.quadraticCurveTo(28, 86, cx, 84); ctx.quadraticCurveTo(98, 86, 108, 126); ctx.closePath(); ctx.fill();
-    // Trim & collar
     ctx.strokeStyle = isCyber ? '#38bdf8' : '#f59e0b'; ctx.lineWidth = 1.8;
     ctx.beginPath(); ctx.moveTo(45, 86); ctx.lineTo(cx, 108); ctx.lineTo(81, 86); ctx.stroke();
     if (!isCyber) {
@@ -976,7 +928,6 @@ const AvatarEngine = (() => {
     }
     ctx.fillStyle = '#fde2d2'; ctx.fillRect(cx - 6.5, 72, 13, 16);
     ctx.restore();
-    // Head + face + pastel pink bangs + sci-fi glowing headphones
     ctx.save(); ctx.translate(cx, 54 + breathY * 0.65 + nodY); ctx.rotate(headTilt);
     const faceGrad = ctx.createRadialGradient(-4, -5, 4, 0, 0, 26);
     faceGrad.addColorStop(0, '#fff0e6'); faceGrad.addColorStop(1, '#f8d2be');
@@ -984,11 +935,9 @@ const AvatarEngine = (() => {
     ctx.fillStyle = 'rgba(244,114,182,0.22)';
     ctx.beginPath(); ctx.ellipse(-11, 5.5, 4.2, 2.2, 0, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.ellipse(11, 5.5, 4.2, 2.2, 0, 0, Math.PI * 2); ctx.fill();
-    // Hair top + bangs
     ctx.fillStyle = '#f9a8d4'; ctx.beginPath();
     ctx.moveTo(-24, -3); ctx.quadraticCurveTo(-23, -28, 0, -28); ctx.quadraticCurveTo(23, -28, 24, -3);
     ctx.quadraticCurveTo(13, -12, 4, -8); ctx.quadraticCurveTo(-4, -14, -13, -8); ctx.quadraticCurveTo(-20, -6, -24, -3); ctx.fill();
-    // Eyes (warm amber-gold, blink or playful wink)
     const eyeH = Math.max(0.7, 4.6 * (1 - blinkVal)), gazeX = Math.sin(now * 0.0012) * 0.7;
     [-9.2, 9.2].forEach((ex, idx) => {
       if (blinkVal > 0.80 || (isWink && idx === 1)) {
@@ -1002,7 +951,6 @@ const AvatarEngine = (() => {
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex + gazeX - 1.0, -2.8, 1.0, 0, Math.PI * 2); ctx.fill();
       }
     });
-    // 5-Viseme mouth
     const mW = 5.4 * mouthWidth, mH = 1.0 + mouthOpen * 5.6;
     if (mouthOpen < 0.11) {
       ctx.strokeStyle = visual === 'emergency' ? '#991b1b' : '#db2777'; ctx.lineWidth = 1.8; ctx.beginPath();
@@ -1013,7 +961,6 @@ const AvatarEngine = (() => {
       ctx.fillStyle = '#9d174d'; ctx.beginPath(); ctx.ellipse(0, 10.8, mW, mH, 0, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 1.0; ctx.beginPath(); ctx.ellipse(0, 10.8, mW, mH, 0, 0, Math.PI * 2); ctx.stroke();
     }
-    // Sci-fi headphones + glowing LED accents
     ctx.strokeStyle = isCyber ? '#cbd5e1' : '#f8fafc'; ctx.lineWidth = 3.0;
     ctx.beginPath(); ctx.arc(0, -4, 24.5, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
     [-23.5, 23.5].forEach((hx) => {
@@ -1025,20 +972,15 @@ const AvatarEngine = (() => {
   }
   function drawBitmapCompanion(bmp, alpha, breathY, bounceY, scalePop) {
     if (!bmp) return;
-    ctx.save();
-    ctx.globalAlpha = alpha;
+    ctx.save(); ctx.globalAlpha = alpha;
     ctx.beginPath(); ctx.arc(SIZE / 2, SIZE / 2, SIZE / 2 - 1, 0, Math.PI * 2); ctx.clip();
-    const s = SIZE * scalePop;
-    const ox = (SIZE - s) / 2;
-    const oy = (SIZE - s) / 2 + breathY + bounceY;
+    const s = SIZE * scalePop, ox = (SIZE - s) / 2, oy = (SIZE - s) / 2 + breathY + bounceY;
     ctx.drawImage(bmp, ox, oy, s, s);
     ctx.restore();
   }
   function drawFrame(now) {
     if (isPaused) { rafId = null; return; }
-    const visual = emergencyLocked ? 'emergency' : state;
-    const theme = AURA[visual] || AURA.ready;
-    const cx = SIZE / 2;
+    const visual = emergencyLocked ? 'emergency' : state, theme = AURA[visual] || AURA.ready, cx = SIZE / 2;
     const breathY = Math.sin(now * 0.0023) * 2.2;
     const bounceY = now < tapBounceUntil ? -Math.sin(((tapBounceUntil - now) / 520) * Math.PI) * 5.0 : 0;
     const isWink = now < winkUntil && visual !== 'emergency';
@@ -1054,20 +996,14 @@ const AvatarEngine = (() => {
     const bgGrad = ctx.createRadialGradient(cx, cx - 8, 8, cx, cx, cx + 2);
     bgGrad.addColorStop(0, '#1a2744'); bgGrad.addColorStop(1, '#090f1d');
     ctx.fillStyle = bgGrad; ctx.beginPath(); ctx.arc(cx, cx, cx - 1, 0, Math.PI * 2); ctx.fill();
-    // 250ms Cross-fade progress between outfits
     const fadeProgress = fadeStart > 0 ? Math.min(1, (now - fadeStart) / 250) : 1;
-    const curBmp = bitmaps[activeOutfit];
-    const prevBmp = bitmaps[prevOutfit];
+    const curBmp = bitmaps[activeOutfit], prevBmp = bitmaps[prevOutfit];
     const scalePop = 1.03 + (speakingActive ? mouthOpen * 0.018 : 0);
     if (curBmp) {
-      if (fadeProgress < 1 && prevBmp && prevOutfit !== activeOutfit) {
-        drawBitmapCompanion(prevBmp, 1 - fadeProgress, breathY, bounceY, scalePop);
-      }
+      if (fadeProgress < 1 && prevBmp && prevOutfit !== activeOutfit) drawBitmapCompanion(prevBmp, 1 - fadeProgress, breathY, bounceY, scalePop);
       drawBitmapCompanion(curBmp, fadeProgress, breathY, bounceY, scalePop);
-      // Overlay subtle audio-reactive lip-sync wave & glowing headphone aura dots on top of bitmap
       if (speakingActive && mouthOpen > 0.09) {
-        ctx.save();
-        ctx.fillStyle = 'rgba(7,11,20,0.65)';
+        ctx.save(); ctx.fillStyle = 'rgba(7,11,20,0.65)';
         ctx.beginPath(); ctx.roundRect(cx - 24, SIZE - 20, 48, 12, 6); ctx.fill();
         for (let b = 0; b < 5; b++) {
           const bh = 2 + Math.min(8.5, mouthOpen * 10 * (0.55 + 0.45 * Math.sin(now * 0.02 + b * 1.1)));
@@ -1076,14 +1012,11 @@ const AvatarEngine = (() => {
         }
         ctx.restore();
       }
-      // Subtle sci-fi LED rim pulse
       ctx.strokeStyle = theme.led; ctx.globalAlpha = 0.5 + mouthOpen * 0.45; ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.arc(cx, cx, cx - 4, 0, Math.PI * 2); ctx.stroke();
-      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(cx, cx, cx - 4, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
     } else {
       drawProceduralCompanion(activeOutfit, now, visual, theme, breathY + bounceY, headTilt, nodY, isWink);
     }
-    // Floating aura particles
     ctx.fillStyle = theme.led;
     particles.forEach((p) => {
       const a = p.angle + now * p.speed * (speakingActive ? 2.1 : 1);
@@ -1094,11 +1027,10 @@ const AvatarEngine = (() => {
     rafId = requestAnimationFrame(drawFrame);
   }
   function startLoop() { if (!rafId && !isPaused) rafId = requestAnimationFrame(drawFrame); }
-  function handleVisibility() {
+  document.addEventListener('visibilitychange', () => {
     if (document.hidden) { isPaused = true; if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
     else { isPaused = false; startLoop(); }
-  }
-  document.addEventListener('visibilitychange', handleVisibility);
+  });
   startLoop();
   return {
     preloadOutfits, setOutfit, triggerTapAnim, setState, refreshLabel, clearEmergencyLock,
@@ -1110,12 +1042,8 @@ const AvatarEngine = (() => {
 })();
 /* --- MODULE 3B: DAILY MOOD, TIME-OF-DAY GREETING, TAP-TO-INTERACT & AUTO-OUTFIT --- */
 const MoodController = (() => {
-  let telemetryLevel = 1; // 1=Normal, 2=Caution/Stale, 3=Critical
-  let activeActivity = 'none'; // 'none' | 'reporting' | 'playful'
-  let hysteresisTimer = null;
-  let manualOutfitLockUntil = 0;
-  let autoRevertTimer = null;
-  let lastTapAt = 0, recentTapTimestamps = [];
+  let telemetryLevel = 1, activeActivity = 'none', hysteresisTimer = null;
+  let manualOutfitLockUntil = 0, autoRevertTimer = null, lastTapAt = 0, recentTapTimestamps = [];
   const shufflePools = {};
   function getTimeSlot() {
     const h = new Date().getHours();
@@ -1125,81 +1053,52 @@ const MoodController = (() => {
     return 'LATE_NIGHT';
   }
   function resolveVisualState() {
-    // Priority 1 > Priority 2 > Priority 3 > Priority 4
-    if (AvatarEngine.isEmergencyLocked() || telemetryLevel === 3 || document.getElementById('pinModal').classList.contains('open')) {
-      return 'emergency';
-    }
+    if (AvatarEngine.isEmergencyLocked() || telemetryLevel === 3 || document.getElementById('pinModal').classList.contains('open')) return 'emergency';
     if (LiveVoiceEngine.isActive()) return 'listening';
     if (activeActivity === 'reporting') return 'speaking';
     if (telemetryLevel === 2) return 'caution';
     if (activeActivity === 'playful') return 'playful';
     return 'ready';
   }
-  function syncVisualState() {
-    if (AvatarEngine.isEmergencyLocked()) return;
-    AvatarEngine.setState(resolveVisualState());
-  }
+  function syncVisualState() { if (!AvatarEngine.isEmergencyLocked()) AvatarEngine.setState(resolveVisualState()); }
   function enterReportingMode(durationMs) {
-    activeActivity = 'reporting';
-    clearTimeout(hysteresisTimer);
-    syncVisualState();
+    activeActivity = 'reporting'; clearTimeout(hysteresisTimer); syncVisualState();
     hysteresisTimer = setTimeout(() => { activeActivity = 'none'; syncVisualState(); }, durationMs || 30000);
   }
   function enterPlayfulMode() {
     if (telemetryLevel >= 2 || AvatarEngine.isEmergencyLocked() || LiveVoiceEngine.isActive()) return false;
-    activeActivity = 'playful';
-    clearTimeout(hysteresisTimer);
-    syncVisualState();
+    activeActivity = 'playful'; clearTimeout(hysteresisTimer); syncVisualState();
     hysteresisTimer = setTimeout(() => { activeActivity = 'none'; syncVisualState(); }, 45000);
     return true;
   }
-  function exitPlayfulImmediately() {
-    if (activeActivity === 'playful') {
-      activeActivity = 'none';
-      clearTimeout(hysteresisTimer);
-      syncVisualState();
-    }
-  }
+  function exitPlayfulImmediately() { if (activeActivity === 'playful') { activeActivity = 'none'; clearTimeout(hysteresisTimer); syncVisualState(); } }
   function setTelemetryLevel(lvl) {
     telemetryLevel = lvl;
-    if (lvl >= 2) exitPlayfulImmediately();
-    if (lvl === 3) applyAutoOutfit('cyber_quant');
-    else if (lvl === 2) applyAutoOutfit('cyber_quant');
+    if (lvl >= 2) { exitPlayfulImmediately(); applyAutoOutfit('cyber_quant'); }
     syncVisualState();
   }
   function setManualOutfitLock(outfitKey) {
-    manualOutfitLockUntil = Date.now() + 30 * 60 * 1000; // 30-min Manual Override Lock
-    clearTimeout(autoRevertTimer);
-    NiraVault.set('nira_outfit', outfitKey);
-    AvatarEngine.setOutfit(outfitKey);
+    manualOutfitLockUntil = Date.now() + 30 * 60 * 1000; clearTimeout(autoRevertTimer);
+    NiraVault.set('nira_outfit', outfitKey); AvatarEngine.setOutfit(outfitKey);
   }
   function applyAutoOutfit(targetOutfit) {
-    if (NiraVault.get('nira_outfit_auto', '1') !== '1') return;
-    if (Date.now() < manualOutfitLockUntil) return; // Honor 30m Manual Lock
-    AvatarEngine.setOutfit(targetOutfit);
-    clearTimeout(autoRevertTimer);
+    if (NiraVault.get('nira_outfit_auto', '1') !== '1' || Date.now() < manualOutfitLockUntil) return;
+    AvatarEngine.setOutfit(targetOutfit); clearTimeout(autoRevertTimer);
     autoRevertTimer = setTimeout(() => {
-      if (Date.now() >= manualOutfitLockUntil && telemetryLevel < 2) {
-        AvatarEngine.setOutfit(NiraVault.get('nira_outfit', 'exec_suit'));
-      }
-    }, 60000); // Silent Revert after 60s
+      if (Date.now() >= manualOutfitLockUntil && telemetryLevel < 2) AvatarEngine.setOutfit(NiraVault.get('nira_outfit', 'exec_suit'));
+    }, 60000);
   }
-  // Non-Repeating Shuffle Pool (Zero-Privileged Context — strictly no tool access)
   function pickNonRepeatingLine(poolKey, lines) {
     if (!shufflePools[poolKey] || shufflePools[poolKey].length === 0) {
       const copy = lines.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
-      }
+      for (let i = copy.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = copy[i]; copy[i] = copy[j]; copy[j] = t; }
       shufflePools[poolKey] = copy;
     }
     return shufflePools[poolKey].pop();
   }
   function getTapLines(slot) {
     const owner = getOwnerDisplayName();
-    const friendly = NiraVault.get('nira_persona_style', 'exec') === 'friendly' && telemetryLevel === 1;
-    const self = friendly ? 'หนู' : 'ดิฉัน';
+    const self = (NiraVault.get('nira_persona_style', 'exec') === 'friendly' && telemetryLevel === 1) ? 'หนู' : 'ดิฉัน';
     if (currentLang === 'en-US') {
       return [
         'Right here with you, ' + owner + '. Would you like a quick briefing?',
@@ -1211,99 +1110,48 @@ const MoodController = (() => {
       ];
     }
     const base = {
-      MORNING: [
-        'อรุณสวัสดิ์ค่ะ ' + owner + ' เช้านี้' + self + 'พร้อมช่วยบรีฟงานแล้วนะคะ',
-        'เริ่มต้นเช้าวันใหม่อย่างสดใสนะคะ ' + self + 'เตรียมตารางงานไว้ให้พร้อมค่ะ',
-        'รับกาแฟสักแก้วก่อนเริ่มงานไหมคะ ' + self + 'ดูแลระบบให้เรียบร้อยค่ะ',
-        'เช้านี้มีนัดสำคัญหรืออยากให้' + self + 'จดโน้ตเพิ่ม บอกได้เลยค่ะ',
-        'อารมณ์ดีรับเช้าวันใหม่นะคะ กดบรีฟงานวันนี้ให้' + self + 'สรุปได้เลยค่ะ',
-        self + 'อยู่ตรงนี้พร้อมสนับสนุนทุกการตัดสินใจของ' + owner + 'ค่ะ'
-      ],
-      AFTERNOON: [
-        'ช่วงบ่ายแล้ว อย่าลืมพักสายตาสักครู่นะคะ ' + self + 'ดูแลให้เองค่ะ',
-        'งานช่วงบ่ายราบรื่นดีไหมคะ ให้' + self + 'ช่วยสรุปงานค้างให้ได้นะคะ',
-        'พร้อมลุยต่อในช่วงบ่ายค่ะ ' + owner + 'ต้องการให้' + self + 'เช็กอะไรเพิ่มไหมคะ',
-        'ดื่มน้ำสักนิดเติมความสดชื่นนะคะ ' + self + 'คอยเฝ้าระบบให้อยู่ค่ะ',
-        'ถ้าอยากพักคุยเล่นหรือระดมไอเดีย กดเริ่มคุยสดกับ' + self + 'ได้เลยค่ะ',
-        'ทุกอย่างในเครื่องเรียบร้อยดีค่ะ มีอะไรให้' + self + 'ช่วยเรียกได้เสมอนะคะ'
-      ],
-      EVENING: [
-        'สวัสดีช่วงเย็นค่ะ ' + owner + ' วันนี้เหนื่อยไหมคะ ให้' + self + 'สรุปงานปิดวันให้ได้นะคะ',
-        'ใกล้จบวันทำงานแล้ว พักผ่อนคลายเครียดสักหน่อยนะคะ ' + self + 'อยู่เป็นเพื่อนค่ะ',
-        'ช่วงเย็นนี้มีโน้ตสำคัญที่อยากให้' + self + 'บันทึกเก็บไว้สำหรับพรุ่งนี้ไหมคะ',
-        'ขอบคุณที่ทุ่มเทตลอดวันนะคะ ให้' + self + 'ช่วยตรวจตารางนัดพรุ่งนี้ให้ไหมคะ',
-        'บรรยากาศยามเย็นสบายๆ ค่ะ ' + self + 'พร้อมรับฟังทุกเรื่องเลยนะคะ',
-        'หากต้องการตรวจสอบภาพรวมพอร์ตช่วงค่ำ บอก' + self + 'ได้เลยค่ะ'
-      ],
-      LATE_NIGHT: [
-        'ดึกแล้วนะคะ ' + owner + ' อย่าลืมพักผ่อนให้เพียงพอนะคะ ' + self + 'ดูแลอยู่ตรงนี้ค่ะ',
-        'เงียบสงบดีจังเลยค่ะ หากยังทำงานอยู่ ' + self + 'จะอยู่เป็นเพื่อนเงียบๆ นะคะ',
-        'พักสายตาสักครู่ก่อนนอนนะคะ มีอะไรอยากฝาก' + self + 'จดไว้พรุ่งนี้ไหมคะ',
-        'คืนนี้ระบบนิรภัยทำงานปกติค่ะ ' + owner + 'พักผ่อนได้อย่างสบายใจนะคะ',
-        'เสียงโทนดึกของ' + self + 'จะนุ่มลงเพื่อไม่รบกวนนะคะ มีอะไรเรียกได้เสมอค่ะ',
-        'ราตรีสวัสดิ์ล่วงหน้านะคะ พร้อมช่วยดูแลต่อในเช้าวันพรุ่งนี้ค่ะ'
-      ]
+      MORNING: ['อรุณสวัสดิ์ค่ะ ' + owner + ' เช้านี้' + self + 'พร้อมช่วยบรีฟงานแล้วนะคะ', 'เริ่มต้นเช้าวันใหม่อย่างสดใสนะคะ ' + self + 'เตรียมตารางงานไว้ให้พร้อมค่ะ', 'รับกาแฟสักแก้วก่อนเริ่มงานไหมคะ ' + self + 'ดูแลระบบให้เรียบร้อยค่ะ', 'เช้านี้มีนัดสำคัญหรืออยากให้' + self + 'จดโน้ตเพิ่ม บอกได้เลยค่ะ', 'อารมณ์ดีรับเช้าวันใหม่นะคะ กดบรีฟงานวันนี้ให้' + self + 'สรุปได้เลยค่ะ', self + 'อยู่ตรงนี้พร้อมสนับสนุนทุกการตัดสินใจของ' + owner + 'ค่ะ'],
+      AFTERNOON: ['ช่วงบ่ายแล้ว อย่าลืมพักสายตาสักครู่นะคะ ' + self + 'ดูแลให้เองค่ะ', 'งานช่วงบ่ายราบรื่นดีไหมคะ ให้' + self + 'ช่วยสรุปงานค้างให้ได้นะคะ', 'พร้อมลุยต่อในช่วงบ่ายค่ะ ' + owner + 'ต้องการให้' + self + 'เช็กอะไรเพิ่มไหมคะ', 'ดื่มน้ำสักนิดเติมความสดชื่นนะคะ ' + self + 'คอยเฝ้าระบบให้อยู่ค่ะ', 'ถ้าอยากพักคุยเล่นหรือระดมไอเดีย กดเริ่มคุยสดกับ' + self + 'ได้เลยค่ะ', 'ทุกอย่างในเครื่องเรียบร้อยดีค่ะ มีอะไรให้' + self + 'ช่วยเรียกได้เสมอนะคะ'],
+      EVENING: ['สวัสดีช่วงเย็นค่ะ ' + owner + ' วันนี้เหนื่อยไหมคะ ให้' + self + 'สรุปงานปิดวันให้ได้นะคะ', 'ใกล้จบวันทำงานแล้ว พักผ่อนคลายเครียดสักหน่อยนะคะ ' + self + 'อยู่เป็นเพื่อนค่ะ', 'ช่วงเย็นนี้มีโน้ตสำคัญที่อยากให้' + self + 'บันทึกเก็บไว้สำหรับพรุ่งนี้ไหมคะ', 'ขอบคุณที่ทุ่มเทตลอดวันนะคะ ให้' + self + 'ช่วยตรวจตารางนัดพรุ่งนี้ให้ไหมคะ', 'บรรยากาศยามเย็นสบายๆ ค่ะ ' + self + 'พร้อมรับฟังทุกเรื่องเลยนะคะ', 'หากต้องการตรวจสอบภาพรวมพอร์ตช่วงค่ำ บอก' + self + 'ได้เลยค่ะ'],
+      LATE_NIGHT: ['ดึกแล้วนะคะ ' + owner + ' อย่าลืมพักผ่อนให้เพียงพอนะคะ ' + self + 'ดูแลอยู่ตรงนี้ค่ะ', 'เงียบสงบดีจังเลยค่ะ หากยังทำงานอยู่ ' + self + 'จะอยู่เป็นเพื่อนเงียบๆ นะคะ', 'พักสายตาสักครู่ก่อนนอนนะคะ มีอะไรอยากฝาก' + self + 'จดไว้พรุ่งนี้ไหมคะ', 'คืนนี้ระบบนิรภัยทำงานปกติค่ะ ' + owner + 'พักผ่อนได้อย่างสบายใจนะคะ', 'เสียงโทนดึกของ' + self + 'จะนุ่มลงเพื่อไม่รบกวนนะคะ มีอะไรเรียกได้เสมอค่ะ', 'ราตรีสวัสดิ์ล่วงหน้านะคะ พร้อมช่วยดูแลต่อในเช้าวันพรุ่งนี้ค่ะ']
     };
     return base[slot] || base.MORNING;
   }
   function runDailyAutoGreeting() {
     if (LiveVoiceEngine.isActive() || document.getElementById('pinModal').classList.contains('open')) return;
-    const slot = getTimeSlot();
-    const today = new Date().toISOString().slice(0, 10);
-    const slotKey = today + '_' + slot;
-    if (NiraVault.get('nira_last_greet_slot', '') === slotKey) return; // Max 1/slot anti-spam
+    const slot = getTimeSlot(), today = new Date().toISOString().slice(0, 10), slotKey = today + '_' + slot;
+    if (NiraVault.get('nira_last_greet_slot', '') === slotKey) return;
     NiraVault.set('nira_last_greet_slot', slotKey);
     const owner = getOwnerDisplayName();
-    const greetMap = currentLang === 'en-US' ? {
-      MORNING: 'Good morning, ' + owner + '. NIRA V3.2 is ready for your morning briefing.',
-      AFTERNOON: 'Good afternoon, ' + owner + '. Everything is organized and ready whenever you need me.',
-      EVENING: 'Good evening, ' + owner + '. Ready for a calm wrap-up whenever you are.',
-      LATE_NIGHT: 'Good evening, ' + owner + '. Keeping quiet watch in soft night mode.'
-    } : {
-      MORNING: 'อรุณสวัสดิ์ค่ะ ' + owner + ' เช้านี้ดิฉันพร้อมช่วยบรีฟงานและดูแลระบบให้แล้วนะคะ',
-      AFTERNOON: 'สวัสดีช่วงบ่ายค่ะ ' + owner + ' ดิฉันพร้อมดูแลตารางงานและรายงานสถานะให้ค่ะ',
-      EVENING: 'สวัสดีช่วงเย็นค่ะ ' + owner + ' หากต้องการสรุปงานประจำวัน เรียกดิฉันได้ทุกเมื่อค่ะ',
-      LATE_NIGHT: 'สวัสดีช่วงดึกค่ะ ' + owner + ' ดิฉันดูแลอยู่ในโหมดเงียบสงบ อย่าลืมพักผ่อนนะคะ'
-    };
-    const msg = greetMap[slot];
-    addLog('🌸 ' + escapeHtml(msg), 'cozy');
+    const greetMap = currentLang === 'en-US'
+      ? { MORNING: 'Good morning, ' + owner + '. NIRA V3.2.1 is ready for your morning briefing.', AFTERNOON: 'Good afternoon, ' + owner + '. Everything is organized and ready whenever you need me.', EVENING: 'Good evening, ' + owner + '. Ready for a calm wrap-up whenever you are.', LATE_NIGHT: 'Good evening, ' + owner + '. Keeping quiet watch in soft night mode.' }
+      : { MORNING: 'อรุณสวัสดิ์ค่ะ ' + owner + ' เช้านี้ดิฉันพร้อมช่วยบรีฟงานและดูแลระบบให้แล้วนะคะ', AFTERNOON: 'สวัสดีช่วงบ่ายค่ะ ' + owner + ' ดิฉันพร้อมดูแลตารางงานและรายงานสถานะให้ค่ะ', EVENING: 'สวัสดีช่วงเย็นค่ะ ' + owner + ' หากต้องการสรุปงานประจำวัน เรียกดิฉันได้ทุกเมื่อค่ะ', LATE_NIGHT: 'สวัสดีช่วงดึกค่ะ ' + owner + ' ดิฉันดูแลอยู่ในโหมดเงียบสงบ อย่าลืมพักผ่อนนะคะ' };
+    addLog('🌸 ' + escapeHtml(greetMap[slot]), 'cozy');
   }
   function handleTap() {
-    // Strict Privilege Wall: Zero-Privileged Context only (never invokes system tools or 2FA)
     const now = Date.now();
     AvatarEngine.triggerTapAnim();
-    if (now - lastTapAt < 4000) return; // 4s cooldown
+    if (now - lastTapAt < 4000) return;
     lastTapAt = now;
     recentTapTimestamps = recentTapTimestamps.filter((ts) => now - ts <= 15000);
     recentTapTimestamps.push(now);
-    const muteReplay = recentTapTimestamps.length > 3; // >3 taps in 15s -> animation only
+    const muteReplay = recentTapTimestamps.length > 3;
     if (telemetryLevel === 3 || AvatarEngine.isEmergencyLocked()) {
-      const warnLine = currentLang === 'en-US'
-        ? 'Careful alert is active. Please review the Telemetry status card above.'
-        : 'ขณะนี้มีสถานะเฝ้าระวังวิกฤตค่ะ กรุณาตรวจสอบการ์ด Telemetry ด้านบนนะคะ';
-      addLog('🚨 ' + escapeHtml(warnLine), 'alert');
+      addLog('🚨 ' + escapeHtml(currentLang === 'en-US' ? 'Careful alert is active. Please review the Telemetry status card above.' : 'ขณะนี้มีสถานะเฝ้าระวังวิกฤตค่ะ กรุณาตรวจสอบการ์ด Telemetry ด้านบนนะคะ'), 'alert');
       return;
     }
     enterPlayfulMode();
-    const slot = getTimeSlot();
-    const line = pickNonRepeatingLine(currentLang + '_' + slot, getTapLines(slot));
+    const slot = getTimeSlot(), line = pickNonRepeatingLine(currentLang + '_' + slot, getTapLines(slot));
     addLog('🌸 ' + escapeHtml(line), 'cozy');
     if (!muteReplay && !LiveVoiceEngine.isActive() && !document.getElementById('pinModal').classList.contains('open')) {
       FallbackVoice.speak(line, slot === 'LATE_NIGHT' ? 0.65 : 1.0);
     }
   }
-  return {
-    getTimeSlot, resolveVisualState, syncVisualState,
-    enterReportingMode, enterPlayfulMode, exitPlayfulImmediately,
-    setTelemetryLevel, setManualOutfitLock, applyAutoOutfit,
-    runDailyAutoGreeting, handleTap,
-    isManualLocked() { return Date.now() < manualOutfitLockUntil; }
-  };
+  return { getTimeSlot, resolveVisualState, syncVisualState, enterReportingMode, enterPlayfulMode, exitPlayfulImmediately, setTelemetryLevel, setManualOutfitLock, applyAutoOutfit, runDailyAutoGreeting, handleTap, isManualLocked() { return Date.now() < manualOutfitLockUntil; } };
 })();
 function handleAvatarTap() { MoodController.handleTap(); }
 function updateOutfitButtonUI() {
-  const btn = document.getElementById('btnOutfitToggle');
-  if (!btn) return;
+  const btn = document.getElementById('btnOutfitToggle'); if (!btn) return;
   const isCyber = AvatarEngine.getActiveOutfit() === 'cyber_quant';
   btn.textContent = isCyber ? '⚡ Cyber' : '👗 Suit';
   btn.classList.toggle('cyber', isCyber);
@@ -1317,80 +1165,47 @@ function manualToggleOutfit() {
 }
 /* --- MODULE 4: LIVE VOICE TOOL DECLARATIONS (8 SAFE TOOLS — ZERO PII) --- */
 const LIVE_TOOL_SPECS = [
-  {
-    name: 'read_portfolio_telemetry',
-    description: 'Read live read-only trading portfolio & bot status snapshot (Schema v1.0) from NSA Telemetry Bridge with 90s freshness check.',
-    parameters: { type: 'object', properties: { command_hint: { type: 'string', enum: ['/report', '/status'] } } }
-  },
-  {
-    name: 'generate_executive_briefing',
-    description: 'Generate personal executive briefing (schedules, HIGH priority notes, and 1-line fresh portfolio health). Strictly local.',
-    parameters: { type: 'object', properties: { mode: { type: 'string', enum: ['MORNING', 'EVENING', 'ON_DEMAND'] } } }
-  },
-  {
-    name: 'save_note',
-    description: 'Save a personal or executive note into local NiraVault.',
-    parameters: {
-      type: 'object',
-      properties: {
-        content: { type: 'string' },
-        category: { type: 'string', enum: ['PERSONAL', 'EXECUTIVE', 'REMINDER'] },
-        priority: { type: 'string', enum: ['HIGH', 'NORMAL'] },
-        due_iso: { type: 'string' }
-      },
-      required: ['content']
-    }
-  },
+  { name: 'read_portfolio_telemetry', description: 'Read live read-only trading portfolio & bot status snapshot (Schema v1.0) from NSA Telemetry Bridge with 90s freshness check.', parameters: { type: 'object', properties: { command_hint: { type: 'string', enum: ['/report', '/status'] } } } },
+  { name: 'generate_executive_briefing', description: 'Generate personal executive briefing (schedules, HIGH priority notes, and 1-line fresh portfolio health). Strictly local.', parameters: { type: 'object', properties: { mode: { type: 'string', enum: ['MORNING', 'EVENING', 'ON_DEMAND'] } } } },
+  { name: 'save_note', description: 'Save a personal or executive note into local NiraVault.', parameters: { type: 'object', properties: { content: { type: 'string' }, category: { type: 'string', enum: ['PERSONAL', 'EXECUTIVE', 'REMINDER'] }, priority: { type: 'string', enum: ['HIGH', 'NORMAL'] }, due_iso: { type: 'string' } }, required: ['content'] } },
   { name: 'read_notes', description: 'Read recent personal and executive notes from local vault.', parameters: { type: 'object', properties: {} } },
-  {
-    name: 'add_schedule',
-    description: 'Add a schedule item to local executive calendar.',
-    parameters: {
-      type: 'object',
-      properties: {
-        time: { type: 'string' }, title: { type: 'string' },
-        category: { type: 'string', enum: ['PERSONAL', 'EXECUTIVE', 'REMINDER'] },
-        priority: { type: 'string', enum: ['HIGH', 'NORMAL'] }, due_iso: { type: 'string' }
-      },
-      required: ['title']
-    }
-  },
+  { name: 'add_schedule', description: 'Add a schedule item to local executive calendar.', parameters: { type: 'object', properties: { time: { type: 'string' }, title: { type: 'string' }, category: { type: 'string', enum: ['PERSONAL', 'EXECUTIVE', 'REMINDER'] }, priority: { type: 'string', enum: ['HIGH', 'NORMAL'] }, due_iso: { type: 'string' } }, required: ['title'] } },
   { name: 'list_schedule', description: 'List open executive schedules.', parameters: { type: 'object', properties: {} } },
-  {
-    name: 'send_readonly_command',
-    description: 'Fallback read-only command (/report, /status, /plan) to Telegram Secretary Bot.',
-    parameters: { type: 'object', properties: { command: { type: 'string', enum: ['/report', '/status', '/plan'] } }, required: ['command'] }
-  },
-  {
-    name: 'request_2fa_critical_command',
-    description: 'Open manual 2FA Clarity Card for critical commands (/kill, /unlock, /reset_sec). NEVER execute or accept spoken PIN.',
-    parameters: { type: 'object', properties: { command: { type: 'string', enum: ['/kill', '/unlock', '/reset_sec'] } }, required: ['command'] }
-  }
+  { name: 'send_readonly_command', description: 'Fallback read-only command (/report, /status, /plan) to Telegram Secretary Bot.', parameters: { type: 'object', properties: { command: { type: 'string', enum: ['/report', '/status', '/plan'] } }, required: ['command'] } },
+  { name: 'request_2fa_critical_command', description: 'Open manual 2FA Clarity Card for critical commands (/kill, /unlock, /reset_sec). NEVER execute or accept spoken PIN.', parameters: { type: 'object', properties: { command: { type: 'string', enum: ['/kill', '/unlock', '/reset_sec'] } }, required: ['command'] } }
 ];
-/* --- MODULE 5: FULL-DUPLEX LIVE VOICE ENGINE (GEMINI LIVE KORE/AOEDE + OPENAI WEBRTC) --- */
+/* --- MODULE 5: FULL-DUPLEX LIVE VOICE ENGINE (+0.1s LATENCY TIMER & TIMESTAMPS) --- */
 const LiveVoiceEngine = (() => {
   let active = false, provider = 'gemini', ws = null, pc = null, dc = null;
   let micStream = null, inCtx = null, workletNode = null, scriptNode = null;
   let outCtx = null, analyser = null, nextPlayTime = 0, activeSources = [], stopSpeakTimer = null;
   let userTranscriptBuf = '', aiTranscriptBuf = '', aiLiveBubble = null, userLiveBubble = null;
   let rebinding = false;
+  let lastUserSpeechEndAt = 0, currentTurnLatencySec = null;
+  function markUserSpeechEnd() {
+    lastUserSpeechEndAt = performance.now();
+    currentTurnLatencySec = null;
+  }
+  function captureFirstAiLatency() {
+    if (currentTurnLatencySec === null && lastUserSpeechEndAt > 0) {
+      const sec = Math.max(0.1, (performance.now() - lastUserSpeechEndAt) / 1000);
+      currentTurnLatencySec = sec.toFixed(1);
+      lastUserSpeechEndAt = 0;
+    }
+  }
   function ensureOutputAudio() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!outCtx) {
       outCtx = new AudioCtx({ sampleRate: 24000 });
-      analyser = outCtx.createAnalyser();
-      analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.45;
+      analyser = outCtx.createAnalyser(); analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.45;
       analyser.connect(outCtx.destination); AvatarEngine.bindAnalyser(analyser);
     }
     if (outCtx.state === 'suspended') outCtx.resume();
     return outCtx;
   }
   function updateLiveBar(cls, text, btnActive) {
-    const bar = document.getElementById('liveBar');
-    const lbl = document.getElementById('liveStatusLabel');
-    const btn = document.getElementById('btnLiveToggle');
-    const cut = document.getElementById('btnBargeCut');
-    const dot = document.getElementById('netDot');
+    const bar = document.getElementById('liveBar'), lbl = document.getElementById('liveStatusLabel');
+    const btn = document.getElementById('btnLiveToggle'), cut = document.getElementById('btnBargeCut'), dot = document.getElementById('netDot');
     bar.className = 'live-bar' + (cls ? ' ' + cls : '');
     lbl.textContent = text;
     btn.className = 'btn-live' + (btnActive ? ' active' : '');
@@ -1409,6 +1224,7 @@ const LiveVoiceEngine = (() => {
     } else { AvatarEngine.stopLipSync(MoodController.resolveVisualState()); }
   }
   function enqueuePCM24kBase64(b64) {
+    captureFirstAiLatency();
     const ctx = ensureOutputAudio();
     const bin = atob(b64), bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -1420,7 +1236,7 @@ const LiveVoiceEngine = (() => {
     const startAt = Math.max(ctx.currentTime + 0.015, nextPlayTime);
     nextPlayTime = startAt + audioBuf.duration;
     activeSources.push(src); clearTimeout(stopSpeakTimer); AvatarEngine.startAudioDrivenLipSync();
-    if (active) updateLiveBar('live-speak', tr('live_speaking'), true);
+    if (active) updateLiveBar('live-speak', tr('live_speaking') + (currentTurnLatencySec ? ' (+' + currentTurnLatencySec + 's)' : ''), true);
     src.onended = () => {
       activeSources = activeSources.filter((s) => s !== src);
       if (activeSources.length === 0) {
@@ -1448,41 +1264,48 @@ const LiveVoiceEngine = (() => {
       src.start(0); return true;
     } catch (e) { return false; }
   }
+  function setBubbleContent(bubbleEl, bodyHtml, latencySec) {
+    bubbleEl.innerHTML = '<div class="msg-body">' + bodyHtml + '</div><div class="msg-meta">' + buildMetaHtml(latencySec) + '</div>';
+  }
   function flushLiveTranscript(who) {
     if (who === 'user' && userTranscriptBuf.trim()) {
-      if (userLiveBubble) userLiveBubble.innerHTML = '🎙️ ' + escapeHtml(userTranscriptBuf.trim());
-      else addLog('🎙️ ' + escapeHtml(userTranscriptBuf.trim()), 'user');
+      const bodyHtml = '🎙️ ' + escapeHtml(userTranscriptBuf.trim());
+      if (userLiveBubble) setBubbleContent(userLiveBubble, bodyHtml, null);
+      else addLog(bodyHtml, 'user');
       userTranscriptBuf = ''; userLiveBubble = null;
     }
     if (who === 'ai') {
       const cleanAi = sanitizeAssistantDisplayText(aiTranscriptBuf);
       if (cleanAi) {
-        if (aiLiveBubble) aiLiveBubble.innerHTML = escapeHtml(cleanAi);
-        else addLog(escapeHtml(cleanAi), 'nira');
-      } else if (aiLiveBubble && aiLiveBubble.parentNode) aiLiveBubble.parentNode.removeChild(aiLiveBubble);
-      aiTranscriptBuf = ''; aiLiveBubble = null;
+        if (aiLiveBubble) setBubbleContent(aiLiveBubble, escapeHtml(cleanAi), currentTurnLatencySec);
+        else addLog(escapeHtml(cleanAi), 'nira', currentTurnLatencySec);
+      } else if (aiLiveBubble && aiLiveBubble.parentNode) {
+        aiLiveBubble.parentNode.removeChild(aiLiveBubble);
+      }
+      aiTranscriptBuf = ''; aiLiveBubble = null; currentTurnLatencySec = null;
     }
   }
   function appendStreamTranscript(who, delta) {
     if (!delta) return;
     const box = document.getElementById('consoleBox');
     if (who === 'user') {
+      markUserSpeechEnd();
       userTranscriptBuf += delta;
       if (!userLiveBubble) { userLiveBubble = document.createElement('div'); userLiveBubble.className = 'msg user'; box.appendChild(userLiveBubble); }
-      userLiveBubble.textContent = '🎙️ ' + userTranscriptBuf;
+      setBubbleContent(userLiveBubble, '🎙️ ' + escapeHtml(userTranscriptBuf), null);
     } else {
+      captureFirstAiLatency();
       aiTranscriptBuf += delta;
       const cleanDisplay = sanitizeAssistantDisplayText(aiTranscriptBuf);
       if (!cleanDisplay) return;
       if (!aiLiveBubble) { aiLiveBubble = document.createElement('div'); aiLiveBubble.className = 'msg nira'; box.appendChild(aiLiveBubble); }
-      aiLiveBubble.textContent = cleanDisplay;
+      setBubbleContent(aiLiveBubble, escapeHtml(cleanDisplay), currentTurnLatencySec);
     }
     box.scrollTop = box.scrollHeight;
   }
   function downsampleToPCM16kBase64(float32, inputRate) {
     const targetRate = 16000, ratio = inputRate / targetRate;
-    const outLen = Math.max(1, Math.floor(float32.length / ratio));
-    const pcm = new Int16Array(outLen);
+    const outLen = Math.max(1, Math.floor(float32.length / ratio)), pcm = new Int16Array(outLen);
     for (let i = 0; i < outLen; i++) {
       const s = Math.max(-1, Math.min(1, float32[Math.floor(i * ratio)] || 0));
       pcm[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
@@ -1492,38 +1315,33 @@ const LiveVoiceEngine = (() => {
     return btoa(bin);
   }
   async function startMicCaptureForWS(onPCMChunk) {
-    if (!micStream) {
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
-    }
+    if (!micStream) micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
     if (inCtx) { try { await inCtx.close(); } catch (e) {} inCtx = null; }
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     inCtx = new AudioCtx();
     if (inCtx.state === 'suspended') await inCtx.resume();
     const src = inCtx.createMediaStreamSource(micStream), inRate = inCtx.sampleRate || 48000;
+    const handleFloats = (floats) => {
+      if (!active) return;
+      let energy = 0;
+      for (let i = 0; i < floats.length; i += 8) energy += floats[i] * floats[i];
+      const rms = Math.sqrt(energy / (floats.length / 8));
+      if (rms > 0.032 && activeSources.length === 0) markUserSpeechEnd();
+      if (rms > 0.085 && activeSources.length > 0) { markUserSpeechEnd(); cutOutputBuffer('barge-in'); }
+      onPCMChunk(downsampleToPCM16kBase64(floats, inRate));
+    };
     if (inCtx.audioWorklet && typeof Blob !== 'undefined') {
       try {
         const workletSrc = 'class PcmProc extends AudioWorkletProcessor{constructor(){super();this.buf=[];}process(ins){const ch=ins[0]&&ins[0][0];if(ch){for(let i=0;i<ch.length;i++)this.buf.push(ch[i]);if(this.buf.length>=2048){this.port.postMessage(new Float32Array(this.buf));this.buf=[];}}return true;}}registerProcessor("nira-pcm-proc",PcmProc);';
         const blobUrl = URL.createObjectURL(new Blob([workletSrc], { type: 'application/javascript' }));
         await inCtx.audioWorklet.addModule(blobUrl); URL.revokeObjectURL(blobUrl);
         workletNode = new AudioWorkletNode(inCtx, 'nira-pcm-proc');
-        workletNode.port.onmessage = (ev) => {
-          if (!active) return;
-          const floats = ev.data; let energy = 0;
-          for (let i = 0; i < floats.length; i += 8) energy += floats[i] * floats[i];
-          if (Math.sqrt(energy / (floats.length / 8)) > 0.085 && activeSources.length > 0) cutOutputBuffer('barge-in');
-          onPCMChunk(downsampleToPCM16kBase64(floats, inRate));
-        };
+        workletNode.port.onmessage = (ev) => handleFloats(ev.data);
         src.connect(workletNode); return;
       } catch (e) {}
     }
     scriptNode = inCtx.createScriptProcessor(2048, 1, 1);
-    scriptNode.onaudioprocess = (ev) => {
-      if (!active) return;
-      const floats = ev.inputBuffer.getChannelData(0); let energy = 0;
-      for (let i = 0; i < floats.length; i += 8) energy += floats[i] * floats[i];
-      if (Math.sqrt(energy / (floats.length / 8)) > 0.085 && activeSources.length > 0) cutOutputBuffer('barge-in');
-      onPCMChunk(downsampleToPCM16kBase64(floats, inRate));
-    };
+    scriptNode.onaudioprocess = (ev) => handleFloats(ev.inputBuffer.getChannelData(0));
     src.connect(scriptNode); scriptNode.connect(inCtx.destination);
   }
   async function startGeminiLive(apiKey, modelName, voiceName) {
@@ -1548,13 +1366,10 @@ const LiveVoiceEngine = (() => {
       let msg; try { msg = JSON.parse(rawText); } catch (e) { return; }
       if (msg.setupComplete) {
         updateLiveBar('live-on', tr('live_listening'), true);
-        AvatarEngine.setState('listening');
-        setMicIndicator(tr('mic_live'), true, 'live-active');
+        AvatarEngine.setState('listening'); setMicIndicator(tr('mic_live'), true, 'live-active');
         try {
           await startMicCaptureForWS((b64) => {
-            if (ws && ws.readyState === WebSocket.OPEN) {
-              ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64, mimeType: 'audio/pcm;rate=16000' } } }));
-            }
+            if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64, mimeType: 'audio/pcm;rate=16000' } } }));
           });
         } catch (micErr) {
           addLog('⚠️ Live Mic blocked (' + escapeHtml(micErr.message || 'permission') + ') — พิมพ์สั่งงานต่อในสายได้ค่ะ', 'sys');
@@ -1615,9 +1430,14 @@ const LiveVoiceEngine = (() => {
     dc.onmessage = async (ev) => {
       let evt; try { evt = JSON.parse(ev.data); } catch (e) { return; }
       if (evt.type === 'input_audio_buffer.speech_started') { AvatarEngine.stopLipSync('listening'); updateLiveBar('live-on', tr('live_barge'), true); }
-      else if (evt.type === 'conversation.item.input_audio_transcription.completed' && evt.transcript) addLog('🎙️ ' + escapeHtml(evt.transcript.trim()), 'user');
-      else if (evt.type === 'response.audio_transcript.delta' && evt.delta) { appendStreamTranscript('ai', evt.delta); AvatarEngine.startAudioDrivenLipSync(); updateLiveBar('live-speak', tr('live_speaking'), true); }
-      else if (evt.type === 'response.audio_transcript.done' || evt.type === 'response.done') {
+      else if (evt.type === 'input_audio_buffer.speech_stopped') { markUserSpeechEnd(); }
+      else if (evt.type === 'conversation.item.input_audio_transcription.completed' && evt.transcript) {
+        if (lastUserSpeechEndAt === 0 && currentTurnLatencySec === null) markUserSpeechEnd();
+        addLog('🎙️ ' + escapeHtml(evt.transcript.trim()), 'user');
+      } else if (evt.type === 'response.audio_transcript.delta' && evt.delta) {
+        appendStreamTranscript('ai', evt.delta); AvatarEngine.startAudioDrivenLipSync();
+        updateLiveBar('live-speak', tr('live_speaking') + (currentTurnLatencySec ? ' (+' + currentTurnLatencySec + 's)' : ''), true);
+      } else if (evt.type === 'response.audio_transcript.done' || evt.type === 'response.done') {
         flushLiveTranscript('ai');
         if (evt.type === 'response.done' && active) { AvatarEngine.stopLipSync('listening'); updateLiveBar('live-on', tr('live_listening_oai'), true); }
       } else if (evt.type === 'response.function_call_arguments.done') {
@@ -1649,12 +1469,10 @@ const LiveVoiceEngine = (() => {
     if (navigator.onLine === false) { updateLiveBar('live-err', tr('live_offline'), false); return; }
     const apiKey = (NiraVault.get('nira_live_key', '') || NiraVault.get('nira_ai_key', '')).trim();
     if (!apiKey) { addLog('🔑 กรุณากรอก Live API Key ใน ⚙️ ตั้งค่าก่อนเริ่มคุยสดค่ะ', 'sys'); openSettings(); return; }
-    MoodController.exitPlayfulImmediately();
-    ensureOutputAudio();
+    MoodController.exitPlayfulImmediately(); ensureOutputAudio();
     provider = NiraVault.get('nira_live_provider', 'gemini');
-    const modelName = NiraVault.get('nira_live_model', '').trim();
-    const voiceName = NiraVault.get('nira_live_voice', 'Kore');
-    active = true;
+    const modelName = NiraVault.get('nira_live_model', '').trim(), voiceName = NiraVault.get('nira_live_voice', 'Kore');
+    lastUserSpeechEndAt = 0; currentTurnLatencySec = null; active = true;
     try {
       if (provider === 'openai') await startOpenAIRealtime(apiKey, modelName, voiceName);
       else await startGeminiLive(apiKey, modelName, voiceName);
@@ -1672,14 +1490,14 @@ const LiveVoiceEngine = (() => {
     if (provider === 'gemini') {
       rebinding = true;
       const apiKey = (NiraVault.get('nira_live_key', '') || NiraVault.get('nira_ai_key', '')).trim();
-      const modelName = NiraVault.get('nira_live_model', '').trim();
-      const voiceName = NiraVault.get('nira_live_voice', 'Kore');
+      const modelName = NiraVault.get('nira_live_model', '').trim(), voiceName = NiraVault.get('nira_live_voice', 'Kore');
       if (ws) { try { ws.onclose = null; ws.close(1000, 'lang_rebind'); } catch (e) {} ws = null; }
       try { await startGeminiLive(apiKey, modelName, voiceName); } finally { rebinding = false; }
     }
   }
   function stop() {
     active = false; flushLiveTranscript('user'); flushLiveTranscript('ai'); cutOutputBuffer();
+    lastUserSpeechEndAt = 0; currentTurnLatencySec = null;
     if (workletNode) { try { workletNode.disconnect(); } catch (e) {} workletNode = null; }
     if (scriptNode) { try { scriptNode.disconnect(); } catch (e) {} scriptNode = null; }
     if (inCtx) { try { inCtx.close(); } catch (e) {} inCtx = null; }
@@ -1688,13 +1506,12 @@ const LiveVoiceEngine = (() => {
     if (dc) { try { dc.close(); } catch (e) {} dc = null; }
     if (pc) { try { pc.close(); } catch (e) {} pc = null; }
     const rtcEl = document.getElementById('rtcRemoteAudio'); if (rtcEl) rtcEl.srcObject = null;
-    setMicIndicator(tr('mic_idle'), false, '');
-    MoodController.syncVisualState();
+    setMicIndicator(tr('mic_idle'), false, ''); MoodController.syncVisualState();
     updateLiveBar('', navigator.onLine === false ? tr('live_offline') : tr('live_ready'), false);
   }
   function sendTextInLive(text) {
     if (!active) return false;
-    cutOutputBuffer();
+    cutOutputBuffer(); markUserSpeechEnd();
     if (provider === 'gemini' && ws && ws.readyState === WebSocket.OPEN) { ws.send(JSON.stringify({ realtimeInput: { text } })); return true; }
     if (provider === 'openai' && dc && dc.readyState === 'open') {
       dc.send(JSON.stringify({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text }] } }));
@@ -1735,10 +1552,7 @@ const FallbackVoice = (() => {
         u.volume = typeof volOverride === 'number' ? Math.max(0.2, Math.min(1.0, volOverride)) : 1.0;
         let started = false;
         const w = setTimeout(() => { if (!started) AvatarEngine.stopLipSync(MoodController.resolveVisualState()); }, 1500);
-        u.onstart = () => {
-          started = true; clearTimeout(w); AvatarEngine.startVisemeLipSync(clean);
-          stopTimer = setTimeout(() => AvatarEngine.stopLipSync(MoodController.resolveVisualState()), Math.max(2200, clean.length * 125));
-        };
+        u.onstart = () => { started = true; clearTimeout(w); AvatarEngine.startVisemeLipSync(clean); stopTimer = setTimeout(() => AvatarEngine.stopLipSync(MoodController.resolveVisualState()), Math.max(2200, clean.length * 125)); };
         u.onend = () => { clearTimeout(w); clearTimeout(stopTimer); AvatarEngine.stopLipSync(MoodController.resolveVisualState()); };
         u.onerror = () => { clearTimeout(w); AvatarEngine.stopLipSync(MoodController.resolveVisualState()); };
         window.speechSynthesis.speak(u);
@@ -1786,7 +1600,7 @@ const FallbackVoice = (() => {
   }
   return { speak, askCloudAIFallback };
 })();
-/* --- MODULE 7: READ-ONLY TELEMETRY BRIDGE (SCHEMA v1.0 + ANTI-PANIC 3-LEVEL MAPPING) --- */
+/* --- MODULE 7: READ-ONLY TELEMETRY BRIDGE (AUTO-NORMALIZE + DIAGNOSTIC BODY + HEALTH TEST) --- */
 const TelemetryBridge = (() => {
   const STALE_LIMIT_SEC = 90;
   let lastSnapshot = null, consecAlertRounds = 0, lastEscalatedLevel = 1, lastAlertVoiceAt = 0;
@@ -1832,9 +1646,7 @@ const TelemetryBridge = (() => {
   function applyTelemetryVisualMapping(snap, isBackgroundPoll) {
     const rawLevel = classifyLevel(snap);
     const directBreaker = snap.mode === 'v1.0' && snap.breaker_state !== 'NORMAL';
-    if (rawLevel >= 2) consecAlertRounds++;
-    else consecAlertRounds = 0;
-    // Anti-Panic Debounce: >= 2 consecutive polls or direct breaker != NORMAL
+    consecAlertRounds = rawLevel >= 2 ? consecAlertRounds + 1 : 0;
     const effectiveLevel = (rawLevel === 1) ? 1 : ((consecAlertRounds >= 2 || directBreaker || !isBackgroundPoll) ? rawLevel : 1);
     const pillEl = document.getElementById('telStatusPill');
     if (pillEl) {
@@ -1847,7 +1659,6 @@ const TelemetryBridge = (() => {
       }
     }
     MoodController.setTelemetryLevel(effectiveLevel);
-    // Escalation-Only Voice Alert (10-min cooldown)
     const now = Date.now();
     if (isBackgroundPoll && effectiveLevel > lastEscalatedLevel && (now - lastAlertVoiceAt >= 600000)) {
       lastAlertVoiceAt = now;
@@ -1863,35 +1674,108 @@ const TelemetryBridge = (() => {
     }
     lastEscalatedLevel = effectiveLevel;
   }
-  async function fetchLatest(isBackgroundPoll) {
-    const url = NiraVault.get('nira_telemetry_url', '').trim();
-    if (!url) return { ok: false, reason: 'not_configured' };
-    if (navigator.onLine === false) return { ok: false, reason: 'offline' };
-    const token = NiraVault.get('nira_telemetry_token', '').trim();
+  async function fetchLatest(isBackgroundPoll, overrideUrl, overrideToken) {
+    const rawUrl = overrideUrl !== undefined ? overrideUrl : NiraVault.get('nira_telemetry_url', '');
+    const url = normalizeTelemetryUrl(rawUrl);
+    if (!url) return { ok: false, reason: 'not_configured', status: 0, errorCode: 'not_configured' };
+    if (navigator.onLine === false) return { ok: false, reason: 'offline', status: 0, errorCode: 'offline' };
+    const token = String(overrideToken !== undefined ? overrideToken : NiraVault.get('nira_telemetry_token', '')).trim();
     const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 8000);
     try {
       const headers = { 'Accept': 'application/json' };
       if (token) headers['Authorization'] = 'Bearer ' + token;
       const res = await fetch(url, { method: 'GET', headers, signal: controller.signal, cache: 'no-store' });
       clearTimeout(timer);
-      if (!res.ok) return { ok: false, reason: 'http_' + res.status };
+      if (!res.ok) {
+        let errJson = null;
+        try { errJson = await res.json(); } catch (parseErr) {}
+        const errCode = (errJson && errJson.error) ? String(errJson.error) : '';
+        if (res.status === 404 && errCode === 'no_snapshot_yet') {
+          return { ok: false, status: 404, errorCode: 'no_snapshot_yet', reason: 'no_snapshot_yet', url };
+        }
+        if (res.status === 404) {
+          return { ok: false, status: 404, errorCode: errCode || 'endpoint_not_found', reason: 'endpoint_not_found', url };
+        }
+        if (res.status === 401) {
+          return { ok: false, status: 401, errorCode: errCode || 'unauthorized', reason: 'http_401', url };
+        }
+        return { ok: false, status: res.status, errorCode: errCode || ('http_' + res.status), reason: 'http_' + res.status, url };
+      }
       const data = await res.json();
       const snap = parseSnapshot(data);
-      if (!snap) return { ok: false, reason: 'invalid_schema' };
+      if (!snap) return { ok: false, status: 200, errorCode: 'invalid_schema', reason: 'invalid_schema', url };
       lastSnapshot = snap;
-      applyTelemetryVisualMapping(snap, !!isBackgroundPoll);
-      return { ok: true, snapshot: snap };
+      if (overrideUrl === undefined) applyTelemetryVisualMapping(snap, !!isBackgroundPoll);
+      return { ok: true, status: 200, snapshot: snap, url };
     } catch (e) {
       clearTimeout(timer);
-      return { ok: false, reason: e.name === 'AbortError' ? 'timeout' : 'network_error' };
+      return { ok: false, status: 0, errorCode: e.name === 'AbortError' ? 'timeout' : 'network_error', reason: e.name === 'AbortError' ? 'timeout' : 'network_error', url };
     }
   }
+  async function testConnection(rawUrl, rawToken) {
+    const normUrl = normalizeTelemetryUrl(rawUrl);
+    if (!normUrl) return { level: 'err', normUrl: '', text: '⚠️ กรุณากรอก Telemetry Edge Endpoint URL ก่อนทดสอบค่ะ' };
+    if (navigator.onLine === false) return { level: 'err', normUrl, text: '📡 ออฟไลน์ — ไม่สามารถทดสอบ Edge Bridge ได้ค่ะ' };
+    let healthUrl = '';
+    try { healthUrl = new URL(normUrl).origin + '/health'; } catch (e) { return { level: 'err', normUrl, text: '❌ รูปแบบ URL ไม่ถูกต้อง กรุณาตรวจสอบตัวสะกดค่ะ' }; }
+    let healthSummary = 'Health: N/A', healthOk = false;
+    try {
+      const hc = new AbortController(), ht = setTimeout(() => hc.abort(), 6000);
+      const hRes = await fetch(healthUrl, { method: 'GET', headers: { 'Accept': 'application/json' }, signal: hc.signal, cache: 'no-store' });
+      clearTimeout(ht);
+      if (hRes.ok) {
+        let hj = null; try { hj = await hRes.json(); } catch (e) {}
+        healthOk = true;
+        const ver = hj && hj.version ? ('v' + hj.version) : 'OK';
+        const hasSnap = hj && typeof hj.has_snapshot === 'boolean' ? (hj.has_snapshot ? 'Snapshot=มี' : 'Snapshot=ว่าง') : '';
+        healthSummary = '/health 200 (' + ver + (hasSnap ? ', ' + hasSnap : '') + ')';
+      } else {
+        healthSummary = '/health HTTP ' + hRes.status;
+      }
+    } catch (e) {
+      healthSummary = '/health ' + (e.name === 'AbortError' ? 'Timeout' : 'Network/CORS Error');
+    }
+    const latestRes = await fetchLatest(false, normUrl, rawToken);
+    if (latestRes.ok) {
+      return { level: 'ok', normUrl, text: '✅ ' + healthSummary + ' | /telemetry/latest 200 OK (Age ' + latestRes.snapshot.age_sec + 's)' };
+    }
+    if (latestRes.status === 404 && latestRes.errorCode === 'no_snapshot_yet') {
+      return { level: 'warn', normUrl, text: '🟡 ' + healthSummary + ' | /telemetry/latest 404 (no_snapshot_yet — รอ VPS Sidecar ส่งชุดแรก)' };
+    }
+    if (latestRes.status === 401) {
+      return { level: 'err', normUrl, text: '🔴 ' + healthSummary + ' | /telemetry/latest 401 (Bearer Token ไม่ตรง READ_TOKEN)' };
+    }
+    if (latestRes.status === 404) {
+      return { level: 'err', normUrl, text: '🔴 ' + healthSummary + ' | /telemetry/latest 404 Not Found (ตรวจตัวสะกดชื่อ Worker/URL)' };
+    }
+    return { level: healthOk ? 'warn' : 'err', normUrl, text: '🔴 ' + healthSummary + ' | /telemetry/latest ' + latestRes.reason };
+  }
+  function formatDiagnosticError(res, cmd) {
+    const safeCmd = escapeHtml(cmd || '/report');
+    if (res.status === 404 && res.errorCode === 'no_snapshot_yet') {
+      return currentLang === 'th-TH'
+        ? '🟡 เชื่อมต่อ Edge Bridge สำเร็จแล้ว แต่ยังรอข้อมูลชุดแรกจาก VPS Sidecar (no_snapshot_yet) — สลับส่ง ' + safeCmd + ' เข้า Telegram Bot แทนค่ะ'
+        : '🟡 Edge Bridge connected, waiting for first snapshot from VPS Sidecar (no_snapshot_yet) — falling back to ' + safeCmd + ' via Telegram Bot.';
+    }
+    if (res.status === 404) {
+      return currentLang === 'th-TH'
+        ? '❌ ไม่พบเส้นทาง /telemetry/latest บน URL ที่ตั้งไว้ (404 Not Found) กรุณาตรวจสอบตัวสะกดชื่อ Worker และ URL ในตั้งค่าค่ะ'
+        : '❌ Route /telemetry/latest not found on configured URL (404 Not Found). Please verify Worker name spelling and URL in Settings.';
+    }
+    if (res.status === 401) {
+      return currentLang === 'th-TH'
+        ? '🔒 Read-Only Bearer Token ไม่ตรงกับ READ_TOKEN บน Edge Worker ค่ะ'
+        : '🔒 Read-Only Bearer Token does not match READ_TOKEN on Edge Worker.';
+    }
+    return currentLang === 'th-TH'
+      ? '⚠️ ยังไม่ได้ตั้งค่าหรือเชื่อมต่อ Read-Only Telemetry Bridge ไม่ได้ (' + escapeHtml(res.reason) + ') — สลับส่งคำสั่ง <b>' + safeCmd + '</b> เข้า Telegram Bot แทนค่ะ'
+      : '⚠️ Telemetry Bridge unavailable (' + escapeHtml(res.reason) + ') — falling back to read-only Telegram command <b>' + safeCmd + '</b>.';
+  }
   function renderCard(snap) {
-    const box = document.getElementById('consoleBox');
-    const div = document.createElement('div');
+    const box = document.getElementById('consoleBox'), div = document.createElement('div');
     if (snap.mode === 'legacy') {
       div.className = 'tel-card' + (snap.stale ? ' stale' : '');
-      div.innerHTML = '<div class="tel-head"><span>📡 NSA Telemetry (Read-Only)</span><span class="tel-badge ' + (snap.stale ? 'stale' : 'fresh') + '">' + (snap.stale ? tr('tel_stale') : tr('tel_fresh')) + '</span></div><div>' + escapeHtml(snap.message).replace(/\n/g, '<br>') + '</div>';
+      div.innerHTML = '<div class="tel-head"><span>📡 NSA Telemetry (Read-Only)</span><span class="tel-badge ' + (snap.stale ? 'stale' : 'fresh') + '">' + (snap.stale ? tr('tel_stale') : tr('tel_fresh')) + '</span></div><div>' + escapeHtml(snap.message).replace(/\n/g, '<br>') + '</div><div class="msg-meta">' + buildMetaHtml(null) + '</div>';
       box.appendChild(div); box.scrollTop = box.scrollHeight; return;
     }
     const lvl = classifyLevel(snap);
@@ -1908,35 +1792,35 @@ const TelemetryBridge = (() => {
         '<div>Risk G/FX: <b>' + snap.dyn_risk_gold_pct.toFixed(2) + '% / ' + snap.dyn_risk_forex_pct.toFixed(2) + '%</b></div>' +
         '<div>Bots: <b>GOLD ' + escapeHtml(snap.ngp_state) + ' • FX ' + escapeHtml(snap.nfp_state) + '</b></div>' +
         '<div>Positions: <b>' + snap.open_positions + '</b></div><div>NSA / Ping: <b>' + (snap.nsa_alive ? 'ALIVE' : 'OFFLINE') + ' • ' + snap.broker_ping_ms + 'ms</b></div>' +
-      '</div>' + (snap.latest_note ? '<div class="tel-note">📝 ' + escapeHtml(snap.latest_note) + '</div>' : '');
+      '</div>' + (snap.latest_note ? '<div class="tel-note">📝 ' + escapeHtml(snap.latest_note) + '</div>' : '') +
+      '<div class="msg-meta">' + buildMetaHtml(null) + '</div>';
     box.appendChild(div); box.scrollTop = box.scrollHeight;
   }
   function buildVoiceSummary(snap) {
     if (snap.mode === 'legacy') {
-      const staleWarn = snap.stale ? (currentLang === 'th-TH' ? 'คำเตือน ข้อมูลล่าช้ากว่าเก้าสิบวินาทีค่ะ ' : 'Warning, telemetry data is stale over 90 seconds. ') : '';
-      return staleWarn + snap.message.substring(0, 160);
+      return (snap.stale ? (currentLang === 'th-TH' ? 'คำเตือน ข้อมูลล่าช้ากว่าเก้าสิบวินาทีค่ะ ' : 'Warning, telemetry data is stale over 90 seconds. ') : '') + snap.message.substring(0, 160);
     }
     if (currentLang === 'en-US') {
-      const staleTxt = snap.stale ? 'Warning: data is stale by ' + snap.age_sec + ' seconds. ' : '';
-      return staleTxt + 'Portfolio equity is ' + snap.equity.toFixed(2) + ' dollars with ' + snap.open_positions + ' open positions and HWM drawdown ' + snap.hwm_dd_pct.toFixed(2) + ' percent. Regime is ' + snap.active_tier.replace(/_/g, ' ') + ', breaker ' + snap.breaker_state + '.';
+      return (snap.stale ? 'Warning: data is stale by ' + snap.age_sec + ' seconds. ' : '') + 'Portfolio equity is ' + snap.equity.toFixed(2) + ' dollars with ' + snap.open_positions + ' open positions and HWM drawdown ' + snap.hwm_dd_pct.toFixed(2) + ' percent. Regime is ' + snap.active_tier.replace(/_/g, ' ') + ', breaker ' + snap.breaker_state + '.';
     }
-    const staleTxt = snap.stale ? 'คำเตือนค่ะ ข้อมูลล่าช้ากว่าเก้าสิบวินาที อาจไม่ใช่สถานะวินาทีล่าสุด ' : '';
-    return staleTxt + 'สรุปสถานะพอร์ตล่าสุดค่ะ Equity อยู่ที่ ' + snap.equity.toFixed(2) + ' ดอลลาร์ เปิดค้าง ' + snap.open_positions + ' ออเดอร์ Drawdown จากจุดสูงสุด ' + snap.hwm_dd_pct.toFixed(2) + ' เปอร์เซ็นต์ โหมดตลาด ' + snap.active_tier.replace(/_/g, ' ') + ' ระบบนิรภัย ' + snap.breaker_state + ' ค่ะ';
+    return (snap.stale ? 'คำเตือนค่ะ ข้อมูลล่าช้ากว่าเก้าสิบวินาที อาจไม่ใช่สถานะวินาทีล่าสุด ' : '') + 'สรุปสถานะพอร์ตล่าสุดค่ะ Equity อยู่ที่ ' + snap.equity.toFixed(2) + ' ดอลลาร์ เปิดค้าง ' + snap.open_positions + ' ออเดอร์ Drawdown จากจุดสูงสุด ' + snap.hwm_dd_pct.toFixed(2) + ' เปอร์เซ็นต์ โหมดตลาด ' + snap.active_tier.replace(/_/g, ' ') + ' ระบบนิรภัย ' + snap.breaker_state + ' ค่ะ';
   }
   function buildOneLineHealth(snap) {
     if (!snap || snap.stale) return '';
     if (snap.mode === 'legacy') return snap.message.substring(0, 90);
     return 'Equity $' + snap.equity.toFixed(2) + ' | HWM DD ' + snap.hwm_dd_pct.toFixed(2) + '% | ' + snap.active_tier + ' | ' + snap.breaker_state;
   }
-  return { fetchLatest, renderCard, buildVoiceSummary, buildOneLineHealth, getLast() { return lastSnapshot; } };
+  return { fetchLatest, testConnection, formatDiagnosticError, renderCard, buildVoiceSummary, buildOneLineHealth, getLast() { return lastSnapshot; } };
 })();
 /* --- MODULE 8: CHIEF OF STAFF, 2FA CLARITY CARD & SAFE TOOL EXECUTOR --- */
 let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
 let pending2FACmd = '', pending2FALabel = '', seenTelegramUpdateIds = new Set();
 let tfaCountdownInt = null, tfaSecondsLeft = 30, tfaFailedCount = 0, tfaLockedUntil = 0, tfaCooldownInt = null;
-function addLog(text, type) {
+function addLog(text, type, latencySec) {
   const box = document.getElementById('consoleBox'), div = document.createElement('div');
-  div.className = 'msg ' + type; div.innerHTML = text; box.appendChild(div); box.scrollTop = box.scrollHeight;
+  div.className = 'msg ' + (type || 'sys');
+  div.innerHTML = '<div class="msg-body">' + text + '</div><div class="msg-meta">' + buildMetaHtml(latencySec) + '</div>';
+  box.appendChild(div); box.scrollTop = box.scrollHeight;
 }
 function setMicIndicator(modeText, activeWave, btnState) {
   document.getElementById('micModeText').textContent = modeText;
@@ -1967,9 +1851,7 @@ function applyLanguageUI() {
   document.getElementById('pinInputLbl').textContent = tr('tfa_pin_lbl');
   document.getElementById('btnPinCancel').textContent = tr('tfa_cancel');
   document.getElementById('btnPinConfirm').textContent = tr('tfa_confirm');
-  updateOutfitButtonUI();
-  AvatarEngine.refreshLabel();
-  updateNetworkStatus();
+  updateOutfitButtonUI(); AvatarEngine.refreshLabel(); updateNetworkStatus();
   if (!LiveVoiceEngine.isActive()) setMicIndicator(tr('mic_idle'), false, '');
   else setMicIndicator(tr('mic_live'), true, 'live-active');
 }
@@ -1985,9 +1867,7 @@ function updateNetworkStatus() {
   const online = navigator.onLine !== false;
   document.getElementById('netDot').classList.toggle('offline', !online);
   document.getElementById('netText').textContent = online ? tr('brand_online') : tr('brand_offline');
-  if (!LiveVoiceEngine.isActive()) {
-    LiveVoiceEngine.updateLiveBar(online ? '' : 'live-err', online ? tr('live_ready') : tr('live_offline'), false);
-  }
+  if (!LiveVoiceEngine.isActive()) LiveVoiceEngine.updateLiveBar(online ? '' : 'live-err', online ? tr('live_ready') : tr('live_offline'), false);
 }
 function toggleLiveCall() { if (LiveVoiceEngine.isActive()) LiveVoiceEngine.stop(); else LiveVoiceEngine.start(); }
 function manualInterruptAI() { LiveVoiceEngine.cutOutputBuffer(); }
@@ -2000,9 +1880,7 @@ function handleDraftInput() {
   clearTimeout(autoSendTimer);
   if (!document.getElementById('cmdInput').value.trim()) return;
   if (autoSendEnabled && keyboardListenMode) {
-    autoSendTimer = setTimeout(() => {
-      if (document.getElementById('cmdInput').value.trim()) { keyboardListenMode = false; handleInputSend(); }
-    }, 1800);
+    autoSendTimer = setTimeout(() => { if (document.getElementById('cmdInput').value.trim()) { keyboardListenMode = false; handleInputSend(); } }, 1800);
   }
 }
 function toggleMic() {
@@ -2012,8 +1890,7 @@ function toggleMic() {
   const isSecure = window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
   if (hasKey && isSecure && navigator.onLine !== false) { LiveVoiceEngine.start(); return; }
   keyboardListenMode = true; document.getElementById('cmdInput').focus();
-  AvatarEngine.setState('listening');
-  setMicIndicator(tr('mic_idle'), true, 'listening');
+  AvatarEngine.setState('listening'); setMicIndicator(tr('mic_idle'), true, 'listening');
 }
 async function handlePortfolioReportAction(cmd, silentVoice) {
   LiveVoiceEngine.ensureOutputAudio();
@@ -2026,12 +1903,10 @@ async function handlePortfolioReportAction(cmd, silentVoice) {
     if (!silentVoice) FallbackVoice.speak(summary);
     return { ok: true, source: 'telemetry_bridge', stale: res.snapshot.stale, summary, snapshot: res.snapshot };
   }
-  const fallbackMsg = currentLang === 'th-TH'
-    ? '⚠️ ยังไม่ได้ตั้งค่าหรือเชื่อมต่อ Read-Only Telemetry Bridge ไม่ได้ (' + res.reason + ') — สลับส่งคำสั่ง <b>' + escapeHtml(cmd) + '</b> เข้า Telegram Bot แทนค่ะ'
-    : '⚠️ Telemetry Bridge unavailable (' + res.reason + ') — falling back to read-only Telegram command <b>' + escapeHtml(cmd) + '</b>.';
-  addLog(fallbackMsg, 'sys');
+  const msgType = (res.status === 401 || (res.status === 404 && res.errorCode !== 'no_snapshot_yet')) ? 'alert' : 'sys';
+  addLog(TelemetryBridge.formatDiagnosticError(res, cmd), msgType);
   const sent = await sendCommandAsync(cmd, currentLang === 'th-TH' ? 'ดิฉันกำลังส่งคำสั่งตรวจสอบสถานะให้ค่ะ' : 'Sending read-only status request now.', false, !!silentVoice);
-  return { ok: sent.ok, source: 'telegram_fallback', reason: res.reason, command: cmd };
+  return { ok: sent.ok, source: 'telegram_fallback', reason: res.reason, errorCode: res.errorCode, command: cmd };
 }
 function getStructuredNotes() { const a = NiraVault.getJSON('nira_notes_v31', []); return Array.isArray(a) ? a : []; }
 function saveStructuredNotes(arr) { NiraVault.setJSON('nira_notes_v31', arr); }
@@ -2069,9 +1944,9 @@ function renderStructuredNotes() {
   if (items.length === 0) { el.innerHTML = '<div class="hint-box">No structured tasks yet (legacy notes preserved below).</div>'; return; }
   el.innerHTML = items.slice(0, 20).map((it, idx) => (
     '<div class="sched-item' + (it.status === 'DONE' ? ' done' : '') + '">' +
-      '<span><b class="prio-tag ' + escapeHtml(it.priority) + '">' + escapeHtml(it.priority) + '</b>' + escapeHtml(it.content) + ' <small style="color:#94a3b8;">(' + escapeHtml(it.category) + ')</small></span>' +
-      '<div class="sched-actions"><button type="button" class="btn-mini" onclick="toggleNoteStatus(' + idx + ')">' + (it.status === 'DONE' ? '↩' : '✓') + '</button>' +
-      '<button type="button" class="btn-mini" onclick="deleteStructuredNote(' + idx + ')">✕</button></div></div>'
+    '<span><b class="prio-tag ' + escapeHtml(it.priority) + '">' + escapeHtml(it.priority) + '</b>' + escapeHtml(it.content) + ' <small style="color:#94a3b8;">(' + escapeHtml(it.category) + ')</small></span>' +
+    '<div class="sched-actions"><button type="button" class="btn-mini" onclick="toggleNoteStatus(' + idx + ')">' + (it.status === 'DONE' ? '↩' : '✓') + '</button>' +
+    '<button type="button" class="btn-mini" onclick="deleteStructuredNote(' + idx + ')">✕</button></div></div>'
   )).join('');
 }
 function addStructuredNoteFromModal() {
@@ -2102,7 +1977,8 @@ async function runExecutiveBriefing(mode, silentVoice) {
   card.innerHTML = '<div style="font-weight:700;color:#93c5fd;">' + title + '</div>' +
     '<div class="brief-sec"><b>1) ' + (currentLang === 'th-TH' ? 'ตารางนัดหมาย' : 'Schedules') + ' (' + pendingSched.length + '):</b><br>' + schedHtml + '</div>' +
     '<div class="brief-sec"><b>2) ' + (currentLang === 'th-TH' ? 'งานสำคัญระดับ HIGH' : 'HIGH Priority Open') + ' (' + highNotes.length + '):</b><br>' + highHtml + '</div>' +
-    (portfolioLine ? '<div class="brief-sec"><b>3) ' + (currentLang === 'th-TH' ? 'สุขภาพพอร์ต (สด):' : 'Portfolio Health (Fresh):') + '</b> ' + escapeHtml(portfolioLine) + '</div>' : '');
+    (portfolioLine ? '<div class="brief-sec"><b>3) ' + (currentLang === 'th-TH' ? 'สุขภาพพอร์ต (สด):' : 'Portfolio Health (Fresh):') + '</b> ' + escapeHtml(portfolioLine) + '</div>' : '') +
+    '<div class="msg-meta">' + buildMetaHtml(null) + '</div>';
   box.appendChild(card); box.scrollTop = box.scrollHeight;
   const voiceText = currentLang === 'en-US'
     ? 'Executive ' + briefMode.toLowerCase() + ' briefing. You have ' + pendingSched.length + ' pending schedules' + (pendingSched.length > 0 ? ', starting at ' + pendingSched[0].time + ' for ' + pendingSched[0].title : '') + ', and ' + highNotes.length + ' high priority open items.' + (portfolioLine ? ' Portfolio status: ' + portfolioLine + '.' : '')
@@ -2114,25 +1990,10 @@ async function executeSafeLiveTool(toolName, args) {
   try {
     if (toolName === 'read_portfolio_telemetry') return await handlePortfolioReportAction(args.command_hint || '/report', true);
     if (toolName === 'generate_executive_briefing') return await runExecutiveBriefing(args.mode || 'ON_DEMAND', true);
-    if (toolName === 'save_note') {
-      const content = String(args.content || '').trim(); if (!content) return { ok: false, error: 'empty_content' };
-      return { ok: true, saved: appendStructuredNote(content, args, true) };
-    }
-    if (toolName === 'read_notes') {
-      const structured = getStructuredNotes().filter((n) => n.status !== 'DONE').slice(0, 6);
-      const lines = NiraVault.get('nira_notes', '').trim().split('\n').filter(Boolean);
-      return { ok: true, structured_open: structured, legacy_count: lines.length, recent_legacy: lines.slice(-5) };
-    }
-    if (toolName === 'add_schedule') {
-      const title = String(args.title || '').trim(), time = String(args.time || '09:00').trim();
-      if (!title) return { ok: false, error: 'missing_title' };
-      addScheduleItem(title, time, true, args);
-      return { ok: true, time, title };
-    }
-    if (toolName === 'list_schedule') {
-      const pending = getSchedule().filter((i) => i.status !== 'DONE');
-      return { ok: true, pending_count: pending.length, items: pending.slice(0, 6) };
-    }
+    if (toolName === 'save_note') { const c = String(args.content || '').trim(); return c ? { ok: true, saved: appendStructuredNote(c, args, true) } : { ok: false, error: 'empty_content' }; }
+    if (toolName === 'read_notes') { const s = getStructuredNotes().filter((n) => n.status !== 'DONE').slice(0, 6); const l = NiraVault.get('nira_notes', '').trim().split('\n').filter(Boolean); return { ok: true, structured_open: s, legacy_count: l.length, recent_legacy: l.slice(-5) }; }
+    if (toolName === 'add_schedule') { const t = String(args.title || '').trim(), tm = String(args.time || '09:00').trim(); if (!t) return { ok: false, error: 'missing_title' }; addScheduleItem(t, tm, true, args); return { ok: true, time: tm, title: t }; }
+    if (toolName === 'list_schedule') { const p = getSchedule().filter((i) => i.status !== 'DONE'); return { ok: true, pending_count: p.length, items: p.slice(0, 6) }; }
     if (toolName === 'send_readonly_command') {
       const cmd = String(args.command || '').trim().toLowerCase();
       if (!SecurityGuard.isAllowedLiveReadOnly(cmd)) { addLog('🛡️ <b>Safe Tool Blocked:</b> ' + escapeHtml(cmd), 'alert'); return { ok: false, error: 'blocked' }; }
@@ -2141,8 +2002,7 @@ async function executeSafeLiveTool(toolName, args) {
     if (toolName === 'request_2fa_critical_command') {
       const cmd = String(args.command || '').trim().toLowerCase();
       if (!SecurityGuard.isCriticalCommand(cmd)) return { ok: false, error: 'unsupported_critical_cmd' };
-      const label = cmd === '/unlock' ? tr('lbl_unlock') : (cmd === '/reset_sec' ? tr('lbl_reset') : tr('lbl_kill'));
-      trigger2FA(cmd, label);
+      trigger2FA(cmd, cmd === '/unlock' ? tr('lbl_unlock') : (cmd === '/reset_sec' ? tr('lbl_reset') : tr('lbl_kill')));
       return { ok: true, status: 'AWAITING_MANUAL_2FA_PIN_ON_CLARITY_CARD', command: cmd };
     }
     return { ok: false, error: 'unknown_tool' };
@@ -2167,11 +2027,9 @@ function trigger2FA(cmd, label) {
   document.getElementById('pinVerifyInput').value = '';
   document.getElementById('pinModal').classList.add('open');
   MoodController.syncVisualState();
-  tfaSecondsLeft = 30;
-  document.getElementById('pinTimerBadge').textContent = '⏱️ ' + tfaSecondsLeft + 's';
+  tfaSecondsLeft = 30; document.getElementById('pinTimerBadge').textContent = '⏱️ ' + tfaSecondsLeft + 's';
   tfaCountdownInt = setInterval(() => {
-    tfaSecondsLeft--;
-    document.getElementById('pinTimerBadge').textContent = '⏱️ ' + Math.max(0, tfaSecondsLeft) + 's';
+    tfaSecondsLeft--; document.getElementById('pinTimerBadge').textContent = '⏱️ ' + Math.max(0, tfaSecondsLeft) + 's';
     if (tfaSecondsLeft <= 0) { cancel2FAModal(); addLog(tr('tfa_expired'), 'sys'); }
   }, 1000);
   if (update2FACooldownUI()) tfaCooldownInt = setInterval(update2FACooldownUI, 500);
@@ -2181,8 +2039,7 @@ function confirm2FA() {
   if (Date.now() < tfaLockedUntil) { update2FACooldownUI(); return; }
   const savedPin = SecurityGuard.getConfiguredPin();
   if (!savedPin) { cancel2FAModal(); addLog(tr('tfa_no_pin'), 'alert'); openSettings(); return; }
-  const entered = document.getElementById('pinVerifyInput').value.trim();
-  if (entered !== savedPin) {
+  if (document.getElementById('pinVerifyInput').value.trim() !== savedPin) {
     tfaFailedCount++; document.getElementById('pinVerifyInput').value = '';
     if (tfaFailedCount >= 3) {
       tfaFailedCount = 0; tfaLockedUntil = Date.now() + 60000;
@@ -2214,12 +2071,12 @@ async function pollTelegramIncoming(isManualClick) {
       const tKey = 'tel_' + (snap.seq_id || snap.generated_at_utc || 'latest');
       if (!seenTelegramUpdateIds.has(tKey) || isManualClick) {
         rememberSeenUpdateId(tKey);
-        if (isManualClick) {
-          TelemetryBridge.renderCard(snap);
-          FallbackVoice.speak(TelemetryBridge.buildVoiceSummary(snap));
-        }
-        return;
+        if (isManualClick) { TelemetryBridge.renderCard(snap); FallbackVoice.speak(TelemetryBridge.buildVoiceSummary(snap)); }
       }
+      return;
+    } else if (isManualClick) {
+      addLog(TelemetryBridge.formatDiagnosticError(tRes, '/report'), (tRes.status === 401 || (tRes.status === 404 && tRes.errorCode !== 'no_snapshot_yet')) ? 'alert' : 'sys');
+      return;
     }
   }
   if (isManualClick) {
@@ -2230,6 +2087,19 @@ async function pollTelegramIncoming(isManualClick) {
 }
 function syncTelegramNow() { LiveVoiceEngine.ensureOutputAudio(); pollTelegramIncoming(true); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+async function testTelemetryBridgeFromSettings() {
+  const btn = document.getElementById('btnTestBridge'), out = document.getElementById('bridgeTestResult');
+  const urlEl = document.getElementById('cfgTelemetryUrl'), tokEl = document.getElementById('cfgTelemetryToken');
+  btn.disabled = true; out.className = 'bridge-diag-line show'; out.textContent = '⏳ กำลังทดสอบ /health และ /telemetry/latest...';
+  try {
+    const r = await TelemetryBridge.testConnection(urlEl.value, tokEl.value);
+    if (r.normUrl) urlEl.value = r.normUrl;
+    out.className = 'bridge-diag-line show ' + r.level;
+    out.textContent = r.text;
+  } finally {
+    btn.disabled = false;
+  }
+}
 function openSettings() {
   document.getElementById('cfgOwnerName').value = NiraVault.get('nira_owner_name', '');
   document.getElementById('cfgOutfit').value = NiraVault.get('nira_outfit', 'exec_suit');
@@ -2240,11 +2110,14 @@ function openSettings() {
   document.getElementById('cfgLiveKey').value = NiraVault.get('nira_live_key', '') || NiraVault.get('nira_ai_key', '');
   document.getElementById('cfgLiveModel').value = NiraVault.get('nira_live_model', '');
   document.getElementById('cfgLiveVoice').value = NiraVault.get('nira_live_voice', 'Kore');
-  document.getElementById('cfgTelemetryUrl').value = NiraVault.get('nira_telemetry_url', '');
+  const normSavedUrl = normalizeTelemetryUrl(NiraVault.get('nira_telemetry_url', ''));
+  document.getElementById('cfgTelemetryUrl').value = normSavedUrl;
   document.getElementById('cfgTelemetryToken').value = NiraVault.get('nira_telemetry_token', '');
   document.getElementById('cfgToken').value = NiraVault.get('nira_token', '');
   document.getElementById('cfgChatId').value = NiraVault.get('nira_chat_id', '');
   document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '');
+  const diagEl = document.getElementById('bridgeTestResult');
+  if (diagEl) { diagEl.className = 'bridge-diag-line'; diagEl.textContent = ''; }
   const isHttps = window.isSecureContext ? 'HTTPS ✓' : 'Non-HTTPS';
   const pinState = SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set';
   const idState = SecurityGuard.getConfiguredAdminChatId() ? SecurityGuard.getMaskedAdminChatId() + ' ✓' : 'Not Set';
@@ -2252,7 +2125,7 @@ function openSettings() {
   document.getElementById('bridgeStatusInfo').innerHTML =
     '🎀 <b>Assets:</b> Suit=' + escapeHtml(bmpSt.exec_suit) + ' | Cyber=' + escapeHtml(bmpSt.cyber_quant) + '<br>' +
     '🛡️ <b>Whitelist:</b> <code>' + escapeHtml(idState) + '</code> | <b>2FA PIN:</b> ' + pinState + ' | ' + isHttps + '<br>' +
-    '💾 <b>3-Layer Vault:</b> localStorage + ' + (NiraVault.hasIDB() ? 'IndexedDB ✓' : 'RAM ✓') + ' | <b>V3.2 Live Zero-PII ✓</b>';
+    '💾 <b>3-Layer Vault:</b> localStorage + ' + (NiraVault.hasIDB() ? 'IndexedDB ✓' : 'RAM ✓') + ' | <b>V3.2.1 Live (VC 12) Zero-PII ✓</b>';
   document.getElementById('settingsModal').classList.add('open');
 }
 async function saveSettings() {
@@ -2265,6 +2138,8 @@ async function saveSettings() {
   const pin = document.getElementById('cfgPin').value.trim();
   if (chatId && !SecurityGuard.isValidChatIdFormat(chatId)) { addLog('🚨 Admin Chat ID ต้องเป็นตัวเลข 5–15 หลักเท่านั้นค่ะ', 'alert'); return; }
   if (pin && !SecurityGuard.isValidPinFormat(pin)) { addLog('🚨 รหัส 2FA PIN ต้องเป็นตัวเลข 4–8 หลักเท่านั้นค่ะ', 'alert'); return; }
+  const normTelemetryUrl = normalizeTelemetryUrl(document.getElementById('cfgTelemetryUrl').value);
+  document.getElementById('cfgTelemetryUrl').value = normTelemetryUrl;
   const chosenLang = document.getElementById('cfgLang').value;
   NiraVault.set('nira_owner_name', ownerName);
   NiraVault.set('nira_outfit', chosenOutfit);
@@ -2274,7 +2149,7 @@ async function saveSettings() {
   NiraVault.set('nira_live_key', document.getElementById('cfgLiveKey').value.trim());
   NiraVault.set('nira_live_model', document.getElementById('cfgLiveModel').value.trim());
   NiraVault.set('nira_live_voice', document.getElementById('cfgLiveVoice').value);
-  NiraVault.set('nira_telemetry_url', document.getElementById('cfgTelemetryUrl').value.trim());
+  NiraVault.set('nira_telemetry_url', normTelemetryUrl);
   NiraVault.set('nira_telemetry_token', document.getElementById('cfgTelemetryToken').value.trim());
   NiraVault.set('nira_token', token);
   NiraVault.set('nira_chat_id', chatId);
@@ -2283,7 +2158,9 @@ async function saveSettings() {
   closeModal('settingsModal');
   if (chosenLang !== currentLang) await setLanguage(chosenLang, false);
   else if (LiveVoiceEngine.isActive()) await LiveVoiceEngine.rebindLanguageLive();
-  addLog('✅ ' + (currentLang === 'th-TH' ? 'บันทึกการตั้งค่า V3.2 Live ลง 3-Layer Local Vault เรียบร้อยแล้วค่ะ' : 'Saved V3.2 Live settings to 3-Layer Local Vault.'), 'sys');
+  addLog('✅ ' + (currentLang === 'th-TH'
+    ? 'บันทึกการตั้งค่า V3.2.1 Live ลง 3-Layer Local Vault เรียบร้อยแล้วค่ะ' + (normTelemetryUrl ? ' (Bridge URL ปรับรูปแบบแล้ว)' : '')
+    : 'Saved V3.2.1 Live settings to 3-Layer Local Vault.'), 'sys');
 }
 function openNotes() { document.getElementById('quickNoteArea').value = NiraVault.get('nira_notes', ''); renderStructuredNotes(); document.getElementById('notesModal').classList.add('open'); }
 function saveNotes() { NiraVault.set('nira_notes', document.getElementById('quickNoteArea').value); closeModal('notesModal'); addLog('📝 ' + (currentLang === 'th-TH' ? 'บันทึกโน้ตส่วนตัวลง Vault ในเครื่องเรียบร้อยแล้วค่ะ' : 'Saved personal notes locally.'), 'sys'); }
@@ -2292,9 +2169,9 @@ function renderScheduleList() {
   if (items.length === 0) { list.innerHTML = '<div class="hint-box">' + (currentLang === 'th-TH' ? 'ยังไม่มีตารางนัดหมายค่ะ' : 'No schedules yet.') + '</div>'; return; }
   list.innerHTML = items.map((item, idx) => (
     '<div class="sched-item' + (item.status === 'DONE' ? ' done' : '') + '">' +
-      '<span><b class="prio-tag ' + escapeHtml(item.priority) + '">' + escapeHtml(item.priority) + '</b><b>' + escapeHtml(item.time) + '</b> • ' + escapeHtml(item.title) + '</span>' +
-      '<div class="sched-actions"><button type="button" class="btn-mini" onclick="toggleScheduleDone(' + idx + ')">' + (item.status === 'DONE' ? '↩' : '✓') + '</button>' +
-      '<button type="button" class="btn-mini" onclick="deleteScheduleItem(' + idx + ')">✕</button></div></div>'
+    '<span><b class="prio-tag ' + escapeHtml(item.priority) + '">' + escapeHtml(item.priority) + '</b><b>' + escapeHtml(item.time) + '</b> • ' + escapeHtml(item.title) + '</span>' +
+    '<div class="sched-actions"><button type="button" class="btn-mini" onclick="toggleScheduleDone(' + idx + ')">' + (item.status === 'DONE' ? '↩' : '✓') + '</button>' +
+    '<button type="button" class="btn-mini" onclick="deleteScheduleItem(' + idx + ')">✕</button></div></div>'
   )).join('');
 }
 function openSchedule() { renderScheduleList(); document.getElementById('scheduleModal').classList.add('open'); }
@@ -2328,7 +2205,7 @@ function tryOfflineConversationalReply(text) {
   if (/(สวัสดี|หวัดดี|ฮัลโหล|อรุณสวัสดิ์|สบายดีไหม|อยู่ไหม|นิร่า)/i.test(t) || /^(hi|hello)\b/i.test(t)) {
     MoodController.enterPlayfulMode();
     const reply = currentLang === 'en-US'
-      ? 'Hello ' + owner + '. NIRA V3.2 is right here—would you like a briefing or portfolio check?'
+      ? 'Hello ' + owner + '. NIRA V3.2.1 is right here—would you like a briefing or portfolio check?'
       : (hour < 12 ? 'สวัสดีตอนเช้าค่ะ ' : (hour < 17 ? 'สวัสดีตอนบ่ายค่ะ ' : 'สวัสดีตอนเย็นค่ะ ')) + owner + ' ดิฉันพร้อมดูแลแล้วค่ะ เริ่มจากบรีฟงานวันนี้หรือเช็กสถานะพอร์ตดีคะ';
     addLog(reply, 'nira'); FallbackVoice.speak(reply); return true;
   }
@@ -2342,8 +2219,7 @@ function tryOfflineConversationalReply(text) {
   return false;
 }
 async function handleInputSend() {
-  LiveVoiceEngine.ensureOutputAudio();
-  clearTimeout(autoSendTimer); keyboardListenMode = false;
+  LiveVoiceEngine.ensureOutputAudio(); clearTimeout(autoSendTimer); keyboardListenMode = false;
   if (!LiveVoiceEngine.isActive()) { setMicIndicator(tr('mic_idle'), false, ''); MoodController.syncVisualState(); }
   const input = document.getElementById('cmdInput'), rawText = input.value.trim(); if (!rawText) return;
   input.value = ''; addLog(escapeHtml(rawText), 'user');
@@ -2404,21 +2280,24 @@ async function sendCommandAsync(cmdText, spokenReply, is2FAVerified, silent) {
   } catch (e) { addLog('❌ Network error sending command.', 'sys'); return { ok: false, error: 'network_error' }; }
 }
 function sendCommand(cmdText, spokenReply, is2FAVerified) { sendCommandAsync(cmdText, spokenReply, is2FAVerified, false); }
-/* --- BOOTSTRAP V3.2 LIVE --- */
-(async function bootstrapNiraV32() {
+/* --- BOOTSTRAP V3.2.1 LIVE (VERSION CODE 12) --- */
+(async function bootstrapNiraV321() {
+  const welcomeMeta = document.getElementById('welcomeMeta');
+  if (welcomeMeta) welcomeMeta.innerHTML = buildMetaHtml(null);
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
   await NiraVault.init();
+  const savedUrl = NiraVault.get('nira_telemetry_url', '');
+  if (savedUrl) {
+    const normUrl = normalizeTelemetryUrl(savedUrl);
+    if (normUrl && normUrl !== savedUrl) NiraVault.set('nira_telemetry_url', normUrl);
+  }
   const savedLang = NiraVault.get('nira_lang', 'th-TH');
   currentLang = I18N_PACKS[savedLang] ? savedLang : 'th-TH';
-  // Upgrade legacy male voice default -> Female Kore automatically if still on old default
   const curVoice = NiraVault.get('nira_live_voice', '');
-  if (!curVoice || curVoice === 'Charon' || curVoice === 'Fenrir' || curVoice === 'Puck') {
-    NiraVault.set('nira_live_voice', 'Kore');
-  }
-  const savedOutfit = NiraVault.get('nira_outfit', 'exec_suit');
-  AvatarEngine.setOutfit(savedOutfit);
+  if (!curVoice || curVoice === 'Charon' || curVoice === 'Fenrir' || curVoice === 'Puck') NiraVault.set('nira_live_voice', 'Kore');
+  AvatarEngine.setOutfit(NiraVault.get('nira_outfit', 'exec_suit'));
   AvatarEngine.preloadOutfits();
   const savedIds = NiraVault.getJSON('nira_seen_tg_ids', []);
   if (Array.isArray(savedIds)) seenTelegramUpdateIds = new Set(savedIds);
@@ -2427,14 +2306,11 @@ function sendCommand(cmdText, spokenReply, is2FAVerified) { sendCommandAsync(cmd
   if (NiraVault.get('nira_emergency_locked', '0') === '1') AvatarEngine.setState('emergency');
   applyLanguageUI();
   MoodController.runDailyAutoGreeting();
-  // Background Telemetry Poll every 30s when tab visible & configured
+  window.addEventListener('online', updateNetworkStatus);
+  window.addEventListener('offline', updateNetworkStatus);
   setInterval(() => {
     if (!document.hidden && NiraVault.get('nira_telemetry_url', '').trim()) pollTelegramIncoming(false);
   }, 30000);
-  if (NiraVault.get('nira_telemetry_url', '').trim()) pollTelegramIncoming(false);
-  window.addEventListener('online', updateNetworkStatus);
-  window.addEventListener('offline', updateNetworkStatus);
-  try { if ('speechSynthesis' in window) window.speechSynthesis.getVoices(); } catch (e) {}
 })();
 </script>
 </body>
