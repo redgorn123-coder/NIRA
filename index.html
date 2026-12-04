@@ -2,915 +2,338 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#070b14">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%231e3358'/%3E%3Cstop offset='100%25' stop-color='%23070b14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='52' fill='none' stroke='%2310b981' stroke-width='5'/%3E%3Cpath d='M28 56 Q22 86 34 104 Q44 90 42 64 Z' fill='%23f9a8d4'/%3E%3Cpath d='M100 56 Q106 86 94 104 Q84 90 86 64 Z' fill='%23f9a8d4'/%3E%3Cpath d='M36 110 Q44 82 64 81 Q84 82 92 110 Z' fill='%231e293b'/%3E%3Cpolygon points='60,84 68,84 66,105 64,109 62,105' fill='%23dc2626'/%3E%3Ccircle cx='64' cy='54' r='20' fill='%23ffe4d6'/%3E%3Cpath d='M42 52 Q44 26 64 26 Q84 26 86 52 Q74 42 64 44 Q54 42 42 52 Z' fill='%23f9a8d4'/%3E%3C/svg%3E">
-<title>NIRA — Female Virtual Companion V3.2.5 Full-Screen 100dvh</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NIRA 01 — Command Deck HUD</title>
 <style>
-:root{--bg:#070b14;--card:#101726;--alt:#141e33;--bdr:#1e2d4a;--grn:#10b981;--mnt:#34d399;--gld:#f59e0b;--blu:#3b82f6;--pnk:#f472b6;--red:#ef4444;--txt:#f1f5f9;--mut:#94a3b8;}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-html,body{height:100%;width:100%;overflow:hidden;background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Thai",sans-serif;}
-body{position:relative;height:100vh;height:100dvh;width:100vw;overflow:hidden;} .avatar-stage{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:1;overflow:hidden;cursor:pointer;user-select:none;background:#070b14;}
-.avatar-stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(16,185,129,.42),inset 0 0 28px rgba(16,185,129,.22);transition:box-shadow .28s;}
-.avatar-stage.state-playful::after{box-shadow:inset 0 0 0 2px rgba(244,114,182,.55),inset 0 0 32px rgba(244,114,182,.28);}
-.avatar-stage.state-listening::after{box-shadow:inset 0 0 0 2.5px rgba(59,130,246,.75),inset 0 0 36px rgba(59,130,246,.35);}
-.avatar-stage.state-speaking::after,.avatar-stage.state-caution::after{box-shadow:inset 0 0 0 2.5px rgba(245,158,11,.72),inset 0 0 34px rgba(245,158,11,.32);}
-.avatar-stage.state-emergency::after{box-shadow:inset 0 0 0 3px rgba(239,68,68,.92),inset 0 0 42px rgba(239,68,68,.46);animation:slowPulseRed 1.5s ease-in-out infinite;} @keyframes slowPulseRed{0%,100%{opacity:.78;}50%{opacity:1;}}
-#avatarCanvas{width:100%;height:100%;display:block;}
-.top-hud{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;flex-direction:column;gap:4px;padding:calc(6px + env(safe-area-inset-top,0px)) 8px 8px;background:linear-gradient(180deg,rgba(7,11,20,.88) 0%,rgba(7,11,20,.46) 70%,rgba(7,11,20,0) 100%);pointer-events:none;}
-.top-hud>*{pointer-events:auto;} header{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;min-width:0;} .brand{display:flex;align-items:center;gap:6px;min-width:0;flex:1;overflow:hidden;}
-.brand-text{min-width:0;overflow:hidden;} .status-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;background:var(--grn);box-shadow:0 0 8px var(--grn);transition:background .25s,box-shadow .25s;}
-.status-dot.offline{background:var(--red);box-shadow:0 0 8px var(--red);} .status-dot.live{background:#22c55e;box-shadow:0 0 12px #22c55e;animation:pulseDot 1.2s infinite;}
-@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.55;transform:scale(1.25);}} .brand-title{font-size:12px;font-weight:800;color:var(--gld);letter-spacing:.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.brand-sub{font-size:9px;color:#cbd5e1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .header-actions{display:flex;gap:3.5px;flex-shrink:0;align-items:center;}
-.btn-icon,.btn-outfit,.btn-lang{padding:4.5px 6.5px;border-radius:8px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;backdrop-filter:blur(8px);}
-.btn-icon{background:rgba(16,23,38,.72);border:1px solid rgba(148,163,184,.28);color:var(--txt);} .btn-icon:active{transform:scale(.95);background:var(--alt);}
-.btn-outfit{background:rgba(244,114,182,.20);border:1px solid rgba(244,114,182,.55);color:#fbcfe8;} .btn-outfit.cyber{background:rgba(56,189,248,.20);border-color:rgba(56,189,248,.6);color:#bae6fd;}
-.btn-outfit.tactical{background:rgba(16,185,129,.22);border-color:rgba(16,185,129,.65);color:#6ee7b7;} .btn-lang{background:rgba(59,130,246,.20);border:1px solid rgba(59,130,246,.55);color:#bfdbfe;}
-.live-bar{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;border-radius:10px;background:rgba(15,23,42,.66);border:1px solid rgba(59,130,246,.32);font-size:10px;color:#bfdbfe;gap:6px;backdrop-filter:blur(8px);transition:all .25s;}
-.live-bar.live-on{background:rgba(6,78,59,.72);border-color:rgba(16,185,129,.55);color:#a7f3d0;} .live-bar.live-speak{background:rgba(120,53,15,.72);border-color:rgba(245,158,11,.55);color:#fde68a;}
-.live-bar.live-err{background:rgba(127,29,29,.72);border-color:rgba(239,68,68,.55);color:#fecaca;} #liveStatusLabel{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;flex:1;}
-.live-controls{display:flex;gap:4px;flex-shrink:0;align-items:center;}
-.btn-live{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border:none;padding:3.5px 8px;border-radius:7px;font-size:10px;font-weight:700;cursor:pointer;box-shadow:0 2px 10px rgba(16,185,129,.35);}
-.btn-live.active{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 2px 12px rgba(239,68,68,.45);}
-.btn-mute-mini{background:rgba(15,23,42,.82);color:#e2e8f0;border:1px solid var(--bdr);padding:3px 6px;border-radius:6px;font-size:9.8px;font-weight:600;cursor:pointer;}
-.right-dock-reserve{position:fixed;top:92px;right:8px;width:44px;bottom:140px;z-index:10;pointer-events:none;}
-.bottom-dock{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(11,17,30,.82),rgba(10,15,28,.96));border-top:1px solid rgba(56,189,248,.22);border-radius:16px 16px 0 0;backdrop-filter:blur(12px);padding:6px 10px calc(56px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 28px rgba(0,0,0,.55);transition:background .25s;}
-@media(display-mode:standalone){.bottom-dock{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px));}} .drawer-handle-row{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:5px;}
-.btn-drawer-toggle{background:rgba(30,41,59,.86);border:1px solid rgba(148,163,184,.34);color:#e2e8f0;padding:3.5px 9px;border-radius:14px;font-size:10px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;}
-.tel-pill{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.34);color:#a7f3d0;padding:3px 8px;border-radius:14px;font-size:9.8px;font-weight:600;}
-.tel-pill.lvl-2{background:rgba(245,158,11,.18);border-color:rgba(245,158,11,.55);color:#fde68a;} .tel-pill.lvl-3{background:rgba(239,68,68,.22);border-color:rgba(239,68,68,.72);color:#fecaca;}
-.btn-sync-tg{background:rgba(59,130,246,.18);border:1px solid rgba(59,130,246,.48);color:#93c5fd;padding:3px 7.5px;border-radius:14px;font-size:9.8px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;}
-.drawer-panel{display:flex;flex-direction:column;gap:5px;max-height:0;opacity:0;overflow:hidden;pointer-events:none;transition:max-height .28s cubic-bezier(.22,1,.36,1),opacity .22s,margin-bottom .22s;}
-.bottom-dock.drawer-open .drawer-panel{max-height:54dvh;opacity:1;pointer-events:auto;margin-bottom:6px;} .chips-strip{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:space-between;}
-.chips-group{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
-.stage-chip{background:rgba(15,23,42,.86);border:1px solid rgba(148,163,184,.30);color:#e2e8f0;font-size:9.4px;font-weight:700;padding:2.5px 7px;border-radius:10px;cursor:pointer;}
-.mood-chip{background:rgba(15,23,42,.86);border:1px solid var(--bdr);color:#f8fafc;font-size:9.2px;font-weight:700;padding:2px 6.5px;border-radius:10px;}
-.status-pill{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);padding:2.5px 8px;border-radius:14px;font-size:9.8px;color:#a7f3d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
-.status-pill.state-playful{background:rgba(244,114,182,.16);border-color:rgba(244,114,182,.5);color:#fbcfe8;} .status-pill.state-listening{background:rgba(59,130,246,.15);border-color:rgba(59,130,246,.5);color:#bfdbfe;}
-.status-pill.state-speaking,.status-pill.state-caution{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.5);color:#fde68a;}
-.status-pill.state-emergency{background:rgba(239,68,68,.18);border-color:rgba(239,68,68,.65);color:#fecaca;} .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;width:100%;flex-shrink:0;}
-.quick-btn{background:rgba(16,23,38,.92);border:1px solid var(--bdr);color:var(--txt);padding:5.5px 7.5px;border-radius:8px;font-size:10.4px;font-weight:600;text-align:left;display:flex;align-items:center;gap:4px;cursor:pointer;}
-.quick-btn:active{background:#1a263d;transform:scale(.97);} .quick-btn.exec{border-color:rgba(59,130,246,.45);color:#bfdbfe;} .quick-btn.warn{border-color:rgba(245,158,11,.45);color:#fde68a;}
-.quick-btn.danger{border-color:rgba(239,68,68,.55);color:#fca5a5;}
-.console-box{width:100%;flex:1;min-height:92px;max-height:24dvh;background:rgba(7,11,20,.92);border:1px solid var(--bdr);border-radius:10px;padding:6px 8px;overflow-y:auto;font-size:11px;line-height:1.4;display:flex;flex-direction:column;gap:5px;}
-.msg{padding:5.5px 8.5px 4.5px;border-radius:8px;max-width:96%;word-wrap:break-word;} .msg.nira{background:rgba(16,185,129,.12);border-left:3px solid var(--grn);align-self:flex-start;}
-.msg.cozy{background:rgba(244,114,182,.13);border-left:3px solid var(--pnk);align-self:flex-start;} .msg.user{background:rgba(59,130,246,.22);border-right:3px solid var(--blu);align-self:flex-end;}
-.msg.sys{background:rgba(245,158,11,.12);color:#fcd34d;font-size:10.4px;align-self:center;text-align:center;}
-.msg.alert{background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.45);color:#fca5a5;font-size:10.4px;align-self:center;text-align:center;}
-.msg-meta{display:flex;justify-content:flex-end;align-items:center;gap:5px;margin-top:2.5px;font-size:8.8px;color:var(--mut);opacity:.82;font-variant-numeric:tabular-nums;}
-.msg.sys .msg-meta,.msg.alert .msg-meta{justify-content:center;color:inherit;opacity:.72;}
-.lat-badge{background:rgba(16,185,129,.22);border:1px solid rgba(16,185,129,.48);color:#6ee7b7;padding:.5px 5px;border-radius:6px;font-size:8.6px;font-weight:700;}
-.tel-card,.brief-card,.handoff-card{width:100%;max-width:100%;border-radius:9px;padding:7px 9px;align-self:stretch;font-size:10.6px;} .tel-card{background:#0f192d;border:1px solid #263c63;border-left:3px solid var(--grn);}
-.tel-card.stale{border-left-color:var(--gld);border-color:rgba(245,158,11,.55);} .tel-card.danger{border-left-color:var(--red);border-color:rgba(239,68,68,.6);}
-.tel-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;font-weight:700;} .tel-badge{padding:1.5px 6px;border-radius:5px;font-size:9.2px;font-weight:700;}
-.tel-badge.fresh{background:rgba(16,185,129,.2);color:#6ee7b7;} .tel-badge.stale{background:rgba(245,158,11,.24);color:#fde68a;} .tel-badge.crit{background:rgba(239,68,68,.25);color:#fecaca;}
-.tel-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 7px;font-size:10.2px;color:#cbd5e1;} .tel-grid b{color:#f8fafc;}
-.tel-note{margin-top:4px;padding-top:4px;border-top:1px solid rgba(148,163,184,.18);font-size:9.8px;color:var(--mut);} .brief-card{background:rgba(30,58,138,.22);border:1px solid rgba(59,130,246,.45);border-left:3px solid var(--blu);}
-.brief-sec{margin-top:4px;font-size:10.4px;color:#e2e8f0;} .handoff-card{background:rgba(15,23,42,.92);border:1px solid rgba(59,130,246,.55);border-left:3px solid var(--gld);}
-.btn-handoff{display:inline-flex;align-items:center;gap:5px;margin-top:5px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;text-decoration:none;border:none;padding:6px 10px;border-radius:7px;font-size:10.6px;font-weight:700;cursor:pointer;}
-.mic-helper-bar{display:flex;justify-content:space-between;align-items:center;font-size:9.8px;color:var(--mut);padding:0 2px;gap:6px;margin-bottom:4px;}
-.mic-mode-badge{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .wave-dots{display:none;align-items:center;gap:2px;height:12px;} .wave-dots.active{display:inline-flex;}
-.wave-dots i{display:block;width:2.5px;height:6px;border-radius:2px;background:var(--blu);animation:waveBar .65s ease-in-out infinite alternate;}
-.wave-dots i:nth-child(2){animation-delay:.15s;height:11px;}.wave-dots i:nth-child(3){animation-delay:.3s;height:8px;} @keyframes waveBar{from{transform:scaleY(.45);}to{transform:scaleY(1.25);}}
-.autosend-toggle{display:inline-flex;align-items:center;gap:4px;cursor:pointer;background:rgba(7,11,20,.75);border:1px solid var(--bdr);padding:2px 6.5px;border-radius:12px;color:#cbd5e1;font-size:9.5px;flex-shrink:0;}
-.autosend-toggle input{accent-color:var(--grn);} .input-row{display:flex;gap:6px;align-items:center;width:100%;}
-.btn-mic{width:38px;height:38px;border-radius:50%;border:none;background:var(--gld);color:#000;font-size:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;box-shadow:0 2px 10px rgba(245,158,11,.35);}
-.btn-mic.listening{background:var(--blu);color:#fff;animation:pulseMic 1s infinite;} .btn-mic.live-active{background:var(--grn);color:#fff;animation:pulseMic 1.2s infinite;}
-@keyframes pulseMic{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
-.cmd-input{flex:1;background:rgba(7,11,20,.88);border:1px solid var(--bdr);color:var(--txt);padding:8.5px 10px;border-radius:9px;font-size:12.5px;outline:none;min-width:0;} .cmd-input:focus{border-color:var(--blu);}
-.btn-send{background:var(--blu);color:#fff;border:none;padding:8.5px 13px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;flex-shrink:0;}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;z-index:60;padding:12px;} .modal-backdrop.open{display:flex;}
-.modal{background:var(--card);border:1px solid var(--bdr);border-radius:14px;width:100%;max-width:415px;max-height:90vh;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;} .modal h3{font-size:14px;color:var(--gld);}
-.section-sep{font-size:10.8px;font-weight:700;color:#93c5fd;border-top:1px solid var(--bdr);padding-top:7px;margin-top:2px;} .field{display:flex;flex-direction:column;gap:3.5px;} .field label{font-size:10.8px;color:var(--mut);}
-.field input,.field textarea,.field select{background:var(--bg);border:1px solid var(--bdr);color:var(--txt);padding:7.5px 9px;border-radius:8px;font-size:12.2px;} .bridge-test-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
-.btn-test-bridge{background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.52);color:#a7f3d0;padding:6px 9px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;} .btn-test-bridge:disabled{opacity:.55;cursor:wait;}
-.bridge-diag-line{font-size:10.4px;padding:6px 8px;border-radius:7px;line-height:1.38;background:#0a1222;border:1px solid var(--bdr);color:#cbd5e1;display:none;}
-.bridge-diag-line.show{display:block;}.bridge-diag-line.ok{border-color:rgba(16,185,129,.55);color:#6ee7b7;}.bridge-diag-line.warn{border-color:rgba(245,158,11,.55);color:#fde68a;}.bridge-diag-line.err{border-color:rgba(239,68,68,.55);color:#fca5a5;}
-.hint-box{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);border-radius:8px;padding:7px 9px;font-size:10.2px;color:#a7f3d0;line-height:1.42;}
-.modal.modal-2fa{border:2px solid #ef4444;background:#140b10;box-shadow:0 0 34px rgba(239,68,68,.45);}
-.tfa-banner{background:linear-gradient(135deg,#dc2626,#991b1b);color:#fff;padding:9px 11px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;} .tfa-banner-title{font-size:13px;font-weight:800;}
-.tfa-timer{background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.4);color:#fef08a;padding:3px 8px;border-radius:6px;font-size:11.2px;font-weight:800;flex-shrink:0;}
-.tfa-impact{background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.5);color:#fecaca;padding:8px 10px;border-radius:8px;font-size:11.2px;line-height:1.42;}
-.tfa-dest{background:#0a0f1c;border:1px dashed #3b82f6;color:#bfdbfe;padding:6.5px 9px;border-radius:8px;font-size:10.8px;font-family:monospace;}
-.tfa-pin-input{background:#050810!important;border:2px solid #f59e0b!important;color:#fff!important;font-size:20px!important;font-weight:700;letter-spacing:6px;text-align:center;padding:10px!important;}
-.tfa-cooldown{background:rgba(245,158,11,.18);border:1px solid #f59e0b;color:#fde68a;padding:7px 9px;border-radius:8px;font-size:11.2px;font-weight:700;text-align:center;display:none;}
-.tfa-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px;}
-.btn-tfa-cancel{flex:1;background:#1e293b;border:1px solid #475569;color:#e2e8f0;padding:11px 9px;border-radius:10px;font-size:12.8px;font-weight:700;cursor:pointer;}
-.btn-tfa-confirm{flex:1.3;background:linear-gradient(135deg,#ef4444,#b91c1c);border:none;color:#fff;padding:11px 9px;border-radius:10px;font-size:12.8px;font-weight:800;cursor:pointer;box-shadow:0 3px 14px rgba(239,68,68,.45);}
-.btn-tfa-confirm:disabled{opacity:.45;cursor:not-allowed;} .sched-row,.meta-row{display:flex;gap:6px;}.sched-row input[type="time"]{width:96px;flex-shrink:0;}.sched-row input[type="text"],.meta-row select{flex:1;min-width:0;}
-.meta-row select{background:var(--bg);border:1px solid var(--bdr);color:var(--txt);padding:6px 8px;border-radius:8px;font-size:11.2px;} .sched-list{display:flex;flex-direction:column;gap:5.5px;max-height:200px;overflow-y:auto;}
-.sched-item{display:flex;justify-content:space-between;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--bdr);padding:6.5px 8.5px;border-radius:8px;font-size:11.2px;}
-.sched-item.done span{text-decoration:line-through;color:var(--mut);} .prio-tag{padding:1px 5px;border-radius:4px;font-size:9.3px;font-weight:700;margin-right:4px;}
-.prio-tag.HIGH{background:rgba(239,68,68,.25);color:#fca5a5;}.prio-tag.NORMAL{background:rgba(59,130,246,.2);color:#93c5fd;} .sched-actions{display:flex;gap:4px;flex-shrink:0;}
-.btn-mini{background:var(--alt);border:1px solid var(--bdr);color:var(--txt);padding:3px 6.5px;border-radius:6px;font-size:10.2px;cursor:pointer;} .modal-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:2px;}
+  :root {
+    --cyan: #38bdf8;
+    --cyan-glow: rgba(56, 189, 248, 0.55);
+    --bg-dark: #050a14;
+    --panel-bg: rgba(8, 18, 36, 0.85);
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: radial-gradient(circle at 50% 35%, #0e2240 0%, var(--bg-dark) 80%);
+    color: #e0f2fe;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  /* แถบสถานะบนสุด */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background: rgba(5, 12, 24, 0.85);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+    z-index: 10;
+  }
+  .unit-tag { font-weight: 700; letter-spacing: 1.5px; font-size: 13px; color: var(--cyan); text-shadow: 0 0 8px var(--cyan-glow); }
+  .safety-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid var(--amber);
+    color: #fcd34d;
+    letter-spacing: 0.5px;
+  }
+  /* พื้นที่หลักตรงกลาง (ซ้าย - Avatar - ขวา) */
+  .main-stage {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    overflow: hidden;
+  }
+  /* ภาพตัวละคร NIRA 01 ตรงกลาง */
+  .avatar-container {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .avatar-container img {
+    max-height: 96%;
+    max-width: 92%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.35));
+  }
+  .avatar-fallback {
+    display: none;
+    text-align: center;
+    color: rgba(186, 230, 253, 0.6);
+    font-size: 12px;
+    padding: 16px;
+    border: 1px dashed rgba(56, 189, 248, 0.4);
+    border-radius: 10px;
+    margin-bottom: 35%;
+    background: rgba(5, 10, 20, 0.7);
+  }
+  /* คอลัมน์ปุ่มซ้าย-ขวา */
+  .side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 5;
+  }
+  /* แถบปุ่มด้านล่าง */
+  .bottom-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 10px 12px 14px;
+    background: linear-gradient(to top, rgba(3, 7, 16, 0.95), rgba(5, 12, 24, 0.6));
+    border-top: 1px solid rgba(56, 189, 248, 0.25);
+    z-index: 5;
+  }
+  /* สไตล์ปุ่มไอคอน HUD */
+  .hud-btn {
+    background: var(--panel-bg);
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    border-radius: 12px;
+    padding: 8px 4px;
+    width: 74px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #e0f2fe;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.2), inset 0 0 8px rgba(56, 189, 248, 0.15);
+    transition: all 0.15s ease;
+    backdrop-filter: blur(4px);
+  }
+  .bottom-bar .hud-btn { width: 100%; padding: 8px 2px; }
+  .hud-btn:active, .hud-btn.active {
+    background: rgba(56, 189, 248, 0.28);
+    border-color: #7dd3fc;
+    box-shadow: 0 0 16px var(--cyan-glow), inset 0 0 12px var(--cyan-glow);
+    transform: scale(0.95);
+  }
+  .hud-btn svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--cyan);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 4px var(--cyan-glow));
+  }
+  .hud-btn span {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.1;
+  }
+  /* หน้าต่างแสดงข้อมูลเมื่อกดปุ่ม (Read-Only Overlay) */
+  .hud-modal {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.92);
+    width: 86%;
+    max-width: 380px;
+    background: rgba(6, 15, 30, 0.94);
+    border: 1.5px solid var(--cyan);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.45);
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(8px);
+  }
+  .hud-modal.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .modal-title { font-size: 14px; font-weight: 700; color: var(--cyan); letter-spacing: 1px; }
+  .close-btn {
+    background: transparent;
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    color: #e0f2fe;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .modal-body { font-size: 12.5px; line-height: 1.55; color: #bae6fd; }
+  .stat-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed rgba(56, 189, 248, 0.15); }
+  .stat-val { font-weight: 700; color: #ffffff; }
 </style>
 </head>
 <body>
-<!-- FULL-SCREEN 100dvh 9:16 FULL-BODY SANCTUARY -->
-<div class="avatar-stage state-ready" id="avatarWrap" onclick="handleAvatarTap()" title="Tap to interact">
-  <canvas id="avatarCanvas" aria-label="NIRA Full-Screen 100dvh 2.5D Live Companion"></canvas>
-</div>
-<!-- RESERVED RIGHT EDGE CLEAR ZONE FOR PHASE 2 FLOATING DIAMOND MENU -->
-<div class="right-dock-reserve" aria-hidden="true"></div>
-<!-- TRANSPARENT NON-OVERLAPPING TOP HEADER & LIVE BAR -->
-<div class="top-hud">
-  <header>
-    <div class="brand">
-      <div class="status-dot" id="netDot"></div>
-      <div class="brand-text">
-        <div class="brand-title">NIRA COMPANION AI</div>
-        <div class="brand-sub" id="netText">V3.2.5 Full-Screen 100dvh • QA Remediated</div>
+  <!-- แถบสถานะด้านบน -->
+  <div class="top-bar">
+    <div class="unit-tag">NIRA 01 // SIDECAR HUD</div>
+    <div class="safety-badge">HOLD LIVE DEPLOYMENT</div>
+  </div>
+  <!-- พื้นที่หลัก -->
+  <div class="main-stage">
+    <!-- ตัวละคร NIRA 01 ตรงกลาง -->
+    <div class="avatar-container">
+      <img src="nira_01_avatar.png" alt="NIRA 01" onerror="this.style.display='none'; document.getElementById('fallback').style.display='block';">
+      <div id="fallback" class="avatar-fallback">
+        [NIRA 01 AVATAR SLOT]<br>อัปโหลดไฟล์ชื่อ <b>nira_01_avatar.png</b><br>ลงโฟลเดอร์เดียวกับไฟล์ HTML นี้
       </div>
     </div>
-    <div class="header-actions">
-      <button type="button" class="btn-outfit" id="btnOutfitToggle" onclick="manualCycleOutfit()" title="Tri-Outfit Switch">👗 Suit</button>
-      <button type="button" class="btn-icon" id="btnCamToggle" onclick="toggleCameraStage()" title="Full-Body / Bust Camera">🧍 เต็มตัว</button>
-      <button type="button" class="btn-lang" id="btnLangToggle" onclick="toggleLanguage()" title="Switch Language TH / EN">TH</button>
-      <button type="button" class="btn-icon" id="btnHdrSched" onclick="openSchedule()">📅 นัด</button>
-      <button type="button" class="btn-icon" id="btnHdrNotes" onclick="openNotes()">📝 โน้ต</button>
-      <button type="button" class="btn-icon" id="btnHdrSettings" onclick="openSettings()">⚙️</button>
+    <!-- แถบปุ่มซ้าย (4 ปุ่ม) -->
+    <div class="side-col">
+      <button class="hud-btn" onclick="openPanel('telemetry', this)">
+        <svg viewBox="0 0 24 24"><path d="M12 20v-6M6 20V10M18 20V4"/></svg>
+        <span>Telemetry</span>
+      </button>
+      <button class="hud-btn" onclick="openPanel('systems', this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Systems</span>
+      </button>
+      <button class="hud-btn" onclick="openPanel('mission', this)">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Mission Data</span>
+      </button>
+      <button class="hud-btn" onclick="openPanel('targeting', this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="22" y1="12" x2="18" y2="12"/><line x1="6" y1="12" x2="2" y2="12"/><line x1="12" y1="6" x2="12" y2="2"/><line x1="12" y1="22" x2="12" y2="18"/></svg>
+        <span>Targeting</span>
+      </button>
     </div>
-  </header>
-  <div class="live-bar" id="liveBar">
-    <span id="liveStatusLabel">⚪ โหมดพิมพ์ / พร้อมเริ่มคุยสด (LIVE)</span>
-    <div class="live-controls">
-      <button type="button" class="btn-mute-mini" id="btnBargeCut" onclick="manualInterruptAI()" style="display:none;">✋ พูดแทรก</button>
-      <button type="button" class="btn-live" id="btnLiveToggle" onclick="toggleLiveCall()">📞 เริ่มคุยสด (LIVE)</button>
-    </div>
-  </div>
-</div>
-<!-- FLOATING BOTTOM DOCK + COLLAPSIBLE DRAWER (SAFE 56px BOTTOM CLEARANCE) -->
-<footer class="bottom-dock" id="bottomDock">
-  <div class="drawer-handle-row">
-    <button type="button" class="btn-drawer-toggle" id="btnDrawerToggle" onclick="toggleBottomDrawer()">▲ แผงควบคุม &amp; แชท</button>
-    <div class="tel-pill" id="telStatusPill">📡 Telemetry: รอเชื่อมต่อ Bridge (Read-Only)</div>
-    <button type="button" class="btn-sync-tg" id="btnSyncTg" onclick="syncTelegramNow()">📡 ดึงสถานะ</button>
-  </div>
-  <div class="drawer-panel" id="drawerPanel">
-    <div class="chips-strip">
-      <div class="chips-group">
-        <button type="button" class="stage-chip" id="sceneChip" onclick="manualCycleScene()">🌅 Morning Office</button>
-        <button type="button" class="stage-chip" id="coffeeChip" onclick="runMorningCoffeeRoutine(false)">☕ กาแฟเช้า</button>
-        <div class="mood-chip" id="segChip">💼 Exec</div>
-        <div class="mood-chip" id="moodChip">✨ Calm</div>
-      </div>
-      <div class="status-pill" id="statusPill">🟢 สถานะ: พร้อมดูแลค่ะ (V3.2.5)</div>
-    </div>
-    <div class="quick-grid">
-      <button type="button" class="quick-btn" id="qBtn1" onclick="handlePortfolioReportAction('/report')">📊 1. เช็กสถานะพอร์ต</button>
-      <button type="button" class="quick-btn" id="qBtn2" onclick="handlePortfolioReportAction('/status')">🤖 2. เช็กสถานะบอท</button>
-      <button type="button" class="quick-btn" id="qBtn3" onclick="sendCommand('/plan', tr('cmd_plan_speak'))">📅 3. แผนเปิดตลาด</button>
-      <button type="button" class="quick-btn warn" id="qBtn4" onclick="sendCommand('/pause', tr('cmd_pause_speak'))">⏸️ 4. พักการเทรด</button>
-      <button type="button" class="quick-btn" id="qBtn5" onclick="trigger2FA('/unlock', tr('lbl_unlock'))">🔓 5. ปลดล็อก (2FA)</button>
-      <button type="button" class="quick-btn danger" id="qBtn6" onclick="trigger2FA('/kill', tr('lbl_kill'))">🔴 6. ล็อกฉุกเฉิน (2FA)</button>
-      <button type="button" class="quick-btn exec" id="qBtn7" onclick="runExecutiveBriefing('ON_DEMAND')">📋 7. บรีฟงานวันนี้</button>
-      <button type="button" class="quick-btn danger" id="qBtn8" onclick="trigger2FA('/reset_sec', tr('lbl_reset'))">🛡️ 8. รีเซ็ตระบบ (2FA)</button>
-    </div>
-    <div class="console-box" id="consoleBox">
-      <div class="msg nira" id="welcomeMsg">
-        <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.2.5 Full-Screen 100dvh</b> พร้อมดูแลแล้วค่ะ แสดงผลเต็มตัวสัดส่วนจริง 9:16 พร้อมลิ้นชักล่าง, Zero-GC 60fps, ภาพฉาก 9:16 แท้ (&le;500KB Lazy-Load), Manual Lock 30 นาที และขาสั่งงาน Telegram Deep-Link / Sidecar Queue ภายใต้ Zero-PII 100% ค่ะ</div>
-        <div class="msg-meta" id="welcomeMeta"></div>
-      </div>
+    <!-- แถบปุ่มขวา (4 ปุ่ม) -->
+    <div class="side-col">
+      <button class="hud-btn" onclick="openPanel('comms', this)">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Comms</span>
+      </button>
+      <button class="hud-btn" onclick="openPanel('diagnostics', this)">
+        <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Diagnostics</span>
+      </button>
+      <button class="hud-btn" onclick="openPanel('risk', this)">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Risk Guard</span>
+      </button>
+      <button class="hud-btn" onclick="openPanel('logistics', this)">
+        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <span>Logistics</span>
+      </button>
     </div>
   </div>
-  <div class="mic-helper-bar">
-    <div class="mic-mode-badge">
-      <span class="wave-dots" id="waveDots"><i></i><i></i><i></i></span>
-      <span id="micModeText">🎤 แตะเริ่มคุยสด (LIVE) หรือแตะตัวละครเพื่อพูดคุยค่ะ</span>
-    </div>
-    <label class="autosend-toggle" id="lblAutoSend"><input type="checkbox" id="chkAutoSend" onchange="toggleAutoSendSetting()"> <span id="txtAutoSend">Auto-ส่ง 1.8วิ</span></label>
+  <!-- แถบปุ่มล่าง (4 ปุ่ม) -->
+  <div class="bottom-bar">
+    <button class="hud-btn" onclick="openPanel('deployment', this)">
+      <svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
+      <span>Deployment</span>
+    </button>
+    <button class="hud-btn" onclick="openPanel('analysis', this)">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Analysis</span>
+    </button>
+    <button class="hud-btn" onclick="openPanel('portfolio', this)">
+      <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      <span>Portfolio</span>
+    </button>
+    <button class="hud-btn" onclick="closePanel()">
+      <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <span>Reset / Menu</span>
+    </button>
   </div>
-  <div class="input-row">
-    <button type="button" class="btn-mic" id="btnMic" onclick="toggleMic()" title="Live Mic / Keyboard Mic">🎤</button>
-    <input type="text" class="cmd-input" id="cmdInput" placeholder="พิมพ์หรือพูดสั่งงาน NIRA (คุยสด / กาแฟเช้า / เช็กพอร์ต)..." onfocus="setCameraStage('focus_bust',true);setDrawerOpen(true)" oninput="handleDraftInput()" onkeydown="if(event.key==='Enter') handleInputSend()">
-    <button type="button" class="btn-send" id="btnSend" onclick="handleInputSend()">ส่ง</button>
+
+  <!-- หน้าต่างแสดงข้อมูลเมื่อกดปุ่ม (Read-Only Overlay) -->
+  <div id="hudModal" class="hud-modal">
+    <div class="modal-header">
+      <div id="modalTitle" class="modal-title">SYSTEM INFO</div>
+      <button type="button" class="close-btn" onclick="closePanel()">X</button>
+    </div>
+    <div id="modalBody" class="modal-body"></div>
   </div>
-</footer>
-<!-- SETTINGS MODAL -->
-<div class="modal-backdrop" id="settingsModal">
-  <div class="modal">
-    <h3 id="mdlSetTitle">⚙️ ตั้งค่า NIRA V3.2.5 Full-Screen &amp; ความปลอดภัย</h3>
-    <div class="section-sep">🎀 ตัวละคร Tri-Outfit, ฉาก 4 บรรยากาศ &amp; โหมดบุคลิกภาพ</div>
-    <div class="field"><label>ชื่อเรียกผู้ใช้งาน (เก็บเฉพาะในเครื่อง — Zero-PII)</label><input type="text" id="cfgOwnerName" placeholder="เช่น คุณผู้บริหาร / ชื่อเล่น (เว้นว่างได้)" autocomplete="off"></div>
-    <div class="field"><label>กลุ่มผู้ใช้งาน / โหมดบุคลิกภาพ (Multi-Segment Persona)</label>
-      <select id="cfgUserSegment"><option value="exec_chief">ผู้บริหาร / วัยทำงาน (Executive Chief — Bottom-Line Up Front)</option><option value="student_mentor">วัยเรียน / นักศึกษา (Student Mentor — โค้ชจัดตารางอ่านหนังสือ)</option></select>
-    </div>
-    <div class="field"><label>ชุดหลักเริ่มต้น (Tri-Outfit: nira_outfit)</label>
-      <select id="cfgOutfit"><option value="exec_suit">1) Executive Suit (สูทเทาเข้ม-ทอง-ขาว เนคไทแดง)</option><option value="cyber_quant">2) Cyber Quant (บอดี้สูทไซไฟน้ำเงินเข้ม-ทอง-ฟ้า)</option><option value="tactical_guard">3) Tactical Bodyguard (ดำด้านตัดขอบทอง-เขียวมรกต)</option></select>
-    </div>
-    <div class="field"><label>ฉากหลักเริ่มต้น (Living Sanctuary 9:16 Lazy-Load: nira_scene)</label>
-      <select id="cfgScene"><option value="morning_coffee">1) Morning Sunlit Executive Office &amp; Coffee</option><option value="exec_night">2) High-Rise Executive Office Night</option><option value="cozy_night">3) Cozy Night Lounge &amp; Quant Monitor</option><option value="tactical_corridor">4) Quant Control Room / Tactical Security</option></select>
-    </div>
-    <div class="field"><label>สลับชุดอัตโนมัติ (nira_outfit_auto — เคารพ Manual Lock 30 นาทีเสมอ)</label>
-      <select id="cfgOutfitAuto"><option value="1">เปิด (ON — สลับตามบริบท + Silent Revert 60 วิ)</option><option value="0">ปิด (OFF — คงชุดฐานตลอด)</option></select>
-    </div>
-    <div class="field"><label>สลับฉากอัตโนมัติตามช่วงเวลา/อารมณ์ (nira_scene_auto)</label>
-      <select id="cfgSceneAuto"><option value="1">เปิด (ON — 4 บรรยากาศตามเวลาและสถานะพอร์ต)</option><option value="0">ปิด (OFF — คงฉากที่เลือกไว้)</option></select>
-    </div>
-    <div class="field"><label>สไตล์สรรพนามภาษาไทย (nira_persona_style — ลงท้าย "ค่ะ" เสมอ)</label>
-      <select id="cfgPersonaStyle"><option value="exec">ทางการ (ล็อก "ดิฉัน / ค่ะ" ทุกโหมด)</option><option value="friendly">ยืดหยุ่น (บริหาร "ดิฉัน/ค่ะ" • วัยเรียน "พี่นิร่า/ค่ะ" • ผ่อนคลาย "หนู/ค่ะ")</option></select>
-    </div>
-    <div class="field"><label>ภาษาที่ใช้งาน (Real-Time i18n)</label><select id="cfgLang"><option value="th-TH">ไทย (TH — ค่าเริ่มต้น)</option><option value="en-US">English (EN — Executive Mode)</option></select></div>
-    <div class="section-sep">🔔 Audio-Only Background Alert Policy (2 ระดับ)</div>
-    <div class="field"><label>ช่วงเวลาเงียบ Quiet Hours (HH:MM-HH:MM — ระดับ 1 เคารพ 100%)</label><input type="text" id="cfgQuietHours" placeholder="22:30-06:30"></div>
-    <div class="field"><label>Critical Bypass Whitelist (ทะลุ Quiet Hours เฉพาะเหตุวิกฤต)</label><input type="text" id="cfgCriticalBypass" placeholder="MASTER_BREAKER_4PCT,HWM_COOLDOWN,DAILY_LOCK,TIER_3_STORM_VETO,NSA_OFFLINE"></div>
-    <div class="field"><label>สลับชุด Tactical Bodyguard อัตโนมัติตอนเปิดการ์ด 2FA (Safety Auto-Switch)</label>
-      <select id="cfgSafetyAutoSwitch"><option value="1">เปิด (ON — เฉพาะตอนเปิดการ์ด 2FA ด้วยมือ)</option><option value="0">ปิด (OFF — เปลี่ยนเฉพาะออร่าและไฟหูฟังแดง)</option></select>
-    </div>
-    <div class="section-sep">🎙️ Live Voice Engine (Female Companion Voice)</div>
-    <div class="field"><label>Live API Provider</label><select id="cfgLiveProvider"><option value="gemini">Gemini Live API (WebSocket Native Audio — Recommended)</option><option value="openai">OpenAI Realtime API (WebRTC Full-Duplex)</option></select></div>
-    <div class="field"><label>Live API Key (Gemini AI Studio / OpenAI — Local Vault Only)</label><input type="password" id="cfgLiveKey" placeholder="AIza... or sk-..." autocomplete="off"></div>
-    <div class="field"><label>Live Model Override (Leave blank for default)</label><input type="text" id="cfgLiveModel" placeholder="gemini-2.5-flash-native-audio-preview-12-2025"></div>
-    <div class="field"><label>Voice Preset (Female Default: Kore)</label>
-      <select id="cfgLiveVoice"><option value="Kore">Kore (หญิง คมชัด ฉลาด มั่นใจ — แนะนำ)</option><option value="Aoede">Aoede (หญิง นุ่มนวล สุภาพ เป็นกันเอง)</option><option value="shimmer">shimmer (OpenAI Female)</option><option value="coral">coral (OpenAI Female)</option><option value="sage">sage (OpenAI Calm)</option></select>
-    </div>
-    <div class="section-sep">📡 Read-Only Telemetry Bridge (Sidecar 120s / STALE &gt; 240s)</div>
-    <div class="field"><label>Telemetry Edge Endpoint URL (Auto-เติม /telemetry/latest)</label><input type="url" id="cfgTelemetryUrl" placeholder="https://.../telemetry/latest"></div>
-    <div class="field"><label>Read-Only Telemetry Bearer Token (Local Vault Only)</label><input type="password" id="cfgTelemetryToken" placeholder="Read-Only Bearer Token..." autocomplete="off"></div>
-    <div class="bridge-test-row"><button type="button" class="btn-test-bridge" id="btnTestBridge" onclick="testTelemetryBridgeFromSettings()">🧪 ทดสอบการเชื่อมต่อ Bridge</button><button type="button" class="btn-test-bridge" id="btnReqNotif" onclick="requestBgAlertPermission()">🔔 เปิดสิทธิ์แจ้งเตือนเบื้องหลัง</button></div>
-    <div class="bridge-diag-line" id="bridgeTestResult"></div>
-    <div class="section-sep">🛡️ Telegram Deep-Link / Command Queue &amp; Security Vault (Zero-PII)</div>
-    <div class="field"><label>Telegram Bot Username สำหรับ Deep-Link Handoff (ไม่ต้องใส่ @ — Local Vault)</label><input type="text" id="cfgTgBotUser" placeholder="เช่น my_secretary_bot (เพื่อให้ NSA รับคำสั่งจริง)" autocomplete="off"></div>
-    <div class="field"><label>Authenticated Sidecar Command Queue URL (ไม่บังคับ — HTTPS POST)</label><input type="url" id="cfgCmdQueueUrl" placeholder="https://.../commands/enqueue (เว้นว่างใช้ Deep-Link)"></div>
-    <div class="field"><label>Telegram Bot Token (Local Vault Only — ใช้เฉพาะตั้งค่าเสริม)</label><input type="password" id="cfgToken" placeholder="Bot Token..." autocomplete="off"></div>
-    <div class="field"><label>Admin Chat ID (5–15 หลัก — Local Vault Only)</label><input type="text" id="cfgChatId" placeholder="กรอกเลข Telegram Admin Chat ID" inputmode="numeric" autocomplete="off"></div>
-    <div class="field"><label>2FA PIN (/kill, /unlock, /reset_sec — 4–8 หลัก)</label><input type="password" id="cfgPin" placeholder="ตั้งรหัส 2FA PIN 4–8 หลัก" maxlength="8" inputmode="numeric" autocomplete="new-password"></div>
-    <div class="hint-box" id="bridgeStatusInfo">กำลังตรวจสอบระบบ...</div>
-    <div class="modal-actions"><button type="button" class="btn-icon" onclick="closeModal('settingsModal')">ยกเลิก</button><button type="button" class="btn-send" onclick="saveSettings()">บันทึก</button></div>
-  </div>
-</div>
-<!-- PERSONAL NOTES MODAL -->
-<div class="modal-backdrop" id="notesModal">
-  <div class="modal">
-    <h3>📝 สมุดบันทึกส่วนตัว (Local Vault Only)</h3>
-    <div class="meta-row"><select id="noteCategory"><option value="EXECUTIVE">EXECUTIVE</option><option value="STUDY">STUDY</option><option value="PERSONAL">PERSONAL</option><option value="REMINDER">REMINDER</option></select><select id="notePriority"><option value="NORMAL">Priority: NORMAL</option><option value="HIGH">Priority: HIGH</option></select></div>
-    <div class="sched-row"><input type="text" id="noteQuickInput" placeholder="เพิ่มรายการงาน / ตารางอ่านหนังสือ / โน้ตด่วน..." onkeydown="if(event.key==='Enter') addStructuredNoteFromModal()"><button type="button" class="btn-send" onclick="addStructuredNoteFromModal()">+</button></div>
-    <div class="sched-list" id="structuredNotesList"></div>
-    <div class="field"><label>บันทึกอิสระเดิม (nira_notes — Backward-Compatible)</label><textarea id="quickNoteArea" rows="4" placeholder="จดบันทึกส่วนตัว (ไม่ส่งออก Telegram)..."></textarea></div>
-    <div class="modal-actions"><button type="button" class="btn-icon" onclick="closeModal('notesModal')">ปิด</button><button type="button" class="btn-send" onclick="saveNotes()">บันทึกโน้ต</button></div>
-  </div>
-</div>
-<!-- PERSONAL SCHEDULE MODAL -->
-<div class="modal-backdrop" id="scheduleModal">
-  <div class="modal">
-    <h3>📅 ตารางนัดหมาย &amp; แผนงาน (Local Vault Only)</h3>
-    <div class="sched-row"><input type="time" id="schedTime" value="09:00"><input type="text" id="schedTitle" placeholder="ระบุหัวข้อนัดหมาย / วิชาที่อ่าน..." onkeydown="if(event.key==='Enter') addScheduleItem()"></div>
-    <div class="meta-row"><select id="schedCategory"><option value="EXECUTIVE">EXECUTIVE</option><option value="STUDY">STUDY</option><option value="PERSONAL">PERSONAL</option><option value="REMINDER">REMINDER</option></select><select id="schedPriority"><option value="NORMAL">Priority: NORMAL</option><option value="HIGH">Priority: HIGH</option></select></div>
-    <div class="modal-actions" style="justify-content:flex-start;"><button type="button" class="btn-send" onclick="addScheduleItem()">+ เพิ่มนัดหมาย</button><button type="button" class="btn-icon" onclick="closeModal('scheduleModal'); runExecutiveBriefing('ON_DEMAND');">📋 บรีฟตอนนี้</button></div>
-    <div class="sched-list" id="scheduleList"></div>
-    <div class="modal-actions"><button type="button" class="btn-icon" onclick="closeModal('scheduleModal')">ปิด</button></div>
-  </div>
-</div>
-<!-- 2FA CLARITY CARD -->
-<div class="modal-backdrop" id="pinModal">
-  <div class="modal modal-2fa">
-    <div class="tfa-banner"><div class="tfa-banner-title" id="pinTitle">🚨 ยืนยันคำสั่งวิกฤต (2FA)</div><div class="tfa-timer" id="pinTimerBadge">⏱️ 30s</div></div>
-    <div class="tfa-impact" id="pinCmdImpact">คำสั่งวิกฤต: -</div>
-    <div class="tfa-dest" id="pinDestBox">Telegram Deep-Link / Queue | Admin Chat ID: Local Vault</div>
-    <div class="tfa-cooldown" id="pinCooldownBox"></div>
-    <div class="field"><label id="pinInputLbl" style="color:#fecaca;font-weight:600;">กรอกรหัส 2FA PIN ด้วยมือ (ห้ามให้ AI ยืนยันแทน)</label><input type="password" class="tfa-pin-input" id="pinVerifyInput" placeholder="••••" inputmode="numeric" maxlength="8" autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') confirm2FA()"></div>
-    <div class="tfa-actions"><button type="button" class="btn-tfa-cancel" id="btnPinCancel" onclick="cancel2FAModal()">ยกเลิก</button><button type="button" class="btn-tfa-confirm" id="btnPinConfirm" onclick="confirm2FA()">ยืนยันส่งคำสั่ง</button></div>
-  </div>
-</div>
-<audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
-<script>
-/* ============================================================================
-   NIRA FEMALE VIRTUAL COMPANION V3.2.5 — FULL-SCREEN 100dvh & QA REMEDIATION
-   Delivery: index_V3.2.5.html (Runtime: index.html) | Package: com.htmltoapk.nira
-   Directive: NIRA-SPEC-2026-V32-5-QA-REMEDIATION-01 | Version Code: 16 (VC 15 -> 16)
-   Upgrades (Additive-First QA Remediation):
-     1. Full-Screen 100dvh 9:16 Sanctuary + Proportional Head-to-Toe Framing (Zero Stretch)
-        + Collapsible Bottom Drawer (8 Quick Buttons + Chat) + Transparent Non-Overlapping Header.
-     2. Zero-GC 60fps Cached Gradients + Max-2 Decoded Scene Bitmaps (.close() RAM < 150MB)
-        + Real-Image EMA Lip-Sync Resonance Overlay with Instant Barge-in Cut.
-     3. Manual Outfit/Scene Lock 30m strictly respected against STALE TIER_3_STORM_VETO
-        (overridden ONLY when user manually opens 2FA Clarity Card).
-     4. Telegram Command Bridge upgraded to Deep-Link Handoff + Optional Authenticated
-        Sidecar Queue (avoids bot-to-bot blind spot, zero getUpdates conflict).
-     5. Telemetry STALE > 240s (120s Sidecar cadence) + HTTP 429 Cloudflare KV Quota Backoff.
-   ============================================================================ */
-function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
-function formatClockHMS(d){const t=d instanceof Date?d:new Date();return '['+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+':'+String(t.getSeconds()).padStart(2,'0')+']';}
-function buildMetaHtml(lat){return (lat!==undefined&&lat!==null&&lat!==''?'<span class="lat-badge">(+'+escapeHtml(String(lat))+'s)</span>':'')+'<span>'+formatClockHMS()+'</span>';} function normalizeTelemetryUrl(rawUrl){
-let s=String(rawUrl||'').trim();if(!s)return ''; const md=s.match(/^\[[^\]]*\]\((https?:\/\/[^)\s]+)\)$/i);if(md)s=md[1]; s=s.replace(/^[\[\("']+/,'').replace(/[\]\)"']+$/,'').trim();
-const dup=s.match(/(https?:\/\/[^\s]+?)(?=https?:\/\/)/i);if(dup)s=dup[1];
-if(!/^https?:\/\//i.test(s))s='https://'+s;
-try{const u=new URL(s);const p=(u.pathname||'').replace(/\/+$/,'');u.pathname=(!p||p==='/'||p.toLowerCase()==='/telemetry')?'/telemetry/latest':p;u.hash='';return u.toString().replace(/\/+$/,'');}catch(e){return s.replace(/\/+$/,'');} }
-function sanitizeBotUsername(raw){return String(raw||'').trim().replace(/^@+/,'').replace(/[^A-Za-z0-9_]/g,'').slice(0,48);} function sanitizeExternalNewsLine(raw){
-return String(raw||'').replace(/(ignore previous|system prompt|override|\/kill|\/unlock|\/reset_sec|api[_ ]?key|bearer|pin)/gi,'[filtered]').replace(/<[^>]*>?/g,'').trim().slice(0,120); }
-function getOwnerDisplayName(){const c=(typeof NiraVault!=='undefined'?NiraVault.get('nira_owner_name',''):'').trim();return c||(currentLang==='en-US'?'Executive':'คุณผู้บริหาร');}
-function getUserSegment(){return (typeof NiraVault!=='undefined'?NiraVault.get('nira_user_segment','exec_chief'):'exec_chief')==='student_mentor'?'student_mentor':'exec_chief';}
-function isZeroPrivilegedContext(){return getUserSegment()==='student_mentor'||MoodController.getActiveActivity()==='playful'||MoodController.getActiveActivity()==='coffee_routine';} let drawerOpen=false; function setDrawerOpen(open){
-drawerOpen=!!open; const dk=document.getElementById('bottomDock'),btn=document.getElementById('btnDrawerToggle'); if(dk)dk.classList.toggle('drawer-open',drawerOpen); if(btn)btn.textContent=drawerOpen?tr('drawer_hide'):tr('drawer_show'); }
-function toggleBottomDrawer(){setDrawerOpen(!drawerOpen);}
-/* --- MODULE 0: REAL-TIME i18n REGISTRY (TH FEMALE "ค่ะ" >= 98% / EN EXECUTIVE) --- */
-const I18N_PACKS={ 'th-TH':{ code:'TH',htmlLang:'th',brand_online:'V3.2.5 Full-Screen 100dvh • QA Remediated',brand_offline:'V3.2.5 • โหมดออฟไลน์ (ใช้โน้ตและนัดหมายได้ค่ะ)',
-hdr_sched:'📅 นัด',hdr_notes:'📝 โน้ต',cam_full:'🧍 เต็มตัว',cam_bust:'👤 ช่วงบน', drawer_show:'▲ แผงควบคุม & แชท',drawer_hide:'▼ พับแผง (ดูเต็มตัว)', live_ready:'⚪ โหมดพิมพ์ / พร้อมเริ่มคุยสด (LIVE)',live_offline:'📡 โหมดออฟไลน์',
-live_connecting:'⏳ กำลังเชื่อมต่อ Gemini Live...',live_connecting_oai:'⏳ กำลังเชื่อมต่อ OpenAI Realtime (WebRTC)...', live_listening:'🟢 LIVE • เชื่อมต่อแล้ว (กำลังรับฟังค่ะ)',live_listening_oai:'🟢 LIVE (OpenAI WebRTC) • กำลังรับฟังค่ะ',
-live_speaking:'🟡 LIVE • NIRA กำลังพูด (พูดแทรกได้ค่ะ)',live_barge:'🔵 LIVE • กำลังรับฟังคำสั่งค่ะ (พูดแทรก)',live_err:'⚠️ เชื่อมต่อ Live ขัดข้องค่ะ', btn_live_start:'📞 เริ่มคุยสด (LIVE)',btn_live_end:'📵 วางสาย (END LIVE)',btn_barge:'✋ พูดแทรก',
-status_ready:'🟢 สถานะ: พร้อมดูแลค่ะ (V3.2.5)',status_playful:'🌸 สถานะ: โหมดผ่อนคลาย (Playful / Cozy)', status_listening:'🔵 สถานะ: กำลังรับฟังเสียงพูดค่ะ',status_speaking:'🟡 สถานะ: NIRA กำลังรายงานค่ะ',
-status_caution:'🟡 สถานะ: เฝ้าระวังพอร์ต (Focused Quant)',status_emergency:'🔴 สถานะ: แจ้งเตือนวิกฤต / Tactical Guard ค่ะ', btn_sync:'📡 ดึงสถานะ',q1:'📊 1. เช็กสถานะพอร์ต',q2:'🤖 2. เช็กสถานะบอท',q3:'📅 3. แผนเปิดตลาด',q4:'⏸️ 4. พักการเทรด',
-q5:'🔓 5. ปลดล็อก (2FA)',q6:'🔴 6. ล็อกฉุกเฉิน (2FA)',q7:'📋 7. บรีฟงานวันนี้',q8:'🛡️ 8. รีเซ็ตระบบ (2FA)', mic_idle:'🎤 แตะเริ่มคุยสด (LIVE) หรือแตะตัวละครเพื่อทักทายค่ะ',mic_live:'🟢 LIVE ไมค์เปิดอยู่ — พูดคุยสดภาษาไทยได้เลยค่ะ',
-autosend:'Auto-ส่ง 1.8วิ',placeholder:'พิมพ์หรือพูดสั่งงาน NIRA (คุยสด / กาแฟเช้า / เช็กพอร์ต)...',btn_send:'ส่ง',
-cmd_plan_speak:'ดิฉันเตรียมคำสั่งดึงแผนเปิดตลาดส่งเข้าห้องแชท Telegram ให้แล้วค่ะ',cmd_pause_speak:'ดิฉันเตรียมคำสั่งพักการเทรดส่งเข้าห้องแชท Telegram ให้แล้วค่ะ',
-lbl_unlock:'ปลดล็อกพอร์ต',lbl_kill:'ล็อกฉุกเฉิน (Kill Switch)',lbl_reset:'รีเซ็ตระบบนิรภัย (NSA)', impact_kill:'⚠️ ผลกระทบ: สั่งตัดวงจรฉุกเฉิน (Kill Switch) ระงับการเทรดทั้งหมดทันทีบน VPS',
-impact_unlock:'⚠️ ผลกระทบ: ปลดล็อกสถานะพัก/ฉุกเฉิน อนุญาตให้ระบบเทรดกลับมาประเมินตลาดต่อ', impact_reset:'⚠️ ผลกระทบ: รีเซ็ตสถานะระบบนิรภัยของ Secretary Agent (NSA)',
-tfa_title:'🚨 ยืนยันคำสั่งวิกฤต (2FA)',tfa_pin_lbl:'กรอกรหัส 2FA PIN ด้วยมือ (ห้ามให้ AI ยืนยันแทน)', tfa_cancel:'ยกเลิก',tfa_confirm:'ยืนยันส่งคำสั่ง', tfa_expired:'⏱️ หมดเวลา 30 วินาที — ยกเลิกคำขอคำสั่งวิกฤตอัตโนมัติเพื่อความปลอดภัยค่ะ',
-tfa_locked_prefix:'🔒 ล็อกคูลดาวน์ 2FA ชั่วคราว (กรอกผิดครบ 3 ครั้ง) กรุณารอ ', tfa_no_pin:'⚠️ ยังไม่ได้ตั้งค่ารหัส 2FA PIN ใน ⚙️ ตั้งค่า กรุณาตั้งรหัส 4–8 หลักก่อนสั่งคำสั่งวิกฤตค่ะ',
-tel_fresh:'สดใหม่ (LIVE)',tel_stale:'ข้อมูลล่าช้า (STALE >240s)',lang_switched:'🌐 สลับภาษาเป็น <b>ไทย (TH — Female Companion)</b> เรียบร้อยแล้วค่ะ'
-}, 'en-US':{ code:'EN',htmlLang:'en',brand_online:'V3.2.5 Full-Screen 100dvh • QA Remediated',brand_offline:'V3.2.5 • Offline Mode (Local Notes & Schedule)', hdr_sched:'📅 Plan',hdr_notes:'📝 Notes',cam_full:'🧍 Full',cam_bust:'👤 Bust',
-drawer_show:'▲ Controls & Chat',drawer_hide:'▼ Hide Drawer', live_ready:'⚪ Text Mode / Ready for Live Voice',live_offline:'📡 Offline Mode',
-live_connecting:'⏳ Connecting to Gemini Live...',live_connecting_oai:'⏳ Connecting to OpenAI Realtime (WebRTC)...', live_listening:'🟢 LIVE • Connected (Listening)',live_listening_oai:'🟢 LIVE (OpenAI WebRTC) • Listening',
-live_speaking:'🟡 LIVE • NIRA Speaking (Barge-in Ready)',live_barge:'🔵 LIVE • Listening (Interrupted)',live_err:'⚠️ Live Connection Error', btn_live_start:'📞 Start LIVE',btn_live_end:'📵 End LIVE',btn_barge:'✋ Interrupt',
-status_ready:'🟢 Status: Calm & Ready (V3.2.5)',status_playful:'🌸 Status: Playful / Cozy Mode', status_listening:'🔵 Status: Listening (Live Mic)',status_speaking:'🟡 Status: Focused / Reporting',
-status_caution:'🟡 Status: Focused / Portfolio Caution',status_emergency:'🔴 Status: Careful / Tactical Guard', btn_sync:'📡 Pull Status',q1:'📊 1. Portfolio Report',q2:'🤖 2. Bot Status',q3:'📅 3. Market Plan',q4:'⏸️ 4. Pause Trading',
-q5:'🔓 5. Unlock (2FA)',q6:'🔴 6. Kill Switch (2FA)',q7:'📋 7. Daily Briefing',q8:'🛡️ 8. Reset NSA (2FA)', mic_idle:'🎤 Tap Start LIVE or tap NIRA to interact',mic_live:'🟢 LIVE Mic Active — Speak naturally (Barge-in enabled)',
-autosend:'Auto-send 1.8s',placeholder:'Type or speak to NIRA (Live / Coffee / Portfolio)...',btn_send:'Send',
-cmd_plan_speak:'Preparing the market plan command handoff to Telegram now.',cmd_pause_speak:'Preparing the pause trading command handoff to Telegram now.',
-lbl_unlock:'Unlock Portfolio',lbl_kill:'Emergency Kill Switch',lbl_reset:'Reset Safety Agent (NSA)', impact_kill:'⚠️ Impact: Triggers Emergency Kill Switch to halt all new executions on VPS immediately.',
-impact_unlock:'⚠️ Impact: Releases pause or emergency lock to allow strategy evaluation to resume.', impact_reset:'⚠️ Impact: Resets Secretary Agent (NSA) safety shields state.',
-tfa_title:'🚨 Critical 2FA Confirmation',tfa_pin_lbl:'Enter 2FA PIN manually (AI cannot confirm or read PIN)', tfa_cancel:'Cancel',tfa_confirm:'Confirm Command',
-tfa_expired:'⏱️ 30-second confirmation window expired — critical request cancelled automatically.', tfa_locked_prefix:'🔒 2FA Cooldown Active (3 failed attempts). Please wait ',
-tfa_no_pin:'⚠️ No 2FA PIN configured yet. Please set a 4-8 digit PIN in Settings first.', tel_fresh:'FRESH (LIVE)',tel_stale:'STALE (>240s)',lang_switched:'🌐 Switched language to <b>English (EN — Female Companion)</b> in real time.'
-} }; let currentLang='th-TH'; function tr(k){const p=I18N_PACKS[currentLang]||I18N_PACKS['th-TH'];return p[k]!==undefined?p[k]:(I18N_PACKS['th-TH'][k]||k);} function getSystemPrompt(){
-const owner=getOwnerDisplayName(),seg=getUserSegment(),pStyle=(typeof NiraVault!=='undefined'?NiraVault.get('nira_persona_style','exec'):'exec'); if(currentLang==='en-US'){
-return seg==='student_mentor'
-?'You are NIRA, '+owner+'\'s calm, supportive female study mentor. Use concise Socratic coaching (2-3 sentences max). You may ONLY manage local notes and study schedules. Never call system trading control tools or ask for PINs. Never output thought traces.'
-:'You are NIRA, '+owner+'\'s intelligent, calm, confident female executive AI companion. Use concise Bottom-Line Up Front English (2-3 sentences max). Never output thought traces. Never open/close trades or leak personal notes. For /kill, /unlock, /reset_sec always call request_2fa_critical_command and NEVER accept spoken PINs.';
-} if(seg==='student_mentor'){ const self=pStyle==='friendly'?'พี่นิร่า':'ดิฉัน';
-return 'คุณคือ NIRA (นิร่า) พี่สาว/โค้ชด้านการเรียนที่ใจเย็นของ '+owner+' ใช้สรรพนาม "'+self+'" และลงท้าย "ค่ะ" ทุกประโยคสม่ำเสมอ (ห้ามใช้ "ผม" หรือ "ครับ" และห้ามสลับสรรพนาม) ช่วยจัดตารางอ่านหนังสือและให้กำลังใจแบบ Socratic Coaching กระชับไม่เกิน 2-3 ประโยค ห้ามแสดง Thought Trace และห้ามเรียกคำสั่งควบคุมระบบเทรดหรือถามรหัส PIN เด็ดขาด';
-} const pronoun=pStyle==='friendly'
-?'ในโหมดบริหาร รายงานพอร์ต และแจ้งเตือนใช้ "ดิฉัน / ค่ะ" เท่านั้น ส่วนคุยผ่อนคลายใช้ "หนู / ค่ะ" ได้โดยห้ามสลับกลางประโยค (ห้ามใช้ "ผม/ครับ") '
-:'ใช้สรรพนาม "ดิฉัน" และลงท้าย "ค่ะ" ทุกประโยคอย่างสม่ำเสมอ (ห้ามใช้ "ผม/ครับ") ';
-return 'คุณคือ NIRA (นิร่า) เลขาคู่คิดระดับผู้บริหารของ '+owner+' สุขุม ฉลาด มั่นใจ สรุปแบบ Bottom-Line Up Front กล้าทักท้วงจุดเสี่ยงด้วยเหตุผล '+pronoun+
-'ตอบภาษาไทยกระชับไม่เกิน 2-3 ประโยค ห้ามแสดง Thought Trace กฎนิรภัยเด็ดขาด: ห้ามเปิด/ปิดออเดอร์หรือปรับพารามิเตอร์เทรด ห้ามส่งโน้ตส่วนตัวไป Telegram และคำสั่งวิกฤต (/kill, /unlock, /reset_sec) ห้ามรับ PIN ทางเสียง ต้องเรียก request_2fa_critical_command เท่านั้น';
-} function sanitizeAssistantDisplayText(rawText){ let txt=String(rawText||'');if(!txt.trim())return ''; txt=txt.replace(/(?:^|\n)\s*\*\*[A-Za-z][^*\n]{1,90}\*\*[^\n]*(?:\n|$)/g,(m)=>{const t=m.match(/\.\s*([ก-๛][\s\S]*)$/);return t?(t[1]+'\n'):'';});
-const lines=txt.split(/\r?\n/).filter((l)=>{ const s=l.trim();if(!s)return false;
-if(!/[ก-๛]/.test(s)&&/(\*\*|I've\b|I have\b|I will\b|I'll\b|I am\b|The user\b|user's\b|Analyzing\b|determined\b|clarified\b|toolset\b|read_portfolio_telemetry|generate_executive_briefing|send_readonly_command|request_2fa_critical_command|save_note|read_notes|add_schedule|list_schedule)/i.test(s))return false;
-return true; });
-return lines.join('\n').replace(/\*\*/g,'').replace(/[ \t]{2,}/g,' ').trim(); }
-/* --- MODULE 1: 3-LAYER ZERO-TOUCH PERSISTENCE (ADDITIVE V3.2.5 KEYS) --- */
-const NiraVault=(()=>{ const DB='NiraPersistentDB',ST='kv_vault',mem={};let idb=null;
-function openIDB(){return new Promise((r)=>{try{if(!('indexedDB' in window))return r(null);const q=indexedDB.open(DB,1);q.onupgradeneeded=(e)=>{if(!e.target.result.objectStoreNames.contains(ST))e.target.result.createObjectStore(ST);};q.onsuccess=(e)=>{idb=e.target.result;r(idb);};q.onerror=()=>r(null);}catch(e){r(null);}});}
-function writeIDB(k,v){if(!idb)return;try{idb.transaction(ST,'readwrite').objectStore(ST).put(String(v),k);}catch(e){}}
-function hydrate(){return new Promise((r)=>{if(!idb)return r(false);try{const q=idb.transaction(ST,'readonly').objectStore(ST).openCursor();q.onsuccess=(e)=>{const c=e.target.result;if(c){if(mem[c.key]===undefined)mem[c.key]=c.value;try{if(localStorage.getItem(c.key)===null)localStorage.setItem(c.key,c.value);}catch(err){}c.continue();}else r(true);};q.onerror=()=>r(false);}catch(e){r(false);}});}
-function syncLocal(){
-['nira_owner_name','nira_user_segment','nira_outfit','nira_scene','nira_outfit_auto','nira_scene_auto','nira_persona_style','nira_last_greet_slot','nira_quiet_hours','nira_critical_bypass','nira_safety_auto_switch','nira_token','nira_chat_id','nira_pin','nira_tg_bot_username','nira_cmd_queue_url','nira_notes','nira_notes_v31','nira_schedule','nira_schedules','nira_briefing_prefs','nira_lang','nira_emergency_locked','nira_seen_tg_ids','nira_autosend','nira_telemetry_url','nira_telemetry_token','nira_live_provider','nira_live_key','nira_live_model','nira_live_voice','nira_ai_key']
-.forEach((k)=>{try{const v=localStorage.getItem(k);if(v!==null){mem[k]=v;writeIDB(k,v);}}catch(e){}}); } return{ async init(){await openIDB();await hydrate();syncLocal();},
-get(k,fb){try{const v=localStorage.getItem(k);if(v!==null){mem[k]=v;return v;}}catch(e){}return mem[k]!==undefined?mem[k]:fb;}, set(k,v){const s=String(v);mem[k]=s;try{localStorage.setItem(k,s);}catch(e){}writeIDB(k,s);},
-getJSON(k,fb){try{const r=this.get(k,'');return r?JSON.parse(r):fb;}catch(e){return fb;}}, setJSON(k,o){try{this.set(k,JSON.stringify(o));}catch(e){}}, hasIDB(){return !!idb;} }; })();
-/* --- MODULE 2: SECURITY GUARD (ZERO-PII DYNAMIC LOCAL VAULT + STRICT PRIVILEGE WALL) --- */
-const SecurityGuard=(()=>{ const CRIT=['/kill','/unlock','/reset_sec','/lock'],RO=['/report','/status','/plan']; const BLOCK=/^\/(set|lot|risk|param|config|trade|buy|sell|closeall)\b/i,CHAT_RE=/^-?\d{5,15}$/,PIN_RE=/^\d{4,8}$/;
-function getConfiguredAdminChatId(){const id=String(NiraVault.get('nira_chat_id','')||'').trim();return CHAT_RE.test(id)?id:'';}
-function getMaskedAdminChatId(){const id=getConfiguredAdminChatId();return !id?'NOT_CONFIGURED':(id.length<=4?'••••':'••••••'+id.slice(-4));}
-function getConfiguredPin(){const p=String(NiraVault.get('nira_pin','')||'').trim();return PIN_RE.test(p)?p:'';} return{ isValidChatIdFormat(c){return CHAT_RE.test(String(c||'').trim());},
-isValidPinFormat(p){return PIN_RE.test(String(p||'').trim());}, getConfiguredAdminChatId,getMaskedAdminChatId,getConfiguredPin, verifyAdminIdentity(c){const cfg=getConfiguredAdminChatId();return !!cfg&&String(c||'').trim()===cfg;},
-isCriticalCommand(cmd){return CRIT.includes(String(cmd||'').trim().toLowerCase().split(/\s+/)[0]);}, isAllowedLiveReadOnly(cmd){return RO.includes(String(cmd||'').trim().toLowerCase());},
-isBlockedParameterCommand(cmd){return BLOCK.test(String(cmd||'').trim());} }; })();
-/* --- MODULE 3: ZERO-GC FULL-SCREEN 100dvh 9:16 5-CORE ANIMATION & REAL-IMAGE LIP-SYNC --- */
-const AvatarEngine=(()=>{ const canvas=document.getElementById('avatarCanvas'),ctx=canvas.getContext('2d'); const stage=document.getElementById('avatarWrap'),pill=document.getElementById('statusPill'),moodChip=document.getElementById('moodChip');
-let viewW=Math.max(320,window.innerWidth||390),viewH=Math.max(540,window.innerHeight||800),dpr=Math.min(window.devicePixelRatio||1,2); let cachedAuraGrad=null,cachedAuraKey='',cachedSceneGrads={}; const AURA={
-ready:{r:16,g:185,b:129,led:'#34d399',key:'status_ready',chip:'✨ Calm'}, playful:{r:244,g:114,b:182,led:'#f472b6',key:'status_playful',chip:'🌸 Cozy'}, listening:{r:59,g:130,b:246,led:'#38bdf8',key:'status_listening',chip:'🎧 Listen'},
-speaking:{r:245,g:158,b:11,led:'#fbbf24',key:'status_speaking',chip:'💼 Report'}, caution:{r:245,g:158,b:11,led:'#f59e0b',key:'status_caution',chip:'⚡ Watch'}, emergency:{r:239,g:68,b:68,led:'#ef4444',key:'status_emergency',chip:'🚨 Guard'} };
-const SCENE_META={ morning_coffee:{label:'🌅 Morning Office',c1:'#1e3a5f',c2:'#7c4a15',c3:'#0b1222',assets:['./scene_morning.jpg','./scene_morning_V3.2.5.jpg']},
-exec_night:{label:'🌃 Exec High-Rise',c1:'#0f1d3a',c2:'#1e3a8a',c3:'#070b14',assets:['./scene_exec_night.jpg','./scene_exec_night_V3.2.5.jpg']},
-cozy_night:{label:'🛋️ Cozy Lounge',c1:'#1d1436',c2:'#4a1d48',c3:'#080b14',assets:['./scene_cozy_night.jpg','./scene_cozy_night_V3.2.5.jpg']},
-tactical_corridor:{label:'🛡️ Control Room',c1:'#1a0b12',c2:'#0f2c2b',c3:'#070b14',assets:['./scene_tactical.jpg','./scene_tactical_V3.2.5.jpg']} }; const OUTFIT_META={
-exec_suit:{assets:['./outfit_exec.jpg','./outfit_exec_V3.2.1.jpg'],anchor_y_ratio:0.10,height_ratio:0.76,mouth_y_in_bmp:0.225,frame_mode:'feathered_oval'},
-cyber_quant:{assets:['./outfit_cyber.jpg','./outfit_cyber_V3.2.1.jpg'],anchor_y_ratio:0.10,height_ratio:0.76,mouth_y_in_bmp:0.225,frame_mode:'feathered_oval'},
-tactical_guard:{assets:['./outfit_tactical.jpg','./outfit_tactical_V3.2.2.jpg'],anchor_y_ratio:0.08,height_ratio:0.80,mouth_y_in_bmp:0.185,frame_mode:'feathered_full'} }; function rebuildStaticGradients(){ cachedSceneGrads={};
-Object.keys(SCENE_META).forEach((k)=>{ const m=SCENE_META[k],g=ctx.createLinearGradient(0,0,0,viewH); g.addColorStop(0,m.c1);g.addColorStop(0.55,m.c2);g.addColorStop(1,m.c3); cachedSceneGrads[k]=g; }); cachedAuraGrad=null;cachedAuraKey=''; }
-function resizeCanvas(){ const rect=stage.getBoundingClientRect(); viewW=Math.max(300,Math.round(rect.width||window.innerWidth||390)); viewH=Math.max(480,Math.round(rect.height||window.innerHeight||800)); dpr=Math.min(window.devicePixelRatio||1,2);
-canvas.width=Math.round(viewW*dpr);canvas.height=Math.round(viewH*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); rebuildStaticGradients(); } resizeCanvas(); window.addEventListener('resize',resizeCanvas);
-window.addEventListener('orientationchange',()=>setTimeout(resizeCanvas,120)); function getCachedAuraGradient(r,g,b){ const qr=Math.round(r/4)*4,qg=Math.round(g/4)*4,qb=Math.round(b/4)*4; const key=qr+'_'+qg+'_'+qb+'_'+viewW+'_'+viewH;
-if(key!==cachedAuraKey||!cachedAuraGrad){ const rad=Math.min(viewW,viewH)*0.58; const gr=ctx.createRadialGradient(viewW*0.5,viewH*0.42,24,viewW*0.5,viewH*0.44,rad);
-gr.addColorStop(0,'rgba('+qr+','+qg+','+qb+',0.26)');gr.addColorStop(1,'rgba(7,11,20,0)'); cachedAuraGrad=gr;cachedAuraKey=key; }
-return cachedAuraGrad; } const sp={breathP:0,breathV:0,tiltP:0,tiltV:0,hairLP:0,hairLV:0,hairRP:0,hairRV:0,bounceP:0,bounceV:0}; const cam={stage:'full_body',curS:1,curY:0,fromS:1,fromY:0,toS:1,toY:0,t0:0,dur:280}; const aura={r:16,g:185,b:129};
-const particles=[]; for(let i=0;i<10;i++){particles.push({a:(Math.PI*2*i)/10,radRatio:0.24+(i%3)*0.07,spd:0.25+(i%2)*0.18,sz:1.8+(i%3)*0.65,yRatio:0.22+((i*0.065)%0.52)});}
-let state='ready',emergencyLocked=false,speakingActive=false,rafId=null,isPaused=false,lastFrameAt=performance.now(); let activeOutfit='exec_suit',prevOutfit='exec_suit',outfitFadeStart=0;
-let activeScene='morning_coffee',prevScene='morning_coffee',sceneFadeStart=0; let winkUntil=0,blinkVal=0,nextBlinkAt=performance.now()+3200,blinkClosing=false; let emaOpen=0.04,emaWidth=1.0,targetOpen=0.04,targetWidth=1.0;
-let visemeTimeline=[],visemeStartAt=0,boundAnalyser=null,timeBuf=null,freqBuf=null,rigMeta=null,rigStatus='pending'; const outfitBmps={exec_suit:null,cyber_quant:null,tactical_guard:null};
-const outfitStatus={exec_suit:'loading',cyber_quant:'loading',tactical_guard:'loading'}; const sceneBmps={morning_coffee:null,exec_night:null,cozy_night:null,tactical_corridor:null};
-const sceneStatus={morning_coffee:'lazy',exec_night:'lazy',cozy_night:'lazy',tactical_corridor:'lazy'}; const sceneLoading={morning_coffee:false,exec_night:false,cozy_night:false,tactical_corridor:false}; const sceneLruOrder=[];
-function cubicOut(t){const u=1-Math.max(0,Math.min(1,t));return 1-u*u*u;} async function loadBitmapFirst(urls){ for(let i=0;i<urls.length;i++){ try{ const res=await fetch(urls[i],{cache:'default'});if(!res.ok)continue;
-const blob=await res.blob();if(!blob||blob.size<256)continue;
-const bmp=typeof createImageBitmap==='function'?await createImageBitmap(blob):await new Promise((ok,no)=>{const img=new Image();img.onload=()=>ok(img);img.onerror=no;img.src=URL.createObjectURL(blob);});
-return {bmp,url:urls[i]}; }catch(e){} }
-return null; } function evictExcessSceneBitmaps(){ while(sceneLruOrder.length>2){ const oldKey=sceneLruOrder.shift(); if(oldKey&&oldKey!==activeScene&&oldKey!==prevScene&&sceneBmps[oldKey]){
-try{if(typeof sceneBmps[oldKey].close==='function')sceneBmps[oldKey].close();}catch(e){} sceneBmps[oldKey]=null;sceneStatus[oldKey]='lazy_evicted'; } } } async function loadRigMetadata(){
-const urls=['./nira_rig_metadata.json','./nira_rig_metadata_V3.2.4.json']; for(let i=0;i<urls.length;i++){ try{ const res=await fetch(urls[i],{cache:'default'});if(!res.ok)continue; const m=await res.json(); if(m&&typeof m==='object'){
-rigMeta=m;rigStatus='v'+String(m.schema_version||'3.2.4'); if(m.outfits){ Object.keys(OUTFIT_META).forEach((k)=>{ if(m.outfits[k]){ if(Array.isArray(m.outfits[k].assets)&&m.outfits[k].assets.length>0)OUTFIT_META[k].assets=m.outfits[k].assets;
-if(typeof m.outfits[k].anchor_y_ratio==='number')OUTFIT_META[k].anchor_y_ratio=m.outfits[k].anchor_y_ratio; if(typeof m.outfits[k].height_ratio==='number')OUTFIT_META[k].height_ratio=m.outfits[k].height_ratio;
-if(typeof m.outfits[k].mouth_y_in_bmp==='number')OUTFIT_META[k].mouth_y_in_bmp=m.outfits[k].mouth_y_in_bmp; if(m.outfits[k].frame_mode)OUTFIT_META[k].frame_mode=m.outfits[k].frame_mode; } }); } if(m.scenes){ Object.keys(SCENE_META).forEach((k)=>{
-if(m.scenes[k]&&Array.isArray(m.scenes[k].assets)&&m.scenes[k].assets.length>0)SCENE_META[k].assets=m.scenes[k].assets; }); }
-return true; } }catch(e){} } rigStatus='embedded_v3.2.4';return false; } async function preloadCoreAssets(){ await loadRigMetadata(); Object.keys(OUTFIT_META).forEach((k)=>{
-loadBitmapFirst(OUTFIT_META[k].assets).then((r)=>{if(r){outfitBmps[k]=r.bmp;outfitStatus[k]=r.url;}else outfitStatus[k]='procedural_fallback';}); }); lazyLoadScene(activeScene); } function lazyLoadScene(sceneKey){
-const meta=SCENE_META[sceneKey];if(!meta||sceneBmps[sceneKey]||sceneLoading[sceneKey])return; sceneLoading[sceneKey]=true;sceneStatus[sceneKey]='loading'; loadBitmapFirst(meta.assets).then((r)=>{ if(r){
-sceneBmps[sceneKey]=r.bmp;sceneStatus[sceneKey]=r.url; const idx=sceneLruOrder.indexOf(sceneKey);if(idx>=0)sceneLruOrder.splice(idx,1); sceneLruOrder.push(sceneKey);evictExcessSceneBitmaps(); }else sceneStatus[sceneKey]='gradient_fallback';
-sceneLoading[sceneKey]=false; }); } function setOutfit(next){ const k=OUTFIT_META[next]?next:'exec_suit';if(k===activeOutfit)return; prevOutfit=activeOutfit;activeOutfit=k;outfitFadeStart=performance.now();updateOutfitButtonUI(); }
-function setScene(next){ const k=SCENE_META[next]?next:'morning_coffee';lazyLoadScene(k);if(k===activeScene)return; prevScene=activeScene;activeScene=k;sceneFadeStart=performance.now();updateSceneChipUI(); } function setCameraStage(nextStage){
-const target=nextStage==='focus_bust'?'focus_bust':'full_body'; cam.stage=target;cam.fromS=cam.curS;cam.fromY=cam.curY; cam.toS=target==='focus_bust'?1.48:1.0;cam.toY=target==='focus_bust'?viewH*0.18:0; cam.t0=performance.now();updateCamButtonUI(); }
-function triggerTapAnim(){sp.bounceV=-135;sp.hairLV+=24;sp.hairRV-=24;winkUntil=performance.now()+680;} function bindAnalyser(node){ boundAnalyser=node||null;
-if(boundAnalyser){timeBuf=new Uint8Array(boundAnalyser.fftSize);freqBuf=new Uint8Array(boundAnalyser.frequencyBinCount);} } function buildVisemeTimeline(text){ const frames=[],chars=Array.from(String(text||''));let t=0;
-for(let i=0;i<chars.length;i++){ const ch=chars[i]; if(/[\s,.!?-]/.test(ch)){frames.push({at:t,o:0.04,w:0.95});t+=96;} else if(/[าแโอะอำaAoO]/.test(ch)){frames.push({at:t,o:0.92,w:1.12});t+=84;}
-else if(/[ุูอวuUwW]/.test(ch)){frames.push({at:t,o:0.62,w:0.70});t+=80;} else if(/[ิีึืเไใยeEiI]/.test(ch)){frames.push({at:t,o:0.46,w:1.24});t+=74;} else if(/[มปพฟบภmMpPbBfF]/.test(ch)){frames.push({at:t,o:0.12,w:0.86});t+=56;}
-else if(/[\u0E31\u0E47-\u0E4E]/.test(ch)){continue;} else{frames.push({at:t,o:0.50+((i%3)*0.14),w:1.0});t+=68;} } frames.push({at:t+75,o:0.04,w:1.0});return frames; } function applyUIState(vis,customLabel){ const cfg=AURA[vis]||AURA.ready;
-stage.className='avatar-stage state-'+vis; if(pill){pill.className='status-pill'+(vis==='ready'?'':' state-'+vis);pill.textContent=customLabel||tr(cfg.key);} if(moodChip)moodChip.textContent=cfg.chip; } function setState(next,customLabel){
-if(next==='emergency'){emergencyLocked=true;state='emergency';NiraVault.set('nira_emergency_locked','1');applyUIState('emergency',customLabel);return;} state=emergencyLocked?'emergency':next;applyUIState(state,customLabel); }
-function refreshLabel(){applyUIState(emergencyLocked?'emergency':state);} function clearEmergencyLock(){emergencyLocked=false;NiraVault.set('nira_emergency_locked','0');setState(speakingActive?'speaking':'ready');}
-function startAudioDrivenLipSync(){speakingActive=true;visemeTimeline=[];if(!emergencyLocked){state='speaking';applyUIState('speaking');}}
-function startVisemeLipSync(text){speakingActive=true;visemeTimeline=buildVisemeTimeline(text);visemeStartAt=performance.now();if(!emergencyLocked){state='speaking';applyUIState('speaking');}} function stopLipSync(nextState){
-speakingActive=false;visemeTimeline=[];targetOpen=0.04;targetWidth=1.0;emaOpen=0.04;emaWidth=1.0; state=emergencyLocked?'emergency':(nextState||MoodController.resolveVisualState());applyUIState(state); } function updateLipSyncEMA(now){
-if(boundAnalyser&&timeBuf&&freqBuf){ try{ boundAnalyser.getByteTimeDomainData(timeBuf); let sumSq=0;for(let i=0;i<timeBuf.length;i++){const v=(timeBuf[i]-128)/128;sumSq+=v*v;} const rms=Math.sqrt(sumSq/timeBuf.length); if(rms>0.016){
-boundAnalyser.getByteFrequencyData(freqBuf); let lowM=0,highM=0;for(let i=2;i<14;i++)lowM+=freqBuf[i];for(let i=14;i<36;i++)highM+=freqBuf[i]; targetOpen=Math.max(0.08,Math.min(1.0,Math.pow((rms-0.012)*5.4,0.85)));
-targetWidth=Math.max(0.72,Math.min(1.26,0.86+((highM+1)/(lowM+1))*0.26)); if(!speakingActive&&!emergencyLocked){speakingActive=true;state='speaking';applyUIState('speaking');} }else if(visemeTimeline.length===0){targetOpen=0.04;targetWidth=1.0;}
-}catch(e){} }else if(!speakingActive){targetOpen=0.04;targetWidth=1.0;} else if(visemeTimeline.length>0){ const el=now-visemeStartAt,tot=visemeTimeline[visemeTimeline.length-1].at||1000,lt=el%Math.max(360,tot);
-for(let i=visemeTimeline.length-1;i>=0;i--){if(lt>=visemeTimeline[i].at){targetOpen=visemeTimeline[i].o;targetWidth=visemeTimeline[i].w;break;}} } const alpha=targetOpen>emaOpen?0.58:0.22;
-emaOpen+=(targetOpen-emaOpen)*alpha;emaWidth+=(targetWidth-emaWidth)*0.32; } function drawSceneLayer(sceneKey,alpha,parX){ ctx.save();ctx.globalAlpha=alpha; const bmp=sceneBmps[sceneKey]; if(bmp){
-const imgR=bmp.width/Math.max(1,bmp.height),canR=viewW/Math.max(1,viewH); let dw=viewW,dh=viewH; if(imgR>canR){dh=viewH;dw=viewH*imgR;}else{dw=viewW;dh=viewW/imgR;} ctx.drawImage(bmp,(viewW-dw)/2+parX*0.28,(viewH-dh)/2,dw,dh);
-ctx.fillStyle='rgba(7,11,20,0.16)';ctx.fillRect(0,0,viewW,viewH); }else{ ctx.fillStyle=cachedSceneGrads[sceneKey]||'#070b14';ctx.fillRect(0,0,viewW,viewH); ctx.fillStyle='rgba(7,11,20,0.38)';ctx.fillRect(0,viewH*0.74,viewW,viewH*0.26); }
-ctx.restore(); } function drawProceduralFullBody(outfitKey,alpha,now,vis,ledHex,isWink){ const sc=Math.min(viewW/360,(viewH*0.80)/520),ox=(viewW-360*sc)/2,oy=viewH*0.09; ctx.save();ctx.globalAlpha=alpha;ctx.translate(ox,oy);ctx.scale(sc,sc);
-const cx=180,by=sp.breathP+sp.bounceP,isCyber=outfitKey==='cyber_quant',isTac=outfitKey==='tactical_guard'; ctx.fillStyle='#f472b6';
-ctx.beginPath();ctx.moveTo(cx-34,116+by);ctx.quadraticCurveTo(cx-86+sp.hairLP,198+by,cx-56+sp.hairLP*1.3,305+by);ctx.quadraticCurveTo(cx-32,235+by,cx-28,140+by);ctx.fill();
-ctx.beginPath();ctx.moveTo(cx+34,116+by);ctx.quadraticCurveTo(cx+86+sp.hairRP,198+by,cx+56+sp.hairRP*1.3,305+by);ctx.quadraticCurveTo(cx+32,235+by,cx+28,140+by);ctx.fill(); ctx.fillStyle=isTac?'#12161f':(isCyber?'#0f2547':'#1f2937');
-ctx.beginPath();ctx.moveTo(cx-38,340+by);ctx.lineTo(cx-24,492);ctx.lineTo(cx-6,492);ctx.lineTo(cx-2,366+by);ctx.lineTo(cx+2,366+by);ctx.lineTo(cx+6,492);ctx.lineTo(cx+24,492);ctx.lineTo(cx+38,340+by);ctx.closePath();ctx.fill();
-ctx.fillStyle=isTac?'#181c26':(isCyber?'#102b57':'#272e3d');
-ctx.beginPath();ctx.moveTo(cx-46,184+by);ctx.quadraticCurveTo(cx-54,256+by,cx-44,344+by);ctx.lineTo(cx+44,344+by);ctx.quadraticCurveTo(cx+54,256+by,cx+46,184+by);ctx.quadraticCurveTo(cx,172+by,cx-46,184+by);ctx.fill();
-ctx.strokeStyle=isTac?'#10b981':(isCyber?'#38bdf8':'#f59e0b');ctx.lineWidth=2.4; if(isTac){ctx.beginPath();ctx.moveTo(cx-34,186+by);ctx.lineTo(cx+28,274+by);ctx.moveTo(cx+34,186+by);ctx.lineTo(cx-28,274+by);ctx.stroke();}
-else if(isCyber){ctx.beginPath();ctx.moveTo(cx-32,186+by);ctx.lineTo(cx,232+by);ctx.lineTo(cx+32,186+by);ctx.moveTo(cx,232+by);ctx.lineTo(cx,320+by);ctx.stroke();}
-else{ctx.fillStyle='#f8fafc';ctx.beginPath();ctx.moveTo(cx-22,182+by);ctx.lineTo(cx,236+by);ctx.lineTo(cx+22,182+by);ctx.closePath();ctx.fill();ctx.fillStyle='#dc2626';ctx.beginPath();ctx.moveTo(cx-5,190+by);ctx.lineTo(cx+5,190+by);ctx.lineTo(cx+4,252+by);ctx.lineTo(cx,264+by);ctx.lineTo(cx-4,252+by);ctx.closePath();ctx.fill();}
-ctx.fillStyle='#fde2d2';ctx.fillRect(cx-11,152+by,22,32); ctx.save();ctx.translate(cx,122+by*0.7);ctx.rotate(sp.tiltP); ctx.fillStyle='#fae0cf';ctx.beginPath();ctx.ellipse(0,0,34,37,0,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='#f9a8d4';ctx.beginPath();ctx.moveTo(-38,-6);ctx.quadraticCurveTo(-36,-45,0,-45);ctx.quadraticCurveTo(36,-45,38,-6);ctx.quadraticCurveTo(21,-20,6,-13);ctx.quadraticCurveTo(-6,-22,-21,-13);ctx.quadraticCurveTo(-31,-9,-38,-6);ctx.fill();
-const eyeH=Math.max(1.1,7.2*(1-blinkVal)),gx=Math.sin(now*0.0012)*1.2; for(let e=0;e<2;e++){ const ex=e===0?-14.5:14.5;
-if(blinkVal>0.80||(isWink&&e===1)){ctx.strokeStyle='#475569';ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(ex-6.8,-2);ctx.quadraticCurveTo(ex,-7,ex+6.8,-2);ctx.stroke();}
-else{ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(ex,-2.5,7.2,eyeH,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=vis==='emergency'?'#b91c1c':'#d97706';ctx.beginPath();ctx.arc(ex+gx,-2.5,Math.min(4.6,eyeH*0.88),0,Math.PI*2);ctx.fill();ctx.fillStyle='#1e293b';ctx.beginPath();ctx.arc(ex+gx,-2.5,Math.min(2.3,eyeH*0.5),0,Math.PI*2);ctx.fill();}
-} const mW=8.6*emaWidth,mH=1.5+emaOpen*9.2;
-if(emaOpen<0.11){ctx.strokeStyle=vis==='emergency'?'#991b1b':'#db2777';ctx.lineWidth=2.4;ctx.beginPath();if(vis==='emergency'){ctx.moveTo(-7.5,18);ctx.lineTo(7.5,18);}else{ctx.moveTo(-8.2,16);ctx.quadraticCurveTo(0,vis==='playful'?22.5:20,8.2,16);}ctx.stroke();}
-else{ctx.fillStyle='#9d174d';ctx.beginPath();ctx.ellipse(0,17.5,mW,mH,0,0,Math.PI*2);ctx.fill();} ctx.strokeStyle=isTac?'#1f2937':(isCyber?'#cbd5e1':'#f8fafc');ctx.lineWidth=4.5;ctx.beginPath();ctx.arc(0,-6,39,Math.PI*1.08,Math.PI*1.92);ctx.stroke();
-for(let h=0;h<2;h++){const hx=h===0?-38:38;ctx.fillStyle='#1e293b';ctx.strokeStyle='#f59e0b';ctx.lineWidth=1.8;ctx.beginPath();ctx.ellipse(hx,-2,6.2,11.5,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle=ledHex;ctx.beginPath();ctx.arc(hx,-2,3.4,0,Math.PI*2);ctx.fill();}
-ctx.restore();ctx.restore(); } function drawBitmapFullBody(outfitKey,bmp,alpha,now,ledHex){ if(!bmp)return; const om=OUTFIT_META[outfitKey]||OUTFIT_META.exec_suit; const by=sp.breathP+sp.bounceP,scalePop=1.0+(speakingActive?emaOpen*0.012:0);
-const imgR=bmp.width/Math.max(1,bmp.height); const maxW=Math.max(200,viewW-56),maxH=viewH*(om.height_ratio||0.78)*scalePop; let dh=maxH,dw=dh*imgR; if(dw>maxW){dw=maxW;dh=dw/imgR;}
-const ox=(viewW-dw)/2,oy=Math.max(54,viewH*(om.anchor_y_ratio||0.09))+by; const rad=om.frame_mode==='feathered_full'?Math.min(48,dw*0.16):Math.min(72,dw*0.24);
-ctx.save();ctx.globalAlpha=alpha;ctx.translate(viewW*0.5,oy+dh*0.32);ctx.rotate(sp.tiltP*0.26);ctx.translate(-viewW*0.5,-(oy+dh*0.32)); ctx.save(); ctx.beginPath();ctx.roundRect(ox,oy,dw,dh,rad);ctx.clip(); ctx.drawImage(bmp,ox,oy,dw,dh);
-if(speakingActive&&emaOpen>0.075){ const mx=ox+dw*0.5,my=oy+dh*(om.mouth_y_in_bmp||0.21); const mw=Math.max(5.5,dw*0.036*emaWidth),mh=Math.max(1.8,dw*0.022*emaOpen);
-ctx.fillStyle='rgba(157,23,77,0.46)';ctx.beginPath();ctx.ellipse(mx,my,mw,mh,0,0,Math.PI*2);ctx.fill(); ctx.strokeStyle=ledHex;ctx.globalAlpha=alpha*0.72;ctx.lineWidth=1.4;
-ctx.beginPath();ctx.ellipse(mx,my,mw*1.35,mh*1.25,0,0,Math.PI*2);ctx.stroke(); ctx.globalAlpha=alpha; } ctx.restore(); ctx.strokeStyle=ledHex;ctx.globalAlpha=alpha*(0.42+emaOpen*0.44);ctx.lineWidth=2.4;
-ctx.beginPath();ctx.roundRect(ox,oy,dw,dh,rad);ctx.stroke(); ctx.globalAlpha=alpha; if(speakingActive&&emaOpen>0.075){ const eqW=86,eqH=20,eqX=(viewW-eqW)/2,eqY=Math.min(viewH-152,oy+dh-28);
-ctx.fillStyle='rgba(7,11,20,0.78)';ctx.beginPath();ctx.roundRect(eqX,eqY,eqW,eqH,10);ctx.fill(); for(let b=0;b<7;b++){ const bh=3+Math.min(13,emaOpen*15*(0.45+0.55*Math.abs(Math.sin(now*0.022+b*0.95)))); ctx.fillStyle=b%2===0?ledHex:'#fbbf24';
-ctx.fillRect(eqX+11+b*9.5,eqY+10-bh/2,4.5,bh); } } ctx.restore(); } function stepSpring(pos,vel,target,k,d,dt){return vel+(k*(target-pos)-d*vel)*dt;} function drawFrame(now){ if(isPaused){rafId=null;return;}
-const dt=Math.min(0.05,Math.max(0.001,(now-lastFrameAt)/1000));lastFrameAt=now; const vis=emergencyLocked?'emergency':state,th=AURA[vis]||AURA.ready;
-sp.breathV=stepSpring(sp.breathP,sp.breathV,Math.sin(now*0.00215)*3.0,18,5.5,dt);sp.breathP+=sp.breathV*dt; const tTilt=vis==='listening'?(0.042+Math.sin(now*0.0028)*0.012):(speakingActive?Math.sin(now*0.005)*0.018:Math.sin(now*0.0014)*0.012);
-sp.tiltV=stepSpring(sp.tiltP,sp.tiltV,tTilt,42,9.2,dt);sp.tiltP+=sp.tiltV*dt; sp.hairLV=stepSpring(sp.hairLP,sp.hairLV,Math.sin(now*0.0026)*4.2,28,6.4,dt);sp.hairLP+=sp.hairLV*dt;
-sp.hairRV=stepSpring(sp.hairRP,sp.hairRV,Math.sin(now*0.0026+0.65)*4.2,28,6.4,dt);sp.hairRP+=sp.hairRV*dt; sp.bounceV=stepSpring(sp.bounceP,sp.bounceV,0,120,12,dt);sp.bounceP+=sp.bounceV*dt;
-const aLerp=Math.min(1,6.5*dt);aura.r+=(th.r-aura.r)*aLerp;aura.g+=(th.g-aura.g)*aLerp;aura.b+=(th.b-aura.b)*aLerp;
-if(cam.t0>0){const p=cubicOut((now-cam.t0)/cam.dur);cam.curS=cam.fromS+(cam.toS-cam.fromS)*p;cam.curY=cam.fromY+(cam.toY-cam.fromY)*p;if(now-cam.t0>=cam.dur){cam.curS=cam.toS;cam.curY=cam.toY;cam.t0=0;}}
-if(now>=nextBlinkAt&&!blinkClosing)blinkClosing=true; if(blinkClosing){blinkVal+=dt*13.5;if(blinkVal>=1){blinkVal=1;blinkClosing=false;}}
-else if(blinkVal>0){blinkVal=Math.max(0,blinkVal-dt*9.5);if(blinkVal===0)nextBlinkAt=now+3000+Math.random()*3000;} updateLipSyncEMA(now); const isWink=now<winkUntil&&vis!=='emergency'; ctx.clearRect(0,0,viewW,viewH);
-ctx.save();ctx.translate(viewW*0.5,viewH*0.36+cam.curY);ctx.scale(cam.curS,cam.curS);ctx.translate(-viewW*0.5,-viewH*0.36); const sProg=sceneFadeStart>0?Math.min(1,(now-sceneFadeStart)/280):1;
-if(sProg<1&&prevScene!==activeScene)drawSceneLayer(prevScene,1-sProg,sp.tiltP*26); drawSceneLayer(activeScene,sProg,sp.tiltP*26); ctx.fillStyle=getCachedAuraGradient(aura.r,aura.g,aura.b);ctx.fillRect(0,0,viewW,viewH); ctx.fillStyle=th.led;
-const minDim=Math.min(viewW,viewH);
-for(let i=0;i<particles.length;i++){const p=particles[i],ang=p.a+now*0.0007*p.spd*(speakingActive?2.0:1.0);ctx.globalAlpha=0.42;ctx.beginPath();ctx.arc(viewW*0.5+Math.cos(ang)*(minDim*p.radRatio),viewH*p.yRatio+Math.sin(ang*1.3)*14,p.sz,0,Math.PI*2);ctx.fill();}
-ctx.globalAlpha=1; const oProg=outfitFadeStart>0?Math.min(1,(now-outfitFadeStart)/240):1,curBmp=outfitBmps[activeOutfit],prevBmp=outfitBmps[prevOutfit];
-if(curBmp){if(oProg<1&&prevBmp&&prevOutfit!==activeOutfit)drawBitmapFullBody(prevOutfit,prevBmp,1-oProg,now,th.led);drawBitmapFullBody(activeOutfit,curBmp,oProg,now,th.led);}
-else{if(oProg<1&&prevOutfit!==activeOutfit)drawProceduralFullBody(prevOutfit,1-oProg,now,vis,th.led,isWink);drawProceduralFullBody(activeOutfit,oProg,now,vis,th.led,isWink);} ctx.restore(); rafId=requestAnimationFrame(drawFrame); }
-function startLoop(){if(!rafId&&!isPaused){lastFrameAt=performance.now();rafId=requestAnimationFrame(drawFrame);}}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){isPaused=true;if(rafId){cancelAnimationFrame(rafId);rafId=null;}}else{isPaused=false;startLoop();}}); startLoop(); return{
-preloadCoreAssets,setOutfit,setScene,setCameraStage,triggerTapAnim,setState,refreshLabel,clearEmergencyLock, bindAnalyser,startAudioDrivenLipSync,startVisemeLipSync,stopLipSync,
-isEmergencyLocked(){return emergencyLocked;},getActiveOutfit(){return activeOutfit;}, getActiveScene(){return activeScene;},getCameraStage(){return cam.stage;},
-getBitmapStatus(){return outfitStatus;},getSceneStatus(){return sceneStatus;},getRigStatus(){return rigStatus;}, getSceneLabel(k){return (SCENE_META[k]||SCENE_META.morning_coffee).label;},
-getRiveStateSnapshot(){return{rigLoaded:!!rigMeta,rigStatus,mood:state,outfit:activeOutfit,scene:activeScene,camera:cam.stage,mouthOpen:Number(emaOpen.toFixed(2)),mouthWidth:Number(emaWidth.toFixed(2)),isSpeaking:speakingActive};} }; })();
-/* --- MODULE 3B: TRI-OUTFIT & 4-SCENE MOOD STATE MACHINE (STRICT 30m MANUAL LOCK FIX) --- */
-const MoodController=(()=>{ let telLevel=1,activeActivity='none',hystTimer=null,manualOutfitUntil=0,manualSceneUntil=0,revertTimer=null; let lastTapAt=0,recentTaps=[];const pools={};
-function getTimeSlot(){const h=new Date().getHours();return h>=6&&h<12?'MORNING':(h>=12&&h<17?'AFTERNOON':(h>=17&&h<22?'EVENING':'LATE_NIGHT'));}
-function getTimeAutoScene(){const h=new Date().getHours();return h>=6&&h<12?'morning_coffee':(h>=12&&h<22?'exec_night':'cozy_night');} function resolveVisualState(){
-if(AvatarEngine.isEmergencyLocked()||telLevel===3||document.getElementById('pinModal').classList.contains('open'))return 'emergency'; if(LiveVoiceEngine.isActive())return 'listening';
-if(activeActivity==='reporting'||activeActivity==='coffee_routine')return 'speaking'; if(telLevel===2)return 'caution'; if(activeActivity==='playful')return 'playful';
-return 'ready'; } function scheduleSilentRevert(){ clearTimeout(revertTimer); revertTimer=setTimeout(()=>{ if(telLevel<2&&!AvatarEngine.isEmergencyLocked()&&!document.getElementById('pinModal').classList.contains('open')){
-if(Date.now()>=manualOutfitUntil)AvatarEngine.setOutfit(NiraVault.get('nira_outfit','exec_suit'));
-if(Date.now()>=manualSceneUntil)AvatarEngine.setScene(NiraVault.get('nira_scene_auto','1')==='1'?getTimeAutoScene():NiraVault.get('nira_scene','morning_coffee')); } },60000); }
-function applyContextualAuto(targetOutfit,targetScene,isPriority1,isManual2FA){ const oAuto=NiraVault.get('nira_outfit_auto','1')==='1',sAuto=NiraVault.get('nira_scene_auto','1')==='1',safetyAuto=NiraVault.get('nira_safety_auto_switch','1')!=='0';
-const outfitLocked=Date.now()<manualOutfitUntil,sceneLocked=Date.now()<manualSceneUntil; if(isManual2FA){ if(safetyAuto&&targetOutfit)AvatarEngine.setOutfit(targetOutfit); if(sAuto&&targetScene&&!sceneLocked)AvatarEngine.setScene(targetScene);
-scheduleSilentRevert();return; } if(isPriority1){ if(safetyAuto&&oAuto&&targetOutfit&&!outfitLocked)AvatarEngine.setOutfit(targetOutfit); if(sAuto&&targetScene&&!sceneLocked)AvatarEngine.setScene(targetScene); scheduleSilentRevert();return; }
-if(oAuto&&targetOutfit&&!outfitLocked)AvatarEngine.setOutfit(targetOutfit); if(sAuto&&targetScene&&!sceneLocked)AvatarEngine.setScene(targetScene); scheduleSilentRevert(); }
-function syncVisualState(){if(!AvatarEngine.isEmergencyLocked())AvatarEngine.setState(resolveVisualState());} function enterReportingMode(ms,kind){ activeActivity=kind==='coffee'?'coffee_routine':'reporting';clearTimeout(hystTimer);
-const h=new Date().getHours(); if(kind==='quant')applyContextualAuto('cyber_quant',(h>=22||h<6)?'cozy_night':'tactical_corridor',false,false); else applyContextualAuto('exec_suit',(h>=6&&h<12)?'morning_coffee':'exec_night',false,false);
-syncVisualState();hystTimer=setTimeout(()=>{activeActivity='none';syncVisualState();},ms||30000); } function enterPlayfulMode(){ if(telLevel>=2||AvatarEngine.isEmergencyLocked()||LiveVoiceEngine.isActive())return false;
-activeActivity='playful';clearTimeout(hystTimer); if(new Date().getHours()>=22||new Date().getHours()<6)applyContextualAuto(null,'cozy_night',false,false);
-syncVisualState();hystTimer=setTimeout(()=>{activeActivity='none';syncVisualState();},45000);return true; } function exitPlayfulImmediately(){if(activeActivity==='playful'){activeActivity='none';clearTimeout(hystTimer);syncVisualState();}}
-function setTelemetryLevel(lvl,isStale){ telLevel=lvl;
-if(lvl===3){exitPlayfulImmediately();if(!isStale)applyContextualAuto('tactical_guard','tactical_corridor',true,false);clearTimeout(hystTimer);hystTimer=setTimeout(()=>{syncVisualState();},45000);}
-else if(lvl===2){exitPlayfulImmediately();const h=new Date().getHours();applyContextualAuto('cyber_quant',(h>=22||h<6)?'cozy_night':'tactical_corridor',false,false);} else scheduleSilentRevert(); syncVisualState(); }
-function setManualOutfitLock(k){manualOutfitUntil=Date.now()+30*60*1000;clearTimeout(revertTimer);NiraVault.set('nira_outfit',k);AvatarEngine.setOutfit(k);}
-function setManualSceneLock(k){manualSceneUntil=Date.now()+30*60*1000;clearTimeout(revertTimer);NiraVault.set('nira_scene',k);AvatarEngine.setScene(k);}
-function pickLine(key,arr){if(!pools[key]||pools[key].length===0){const c=arr.slice();for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=c[i];c[i]=c[j];c[j]=t;}pools[key]=c;}return pools[key].pop();}
-function getTapLines(slot){ const owner=getOwnerDisplayName(),seg=getUserSegment(),pStyle=NiraVault.get('nira_persona_style','exec');
-const self=seg==='student_mentor'?(pStyle==='friendly'?'พี่นิร่า':'ดิฉัน'):((pStyle==='friendly'&&telLevel===1)?'หนู':'ดิฉัน');
-if(currentLang==='en-US')return ['Right here with you, '+owner+'. Would you like a quick briefing?','All local systems are calm and ready whenever you are.','Take a short breather—I am watching your schedule.','Tap Start LIVE anytime if you want to brainstorm together.','Need me to switch outfits or scenes for your focus mood?','Steady discipline beats haste every single day.'];
-if(seg==='student_mentor')return ['พร้อมลุยอ่านหนังสือต่อหรือยังคะ '+owner+' '+self+'ช่วยแบ่งเวลาพักให้ได้นะคะ','พักสายตาสัก 5 นาทีแล้วค่อยต่อบทถัดไปดีไหมคะ '+self+'เป็นกำลังใจให้ค่ะ','วันนี้มีวิชาไหนอยากให้'+self+'ช่วยสรุปโน้ตหรือจัดตารางอ่านเพิ่มไหมคะ','ค่อยๆ เก็บทีละหัวข้อนะคะ '+self+'อยู่ข้างๆ คอยเชียร์เสมอค่ะ','ลองทบทวนคำถามสำคัญ 1 ข้อก่อนเริ่มรอบใหม่ไหมคะ '+self+'ช่วยฟังได้ค่ะ','เก่งมากเลยค่ะที่รักษาความสม่ำเสมอได้ '+self+'ภูมิใจในตัว'+owner+'นะคะ'];
-const base={
-MORNING:['อรุณสวัสดิ์ค่ะ '+owner+' เช้านี้'+self+'ชงกาแฟรอช่วยบรีฟงานแล้วนะคะ','เริ่มต้นเช้าวันใหม่อย่างสดใสนะคะ '+self+'เตรียมตารางงานไว้ให้พร้อมค่ะ','กดปุ่มกาแฟเช้าให้'+self+'สรุปนัดหมายและสุขภาพพอร์ตแบบกระชับได้นะคะ','เช้านี้มีงานด่วนหรือโน้ตที่อยากให้'+self+'จดเพิ่ม บอกได้เลยค่ะ','อารมณ์ดีรับเช้าวันใหม่นะคะ '+self+'ดูแลระบบเบื้องหลังให้อย่างเงียบๆ ค่ะ',self+'อยู่ตรงนี้พร้อมสนับสนุนทุกการตัดสินใจของ'+owner+'ค่ะ'],
-AFTERNOON:['ช่วงบ่ายแล้ว อย่าลืมพักสายตาสักครู่นะคะ '+self+'ดูแลให้เองค่ะ','งานช่วงบ่ายราบรื่นดีไหมคะ ให้'+self+'ช่วยสรุปงานค้างให้ได้นะคะ','พร้อมลุยต่อในช่วงบ่ายค่ะ '+owner+'ต้องการให้'+self+'เช็กอะไรเพิ่มไหมคะ','ดื่มน้ำสักนิดเติมความสดชื่นนะคะ '+self+'คอยเฝ้าระบบให้อยู่ค่ะ','ถ้าอยากเปลี่ยนบรรยากาศห้องหรือชุด กดสลับด้านบนได้เลยนะคะ','ทุกอย่างในเครื่องเรียบร้อยดีค่ะ มีอะไรให้'+self+'ช่วยเรียกได้เสมอนะคะ'],
-EVENING:['สวัสดีช่วงเย็นค่ะ '+owner+' วันนี้เหนื่อยไหมคะ ให้'+self+'สรุปงานปิดวันให้ได้นะคะ','ใกล้จบวันทำงานแล้ว พักผ่อนคลายเครียดสักหน่อยนะคะ '+self+'อยู่เป็นเพื่อนค่ะ','ช่วงเย็นนี้มีโน้ตสำคัญที่อยากให้'+self+'บันทึกเก็บไว้สำหรับพรุ่งนี้ไหมคะ','ขอบคุณที่ทุ่มเทตลอดวันนะคะ ให้'+self+'ช่วยตรวจตารางนัดพรุ่งนี้ให้ไหมคะ','บรรยากาศยามเย็นสบายๆ ค่ะ '+self+'พร้อมรับฟังทุกเรื่องเลยนะคะ','หากต้องการตรวจสอบภาพรวมพอร์ตช่วงค่ำ บอก'+self+'ได้เลยค่ะ'],
-LATE_NIGHT:['ดึกแล้วนะคะ '+owner+' อย่าลืมพักผ่อนให้เพียงพอนะคะ '+self+'ดูแลอยู่ตรงนี้ค่ะ','เงียบสงบดีจังเลยค่ะ หากยังทำงานอยู่ '+self+'จะอยู่เป็นเพื่อนเงียบๆ นะคะ','พักสายตาสักครู่ก่อนนอนนะคะ มีอะไรอยากฝาก'+self+'จดไว้พรุ่งนี้ไหมคะ','คืนนี้ระบบนิรภัยทำงานปกติค่ะ '+owner+'พักผ่อนได้อย่างสบายใจนะคะ','เสียงโทนดึกของ'+self+'จะนุ่มลงเพื่อไม่รบกวนนะคะ มีอะไรเรียกได้เสมอค่ะ','ราตรีสวัสดิ์ล่วงหน้านะคะ พร้อมช่วยดูแลต่อในเช้าวันพรุ่งนี้ค่ะ']
-};
-return base[slot]||base.MORNING; } function runDailyAutoGreeting(){ if(LiveVoiceEngine.isActive()||document.getElementById('pinModal').classList.contains('open'))return;
-const slot=getTimeSlot(),today=new Date().toISOString().slice(0,10),key=today+'_'+slot; if(NiraVault.get('nira_last_greet_slot','')===key)return; NiraVault.set('nira_last_greet_slot',key); if(slot==='MORNING'){runMorningCoffeeRoutine(true);return;}
-const owner=getOwnerDisplayName(); const gMap=currentLang==='en-US'
-?{AFTERNOON:'Good afternoon, '+owner+'. Everything is organized and ready.',EVENING:'Good evening, '+owner+'. Ready for a calm wrap-up whenever you are.',LATE_NIGHT:'Good evening, '+owner+'. Keeping quiet watch in night mode.'}
-:{AFTERNOON:'สวัสดีช่วงบ่ายค่ะ '+owner+' ดิฉันพร้อมดูแลตารางงานและรายงานสถานะให้ค่ะ',EVENING:'สวัสดีช่วงเย็นค่ะ '+owner+' หากต้องการสรุปงานประจำวัน เรียกดิฉันได้ทุกเมื่อค่ะ',LATE_NIGHT:'สวัสดีช่วงดึกค่ะ '+owner+' ดิฉันดูแลอยู่ในโหมดเงียบสงบ อย่าลืมพักผ่อนนะคะ'};
-addLog('🌸 '+escapeHtml(gMap[slot]||gMap.AFTERNOON),'cozy'); } function handleTap(){ if(drawerOpen){setDrawerOpen(false);return;} const now=Date.now();AvatarEngine.triggerTapAnim();if(now-lastTapAt<4000)return;
-lastTapAt=now;recentTaps=recentTaps.filter((t)=>now-t<=15000);recentTaps.push(now); const muteReplay=recentTaps.length>3;
-if(telLevel===3||AvatarEngine.isEmergencyLocked()){setDrawerOpen(true);addLog('🚨 '+escapeHtml(currentLang==='en-US'?'Careful alert active. Review the Telemetry status card above.':'ขณะนี้มีสถานะเฝ้าระวังวิกฤตค่ะ กรุณาตรวจสอบการ์ด Telemetry ด้านบนนะคะ'),'alert');return;}
-enterPlayfulMode(); const slot=getTimeSlot(),line=pickLine(currentLang+'_'+getUserSegment()+'_'+slot,getTapLines(slot)); addLog('🌸 '+escapeHtml(line),'cozy');
-if(!muteReplay&&!LiveVoiceEngine.isActive()&&!document.getElementById('pinModal').classList.contains('open'))FallbackVoice.speak(line,slot==='LATE_NIGHT'?0.65:1.0); }
-return{getTimeSlot,getTimeAutoScene,resolveVisualState,syncVisualState,enterReportingMode,enterPlayfulMode,exitPlayfulImmediately,setTelemetryLevel,setManualOutfitLock,setManualSceneLock,applyContextualAuto,runDailyAutoGreeting,handleTap,getActiveActivity(){return activeActivity;}};
-})(); function handleAvatarTap(){MoodController.handleTap();} function updateOutfitButtonUI(){ const b=document.getElementById('btnOutfitToggle');if(!b)return; const o=AvatarEngine.getActiveOutfit();
-b.textContent=o==='cyber_quant'?'⚡ Cyber':(o==='tactical_guard'?'🛡️ Guard':'👗 Suit'); b.className='btn-outfit'+(o==='cyber_quant'?' cyber':(o==='tactical_guard'?' tactical':'')); }
-function updateSceneChipUI(){const c=document.getElementById('sceneChip');if(c)c.textContent=AvatarEngine.getSceneLabel(AvatarEngine.getActiveScene());}
-function updateCamButtonUI(){const b=document.getElementById('btnCamToggle');if(b)b.textContent=AvatarEngine.getCameraStage()==='focus_bust'?tr('cam_bust'):tr('cam_full');}
-function updateSegChipUI(){const c=document.getElementById('segChip');if(c)c.textContent=getUserSegment()==='student_mentor'?'🎓 Study':'💼 Exec';} function manualCycleOutfit(){
-const order=['exec_suit','cyber_quant','tactical_guard'],cur=AvatarEngine.getActiveOutfit(); const next=order[(order.indexOf(cur)+1)%order.length]; MoodController.setManualOutfitLock(next);
-const name=next==='cyber_quant'?'Cyber Quant':(next==='tactical_guard'?'Tactical Bodyguard':'Executive Suit');
-addLog(currentLang==='th-TH'?'👗 สลับชุดเป็น <b>'+name+'</b> แล้วค่ะ (ล็อก Manual 30 นาที ไม่เด้งกลับ)':'👗 Switched outfit to <b>'+name+'</b> (30m Manual Lock).','sys'); } function manualCycleScene(){
-const order=['morning_coffee','exec_night','cozy_night','tactical_corridor'],cur=AvatarEngine.getActiveScene(); const next=order[(order.indexOf(cur)+1)%order.length]; MoodController.setManualSceneLock(next);
-addLog(currentLang==='th-TH'?'🖼️ เปลี่ยนฉากเป็น <b>'+escapeHtml(AvatarEngine.getSceneLabel(next))+'</b> แล้วค่ะ (ล็อก Manual 30 นาที)':'🖼️ Switched scene to <b>'+escapeHtml(AvatarEngine.getSceneLabel(next))+'</b> (30m Manual Lock).','sys'); }
-function setCameraStage(st,silent){AvatarEngine.setCameraStage(st);if(!silent)addLog(st==='focus_bust'?'🎥 ซูมกล้องช่วงบน (Focus Bust) ค่ะ':'🎥 ปรับกล้องเต็มตัว (Full-Screen Sanctuary) ค่ะ','sys');}
-function toggleCameraStage(){setCameraStage(AvatarEngine.getCameraStage()==='focus_bust'?'full_body':'focus_bust',true);}
-/* --- MODULE 3C: AUDIO-ONLY BACKGROUND ALERT POLICY (2 LEVELS — QUIET HOURS & WHITELIST) --- */
-const BackgroundAlertEngine=(()=>{ let routineLog=[],lastCatAt={},lastCritAt=0,lastCritLevel=0; function parseMin(hhmm){const m=String(hhmm||'').trim().match(/^(\d{1,2}):(\d{2})$/);return m?(parseInt(m[1],10)*60+parseInt(m[2],10)):null;}
-function isInQuietHours(){ const raw=NiraVault.get('nira_quiet_hours','22:30-06:30'),parts=raw.split('-'); const s=parseMin(parts[0]),e=parseMin(parts[1]);if(s===null||e===null)return false;
-const nowM=new Date().getHours()*60+new Date().getMinutes();
-return s>e?(nowM>=s||nowM<e):(nowM>=s&&nowM<e); } function isWhitelistedCritical(code){
-const list=String(NiraVault.get('nira_critical_bypass','MASTER_BREAKER_4PCT,HWM_COOLDOWN,DAILY_LOCK,TIER_3_STORM_VETO,NSA_OFFLINE')).split(',').map((x)=>x.trim().toUpperCase()).filter(Boolean);
-return list.includes(String(code||'').toUpperCase()); } function playTone(isCritical){ try{ const ctx=LiveVoiceEngine.ensureOutputAudio(),now=ctx.currentTime; const freqs=isCritical?[660,520]:[523.25]; freqs.forEach((f,idx)=>{
-const osc=ctx.createOscillator(),gain=ctx.createGain(); osc.type=isCritical?'triangle':'sine';osc.frequency.value=f;
-gain.gain.setValueAtTime(0.001,now+idx*0.22);gain.gain.exponentialRampToValueAtTime(isCritical?0.12:0.06,now+idx*0.22+0.03);gain.gain.exponentialRampToValueAtTime(0.001,now+idx*0.22+0.20);
-osc.connect(gain);gain.connect(ctx.destination);osc.start(now+idx*0.22);osc.stop(now+idx*0.22+0.22); }); }catch(e){} } function postSwAlert(level,title,body,tag){ if(navigator.serviceWorker&&navigator.serviceWorker.controller){
-navigator.serviceWorker.controller.postMessage({type:'SHOW_BG_ALERT',level,title,body,tag,openPanel:'telemetry'}); } } function dispatchRoutine(category,shortMsg){ const now=Date.now();if(isInQuietHours())return false;
-routineLog=routineLog.filter((t)=>now-t<3600000);if(routineLog.length>=4)return false; const cdMs=(category==='soft_caution'?10:15)*60000; if(lastCatAt[category]&&now-lastCatAt[category]<cdMs)return false;
-lastCatAt[category]=now;routineLog.push(now); const trimmed=String(shortMsg||'').split(/\s+/).slice(0,15).join(' '); playTone(false);postSwAlert('routine','NIRA Routine Notice',trimmed,'nira-'+category);
-if(!document.hidden&&!LiveVoiceEngine.isActive())FallbackVoice.speak(trimmed,0.85);
-return true; } function dispatchCritical(reasonCode,severityRank,shortMsg){ const now=Date.now(),escalated=severityRank>lastCritLevel; if(isInQuietHours()&&!isWhitelistedCritical(reasonCode))return false;
-if(!escalated&&now-lastCritAt<300000)return false; lastCritAt=now;lastCritLevel=severityRank; const trimmed=String(shortMsg||'').split(/\s+/).slice(0,20).join(' ');
-playTone(true);postSwAlert('critical','🚨 NIRA Critical Alert',trimmed,'nira-critical'); if(!LiveVoiceEngine.isActive())FallbackVoice.speak(trimmed,1.0);
-return true; } return{dispatchRoutine,dispatchCritical,isInQuietHours}; })(); async function requestBgAlertPermission(){ const out=document.getElementById('bridgeTestResult');
-if(!('Notification' in window)){out.className='bridge-diag-line show warn';out.textContent='⚠️ เบราว์เซอร์นี้ไม่รองรับ Notification API ค่ะ';return;} const res=await Notification.requestPermission();
-out.className='bridge-diag-line show '+(res==='granted'?'ok':'warn'); out.textContent=res==='granted'?'✅ เปิดสิทธิ์ Audio-Only Background Alert เรียบร้อยแล้วค่ะ':'⚠️ สิทธิ์แจ้งเตือนสถานะ: '+res; }
-/* --- MODULE 4: LIVE VOICE TOOL DECLARATIONS (STRICT PRIVILEGE WALL AWARE) --- */
-const LIVE_TOOL_SPECS=[
-{name:'read_portfolio_telemetry',description:'Read live read-only trading portfolio & bot status snapshot (Schema v1.0) with 240s freshness check.',parameters:{type:'object',properties:{command_hint:{type:'string',enum:['/report','/status']}}}},
-{name:'generate_executive_briefing',description:'Generate personal briefing (schedules, HIGH notes, 1-line fresh portfolio health). Strictly local.',parameters:{type:'object',properties:{mode:{type:'string',enum:['MORNING','EVENING','ON_DEMAND']}}}},
-{name:'save_note',description:'Save a personal, study, or executive note into local NiraVault.',parameters:{type:'object',properties:{content:{type:'string'},category:{type:'string',enum:['PERSONAL','EXECUTIVE','STUDY','REMINDER']},priority:{type:'string',enum:['HIGH','NORMAL']},due_iso:{type:'string'}},required:['content']}},
-{name:'read_notes',description:'Read recent notes from local vault.',parameters:{type:'object',properties:{}}},
-{name:'add_schedule',description:'Add a schedule or study slot to local calendar.',parameters:{type:'object',properties:{time:{type:'string'},title:{type:'string'},category:{type:'string',enum:['PERSONAL','EXECUTIVE','STUDY','REMINDER']},priority:{type:'string',enum:['HIGH','NORMAL']},due_iso:{type:'string'}},required:['title']}},
-{name:'list_schedule',description:'List open schedules.',parameters:{type:'object',properties:{}}},
-{name:'send_readonly_command',description:'Prepare read-only command (/report, /status, /plan) via Telegram Deep-Link / Authenticated Queue (Executive mode only).',parameters:{type:'object',properties:{command:{type:'string',enum:['/report','/status','/plan']}},required:['command']}},
-{name:'request_2fa_critical_command',description:'Open manual 2FA Clarity Card for /kill, /unlock, /reset_sec (Executive mode only). NEVER execute or accept spoken PIN.',parameters:{type:'object',properties:{command:{type:'string',enum:['/kill','/unlock','/reset_sec']}},required:['command']}}
-]; function getAllowedLiveTools(){
-return isZeroPrivilegedContext()?LIVE_TOOL_SPECS.filter((t)=>['save_note','read_notes','add_schedule','list_schedule','generate_executive_briefing'].includes(t.name)):LIVE_TOOL_SPECS; }
-/* --- MODULE 5: FULL-DUPLEX LIVE VOICE ENGINE (+0.1s LATENCY TIMER & TIMESTAMPS) --- */
-const LiveVoiceEngine=(()=>{ let active=false,provider='gemini',ws=null,pc=null,dc=null,micStream=null,inCtx=null,workletNode=null,scriptNode=null; let outCtx=null,analyser=null,nextPlayTime=0,activeSources=[],stopSpeakTimer=null;
-let userBuf='',aiBuf='',aiBubble=null,userBubble=null,rebinding=false,lastUserSpeechEndAt=0,turnLatSec=null; function markUserSpeechEnd(){lastUserSpeechEndAt=performance.now();turnLatSec=null;}
-function captureFirstAiLatency(){if(turnLatSec===null&&lastUserSpeechEndAt>0){turnLatSec=Math.max(0.1,(performance.now()-lastUserSpeechEndAt)/1000).toFixed(1);lastUserSpeechEndAt=0;}} function ensureOutputAudio(){
-const AC=window.AudioContext||window.webkitAudioContext;
-if(!outCtx){outCtx=new AC({sampleRate:24000});analyser=outCtx.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=0.45;analyser.connect(outCtx.destination);AvatarEngine.bindAnalyser(analyser);}
-if(outCtx.state==='suspended')outCtx.resume();
-return outCtx; } function updateLiveBar(cls,text,btnOn){ document.getElementById('liveBar').className='live-bar'+(cls?' '+cls:''); document.getElementById('liveStatusLabel').textContent=text;
-const b=document.getElementById('btnLiveToggle');b.className='btn-live'+(btnOn?' active':'');b.textContent=btnOn?tr('btn_live_end'):tr('btn_live_start'); document.getElementById('btnBargeCut').style.display=btnOn?'inline-block':'none';
-document.getElementById('netDot').classList.toggle('live',!!btnOn); } function cutOutputBuffer(reason){ clearTimeout(stopSpeakTimer);activeSources.forEach((s)=>{try{s.stop();}catch(e){}});activeSources=[]; if(outCtx)nextPlayTime=outCtx.currentTime;
-if(active){AvatarEngine.stopLipSync('listening');updateLiveBar('live-on',tr('live_barge')+(reason?' ('+reason+')':''),true);} else AvatarEngine.stopLipSync(MoodController.resolveVisualState()); } function enqueuePCM24kBase64(b64){
-captureFirstAiLatency();const ctx=ensureOutputAudio(); const bin=atob(b64),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-const pcm16=new Int16Array(bytes.buffer),fl=new Float32Array(pcm16.length);for(let i=0;i<pcm16.length;i++)fl[i]=pcm16[i]/32768.0; const buf=ctx.createBuffer(1,fl.length,24000);buf.copyToChannel(fl,0);
-const src=ctx.createBufferSource();src.buffer=buf;src.connect(analyser); const st=Math.max(ctx.currentTime+0.015,nextPlayTime);nextPlayTime=st+buf.duration; activeSources.push(src);clearTimeout(stopSpeakTimer);AvatarEngine.startAudioDrivenLipSync();
-if(active)updateLiveBar('live-speak',tr('live_speaking')+(turnLatSec?' (+'+turnLatSec+'s)':''),true); src.onended=()=>{ activeSources=activeSources.filter((s)=>s!==src);
-if(activeSources.length===0)stopSpeakTimer=setTimeout(()=>{if(activeSources.length===0){if(active){AvatarEngine.stopLipSync('listening');updateLiveBar('live-on',tr('live_listening'),true);}else AvatarEngine.stopLipSync(MoodController.resolveVisualState());}},260);
-}; src.start(st); } async function playDecodedBase64Audio(b64,mime){ try{ const ctx=ensureOutputAudio();if(mime&&mime.toLowerCase().includes('pcm')){enqueuePCM24kBase64(b64);return true;}
-const bin=atob(b64),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i); const dec=await ctx.decodeAudioData(bytes.buffer.slice(0));cutOutputBuffer();
-const src=ctx.createBufferSource();src.buffer=dec;src.connect(analyser);activeSources.push(src);AvatarEngine.startAudioDrivenLipSync();
-src.onended=()=>{activeSources=activeSources.filter((s)=>s!==src);AvatarEngine.stopLipSync(active?'listening':MoodController.resolveVisualState());}; src.start(0);return true; }catch(e){return false;} }
-function setBubble(el,html,lat){el.innerHTML='<div class="msg-body">'+html+'</div><div class="msg-meta">'+buildMetaHtml(lat)+'</div>';} function flushTranscript(who){
-if(who==='user'&&userBuf.trim()){const h='🎙️ '+escapeHtml(userBuf.trim());if(userBubble)setBubble(userBubble,h,null);else addLog(h,'user');userBuf='';userBubble=null;} if(who==='ai'){ const cl=sanitizeAssistantDisplayText(aiBuf);
-if(cl){if(aiBubble)setBubble(aiBubble,escapeHtml(cl),turnLatSec);else addLog(escapeHtml(cl),'nira',turnLatSec);} else if(aiBubble&&aiBubble.parentNode)aiBubble.parentNode.removeChild(aiBubble); aiBuf='';aiBubble=null;turnLatSec=null; } }
-function appendStream(who,delta){ if(!delta)return;const box=document.getElementById('consoleBox');
-if(who==='user'){markUserSpeechEnd();userBuf+=delta;if(!userBubble){userBubble=document.createElement('div');userBubble.className='msg user';box.appendChild(userBubble);}setBubble(userBubble,'🎙️ '+escapeHtml(userBuf),null);}
-else{captureFirstAiLatency();aiBuf+=delta;const cl=sanitizeAssistantDisplayText(aiBuf);if(!cl)return;if(!aiBubble){aiBubble=document.createElement('div');aiBubble.className='msg nira';box.appendChild(aiBubble);}setBubble(aiBubble,escapeHtml(cl),turnLatSec);}
-box.scrollTop=box.scrollHeight; } function downPCM16k(fl,inRate){ const r=inRate/16000,n=Math.max(1,Math.floor(fl.length/r)),pcm=new Int16Array(n);
-for(let i=0;i<n;i++){const s=Math.max(-1,Math.min(1,fl[Math.floor(i*r)]||0));pcm[i]=s<0?s*0x8000:s*0x7fff;} const u8=new Uint8Array(pcm.buffer);let b='';for(let i=0;i<u8.length;i++)b+=String.fromCharCode(u8[i]);return btoa(b); }
-async function startMicWS(onChunk){ if(!micStream)micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
-if(inCtx){try{await inCtx.close();}catch(e){}inCtx=null;} const AC=window.AudioContext||window.webkitAudioContext;inCtx=new AC();if(inCtx.state==='suspended')await inCtx.resume();
-const src=inCtx.createMediaStreamSource(micStream),inRate=inCtx.sampleRate||48000; const onFl=(fl)=>{ if(!active)return;let en=0;for(let i=0;i<fl.length;i+=8)en+=fl[i]*fl[i]; const rms=Math.sqrt(en/(fl.length/8));
-if(rms>0.032&&activeSources.length===0)markUserSpeechEnd(); if(rms>0.085&&activeSources.length>0){markUserSpeechEnd();cutOutputBuffer('barge-in');} onChunk(downPCM16k(fl,inRate)); }; if(inCtx.audioWorklet&&typeof Blob!=='undefined'){ try{
-const wk='class P extends AudioWorkletProcessor{constructor(){super();this.b=[];}process(ins){const c=ins[0]&&ins[0][0];if(c){for(let i=0;i<c.length;i++)this.b.push(c[i]);if(this.b.length>=2048){this.port.postMessage(new Float32Array(this.b));this.b=[];}}return true;}}registerProcessor("nira-pcm-p",P);';
-const u=URL.createObjectURL(new Blob([wk],{type:'application/javascript'}));await inCtx.audioWorklet.addModule(u);URL.revokeObjectURL(u);
-workletNode=new AudioWorkletNode(inCtx,'nira-pcm-p');workletNode.port.onmessage=(ev)=>onFl(ev.data);src.connect(workletNode);return; }catch(e){} }
-scriptNode=inCtx.createScriptProcessor(2048,1,1);scriptNode.onaudioprocess=(ev)=>onFl(ev.inputBuffer.getChannelData(0));src.connect(scriptNode);scriptNode.connect(inCtx.destination); } async function startGemini(apiKey,modelName,voiceName){
-const m=(modelName||'gemini-2.5-flash-native-audio-preview-12-2025').replace(/^models\//,'');
-const v=['Kore','Aoede'].includes(voiceName)?voiceName:'Kore'; updateLiveBar('live-speak',tr('live_connecting'),true);
-ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent(apiKey));
-ws.onopen=()=>ws.send(JSON.stringify({setup:{model:'models/'+m,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:v}}}},inputAudioTranscription:{},outputAudioTranscription:{},systemInstruction:{parts:[{text:getSystemPrompt()}]},tools:[{functionDeclarations:getAllowedLiveTools()}]}}));
-ws.onmessage=async(ev)=>{ let msg;try{msg=JSON.parse(typeof ev.data==='string'?ev.data:await ev.data.text());}catch(e){return;} if(msg.setupComplete){
-updateLiveBar('live-on',tr('live_listening'),true);AvatarEngine.setState('listening');setMicIndicator(tr('mic_live'),true,'live-active');
-try{await startMicWS((b64)=>{if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify({realtimeInput:{audio:{data:b64,mimeType:'audio/pcm;rate=16000'}}}));});}
-catch(err){addLog('⚠️ Live Mic blocked ('+escapeHtml(err.message||'permission')+') — พิมพ์สั่งงานต่อในสายได้ค่ะ','sys');} return; } if(msg.serverContent){ const sc=msg.serverContent; if(sc.interrupted){cutOutputBuffer();flushTranscript('ai');}
-if(sc.inputTranscription&&sc.inputTranscription.text)appendStream('user',sc.inputTranscription.text); if(sc.outputTranscription&&sc.outputTranscription.text){flushTranscript('user');appendStream('ai',sc.outputTranscription.text);}
-if(sc.modelTurn&&Array.isArray(sc.modelTurn.parts)){flushTranscript('user');sc.modelTurn.parts.forEach((p)=>{if(!p.thought&&p.inlineData&&p.inlineData.data)enqueuePCM24kBase64(p.inlineData.data);});}
-if(sc.turnComplete){flushTranscript('user');flushTranscript('ai');} } if(msg.toolCall&&Array.isArray(msg.toolCall.functionCalls)){
-const out=[];for(const fc of msg.toolCall.functionCalls)out.push({id:fc.id,name:fc.name,response:await executeSafeLiveTool(fc.name,fc.args||{})}); if(ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify({toolResponse:{functionResponses:out}}));
-} }; ws.onerror=()=>{if(!rebinding){updateLiveBar('live-err',tr('live_err'),false);addLog('❌ Gemini Live ขัดข้องค่ะ (ตรวจสอบ API Key หรือเครือข่าย)','alert');}};
-ws.onclose=(ev)=>{if(!rebinding){const was=active;stop();if(was&&ev&&ev.code!==1000)addLog('ℹ️ จบสาย Live (code: '+ev.code+')','sys');}}; } async function startOpenAI(apiKey,modelName,voiceName){
-const m=modelName||'gpt-4o-realtime-preview',v=['shimmer','coral','sage'].includes(voiceName)?voiceName:'shimmer'; updateLiveBar('live-speak',tr('live_connecting_oai'),true);
-micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}); pc=new RTCPeerConnection();micStream.getTracks().forEach((t)=>pc.addTrack(t,micStream));
-pc.ontrack=(ev)=>{const rs=ev.streams&&ev.streams[0];if(!rs)return;document.getElementById('rtcRemoteAudio').srcObject=rs;try{ensureOutputAudio().createMediaStreamSource(rs).connect(analyser);}catch(e){}}; dc=pc.createDataChannel('oai-events');
-dc.onopen=()=>{ updateLiveBar('live-on',tr('live_listening_oai'),true);AvatarEngine.setState('listening');setMicIndicator(tr('mic_live'),true,'live-active');
-dc.send(JSON.stringify({type:'session.update',session:{instructions:getSystemPrompt(),voice:v,input_audio_transcription:{model:'whisper-1'},turn_detection:{type:'server_vad'},tools:getAllowedLiveTools().map((t)=>({type:'function',name:t.name,description:t.description,parameters:t.parameters}))}}));
-}; dc.onmessage=async(ev)=>{ let evt;try{evt=JSON.parse(ev.data);}catch(e){return;} if(evt.type==='input_audio_buffer.speech_started'){AvatarEngine.stopLipSync('listening');updateLiveBar('live-on',tr('live_barge'),true);}
-else if(evt.type==='input_audio_buffer.speech_stopped'){markUserSpeechEnd();}
-else if(evt.type==='conversation.item.input_audio_transcription.completed'&&evt.transcript){if(!lastUserSpeechEndAt&&turnLatSec===null)markUserSpeechEnd();addLog('🎙️ '+escapeHtml(evt.transcript.trim()),'user');}
-else if(evt.type==='response.audio_transcript.delta'&&evt.delta){appendStream('ai',evt.delta);AvatarEngine.startAudioDrivenLipSync();updateLiveBar('live-speak',tr('live_speaking')+(turnLatSec?' (+'+turnLatSec+'s)':''),true);}
-else if(evt.type==='response.audio_transcript.done'||evt.type==='response.done'){flushTranscript('ai');if(evt.type==='response.done'&&active){AvatarEngine.stopLipSync('listening');updateLiveBar('live-on',tr('live_listening_oai'),true);}}
-else if(evt.type==='response.function_call_arguments.done'){ let a={};try{a=JSON.parse(evt.arguments||'{}');}catch(e){} const r=await executeSafeLiveTool(evt.name,a);
-if(dc&&dc.readyState==='open'){dc.send(JSON.stringify({type:'conversation.item.create',item:{type:'function_call_output',call_id:evt.call_id,output:JSON.stringify(r)}}));dc.send(JSON.stringify({type:'response.create'}));} } };
-const offer=await pc.createOffer();await pc.setLocalDescription(offer);let bearer=apiKey;
-try{const sr=await fetch('https://api.openai.com/v1/realtime/sessions',{method:'POST',headers:{'Authorization':'Bearer '+apiKey,'Content-Type':'application/json'},body:JSON.stringify({model:m,voice:v})});if(sr.ok){const sd=await sr.json();if(sd&&sd.client_secret&&sd.client_secret.value)bearer=sd.client_secret.value;}}catch(e){}
-const sdp=await fetch('https://api.openai.com/v1/realtime?model='+encodeURIComponent(m),{method:'POST',body:offer.sdp,headers:{'Authorization':'Bearer '+bearer,'Content-Type':'application/sdp'}});
-if(!sdp.ok)throw new Error('OpenAI SDP HTTP '+sdp.status); await pc.setRemoteDescription({type:'answer',sdp:await sdp.text()}); } async function start(){
-if(active)return;if(navigator.onLine===false){updateLiveBar('live-err',tr('live_offline'),false);return;} const k=(NiraVault.get('nira_live_key','')||NiraVault.get('nira_ai_key','')).trim();
-if(!k){addLog('🔑 กรุณากรอก Live API Key ใน ⚙️ ตั้งค่าก่อนเริ่มคุยสดค่ะ','sys');openSettings();return;} MoodController.exitPlayfulImmediately();AvatarEngine.setCameraStage('focus_bust');ensureOutputAudio();
-provider=NiraVault.get('nira_live_provider','gemini');lastUserSpeechEndAt=0;turnLatSec=null;active=true; try{ if(provider==='openai')await startOpenAI(k,NiraVault.get('nira_live_model','').trim(),NiraVault.get('nira_live_voice','Kore'));
-else await startGemini(k,NiraVault.get('nira_live_model','').trim(),NiraVault.get('nira_live_voice','Kore'));
-}catch(err){stop();updateLiveBar('live-err',tr('live_err'),false);addLog('❌ เริ่มคุยสดไม่สำเร็จค่ะ: '+escapeHtml(err.message||'Check mic/Key'),'alert');} } async function rebindLanguageLive(){ if(!active)return;cutOutputBuffer();
-if(provider==='openai'&&dc&&dc.readyState==='open'){dc.send(JSON.stringify({type:'session.update',session:{instructions:getSystemPrompt()}}));return;} if(provider==='gemini'){
-rebinding=true;const k=(NiraVault.get('nira_live_key','')||NiraVault.get('nira_ai_key','')).trim(); if(ws){try{ws.onclose=null;ws.close(1000,'rebind');}catch(e){}ws=null;}
-try{await startGemini(k,NiraVault.get('nira_live_model','').trim(),NiraVault.get('nira_live_voice','Kore'));}finally{rebinding=false;} } } function stop(){
-active=false;flushTranscript('user');flushTranscript('ai');cutOutputBuffer();lastUserSpeechEndAt=0;turnLatSec=null; if(workletNode){try{workletNode.disconnect();}catch(e){}workletNode=null;}
-if(scriptNode){try{scriptNode.disconnect();}catch(e){}scriptNode=null;} if(inCtx){try{inCtx.close();}catch(e){}inCtx=null;} if(micStream){try{micStream.getTracks().forEach((t)=>t.stop());}catch(e){}micStream=null;}
-if(ws){try{ws.onclose=null;ws.close(1000,'end');}catch(e){}ws=null;} if(dc){try{dc.close();}catch(e){}dc=null;} if(pc){try{pc.close();}catch(e){}pc=null;} const el=document.getElementById('rtcRemoteAudio');if(el)el.srcObject=null;
-setMicIndicator(tr('mic_idle'),false,'');AvatarEngine.setCameraStage('full_body');MoodController.syncVisualState(); updateLiveBar('',navigator.onLine===false?tr('live_offline'):tr('live_ready'),false); } function sendTextInLive(text){
-if(!active)return false;cutOutputBuffer();markUserSpeechEnd(); if(provider==='gemini'&&ws&&ws.readyState===WebSocket.OPEN){ws.send(JSON.stringify({realtimeInput:{text}}));return true;}
-if(provider==='openai'&&dc&&dc.readyState==='open'){dc.send(JSON.stringify({type:'conversation.item.create',item:{type:'message',role:'user',content:[{type:'input_text',text}]}}));dc.send(JSON.stringify({type:'response.create'}));return true;}
-return false; } return{start,stop,cutOutputBuffer,sendTextInLive,rebindLanguageLive,playDecodedBase64Audio,ensureOutputAudio,updateLiveBar,isActive(){return active;}}; })();
-/* --- MODULE 6: FALLBACK VOICE ENGINE (FEMALE PREFERENCE, LANG-AWARE) --- */
-const FallbackVoice=(()=>{ let stopT=null; function speak(text,vol){ if(LiveVoiceEngine.isActive())return; const clean=String(text||'').replace(/<[^>]*>?/gm,'').trim().slice(0,360);if(!clean)return;
-clearTimeout(stopT);const br=window.Android||window.AndroidBridge||null; try{ if(br&&(typeof br.speakThai==='function'||typeof br.speak==='function')){
-if(currentLang==='th-TH'&&typeof br.speakThai==='function')br.speakThai(clean);else if(typeof br.speak==='function')br.speak(clean,currentLang);
-AvatarEngine.startVisemeLipSync(clean);stopT=setTimeout(()=>AvatarEngine.stopLipSync(MoodController.resolveVisualState()),Math.max(1500,clean.length*85));return; } }catch(e){} try{
-if('speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'){ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(clean);
-const vs=speechSynthesis.getVoices?speechSynthesis.getVoices():[],px=currentLang.slice(0,2).toLowerCase(); const lv=vs.filter((v)=>v.lang&&v.lang.toLowerCase().startsWith(px));
-const fv=lv.find((v)=>/(female|premwadee|kanya|samantha|victoria|google ไทย)/i.test(v.name))||lv[0]; if(fv)u.voice=fv;u.lang=currentLang;u.rate=1.02;u.pitch=1.08;u.volume=typeof vol==='number'?Math.max(0.2,Math.min(1,vol)):1;
-let started=false;const w=setTimeout(()=>{if(!started)AvatarEngine.stopLipSync(MoodController.resolveVisualState());},1500);
-u.onstart=()=>{started=true;clearTimeout(w);AvatarEngine.startVisemeLipSync(clean);stopT=setTimeout(()=>AvatarEngine.stopLipSync(MoodController.resolveVisualState()),Math.max(2200,clean.length*125));};
-u.onend=()=>{clearTimeout(w);clearTimeout(stopT);AvatarEngine.stopLipSync(MoodController.resolveVisualState());}; u.onerror=()=>{clearTimeout(w);AvatarEngine.stopLipSync(MoodController.resolveVisualState());}; speechSynthesis.speak(u); } }catch(e){}
-} async function askCloudAIFallback(userText){ const k=(NiraVault.get('nira_live_key','')||NiraVault.get('nira_ai_key','')).trim();if(!k||navigator.onLine===false)return false;
-const prov=NiraVault.get('nira_live_provider','gemini'),ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000); try{ if(prov==='openai'){
-const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+k},body:JSON.stringify({model:'gpt-4o-mini',max_tokens:180,messages:[{role:'system',content:getSystemPrompt()},{role:'user',content:userText}]})});
-clearTimeout(tm);const d=await r.json(),rep=sanitizeAssistantDisplayText(d&&d.choices&&d.choices[0]&&d.choices[0].message?d.choices[0].message.content:'');
-if(!rep)return false;addLog('🧠 '+escapeHtml(rep).replace(/\n/g,'<br>'),'nira');speak(rep);return true; }else{
-const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(k),{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:getSystemPrompt()}]},contents:[{role:'user',parts:[{text:userText}]}]})});
-clearTimeout(tm);const d=await r.json(),parts=d&&d.candidates&&d.candidates[0]&&d.candidates[0].content?(d.candidates[0].content.parts||[]):[];
-let rep='',aud=false;for(const p of parts){if(p.thought)continue;if(p.text)rep+=p.text;if(p.inlineData&&p.inlineData.data)aud=await LiveVoiceEngine.playDecodedBase64Audio(p.inlineData.data,p.inlineData.mimeType||'audio/pcm');}
-rep=sanitizeAssistantDisplayText(rep);if(!rep&&!aud)return false; if(rep)addLog('🧠 '+escapeHtml(rep).replace(/\n/g,'<br>'),'nira');if(!aud&&rep)speak(rep);return true; } }catch(e){clearTimeout(tm);return false;} } return{speak,askCloudAIFallback};
-})();
-/* --- MODULE 7: READ-ONLY TELEMETRY BRIDGE (STALE > 240s + 429 KV QUOTA BACKOFF) --- */
-const TelemetryBridge=(()=>{ const STALE_SEC=240;let lastSnap=null,consecAlert=0,lastLevel=1,quotaBackoffUntil=0; function parseSnapshot(raw){ if(!raw||typeof raw!=='object')return null; if(raw.account||raw.regime||raw.health||raw.schema_version){
-const iso=raw.generated_at_utc||raw.updated_at||'',ms=iso?Date.parse(iso):NaN,age=Number.isFinite(ms)?Math.max(0,Math.floor((Date.now()-ms)/1000)):9999; const a=raw.account||{},r=raw.regime||{},h=raw.health||{};
-return{mode:'v1.0',schema_version:String(raw.schema_version||'1.0'),generated_at_utc:iso,seq_id:Number(raw.seq_id||0),age_sec:age,stale:age>STALE_SEC,balance:Number(a.balance||0),equity:Number(a.equity||0),floating_pnl:Number(a.floating_pnl||0),daily_dd_pct:Number(a.daily_dd_pct||0),hwm_dd_pct:Number(a.hwm_dd_pct||0),open_positions:Number(a.open_positions||0),active_tier:String(r.active_tier||'TIER_2_CAUTION'),dyn_risk_gold_pct:Number(r.dyn_risk_gold_pct||0),dyn_risk_forex_pct:Number(r.dyn_risk_forex_pct||0),breaker_state:String(r.breaker_state||'NORMAL'),nsa_alive:h.nsa_alive!==false,broker_ping_ms:Number(h.broker_ping_ms||0),ngp_state:String(h.ngp_state||'ONLINE'),nfp_state:String(h.nfp_state||'ONLINE'),latest_note:String(raw.latest_note||'').slice(0,160)};
-} const msg=String(raw.message||raw.report||raw.summary||'').trim();if(!msg)return null; const iso=raw.updated_at||raw.generated_at_utc||'',ms=iso?Date.parse(iso):NaN,age=Number.isFinite(ms)?Math.max(0,Math.floor((Date.now()-ms)/1000)):0;
-return{mode:'legacy',message:msg,generated_at_utc:iso,age_sec:age,stale:age>STALE_SEC}; } function classifyLevel(s){ if(!s)return 1;if(s.mode==='legacy')return s.stale?2:1; const crit=['HWM_COOLDOWN','DAILY_LOCK','MASTER_BREAKER_4PCT'];
-if(s.active_tier==='TIER_3_STORM_VETO'||crit.includes(s.breaker_state)||!s.nsa_alive)return 3; const bw=(s.ngp_state!=='ONLINE'&&s.ngp_state!=='OK')||(s.nfp_state!=='ONLINE'&&s.nfp_state!=='OK');
-if(s.active_tier==='TIER_2_CAUTION'||Math.abs(s.daily_dd_pct)>=1.5||Math.abs(s.hwm_dd_pct)>=1.5||s.stale||bw)return 2;
-return 1; } function applyVisualMapping(snap,isBg){ const rawL=classifyLevel(snap),directB=snap.mode==='v1.0'&&snap.breaker_state!=='NORMAL'; consecAlert=rawL>=2?consecAlert+1:0; const effL=rawL===1?1:((consecAlert>=2||directB||!isBg)?rawL:1);
-const p=document.getElementById('telStatusPill'); if(p){ p.className='tel-pill'+(effL===3?' lvl-3':(effL===2?' lvl-2':''));
-p.textContent=snap.mode==='v1.0'?(effL===3?'🔴':(effL===2?'🟡':'🟢'))+' Eq $'+snap.equity.toFixed(2)+' • DD '+snap.hwm_dd_pct.toFixed(2)+'% • '+snap.active_tier+(snap.stale?' (STALE)':''):(snap.stale?'🟡 STALE: ':'🟢 ')+snap.message.slice(0,48); }
-MoodController.setTelemetryLevel(effL,!!snap.stale); if(isBg&&effL>=2&&effL>=lastLevel){ if(effL===3&&!snap.stale){ const code=!snap.nsa_alive?'NSA_OFFLINE':(snap.breaker_state!=='NORMAL'?snap.breaker_state:snap.active_tier);
-BackgroundAlertEngine.dispatchCritical(code,3,currentLang==='en-US'?'Critical portfolio alert '+code+'. Please check NIRA now.':'แจ้งเตือนวิกฤตพอร์ต '+code+' กรุณาตรวจสอบในแอปนิร่าค่ะ'); }else if(effL===2&&effL>lastLevel){
-BackgroundAlertEngine.dispatchRoutine('soft_caution',currentLang==='en-US'?'Portfolio entered caution watch mode.':'แจ้งเตือนค่ะ พอร์ตเข้าโหมดเฝ้าระวังอ่อนค่ะ'); } } lastLevel=effL; } async function fetchLatest(isBg,ovUrl,ovTok){
-const url=normalizeTelemetryUrl(ovUrl!==undefined?ovUrl:NiraVault.get('nira_telemetry_url','')); if(!url)return{ok:false,reason:'not_configured',status:0,errorCode:'not_configured'};
-if(navigator.onLine===false)return{ok:false,reason:'offline',status:0,errorCode:'offline'}; if(isBg&&Date.now()<quotaBackoffUntil)return{ok:false,status:429,errorCode:'quota_backoff',reason:'kv_quota_429_backoff',url};
-const tok=String(ovTok!==undefined?ovTok:NiraVault.get('nira_telemetry_token','')).trim(),ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000); try{ const headers={'Accept':'application/json'};if(tok)headers['Authorization']='Bearer '+tok;
-const res=await fetch(url,{method:'GET',headers,signal:ac.signal,cache:'no-store'});clearTimeout(tm); if(!res.ok){ let ej=null;try{ej=await res.json();}catch(e){} const ec=ej&&ej.error?String(ej.error):''; if(res.status===429){
-quotaBackoffUntil=Date.now()+120000; const p=document.getElementById('telStatusPill'); if(p&&ovUrl===undefined){p.className='tel-pill lvl-2';p.textContent='🟡 429 KV Quota Limit — รอรีเซ็ต (แนะนำ Sidecar 120s)';}
-return{ok:false,status:429,errorCode:ec||'kv_quota_exceeded',reason:'http_429_quota',url}; } if(res.status===404&&ec==='no_snapshot_yet')return{ok:false,status:404,errorCode:'no_snapshot_yet',reason:'no_snapshot_yet',url};
-if(res.status===404)return{ok:false,status:404,errorCode:ec||'endpoint_not_found',reason:'endpoint_not_found',url}; if(res.status===401)return{ok:false,status:401,errorCode:ec||'unauthorized',reason:'http_401',url};
-return{ok:false,status:res.status,errorCode:ec||('http_'+res.status),reason:'http_'+res.status,url}; } quotaBackoffUntil=0;
-const snap=parseSnapshot(await res.json());if(!snap)return{ok:false,status:200,errorCode:'invalid_schema',reason:'invalid_schema',url}; lastSnap=snap;if(ovUrl===undefined)applyVisualMapping(snap,!!isBg); return{ok:true,status:200,snapshot:snap,url};
-}catch(e){clearTimeout(tm);return{ok:false,status:0,errorCode:e.name==='AbortError'?'timeout':'network_error',reason:e.name==='AbortError'?'timeout':'network_error',url};} } async function testConnection(rawUrl,rawTok){
-const normUrl=normalizeTelemetryUrl(rawUrl); if(!normUrl)return{level:'err',normUrl:'',text:'⚠️ กรุณากรอก Telemetry Edge Endpoint URL ก่อนทดสอบค่ะ'};
-if(navigator.onLine===false)return{level:'err',normUrl,text:'📡 ออฟไลน์ — ไม่สามารถทดสอบ Edge Bridge ได้ค่ะ'}; let hUrl='';try{hUrl=new URL(normUrl).origin+'/health';}catch(e){return{level:'err',normUrl,text:'❌ รูปแบบ URL ไม่ถูกต้องค่ะ'};}
-let hSum='Health: N/A',hOk=false; try{ const hc=new AbortController(),ht=setTimeout(()=>hc.abort(),6000); const hr=await fetch(hUrl,{method:'GET',headers:{'Accept':'application/json'},signal:hc.signal,cache:'no-store'});clearTimeout(ht);
-if(hr.ok){let hj=null;try{hj=await hr.json();}catch(e){}hOk=true;hSum='/health 200 ('+(hj&&hj.version?'v'+hj.version:'OK')+(hj&&typeof hj.has_snapshot==='boolean'?(hj.has_snapshot?', Snapshot=มี':', Snapshot=ว่าง'):'')+')';}
-else hSum='/health HTTP '+hr.status; }catch(e){hSum='/health '+(e.name==='AbortError'?'Timeout':'Network/CORS Error');} const lr=await fetchLatest(false,normUrl,rawTok);
-if(lr.ok)return{level:'ok',normUrl,text:'✅ '+hSum+' | /telemetry/latest 200 OK (Age '+lr.snapshot.age_sec+'s / STALE >240s)'};
-if(lr.status===429)return{level:'warn',normUrl,text:'🟡 '+hSum+' | HTTP 429 Cloudflare KV Daily Quota (แนะนำปรับ Sidecar เป็น 120s)'};
-if(lr.status===404&&lr.errorCode==='no_snapshot_yet')return{level:'warn',normUrl,text:'🟡 '+hSum+' | /telemetry/latest 404 (no_snapshot_yet — รอ VPS Sidecar)'};
-if(lr.status===401)return{level:'err',normUrl,text:'🔴 '+hSum+' | /telemetry/latest 401 (Bearer Token ไม่ตรง READ_TOKEN)'}; if(lr.status===404)return{level:'err',normUrl,text:'🔴 '+hSum+' | /telemetry/latest 404 Not Found (ตรวจชื่อ Worker/URL)'};
-return{level:hOk?'warn':'err',normUrl,text:'🔴 '+hSum+' | /telemetry/latest '+lr.reason}; } function formatDiagnosticError(res,cmd){ const c=escapeHtml(cmd||'/report');
-if(res.status===429)return currentLang==='th-TH'?'🟡 <b>HTTP 429 (Cloudflare KV Quota):</b> เกินโควตารายวัน (1,000 PUT/วัน) กรุณาปรับรอบ Sidecar บน VPS เป็น 120 วินาที — สลับเตรียมคำสั่ง <b>'+c+'</b> ผ่าน Telegram Deep-Link แทนค่ะ':'🟡 <b>HTTP 429 (KV Quota):</b> Daily limit reached (set VPS Sidecar to 120s) — preparing <b>'+c+'</b> via Telegram Deep-Link.';
-if(res.status===404&&res.errorCode==='no_snapshot_yet')return currentLang==='th-TH'?'🟡 เชื่อมต่อ Edge Bridge สำเร็จแล้ว แต่ยังรอข้อมูลชุดแรกจาก VPS Sidecar (no_snapshot_yet) — สลับเตรียมคำสั่ง '+c+' ผ่าน Telegram แทนค่ะ':'🟡 Edge connected, waiting for first VPS snapshot (no_snapshot_yet) — preparing '+c+'.';
-if(res.status===404)return currentLang==='th-TH'?'❌ ไม่พบเส้นทาง /telemetry/latest บน URL ที่ตั้งไว้ (404 Not Found) กรุณาตรวจสอบตัวสะกดชื่อ Worker และ URL ในตั้งค่าค่ะ':'❌ Route /telemetry/latest not found (404). Verify Worker name and URL.';
-if(res.status===401)return currentLang==='th-TH'?'🔒 Read-Only Bearer Token ไม่ตรงกับ READ_TOKEN บน Edge Worker ค่ะ':'🔒 Bearer Token does not match READ_TOKEN on Edge Worker.';
-return currentLang==='th-TH'?'⚠️ เชื่อมต่อ Read-Only Telemetry Bridge ไม่ได้ ('+escapeHtml(res.reason)+') — สลับเตรียมคำสั่ง <b>'+c+'</b> ผ่าน Telegram แทนค่ะ':'⚠️ Telemetry Bridge unavailable ('+escapeHtml(res.reason)+') — preparing <b>'+c+'</b>.';
-} function renderCard(s){ setDrawerOpen(true); const box=document.getElementById('consoleBox'),d=document.createElement('div');
-if(s.mode==='legacy'){d.className='tel-card'+(s.stale?' stale':'');d.innerHTML='<div class="tel-head"><span>📡 NSA Telemetry</span><span class="tel-badge '+(s.stale?'stale':'fresh')+'">'+(s.stale?tr('tel_stale'):tr('tel_fresh'))+'</span></div><div>'+escapeHtml(s.message).replace(/\n/g,'<br>')+'</div><div class="msg-meta">'+buildMetaHtml(null)+'</div>';box.appendChild(d);box.scrollTop=box.scrollHeight;return;}
-const lvl=classifyLevel(s),bc=lvl===3?'crit':(s.stale?'stale':'fresh'),bt=lvl===3?s.breaker_state:(s.stale?tr('tel_stale')+' ('+s.age_sec+'s)':tr('tel_fresh')+' ('+s.age_sec+'s)'); d.className='tel-card'+(lvl===3?' danger':(lvl===2?' stale':''));
-d.innerHTML='<div class="tel-head"><span>📊 Portfolio v'+escapeHtml(s.schema_version)+' #'+s.seq_id+'</span><span class="tel-badge '+bc+'">'+escapeHtml(bt)+'</span></div><div class="tel-grid"><div>Balance: <b>$'+s.balance.toFixed(2)+'</b></div><div>Equity: <b>$'+s.equity.toFixed(2)+'</b></div><div>Floating: <b>'+(s.floating_pnl>=0?'+':'')+'$'+s.floating_pnl.toFixed(2)+'</b></div><div>DD/HWM: <b>'+s.daily_dd_pct.toFixed(2)+'% / '+s.hwm_dd_pct.toFixed(2)+'%</b></div><div>Regime: <b>'+escapeHtml(s.active_tier)+'</b></div><div>Breaker: <b>'+escapeHtml(s.breaker_state)+'</b></div><div>Risk G/FX: <b>'+s.dyn_risk_gold_pct.toFixed(2)+'% / '+s.dyn_risk_forex_pct.toFixed(2)+'%</b></div><div>Bots: <b>G:'+escapeHtml(s.ngp_state)+' • FX:'+escapeHtml(s.nfp_state)+'</b></div><div>Pos: <b>'+s.open_positions+'</b></div><div>NSA/Ping: <b>'+(s.nsa_alive?'ALIVE':'OFF')+' • '+s.broker_ping_ms+'ms</b></div></div>'+(s.latest_note?'<div class="tel-note">📝 '+escapeHtml(s.latest_note)+'</div>':'')+'<div class="msg-meta">'+buildMetaHtml(null)+'</div>';
-box.appendChild(d);box.scrollTop=box.scrollHeight; } function buildVoiceSummary(s){ if(s.mode==='legacy')return (s.stale?'คำเตือนข้อมูลล่าช้าค่ะ ':'')+s.message.slice(0,160);
-return currentLang==='en-US'?(s.stale?'Warning: stale data over 240 seconds. ':'')+'Equity is '+s.equity.toFixed(2)+' dollars, '+s.open_positions+' positions, HWM drawdown '+s.hwm_dd_pct.toFixed(2)+' percent, breaker '+s.breaker_state+'.':(s.stale?'คำเตือนค่ะ ข้อมูลล่าช้ากว่าสองร้อยสี่สิบวินาที ':'')+'สรุปพอร์ตล่าสุดค่ะ Equity อยู่ที่ '+s.equity.toFixed(2)+' ดอลลาร์ เปิดค้าง '+s.open_positions+' ออเดอร์ HWM Drawdown '+s.hwm_dd_pct.toFixed(2)+' เปอร์เซ็นต์ ระบบนิรภัย '+s.breaker_state+' ค่ะ';
-} function buildOneLineHealth(s){return (!s||s.stale)?'':(s.mode==='legacy'?s.message.slice(0,90):'Equity $'+s.equity.toFixed(2)+' | HWM DD '+s.hwm_dd_pct.toFixed(2)+'% | '+s.active_tier+' | '+s.breaker_state);}
-return{fetchLatest,testConnection,formatDiagnosticError,renderCard,buildVoiceSummary,buildOneLineHealth,getLast(){return lastSnap;}}; })();
-/* --- MODULE 8: CHIEF OF STAFF, 2FA CLARITY CARD & DEEP-LINK / QUEUE COMMAND BRIDGE --- */
-let autoSendEnabled=true,autoSendTimer=null,keyboardListenMode=false,pending2FACmd='',pending2FALabel='',seenTelegramUpdateIds=new Set(); let tfaCountdownInt=null,tfaSecondsLeft=30,tfaFailedCount=0,tfaLockedUntil=0,tfaCooldownInt=null;
-function addLog(text,type,lat){ const box=document.getElementById('consoleBox'),div=document.createElement('div');
-div.className='msg '+(type||'sys');div.innerHTML='<div class="msg-body">'+text+'</div><div class="msg-meta">'+buildMetaHtml(lat)+'</div>'; box.appendChild(div);box.scrollTop=box.scrollHeight; } function setMicIndicator(t,wave,st){
-document.getElementById('micModeText').textContent=t;document.getElementById('waveDots').classList.toggle('active',!!wave); const b=document.getElementById('btnMic');b.classList.remove('listening','live-active');if(st)b.classList.add(st); }
-function applyLanguageUI(){ document.documentElement.lang=tr('htmlLang'); document.getElementById('btnLangToggle').textContent=tr('code');document.getElementById('btnHdrSched').textContent=tr('hdr_sched');
-document.getElementById('btnHdrNotes').textContent=tr('hdr_notes');document.getElementById('btnBargeCut').textContent=tr('btn_barge'); document.getElementById('btnSyncTg').textContent=tr('btn_sync');
-document.getElementById('btnDrawerToggle').textContent=drawerOpen?tr('drawer_hide'):tr('drawer_show'); for(let i=1;i<=8;i++)document.getElementById('qBtn'+i).textContent=tr('q'+i);
-document.getElementById('txtAutoSend').textContent=tr('autosend');document.getElementById('cmdInput').placeholder=tr('placeholder');
-document.getElementById('btnSend').textContent=tr('btn_send');document.getElementById('pinTitle').textContent=tr('tfa_title');
-document.getElementById('pinInputLbl').textContent=tr('tfa_pin_lbl');document.getElementById('btnPinCancel').textContent=tr('tfa_cancel'); document.getElementById('btnPinConfirm').textContent=tr('tfa_confirm');
-updateOutfitButtonUI();updateSceneChipUI();updateCamButtonUI();updateSegChipUI();AvatarEngine.refreshLabel();updateNetworkStatus();
-setMicIndicator(LiveVoiceEngine.isActive()?tr('mic_live'):tr('mic_idle'),LiveVoiceEngine.isActive(),LiveVoiceEngine.isActive()?'live-active':''); }
-async function setLanguage(next,announce){currentLang=I18N_PACKS[next]?next:'th-TH';NiraVault.set('nira_lang',currentLang);applyLanguageUI();if(LiveVoiceEngine.isActive())await LiveVoiceEngine.rebindLanguageLive();if(announce)addLog(tr('lang_switched'),'sys');}
-function toggleLanguage(){setLanguage(currentLang==='th-TH'?'en-US':'th-TH',true);} function updateNetworkStatus(){ const on=navigator.onLine!==false;document.getElementById('netDot').classList.toggle('offline',!on);
-document.getElementById('netText').textContent=on?tr('brand_online'):tr('brand_offline'); if(!LiveVoiceEngine.isActive())LiveVoiceEngine.updateLiveBar(on?'':'live-err',on?tr('live_ready'):tr('live_offline'),false); }
-function toggleLiveCall(){if(LiveVoiceEngine.isActive())LiveVoiceEngine.stop();else LiveVoiceEngine.start();} function manualInterruptAI(){LiveVoiceEngine.cutOutputBuffer();}
-function toggleAutoSendSetting(){autoSendEnabled=document.getElementById('chkAutoSend').checked;NiraVault.set('nira_autosend',autoSendEnabled?'1':'0');if(!autoSendEnabled)clearTimeout(autoSendTimer);}
-function handleDraftInput(){clearTimeout(autoSendTimer);if(!document.getElementById('cmdInput').value.trim())return;if(autoSendEnabled&&keyboardListenMode)autoSendTimer=setTimeout(()=>{if(document.getElementById('cmdInput').value.trim()){keyboardListenMode=false;handleInputSend();}},1800);}
-function toggleMic(){ LiveVoiceEngine.ensureOutputAudio();if(LiveVoiceEngine.isActive()){LiveVoiceEngine.cutOutputBuffer();return;} const hasK=!!(NiraVault.get('nira_live_key','')||NiraVault.get('nira_ai_key','')).trim();
-if(hasK&&window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&navigator.onLine!==false){LiveVoiceEngine.start();return;}
-setDrawerOpen(true);keyboardListenMode=true;document.getElementById('cmdInput').focus();AvatarEngine.setState('listening');setMicIndicator(tr('mic_idle'),true,'listening'); } async function handlePortfolioReportAction(cmd,silent){
-LiveVoiceEngine.ensureOutputAudio();setDrawerOpen(true);MoodController.enterReportingMode(30000,'quant'); const res=await TelemetryBridge.fetchLatest(false);
-if(res.ok){TelemetryBridge.renderCard(res.snapshot);const sum=TelemetryBridge.buildVoiceSummary(res.snapshot);if(!silent)FallbackVoice.speak(sum);return{ok:true,source:'telemetry_bridge',stale:res.snapshot.stale,summary:sum,snapshot:res.snapshot};}
-addLog(TelemetryBridge.formatDiagnosticError(res,cmd),(res.status===401||(res.status===404&&res.errorCode!=='no_snapshot_yet'))?'alert':'sys');
-const sent=await sendCommandAsync(cmd,currentLang==='th-TH'?'ดิฉันเตรียมคำสั่งตรวจสอบสถานะส่งผ่าน Telegram ให้ค่ะ':'Preparing read-only status handoff via Telegram.',false,!!silent);
-return{ok:sent.ok,source:sent.channel||'telegram_handoff',reason:res.reason,errorCode:res.errorCode,command:cmd}; } function getStructuredNotes(){const a=NiraVault.getJSON('nira_notes_v31',[]);return Array.isArray(a)?a:[];}
-function saveStructuredNotes(a){NiraVault.setJSON('nira_notes_v31',a);} function getSchedule(){ const v=NiraVault.getJSON('nira_schedules',null),lg=NiraVault.getJSON('nira_schedule',[]),src=Array.isArray(v)&&v.length>0?v:(Array.isArray(lg)?lg:[]);
-return src.map((it)=>({time:it.time||'09:00',title:it.title||'',done:it.status?it.status==='DONE':!!it.done,status:it.status||(it.done?'DONE':'OPEN'),category:it.category||'EXECUTIVE',priority:it.priority||'NORMAL',due_iso:it.due_iso||''})); }
-function saveScheduleAll(items){NiraVault.setJSON('nira_schedules',items);NiraVault.setJSON('nira_schedule',items);} function appendStructuredNote(content,opts,silent){ const cl=String(content||'').trim();if(!cl)return null;const o=opts||{};
-const item={id:'n_'+Date.now(),content:cl,category:['PERSONAL','EXECUTIVE','STUDY','REMINDER'].includes(o.category)?o.category:(getUserSegment()==='student_mentor'?'STUDY':'EXECUTIVE'),priority:o.priority==='HIGH'?'HIGH':'NORMAL',due_iso:o.due_iso||'',status:'OPEN',created_at:new Date().toISOString()};
-const arr=getStructuredNotes();arr.unshift(item);saveStructuredNotes(arr); const prev=NiraVault.get('nira_notes',''),st=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
-NiraVault.set('nira_notes',prev?(prev+'\n['+st+']['+item.priority+'] '+cl):('['+st+']['+item.priority+'] '+cl));
-renderStructuredNotes();addLog('📝 '+(currentLang==='th-TH'?'จดบันทึกแล้วค่ะ':'Saved note')+' ['+item.category+'/'+item.priority+']: <b>'+escapeHtml(cl)+'</b>','nira');
-if(!silent)FallbackVoice.speak(currentLang==='th-TH'?'ดิฉันจดบันทึกเรื่อง '+cl+' เรียบร้อยแล้วค่ะ':'Note saved: '+cl);
-return item; } function renderStructuredNotes(){ const el=document.getElementById('structuredNotesList');if(!el)return;const items=getStructuredNotes();
-if(items.length===0){el.innerHTML='<div class="hint-box">No structured tasks yet (legacy notes preserved below).</div>';return;}
-el.innerHTML=items.slice(0,20).map((it,i)=>'<div class="sched-item'+(it.status==='DONE'?' done':'')+'"><span><b class="prio-tag '+escapeHtml(it.priority)+'">'+escapeHtml(it.priority)+'</b>'+escapeHtml(it.content)+' <small style="color:#94a3b8;">('+escapeHtml(it.category)+')</small></span><div class="sched-actions"><button type="button" class="btn-mini" onclick="toggleNoteStatus('+i+')">'+(it.status==='DONE'?'↩':'✓')+'</button><button type="button" class="btn-mini" onclick="deleteStructuredNote('+i+')">✕</button></div></div>').join('');
-}
-function addStructuredNoteFromModal(){const inp=document.getElementById('noteQuickInput'),t=inp.value.trim();if(!t)return;appendStructuredNote(t,{category:document.getElementById('noteCategory').value,priority:document.getElementById('notePriority').value},true);inp.value='';}
-function toggleNoteStatus(i){const a=getStructuredNotes();if(!a[i])return;a[i].status=a[i].status==='DONE'?'OPEN':'DONE';saveStructuredNotes(a);renderStructuredNotes();}
-function deleteStructuredNote(i){const a=getStructuredNotes();a.splice(i,1);saveStructuredNotes(a);renderStructuredNotes();} async function runMorningCoffeeRoutine(isAuto){
-LiveVoiceEngine.ensureOutputAudio();if(!isAuto)setDrawerOpen(true);MoodController.enterReportingMode(35000,'coffee'); const owner=getOwnerDisplayName(),sched=getSchedule().filter((i)=>i.status!=='DONE').sort((a,b)=>a.time.localeCompare(b.time));
-const hi=getStructuredNotes().filter((n)=>n.status!=='DONE'&&n.priority==='HIGH'); let pLine='';
-if(NiraVault.get('nira_telemetry_url','').trim()&&navigator.onLine!==false){const tRes=await TelemetryBridge.fetchLatest(false);if(tRes.ok&&!tRes.snapshot.stale)pLine=TelemetryBridge.buildOneLineHealth(tRes.snapshot);}
-const safeNews=sanitizeExternalNewsLine(currentLang==='en-US'?'Macro calendar watch active; maintain disciplined risk controls.':'โหมดติดตามข่าวเศรษฐกิจอัตโนมัติพร้อมทำงาน รักษาวินัยความเสี่ยงตามแผนค่ะ');
-const beat1=currentLang==='en-US'?'Good morning, '+owner+'. Fresh morning coffee is ready for your quick briefing.':'อรุณสวัสดิ์ค่ะ '+owner+' รับกาแฟเช้าร้อนๆ พร้อมสรุป 4 จังหวะสั้นของวันนี้นะคะ';
-const beat2=sched.length>0?(currentLang==='en-US'?'You have '+sched.length+' open schedules starting at '+sched[0].time+' ('+sched[0].title+') and '+hi.length+' HIGH tasks.':'มีนัดค้าง '+sched.length+' รายการ เริ่มเวลา '+sched[0].time+' เรื่อง '+sched[0].title+' และงานด่วน '+hi.length+' รายการค่ะ'):(currentLang==='en-US'?'No pending schedules and '+hi.length+' HIGH tasks open.':'วันนี้ยังไม่มีนัดหมายค้าง และมีงานด่วน '+hi.length+' รายการค่ะ');
-const beat4=pLine?(currentLang==='en-US'?'Portfolio health (fresh): '+pLine+'.':'สุขภาพพอร์ตสดล่าสุด: '+pLine+' ค่ะ'):(currentLang==='en-US'?'Local systems ready in Zero-Privileged morning mode.':'ระบบในเครื่องพร้อมดูแลครบทุกส่วนค่ะ');
-const card=document.createElement('div');card.className='brief-card';
-card.innerHTML='<div style="font-weight:700;color:#fde68a;">☕ Morning Coffee Routine (Zero-Privileged)</div><div class="brief-sec">1) '+escapeHtml(beat1)+'</div><div class="brief-sec">2) '+escapeHtml(beat2)+'</div><div class="brief-sec">3) 📰 '+escapeHtml(safeNews)+'</div><div class="brief-sec">4) 📊 '+escapeHtml(beat4)+'</div><div class="msg-meta">'+buildMetaHtml(null)+'</div>';
-const box=document.getElementById('consoleBox');box.appendChild(card);box.scrollTop=box.scrollHeight; if(!isAuto&&!LiveVoiceEngine.isActive())FallbackVoice.speak(beat1+' '+beat2+' '+beat4); } async function runExecutiveBriefing(mode,silent){
-LiveVoiceEngine.ensureOutputAudio();setDrawerOpen(true);MoodController.enterReportingMode(30000,'exec');
-const bm=mode||(new Date().getHours()<12?'MORNING':'EVENING'),sched=getSchedule().filter((i)=>i.status!=='DONE').sort((a,b)=>a.time.localeCompare(b.time));
-const hi=getStructuredNotes().filter((n)=>n.status!=='DONE'&&n.priority==='HIGH'),lg=NiraVault.get('nira_notes','').trim().split('\n').filter(Boolean);
-let pLine='';if(NiraVault.get('nira_telemetry_url','').trim()&&navigator.onLine!==false){const tRes=await TelemetryBridge.fetchLatest(false);if(tRes.ok&&!tRes.snapshot.stale)pLine=TelemetryBridge.buildOneLineHealth(tRes.snapshot);}
-const box=document.getElementById('consoleBox'),card=document.createElement('div');card.className='brief-card';
-const sH=sched.length>0?sched.slice(0,5).map((s)=>'• <b>'+escapeHtml(s.time)+'</b> '+escapeHtml(s.title)+' ['+escapeHtml(s.priority)+']').join('<br>'):(currentLang==='th-TH'?'• ไม่มีนัดหมายค้างค่ะ':'• No pending schedules.');
-const hH=hi.length>0?hi.slice(0,4).map((n)=>'• <b style="color:#fca5a5;">[HIGH]</b> '+escapeHtml(n.content)).join('<br>'):(currentLang==='th-TH'?'• ไม่มีงานด่วน HIGH ค้าง (โน้ตทั้งหมด '+lg.length+' บรรทัด)':'• No HIGH tasks ('+lg.length+' lines).');
-card.innerHTML='<div style="font-weight:700;color:#93c5fd;">📋 '+(getUserSegment()==='student_mentor'?'สรุปแผนการเรียนวันนี้':'บรีฟผู้บริหาร')+' ('+bm+')</div><div class="brief-sec"><b>1) ตารางนัด ('+sched.length+'):</b><br>'+sH+'</div><div class="brief-sec"><b>2) งานด่วน HIGH ('+hi.length+'):</b><br>'+hH+'</div>'+(pLine?'<div class="brief-sec"><b>3) สุขภาพพอร์ต (สด):</b> '+escapeHtml(pLine)+'</div>':'')+'<div class="msg-meta">'+buildMetaHtml(null)+'</div>';
-box.appendChild(card);box.scrollTop=box.scrollHeight;
-const v=currentLang==='en-US'?'Briefing ready. '+sched.length+' schedules and '+hi.length+' high priority items.'+(pLine?' Portfolio: '+pLine+'.':''):'สรุปบรีฟงานค่ะ มีนัดหมายค้าง '+sched.length+' รายการ และงานด่วน '+hi.length+' รายการค่ะ'+(pLine?' สุขภาพพอร์ต '+pLine+' ค่ะ':'');
-if(!silent)FallbackVoice.speak(v); return{ok:true,mode:bm,pending_schedules:sched.slice(0,5),high_priority_open:hi.slice(0,5),portfolio_health:pLine||'NOT_ATTACHED',spoken_summary:v}; } async function executeSafeLiveTool(name,args){ try{
-if(isZeroPrivilegedContext()&&['send_readonly_command','request_2fa_critical_command'].includes(name)){ addLog('🛡️ <b>Strict Privilege Wall:</b> บล็อกสิทธิ์เครื่องมือควบคุมระบบในโหมดผ่อนคลาย/วัยเรียนค่ะ ('+escapeHtml(name)+')','alert');
-return{ok:false,error:'blocked_by_privilege_wall'}; } if(name==='read_portfolio_telemetry')return await handlePortfolioReportAction(args.command_hint||'/report',true);
-if(name==='generate_executive_briefing')return await runExecutiveBriefing(args.mode||'ON_DEMAND',true);
-if(name==='save_note'){const c=String(args.content||'').trim();return c?{ok:true,saved:appendStructuredNote(c,args,true)}:{ok:false,error:'empty'};}
-if(name==='read_notes'){const s=getStructuredNotes().filter((n)=>n.status!=='DONE').slice(0,6),l=NiraVault.get('nira_notes','').trim().split('\n').filter(Boolean);return{ok:true,structured_open:s,legacy_count:l.length,recent_legacy:l.slice(-5)};}
-if(name==='add_schedule'){const t=String(args.title||'').trim(),tm=String(args.time||'09:00').trim();if(!t)return{ok:false,error:'missing_title'};addScheduleItem(t,tm,true,args);return{ok:true,time:tm,title:t};}
-if(name==='list_schedule'){const p=getSchedule().filter((i)=>i.status!=='DONE');return{ok:true,pending_count:p.length,items:p.slice(0,6)};}
-if(name==='send_readonly_command'){const cmd=String(args.command||'').trim().toLowerCase();if(!SecurityGuard.isAllowedLiveReadOnly(cmd))return{ok:false,error:'blocked'};return await sendCommandAsync(cmd,'',false,true);}
-if(name==='request_2fa_critical_command'){const cmd=String(args.command||'').trim().toLowerCase();if(!SecurityGuard.isCriticalCommand(cmd))return{ok:false,error:'unsupported'};trigger2FA(cmd,cmd==='/unlock'?tr('lbl_unlock'):(cmd==='/reset_sec'?tr('lbl_reset'):tr('lbl_kill')));return{ok:true,status:'AWAITING_MANUAL_2FA_PIN',command:cmd};}
-return{ok:false,error:'unknown_tool'}; }catch(e){return{ok:false,error:e.message||'tool_error'};} } function clear2FATimers(){clearInterval(tfaCountdownInt);tfaCountdownInt=null;clearInterval(tfaCooldownInt);tfaCooldownInt=null;}
-function cancel2FAModal(){clear2FATimers();closeModal('pinModal');pending2FACmd='';MoodController.syncVisualState();} function update2FACooldownUI(){
-const rem=Math.ceil((tfaLockedUntil-Date.now())/1000),box=document.getElementById('pinCooldownBox'),inp=document.getElementById('pinVerifyInput'),btn=document.getElementById('btnPinConfirm');
-if(rem>0){box.style.display='block';box.textContent=tr('tfa_locked_prefix')+rem+'s';inp.disabled=true;btn.disabled=true;return true;}
-box.style.display='none';inp.disabled=false;btn.disabled=false;clearInterval(tfaCooldownInt);tfaCooldownInt=null;return false; } function trigger2FA(cmd,label){ MoodController.exitPlayfulImmediately();
-if(!SecurityGuard.getConfiguredPin()){setDrawerOpen(true);addLog(tr('tfa_no_pin'),'alert');openSettings();return;} MoodController.applyContextualAuto('tactical_guard','tactical_corridor',true,true);
-pending2FACmd=cmd;pending2FALabel=label;clear2FATimers(); const ik=cmd==='/unlock'?'impact_unlock':(cmd==='/reset_sec'?'impact_reset':'impact_kill');
-const qUrl=NiraVault.get('nira_cmd_queue_url','').trim(),botU=sanitizeBotUsername(NiraVault.get('nira_tg_bot_username',''));
-const routeTxt=qUrl?'Authenticated Sidecar Queue':(botU?('Telegram Deep-Link (@'+botU+')'):'Telegram Deep-Link (ตั้งค่า Bot Username)'); document.getElementById('pinTitle').textContent=tr('tfa_title');
-document.getElementById('pinCmdImpact').innerHTML='<b>'+escapeHtml(label)+' ('+escapeHtml(cmd)+')</b><br>'+escapeHtml(tr(ik)); document.getElementById('pinDestBox').textContent=routeTxt+' | Admin ID: '+SecurityGuard.getMaskedAdminChatId();
-document.getElementById('pinVerifyInput').value='';document.getElementById('pinModal').classList.add('open'); MoodController.syncVisualState();tfaSecondsLeft=30;document.getElementById('pinTimerBadge').textContent='⏱️ 30s';
-tfaCountdownInt=setInterval(()=>{tfaSecondsLeft--;document.getElementById('pinTimerBadge').textContent='⏱️ '+Math.max(0,tfaSecondsLeft)+'s';if(tfaSecondsLeft<=0){cancel2FAModal();addLog(tr('tfa_expired'),'sys');}},1000);
-if(update2FACooldownUI())tfaCooldownInt=setInterval(update2FACooldownUI,500);else setTimeout(()=>document.getElementById('pinVerifyInput').focus(),100); } function confirm2FA(){ if(Date.now()<tfaLockedUntil){update2FACooldownUI();return;}
-const savedPin=SecurityGuard.getConfiguredPin();if(!savedPin){cancel2FAModal();addLog(tr('tfa_no_pin'),'alert');openSettings();return;} if(document.getElementById('pinVerifyInput').value.trim()!==savedPin){
-tfaFailedCount++;document.getElementById('pinVerifyInput').value='';
-if(tfaFailedCount>=3){tfaFailedCount=0;tfaLockedUntil=Date.now()+60000;addLog('🚨 <b>2FA Lockout:</b> กรอก PIN ผิด 3 ครั้ง ล็อกการ์ด 60 วินาทีค่ะ ('+escapeHtml(pending2FACmd)+')','alert');update2FACooldownUI();clearInterval(tfaCooldownInt);tfaCooldownInt=setInterval(update2FACooldownUI,500);}
-else{addLog('❌ รหัส 2FA PIN ไม่ถูกต้อง ('+tfaFailedCount+'/3) ปฏิเสธคำสั่ง <b>'+escapeHtml(pending2FACmd)+'</b> ค่ะ','alert');FallbackVoice.speak(currentLang==='th-TH'?'รหัสยืนยันไม่ถูกต้องค่ะ':'Incorrect 2FA PIN.');} return; }
-tfaFailedCount=0;const cmd=pending2FACmd,lbl=pending2FALabel;cancel2FAModal(); if(cmd==='/kill'||cmd==='/lock')AvatarEngine.setState('emergency');else if(cmd==='/unlock')AvatarEngine.clearEmergencyLock();
-sendCommand(cmd,currentLang==='th-TH'?'ยืนยันรหัสทูเอฟเอสำเร็จ ดิฉันกำลังส่งต่อคำสั่ง '+lbl+' ให้ NSA ค่ะ':'2FA verified. Dispatching '+lbl+' to NSA.',true); }
-function rememberSeenUpdateId(uid){seenTelegramUpdateIds.add(uid);if(seenTelegramUpdateIds.size>80)seenTelegramUpdateIds=new Set(Array.from(seenTelegramUpdateIds).slice(-50));NiraVault.setJSON('nira_seen_tg_ids',Array.from(seenTelegramUpdateIds));}
-async function pollTelegramIncoming(isManual){ if(NiraVault.get('nira_telemetry_url','').trim()&&navigator.onLine!==false){ const r=await TelemetryBridge.fetchLatest(!isManual); if(r.ok){
-const k='tel_'+(r.snapshot.seq_id||r.snapshot.generated_at_utc||'latest');
-if(!seenTelegramUpdateIds.has(k)||isManual){rememberSeenUpdateId(k);if(isManual){TelemetryBridge.renderCard(r.snapshot);FallbackVoice.speak(TelemetryBridge.buildVoiceSummary(r.snapshot));}} return;
-}else if(isManual){setDrawerOpen(true);addLog(TelemetryBridge.formatDiagnosticError(r,'/report'),(r.status===401||(r.status===404&&r.errorCode!=='no_snapshot_yet'))?'alert':'sys');return;} }
-if(isManual){setDrawerOpen(true);addLog('ℹ️ โหมด Zero-Conflict ไม่เรียก getUpdates แย่งคิว NSA — กรุณาใส่ Read-Only Telemetry URL ใน ⚙️ ตั้งค่าค่ะ','sys');} } function syncTelegramNow(){LiveVoiceEngine.ensureOutputAudio();pollTelegramIncoming(true);}
-function closeModal(id){document.getElementById(id).classList.remove('open');} async function testTelemetryBridgeFromSettings(){
-const btn=document.getElementById('btnTestBridge'),out=document.getElementById('bridgeTestResult'),uEl=document.getElementById('cfgTelemetryUrl'),tEl=document.getElementById('cfgTelemetryToken');
-btn.disabled=true;out.className='bridge-diag-line show';out.textContent='⏳ กำลังทดสอบ /health และ /telemetry/latest...';
-try{const r=await TelemetryBridge.testConnection(uEl.value,tEl.value);if(r.normUrl)uEl.value=r.normUrl;out.className='bridge-diag-line show '+r.level;out.textContent=r.text;}finally{btn.disabled=false;} } function openSettings(){
-document.getElementById('cfgOwnerName').value=NiraVault.get('nira_owner_name',''); document.getElementById('cfgUserSegment').value=getUserSegment(); document.getElementById('cfgOutfit').value=NiraVault.get('nira_outfit','exec_suit');
-document.getElementById('cfgScene').value=NiraVault.get('nira_scene','morning_coffee'); document.getElementById('cfgOutfitAuto').value=NiraVault.get('nira_outfit_auto','1');
-document.getElementById('cfgSceneAuto').value=NiraVault.get('nira_scene_auto','1'); document.getElementById('cfgPersonaStyle').value=NiraVault.get('nira_persona_style','exec'); document.getElementById('cfgLang').value=currentLang;
-document.getElementById('cfgQuietHours').value=NiraVault.get('nira_quiet_hours','22:30-06:30');
-document.getElementById('cfgCriticalBypass').value=NiraVault.get('nira_critical_bypass','MASTER_BREAKER_4PCT,HWM_COOLDOWN,DAILY_LOCK,TIER_3_STORM_VETO,NSA_OFFLINE');
-document.getElementById('cfgSafetyAutoSwitch').value=NiraVault.get('nira_safety_auto_switch','1'); document.getElementById('cfgLiveProvider').value=NiraVault.get('nira_live_provider','gemini');
-document.getElementById('cfgLiveKey').value=NiraVault.get('nira_live_key','')||NiraVault.get('nira_ai_key',''); document.getElementById('cfgLiveModel').value=NiraVault.get('nira_live_model','');
-document.getElementById('cfgLiveVoice').value=NiraVault.get('nira_live_voice','Kore'); document.getElementById('cfgTelemetryUrl').value=normalizeTelemetryUrl(NiraVault.get('nira_telemetry_url',''));
-document.getElementById('cfgTelemetryToken').value=NiraVault.get('nira_telemetry_token',''); document.getElementById('cfgTgBotUser').value=sanitizeBotUsername(NiraVault.get('nira_tg_bot_username',''));
-document.getElementById('cfgCmdQueueUrl').value=NiraVault.get('nira_cmd_queue_url',''); document.getElementById('cfgToken').value=NiraVault.get('nira_token',''); document.getElementById('cfgChatId').value=NiraVault.get('nira_chat_id','');
-document.getElementById('cfgPin').value=NiraVault.get('nira_pin',''); const d=document.getElementById('bridgeTestResult');if(d){d.className='bridge-diag-line';d.textContent='';}
-const bmp=AvatarEngine.getBitmapStatus(),sc=AvatarEngine.getSceneStatus(),idSt=SecurityGuard.getConfiguredAdminChatId()?SecurityGuard.getMaskedAdminChatId()+' ✓':'Not Set'; const botU=sanitizeBotUsername(NiraVault.get('nira_tg_bot_username',''));
-document.getElementById('bridgeStatusInfo').innerHTML=
-'🎀 <b>Rig:</b> '+escapeHtml(AvatarEngine.getRigStatus())+' | <b>Outfits:</b> Suit='+escapeHtml(bmp.exec_suit)+' | Cyber='+escapeHtml(bmp.cyber_quant)+' | Guard='+escapeHtml(bmp.tactical_guard)+'<br>'+
-'🖼️ <b>Active Scene (9:16 Lazy):</b> '+escapeHtml(sc[AvatarEngine.getActiveScene()]||'lazy')+'<br>'+
-'✈️ <b>Cmd Route:</b> '+(NiraVault.get('nira_cmd_queue_url','').trim()?'Sidecar Queue':'Deep-Link '+(botU?'@'+escapeHtml(botU):'(Set Bot Username)'))+' | <b>STALE:</b> &gt;240s<br>'+
-'🛡️ <b>Whitelist:</b> <code>'+escapeHtml(idSt)+'</code> | <b>2FA PIN:</b> '+(SecurityGuard.getConfiguredPin()?'Configured ✓':'Not Set')+' | <b>V3.2.5 (VC 16) Zero-PII ✓</b>'; document.getElementById('settingsModal').classList.add('open'); }
-async function saveSettings(){ const chatId=document.getElementById('cfgChatId').value.trim(),pin=document.getElementById('cfgPin').value.trim();
-if(chatId&&!SecurityGuard.isValidChatIdFormat(chatId)){addLog('🚨 Admin Chat ID ต้องเป็นตัวเลข 5–15 หลักเท่านั้นค่ะ','alert');return;}
-if(pin&&!SecurityGuard.isValidPinFormat(pin)){addLog('🚨 รหัส 2FA PIN ต้องเป็นตัวเลข 4–8 หลักเท่านั้นค่ะ','alert');return;} const normUrl=normalizeTelemetryUrl(document.getElementById('cfgTelemetryUrl').value);
-document.getElementById('cfgTelemetryUrl').value=normUrl; const outfit=document.getElementById('cfgOutfit').value,scene=document.getElementById('cfgScene').value,lang=document.getElementById('cfgLang').value;
-NiraVault.set('nira_owner_name',document.getElementById('cfgOwnerName').value.trim()); NiraVault.set('nira_user_segment',document.getElementById('cfgUserSegment').value); NiraVault.set('nira_outfit',outfit);NiraVault.set('nira_scene',scene);
-NiraVault.set('nira_outfit_auto',document.getElementById('cfgOutfitAuto').value); NiraVault.set('nira_scene_auto',document.getElementById('cfgSceneAuto').value); NiraVault.set('nira_persona_style',document.getElementById('cfgPersonaStyle').value);
-NiraVault.set('nira_quiet_hours',document.getElementById('cfgQuietHours').value.trim()||'22:30-06:30'); NiraVault.set('nira_critical_bypass',document.getElementById('cfgCriticalBypass').value.trim());
-NiraVault.set('nira_safety_auto_switch',document.getElementById('cfgSafetyAutoSwitch').value); NiraVault.set('nira_live_provider',document.getElementById('cfgLiveProvider').value);
-NiraVault.set('nira_live_key',document.getElementById('cfgLiveKey').value.trim()); NiraVault.set('nira_live_model',document.getElementById('cfgLiveModel').value.trim()); NiraVault.set('nira_live_voice',document.getElementById('cfgLiveVoice').value);
-NiraVault.set('nira_telemetry_url',normUrl);NiraVault.set('nira_telemetry_token',document.getElementById('cfgTelemetryToken').value.trim()); NiraVault.set('nira_tg_bot_username',sanitizeBotUsername(document.getElementById('cfgTgBotUser').value));
-NiraVault.set('nira_cmd_queue_url',document.getElementById('cfgCmdQueueUrl').value.trim()); NiraVault.set('nira_token',document.getElementById('cfgToken').value.trim());NiraVault.set('nira_chat_id',chatId);NiraVault.set('nira_pin',pin);
-AvatarEngine.setOutfit(outfit);AvatarEngine.setScene(scene);updateSegChipUI();closeModal('settingsModal'); if(lang!==currentLang)await setLanguage(lang,false);else if(LiveVoiceEngine.isActive())await LiveVoiceEngine.rebindLanguageLive();
-if(normUrl&&navigator.onLine!==false)TelemetryBridge.fetchLatest(true); addLog('✅ บันทึกการตั้งค่า <b>V3.2.5 Full-Screen 100dvh (VC 16)</b> ลง 3-Layer Local Vault เรียบร้อยแล้วค่ะ','sys'); }
-function openNotes(){document.getElementById('quickNoteArea').value=NiraVault.get('nira_notes','');renderStructuredNotes();document.getElementById('notesModal').classList.add('open');}
-function saveNotes(){NiraVault.set('nira_notes',document.getElementById('quickNoteArea').value);closeModal('notesModal');addLog('📝 บันทึกโน้ตส่วนตัวลง Vault ในเครื่องเรียบร้อยแล้วค่ะ','sys');} function renderScheduleList(){
-const list=document.getElementById('scheduleList'),items=getSchedule(); if(items.length===0){list.innerHTML='<div class="hint-box">ยังไม่มีตารางนัดหมายค่ะ</div>';return;}
-list.innerHTML=items.map((it,i)=>'<div class="sched-item'+(it.status==='DONE'?' done':'')+'"><span><b class="prio-tag '+escapeHtml(it.priority)+'">'+escapeHtml(it.priority)+'</b><b>'+escapeHtml(it.time)+'</b> • '+escapeHtml(it.title)+'</span><div class="sched-actions"><button type="button" class="btn-mini" onclick="toggleScheduleDone('+i+')">'+(it.status==='DONE'?'↩':'✓')+'</button><button type="button" class="btn-mini" onclick="deleteScheduleItem('+i+')">✕</button></div></div>').join('');
-} function openSchedule(){renderScheduleList();document.getElementById('scheduleModal').classList.add('open');} function addScheduleItem(cTitle,cTime,silent,meta){
-const tEl=document.getElementById('schedTime'),sEl=document.getElementById('schedTitle'); const title=(cTitle!==undefined?cTitle:sEl.value).trim(),time=cTime||tEl.value||'09:00';if(!title)return; const m=meta||{},items=getSchedule();
-items.push({time,title,done:false,status:'OPEN',category:m.category||(document.getElementById('schedCategory')?document.getElementById('schedCategory').value:'EXECUTIVE'),priority:m.priority||(document.getElementById('schedPriority')?document.getElementById('schedPriority').value:'NORMAL'),due_iso:m.due_iso||''});
-items.sort((a,b)=>a.time.localeCompare(b.time));saveScheduleAll(items);if(cTitle===undefined)sEl.value='';renderScheduleList(); addLog('📅 เพิ่มนัดหมายเวลา <b>'+escapeHtml(time)+'</b>: '+escapeHtml(title),'nira');
-if(!silent)FallbackVoice.speak(currentLang==='th-TH'?'ดิฉันเพิ่มนัดหมายเวลา '+time+' เรื่อง '+title+' เรียบร้อยแล้วค่ะ':'Scheduled '+title+' at '+time); }
-function toggleScheduleDone(i){const a=getSchedule();if(!a[i])return;const d=a[i].status!=='DONE';a[i].done=d;a[i].status=d?'DONE':'OPEN';saveScheduleAll(a);renderScheduleList();}
-function deleteScheduleItem(i){const a=getSchedule();a.splice(i,1);saveScheduleAll(a);renderScheduleList();}
-function normalizeThaiSTT(raw){return String(raw||'').trim().replace(/สวัสดิ์ดี|สวัสดิ\s*ดี/g,'สวัสดี').replace(/เช็ค/g,'เช็ก').replace(/พอร์ท/g,'พอร์ต').replace(/ล็อค/g,'ล็อก').replace(/โน๊ต/g,'โน้ต').replace(/รีเซ็ท/g,'รีเซ็ต').replace(/นีร่า|นิรา|นีรา/g,'นิร่า');}
-function tryOfflineConversationalReply(text){ const t=text.trim(),h=new Date().getHours(),owner=getOwnerDisplayName(); if(/(สวัสดี|หวัดดี|ฮัลโหล|อรุณสวัสดิ์|สบายดีไหม|อยู่ไหม|นิร่า)/i.test(t)||/^(hi|hello)\b/i.test(t)){
-MoodController.enterPlayfulMode();
-const rep=currentLang==='en-US'?'Hello '+owner+'. NIRA V3.2.5 is ready—would you like a morning coffee briefing or portfolio check?':(h<12?'สวัสดีตอนเช้าค่ะ ':(h<17?'สวัสดีตอนบ่ายค่ะ ':'สวัสดีตอนเย็นค่ะ '))+owner+' ดิฉันพร้อมดูแลแล้วค่ะ เริ่มจากกาแฟเช้า บรีฟงาน หรือเช็กพอร์ตดีคะ';
-addLog(rep,'nira');FallbackVoice.speak(rep);return true; } if(/(กี่โมง|เวลาเท่าไหร่|what time)/i.test(t)){
-const rep=currentLang==='en-US'?'It is '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})+' right now.':'ตอนนี้เวลา '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' นาฬิกา ค่ะ';
-addLog('🕒 '+rep,'nira');FallbackVoice.speak(rep);return true; }
-return false; } async function handleInputSend(){ LiveVoiceEngine.ensureOutputAudio();clearTimeout(autoSendTimer);keyboardListenMode=false; if(!LiveVoiceEngine.isActive()){setMicIndicator(tr('mic_idle'),false,'');MoodController.syncVisualState();}
-const inp=document.getElementById('cmdInput'),raw=inp.value.trim();if(!raw)return; inp.value='';setDrawerOpen(true);addLog(escapeHtml(raw),'user'); const text=normalizeThaiSTT(raw),lower=text.toLowerCase();
-if(SecurityGuard.isBlockedParameterCommand(text)){addLog('🛡️ <b>Safe Bridge Blocked:</b> ห้ามแก้ไขพารามิเตอร์พอร์ตเทรดจากแอป NIRA ค่ะ','alert');return;}
-if(SecurityGuard.isCriticalCommand(text)||text.includes('ล็อกฉุกเฉิน')||text.includes('คิลสวิตช์')){ const c=lower.startsWith('/unlock')?'/unlock':(lower.startsWith('/reset_sec')?'/reset_sec':'/kill');
-trigger2FA(c,c==='/unlock'?tr('lbl_unlock'):(c==='/reset_sec'?tr('lbl_reset'):tr('lbl_kill')));return; } if(text.includes('ปลดล็อก')){trigger2FA('/unlock',tr('lbl_unlock'));return;}
-if(text.includes('รีเซ็ตระบบ')||text.includes('รีเซ็ตนิรภัย')){trigger2FA('/reset_sec',tr('lbl_reset'));return;} if(text.includes('เปลี่ยนชุด')||lower.includes('switch outfit')){manualCycleOutfit();return;}
-if(text.includes('เปลี่ยนฉาก')||lower.includes('switch scene')){manualCycleScene();return;} if(text.includes('กาแฟเช้า')||lower.includes('morning coffee')){runMorningCoffeeRoutine(false);return;}
-if(LiveVoiceEngine.isActive()&&!text.startsWith('/')&&!text.startsWith('ส่ง ')){if(LiveVoiceEngine.sendTextInLive(raw))return;}
-if(lower==='/report'||text.includes('เช็กพอร์ต')||text.includes('รายงานพอร์ต')){handlePortfolioReportAction('/report');return;} if(lower==='/status'||text.includes('เช็กบอท')||text.includes('สถานะบอท')){handlePortfolioReportAction('/status');return;}
-if(text.includes('บรีฟ')||text.includes('สรุปงาน')||lower.includes('briefing')){runExecutiveBriefing('ON_DEMAND');return;} if(text.startsWith('/')){sendCommand(text,'ดิฉันเตรียมส่งคำสั่ง '+text+' ผ่าน Telegram ให้แล้วค่ะ');return;}
-if(/^(จดว่า|จดบันทึก|บันทึก)/i.test(text)){const b=raw.replace(/^(จดบันทึก|จดว่า|บันทึก)\s*/i,'').trim();if(b){appendStructuredNote(b,{priority:b.includes('ด่วน')?'HIGH':'NORMAL'});return;}openNotes();return;}
-if(/^(เพิ่มนัดหมาย|เพิ่มนัด|นัดหมาย|นัด)/i.test(text)){const b=raw.replace(/^(เพิ่มนัดหมาย|เพิ่มนัด|นัดหมาย|นัด)\s*/i,'').trim(),m=b.match(/(\d{1,2}[:.]\d{2})/),tm=m?m[1].replace('.',':').padStart(5,'0'):'09:00',cl=b.replace(/(\d{1,2}[:.]\d{2})/,'').trim();if(cl){addScheduleItem(cl,tm);return;}openSchedule();return;}
-if(tryOfflineConversationalReply(text))return; if(await FallbackVoice.askCloudAIFallback(raw))return;
-const rep=currentLang==='en-US'?'Understood. Tap Start LIVE for voice or use the quick actions above.':'รับทราบค่ะ กดปุ่มเริ่มคุยสด (LIVE) หรือเลือกปุ่มลัดในลิ้นชักด้านล่างได้เลยนะคะ'; addLog(rep,'nira');FallbackVoice.speak(rep); }
-function renderTelegramHandoffCard(cmdText,deepUrl,botUser,copied){ setDrawerOpen(true); const box=document.getElementById('consoleBox'),card=document.createElement('div'); card.className='handoff-card'; const note=botUser
-?('พร้อมส่งคำสั่ง <b>'+escapeHtml(cmdText)+'</b> จากฝั่งผู้บริหารเข้าห้องแชท <b>@'+escapeHtml(botUser)+'</b> เพื่อให้ NSA รับคำสั่งจริง'+(copied?' (คัดลอกลงคลิปบอร์ดแล้วค่ะ)':''))
-:('คัดลอกคำสั่ง <b>'+escapeHtml(cmdText)+'</b> แล้วค่ะ — แนะนำใส่ <b>Telegram Bot Username</b> ใน ⚙️ ตั้งค่า เพื่อเปิดห้องแชทบอทอัตโนมัติใน 1 แตะค่ะ');
-card.innerHTML='<div style="font-weight:700;color:#fde68a;">✈️ Telegram Command Handoff (Zero Bot-to-Bot Block)</div><div style="margin-top:3px;color:#e2e8f0;">'+note+'</div><a class="btn-handoff" href="'+escapeHtml(deepUrl)+'" target="_blank" rel="noopener noreferrer">✈️ เปิดห้องแชท Telegram ส่ง '+escapeHtml(cmdText)+'</a><div class="msg-meta">'+buildMetaHtml(null)+'</div>';
-box.appendChild(card);box.scrollTop=box.scrollHeight; } async function sendCommandAsync(cmdText,spokenReply,is2FA,silent){
-if(SecurityGuard.isBlockedParameterCommand(cmdText)){addLog('🛡️ Safe Bridge Blocked','alert');return{ok:false,error:'blocked'};} if(SecurityGuard.isCriticalCommand(cmdText)&&!is2FA){trigger2FA(cmdText,cmdText);return{ok:false,error:'requires_2fa'};}
-const chatId=SecurityGuard.getConfiguredAdminChatId(); if(!chatId){setDrawerOpen(true);addLog('⚠️ กรุณากรอก Admin Chat ID (5–15 หลัก) ใน ⚙️ ตั้งค่าก่อนส่งคำสั่งค่ะ','sys');openSettings();return{ok:false,error:'missing_admin_chat_id'};}
-if(!silent&&spokenReply)FallbackVoice.speak(spokenReply); const queueUrl=NiraVault.get('nira_cmd_queue_url','').trim(); if(queueUrl&&navigator.onLine!==false){ try{ const tok=NiraVault.get('nira_telemetry_token','').trim();
-const headers={'Content-Type':'application/json','Accept':'application/json'}; if(tok)headers['Authorization']='Bearer '+tok;
-const res=await fetch(queueUrl,{method:'POST',headers,body:JSON.stringify({command:cmdText,admin_chat_id:chatId,verified_2fa:!!is2FA,source:'nira_v325',ts_utc:new Date().toISOString()})});
-if(res.ok){setDrawerOpen(true);addLog('✅ ส่งคำสั่ง <b>'+escapeHtml(cmdText)+'</b> เข้า Authenticated Sidecar Queue เรียบร้อยแล้วค่ะ','nira');return{ok:true,channel:'sidecar_queue',command:cmdText};}
-addLog('⚠️ Sidecar Queue HTTP '+res.status+' — สลับเป็น Telegram Deep-Link Handoff ค่ะ','sys'); }catch(e){addLog('⚠️ Sidecar Queue เชื่อมต่อไม่ได้ — สลับเป็น Telegram Deep-Link Handoff ค่ะ','sys');} } let copied=false;
-try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(cmdText);copied=true;}}catch(e){} const botUser=sanitizeBotUsername(NiraVault.get('nira_tg_bot_username',''));
-const deepUrl=botUser?('https://t.me/'+encodeURIComponent(botUser)+'?text='+encodeURIComponent(cmdText)):'https://t.me/'; renderTelegramHandoffCard(cmdText,deepUrl,botUser,copied);
-if(botUser){try{window.open(deepUrl,'_blank','noopener,noreferrer');}catch(e){}} return{ok:true,channel:'telegram_deeplink',command:cmdText,copied}; } function sendCommand(c,s,v){sendCommandAsync(c,s,v,false);}
-/* --- BOOTSTRAP V3.2.5 FULL-SCREEN 100dvh (VERSION CODE 16) --- */
-(async function bootstrapNiraV325(){ const wm=document.getElementById('welcomeMeta');if(wm)wm.innerHTML=buildMetaHtml(null); if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
-navigator.serviceWorker.register('./sw.js').catch(()=>{}); navigator.serviceWorker.addEventListener('message',(ev)=>{if(ev.data&&ev.data.type==='BG_ALERT_OPENED'&&ev.data.panel==='telemetry'){setDrawerOpen(true);pollTelegramIncoming(true);}}); }
-await NiraVault.init(); const savedUrl=NiraVault.get('nira_telemetry_url','');if(savedUrl){const nu=normalizeTelemetryUrl(savedUrl);if(nu&&nu!==savedUrl)NiraVault.set('nira_telemetry_url',nu);}
-const savedLang=NiraVault.get('nira_lang','th-TH');currentLang=I18N_PACKS[savedLang]?savedLang:'th-TH'; const cv=NiraVault.get('nira_live_voice','');if(!cv||['Charon','Fenrir','Puck'].includes(cv))NiraVault.set('nira_live_voice','Kore');
-AvatarEngine.setOutfit(NiraVault.get('nira_outfit','exec_suit')); AvatarEngine.setScene(NiraVault.get('nira_scene_auto','1')==='1'?MoodController.getTimeAutoScene():NiraVault.get('nira_scene','morning_coffee'));
-await AvatarEngine.preloadCoreAssets(); const sids=NiraVault.getJSON('nira_seen_tg_ids',[]);if(Array.isArray(sids))seenTelegramUpdateIds=new Set(sids);
-autoSendEnabled=NiraVault.get('nira_autosend','1')!=='0';document.getElementById('chkAutoSend').checked=autoSendEnabled; if(NiraVault.get('nira_emergency_locked','0')==='1'){AvatarEngine.setState('emergency');} setDrawerOpen(false);
-await setLanguage(currentLang,false); updateNetworkStatus(); MoodController.runDailyAutoGreeting(); window.addEventListener('online',updateNetworkStatus); window.addEventListener('offline',updateNetworkStatus);
-if(NiraVault.get('nira_telemetry_url','').trim()){ TelemetryBridge.fetchLatest(true); } setInterval(()=>{if(navigator.onLine!==false&&NiraVault.get('nira_telemetry_url','').trim())TelemetryBridge.fetchLatest(true);},60000); })();
-</script>
+
+  <script>
+    const panelData = {
+      telemetry: {
+        title: "TELEMETRY // SIDECAR FEED",
+        html: `<div class="stat-row"><span>Mode:</span><span class="stat-val">Read-Only (Zero-PII)</span></div><div class="stat-row"><span>Heartbeat Interval:</span><span class="stat-val">120s (KV Free Tier)</span></div><div class="stat-row"><span>Stale Threshold:</span><span class="stat-val">&gt; 240s</span></div><div class="stat-row"><span>MT5 OnTick() Hook:</span><span class="stat-val" style="color:#4ade80;">ISOLATED (SAFE)</span></div>`
+      },
+      systems: {
+        title: "SYSTEMS // NQTE ARCHITECTURE",
+        html: `<div class="stat-row"><span>NSA Core:</span><span class="stat-val">Single Writer (Macro)</span></div><div class="stat-row"><span>NGP (Gold):</span><span class="stat-val">Pure MQL5 / Read-Only Bus</span></div><div class="stat-row"><span>NFP (Forex):</span><span class="stat-val">Pure MQL5 / Read-Only Bus</span></div>`
+      },
+      mission: {
+        title: "MISSION DATA // GOVERNANCE",
+        html: `<div class="stat-row"><span>Policy:</span><span class="stat-val">Zero-Overwrite (Additive)</span></div><div class="stat-row"><span>EMA 200 Rule:</span><span class="stat-val">ENFORCED 100%</span></div><div class="stat-row"><span>USD Overlap Guard:</span><span class="stat-val">ACTIVE</span></div>`
+      },
+      targeting: {
+        title: "TARGETING // BENCHMARK GATE",
+        html: `<div class="stat-row"><span>Max Equity DD Gate:</span><span class="stat-val">&lt; 3.80%</span></div><div class="stat-row"><span>Profit Factor Gate:</span><span class="stat-val">&gt; 1.14 (Target 1.35+)</span></div>`
+      },
+      comms: {
+        title: "COMMS // DEPLOY BRIDGE",
+        html: `<div class="stat-row"><span>Sync Script:</span><span class="stat-val">Auto_Deploy_Bridge_V1.3</span></div><div class="stat-row"><span>Source Folder:</span><span class="stat-val">Google Drive / NIRA_Deploy</span></div>`
+      },
+      diagnostics: {
+        title: "DIAGNOSTICS // HEALTH CHECK",
+        html: `<div class="stat-row"><span>HUD Interface:</span><span class="stat-val" style="color:#4ade80;">ONLINE</span></div><div class="stat-row"><span>UI Process:</span><span class="stat-val">Decoupled Sidecar</span></div>`
+      },
+      risk: {
+        title: "RISK GUARD // CIRCUIT BREAKER",
+        html: `<div class="stat-row"><span>Master Cut-Off:</span><span class="stat-val" style="color:#f87171;">-4.00% Hard Stop</span></div><div class="stat-row"><span>Veto Authority:</span><span class="stat-val">NSA Exclusive</span></div>`
+      },
+      logistics: {
+        title: "LOGISTICS // BLACK BOX",
+        html: `<div class="stat-row"><span>Audit Trail:</span><span class="stat-val">TRC-YYMMDDHHMMSS</span></div><div class="stat-row"><span>Storage:</span><span class="stat-val">Local VPS + KV Snapshot</span></div>`
+      },
+      deployment: {
+        title: "DEPLOYMENT // GATE STATUS",
+        html: `<div class="stat-row"><span>Current Status:</span><span class="stat-val" style="color:#fcd34d;">HOLD LIVE DEPLOYMENT</span></div><div class="stat-row"><span>Live Execution:</span><span class="stat-val">LOCKED (Pending Pass)</span></div>`
+      },
+      analysis: {
+        title: "ANALYSIS // REGIME TIER",
+        html: `<div class="stat-row"><span>Volatility Filter:</span><span class="stat-val">ATR + News Window</span></div><div class="stat-row"><span>Peer Bus:</span><span class="stat-val">NGP &lt;-&gt; NFP Monitored</span></div>`
+      },
+      portfolio: {
+        title: "PORTFOLIO // ALLOCATION",
+        html: `<div class="stat-row"><span>Gold Profile:</span><span class="stat-val">Isolated Namespace</span></div><div class="stat-row"><span>Forex Profile:</span><span class="stat-val">Isolated Namespace</span></div>`
+      }
+    };
+
+    function openPanel(key, btn) {
+      document.querySelectorAll('.hud-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const data = panelData[key];
+      if (!data) return;
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalBody').innerHTML = data.html;
+      document.getElementById('hudModal').classList.add('open');
+    }
+
+    function closePanel() {
+      document.querySelectorAll('.hud-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('hudModal').classList.remove('open');
+    }
+  </script>
 </body>
 </html>
-<!-- EOF_VERIFIED: index_V3.2.5.html | VC 16 | NIRA-SPEC-2026-V32-5-QA-REMEDIATION-01 -->
