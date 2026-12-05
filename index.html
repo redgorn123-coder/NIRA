@@ -9,12 +9,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%230d1d33'/%3E%3Cstop offset='100%25' stop-color='%23060b14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='50' fill='none' stroke='%2338bdf8' stroke-width='4.5'/%3E%3Cellipse cx='64' cy='96' rx='36' ry='10' fill='none' stroke='%2310b981' stroke-width='3.5'/%3E%3Ccircle cx='64' cy='50' r='16' fill='none' stroke='%237dd3fc' stroke-width='3.5'/%3E%3C/svg%3E">
-<title>NIRA V3.3.0 — Personal Executive AI Home Shell</title>
+<title>NIRA V3.3.1 — Personal Executive AI Home Shell</title>
 <style>
 /* ============================================================================
- * NIRA V3.3.0 — STANDARD HOME & DRAWER SHELL (VERSION CODE 18)
+ * NIRA V3.3.1 — STANDARD HOME & DRAWER SHELL (VERSION CODE 19)
  * Ref Design: 1000027637_2.jpg (Dark Minimal + Grounded Oval Pedestal + Glass Capsule)
- * Directive: NIRA-SPEC-2026-V33-0-HOME-DRAWER-SHELL-01
+ * Directive: NIRA-SPEC-2026-V33-1-BUGFIX-HARDEN-01
+ * Upgraded From: index_V3.3.0.html (VC 18 -> VC 19 | Fixes #1-#5 & Plug-in Hardening)
  * ============================================================================ */
 :root {
   --bg-core: #060b14;
@@ -61,6 +62,16 @@ html, body {
   user-select: none; touch-action: manipulation;
 }
 body { position: relative; display: flex; flex-direction: column; }
+
+/* Inline SVG Icon Utility (Fix #4: Zero-Mojibake Crisp Icons) */
+.ui-ico {
+  width: 14px; height: 14px; stroke: currentColor; fill: none;
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  flex-shrink: 0; display: inline-block; vertical-align: middle;
+}
+.ui-ico-md { width: 17px; height: 17px; }
+.ui-ico-sm { width: 13px; height: 13px; }
+.ico-inline { display: inline-flex; align-items: center; gap: 5px; }
 
 /* Subtle Ambient Aura Edge */
 .ambient-aura-edge {
@@ -114,7 +125,7 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
   background: rgba(125, 211, 252, 0.16); overflow: hidden;
 }
 .assembly-fill {
-  height: 100%; width: 60%; border-radius: 999px;
+  height: 100%; width: 0%; border-radius: 999px;
   background: linear-gradient(90deg, #38bdf8, #7dd3fc);
   box-shadow: 0 0 8px var(--cyan-glow); transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -145,7 +156,7 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 .live-capsule.active .live-dot { background: #fff; animation: dotPulse 1.1s infinite; }
 @keyframes dotPulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.55; } }
 .btn-barge-pill {
-  display: none; padding: 6px 9px; border-radius: 999px;
+  display: none; align-items: center; gap: 4px; padding: 6px 9px; border-radius: 999px;
   background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(245, 158, 11, 0.55);
   color: #fde68a; font-size: 10px; font-weight: 700; cursor: pointer;
 }
@@ -155,22 +166,22 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
   color: #6ee7b7; font-size: 9.5px; font-weight: 700; font-variant-numeric: tabular-nums;
 }
 
-/* --- CENTER DUAL-STATE AVATAR STAGE (~66-70% HEIGHT) --- */
+/* --- CENTER DUAL-STATE AVATAR STAGE (FIX #5 ALIGNED WITH PEEK CLEARANCE) --- */
 .avatar-stage {
   position: relative; flex: 1; width: 100%; min-height: 0;
   display: flex; align-items: flex-end; justify-content: center;
-  padding-bottom: calc(20dvh + var(--bottom-clearance) + var(--safe-bottom));
+  padding-bottom: calc(150px + var(--bottom-clearance) + var(--safe-bottom));
   overflow: hidden; z-index: 5; touch-action: pan-y;
 }
 .stage-ambient-glow {
-  position: absolute; bottom: calc(22dvh + var(--bottom-clearance)); left: 50%;
+  position: absolute; bottom: calc(158px + var(--bottom-clearance) + var(--safe-bottom)); left: 50%;
   transform: translateX(-50%) scale(calc(1 + var(--aura-pulse) * 0.14));
-  width: min(86vw, 360px); height: min(86vw, 360px); border-radius: 50%;
+  width: min(84vw, 350px); height: min(84vw, 350px); border-radius: 50%;
   background: radial-gradient(circle, rgba(var(--aura-rgb), calc(0.20 + var(--aura-pulse) * 0.22)) 0%, rgba(56, 189, 248, 0.08) 46%, transparent 72%);
   pointer-events: none; z-index: 1; transition: background 0.3s ease;
 }
 
-/* Stage Mini Controls (360° Spin / Reset / State Tag) */
+/* Stage Mini Controls (360° Spin / Reset) */
 .stage-tools {
   position: absolute; top: 8px; right: 14px; z-index: 14;
   display: flex; flex-direction: column; gap: 6px; align-items: flex-end;
@@ -187,9 +198,9 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 
 /* Grounded Glowing Oval Pedestal (#avatarPedestal) */
 .avatar-pedestal {
-  position: absolute; bottom: calc(19.5dvh + var(--bottom-clearance) + var(--safe-bottom));
+  position: absolute; bottom: calc(144px + var(--bottom-clearance) + var(--safe-bottom));
   left: 50%; transform: translateX(-50%);
-  width: min(74vw, 300px); height: 58px; pointer-events: none; z-index: 2;
+  width: min(74vw, 300px); height: 56px; pointer-events: none; z-index: 2;
 }
 .pedestal-outer-ring {
   position: absolute; inset: 0; border-radius: 50%;
@@ -214,9 +225,9 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 /* 360° Modular Avatar Rotator */
 .avatar-rotator {
   position: relative; z-index: 4;
-  height: min(63dvh, 520px); width: min(76vw, 320px);
+  height: min(56dvh, 480px); width: min(76vw, 320px);
   display: flex; align-items: flex-end; justify-content: center;
-  perspective: 960px; cursor: grab; margin-bottom: 18px;
+  perspective: 960px; cursor: grab; margin-bottom: 14px;
 }
 .avatar-rotator:active { cursor: grabbing; }
 .avatar-figure-box {
@@ -321,11 +332,10 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
   transition: transform 0.08s linear;
 }
 
-/* --- 3-SNAP-POINT BOTTOM DRAWER (PEEK / HALF / FULL) --- */
+/* --- 3-SNAP-POINT BOTTOM DRAWER (FIX #5: PEEK HEIGHT SAFE ON CHROME) --- */
 .bottom-drawer {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
   display: flex; flex-direction: column;
-  height: 21dvh;
   padding: 6px 12px calc(var(--bottom-clearance) + var(--safe-bottom));
   background: linear-gradient(180deg, rgba(11, 22, 38, 0.72) 0%, rgba(6, 12, 22, 0.96) 24%);
   backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
@@ -336,12 +346,16 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
   will-change: height;
 }
 .bottom-drawer.dragging { transition: none; }
-.bottom-drawer.snap-peek { height: calc(134px + var(--bottom-clearance) + var(--safe-bottom)); max-height: 28dvh; }
+.bottom-drawer.snap-peek {
+  height: auto;
+  min-height: calc(134px + var(--bottom-clearance) + var(--safe-bottom));
+  max-height: 36dvh;
+}
 .bottom-drawer.snap-half { height: 52dvh; }
 .bottom-drawer.snap-full { height: 88dvh; }
 
 .drawer-grab-zone {
-  padding: 4px 0 7px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 5px 0 8px; display: flex; flex-direction: column; align-items: center; gap: 3px;
   cursor: ns-resize; touch-action: none; flex-shrink: 0;
 }
 .grab-bar { width: 42px; height: 4px; border-radius: 999px; background: rgba(148, 184, 218, 0.45); }
@@ -381,6 +395,7 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 }
 .subtab-strip::-webkit-scrollbar { display: none; }
 .subtab-chip {
+  display: inline-flex; align-items: center; gap: 5px;
   padding: 5px 11px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
   background: rgba(15, 28, 46, 0.78); border: 1px solid rgba(125, 211, 252, 0.2);
   color: var(--txt-dim); cursor: pointer; white-space: nowrap; flex-shrink: 0;
@@ -394,6 +409,7 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 .assist-chips { display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0; scrollbar-width: none; }
 .assist-chips::-webkit-scrollbar { display: none; }
 .assist-chip {
+  display: inline-flex; align-items: center; gap: 5px;
   padding: 5px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
   background: rgba(16, 32, 54, 0.85); border: 1px solid rgba(56, 189, 248, 0.32);
   color: #bae6fd; cursor: pointer; white-space: nowrap; flex-shrink: 0;
@@ -443,14 +459,19 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 .prio-tag.HIGH { background: rgba(239, 68, 68, 0.24); color: #fca5a5; }
 .prio-tag.NORMAL { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
 .btn-pill {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.42);
   background: rgba(14, 34, 62, 0.9); color: #e0f2fe; font-size: 11.2px; font-weight: 600; cursor: pointer; white-space: nowrap;
 }
 .btn-pill.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: transparent; color: #fff; }
 .btn-pill.danger { background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.55); color: #fecaca; }
-.btn-mini { background: rgba(18, 36, 62, 0.9); border: 1px solid rgba(125, 211, 252, 0.28); color: var(--txt); padding: 4px 7px; border-radius: 8px; font-size: 10.5px; cursor: pointer; }
+.btn-mini {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  background: rgba(18, 36, 62, 0.9); border: 1px solid rgba(125, 211, 252, 0.28);
+  color: var(--txt); padding: 4px 8px; border-radius: 8px; font-size: 10.5px; cursor: pointer;
+}
 
-/* Compact Bottom Bar (Quick Input <-> 4-Button Nav) */
+/* Compact Bottom Bar (Quick Input <-> 5-Button Nav) */
 .bottom-bar-wrap { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
 .input-row {
   display: flex; align-items: center; gap: 7px;
@@ -461,7 +482,7 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
   width: 34px; height: 34px; border-radius: 50%; border: none; flex-shrink: 0;
   background: linear-gradient(135deg, #38bdf8, #0284c7); color: #04101f;
   display: flex; align-items: center; justify-content: center; cursor: pointer;
-  box-shadow: 0 2px 12px rgba(56, 189, 248, 0.4); font-size: 14px;
+  box-shadow: 0 2px 12px rgba(56, 189, 248, 0.4);
 }
 .btn-mic-round.listening { background: #f59e0b; color: #050a14; animation: dotPulse 1s infinite; }
 .btn-mic-round.live-active { background: #10b981; color: #fff; animation: dotPulse 1.1s infinite; }
@@ -481,11 +502,10 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
   background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff;
   display: flex; align-items: center; justify-content: center; cursor: pointer;
 }
-.btn-send-round svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; }
 .btn-mode-swap {
   width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(125, 211, 252, 0.24);
   background: rgba(14, 28, 48, 0.7); color: var(--txt-dim); cursor: pointer; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center; font-size: 11px;
+  display: flex; align-items: center; justify-content: center;
 }
 .nav-bottom-bar {
   display: none; grid-template-columns: repeat(5, 1fr); gap: 4px;
@@ -495,8 +515,9 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 .nav-bottom-bar.active { display: grid; }
 .input-row.hidden { display: none; }
 .nav-bar-btn {
-  padding: 6px 4px; border-radius: 999px; border: none; background: transparent;
-  color: var(--txt-dim); font-size: 10px; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 7px 4px; border-radius: 999px; border: none; background: transparent;
+  color: var(--txt-dim); font-size: 10px; font-weight: 600; cursor: pointer; white-space: nowrap;
 }
 .nav-bar-btn.active { background: rgba(56, 189, 248, 0.18); color: #fff; }
 
@@ -534,6 +555,8 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
   padding-bottom: 10px; border-bottom: 1px solid rgba(125, 211, 252, 0.2); margin-bottom: 10px;
 }
 #nira-plugin-slot-right-drawer { flex: 1; overflow-y: auto; user-select: text; }
+#nira-plugin-slot-left-menu { margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
+#nira-plugin-slot-left-menu[hidden] { display: none; }
 
 .ld-head {
   display: flex; align-items: center; justify-content: space-between;
@@ -572,7 +595,7 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
   padding: 16px; display: flex; flex-direction: column; gap: 10px; user-select: text;
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
 }
-.modal h3 { font-size: 14.5px; color: #7dd3fc; }
+.modal h3 { font-size: 14.5px; color: #7dd3fc; display: flex; align-items: center; gap: 6px; }
 .modal-sep { font-size: 10.8px; font-weight: 700; color: #93c5fd; border-top: 1px solid rgba(125, 211, 252, 0.18); padding-top: 8px; margin-top: 2px; }
 .field-grp { display: flex; flex-direction: column; gap: 4px; }
 .field-grp label { font-size: 10.8px; color: var(--txt-dim); }
@@ -631,14 +654,17 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
     <div class="greet-stack">
       <div class="greet-title" id="topGreeting">สวัสดีตอนเช้าค่ะ</div>
       <div class="assembly-sub">
-        <span class="assembly-label" id="assemblyLabel">Core Assembly: 18/30 (60%)</span>
+        <span class="assembly-label" id="assemblyLabel">Core Assembly: 0/30 (0%)</span>
         <div class="assembly-track" id="assemblyTrack"><div class="assembly-fill" id="assemblyBarFill"></div></div>
       </div>
     </div>
   </div>
   <div class="top-right">
     <div id="nira-plugin-slot-topbar-badge"></div>
-    <button type="button" class="btn-barge-pill" id="btnBargeCut" onclick="manualInterruptAI()">✋ แทรก</button>
+    <button type="button" class="btn-barge-pill" id="btnBargeCut" onclick="manualInterruptAI()">
+      <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"></path><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v6"></path><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"></path><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path></svg>
+      <span>แทรก</span>
+    </button>
     <span class="live-lat-pill" id="liveLatencyPill">+0.0s</span>
     <button type="button" class="icon-circle-btn" id="btnNotification" onclick="openNotifications()" aria-label="Notifications">
       <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
@@ -656,8 +682,14 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
   <div class="stage-ambient-glow" aria-hidden="true"></div>
 
   <div class="stage-tools">
-    <button type="button" class="stage-pill-btn" id="btnAutoSpin" onclick="AvatarStage.toggleAutoSpin()">⟳ 360°</button>
-    <button type="button" class="stage-pill-btn" id="btnResetView" onclick="AvatarStage.resetView()">⌖ <span id="angleBadge">0°</span></button>
+    <button type="button" class="stage-pill-btn" id="btnAutoSpin" onclick="AvatarStage.toggleAutoSpin()">
+      <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>
+      <span>360°</span>
+    </button>
+    <button type="button" class="stage-pill-btn" id="btnResetView" onclick="AvatarStage.resetView()">
+      <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line></svg>
+      <span id="angleBadge">0°</span>
+    </button>
   </div>
 
   <!-- Grounded Glowing Oval Pedestal (#avatarPedestal) -->
@@ -696,9 +728,9 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
   </div>
 </main>
 
-<!-- 3-SNAP-POINT BOTTOM CONTROL DOCK & DRAWER (PEEK / HALF / FULL) -->
+<!-- 3-SNAP-POINT BOTTOM CONTROL DOCK & DRAWER (FIX #1: NO INLINE ONCLICK CONFLICT) -->
 <section class="bottom-drawer snap-peek" id="bottomDrawer" aria-label="NIRA Control Drawer">
-  <div class="drawer-grab-zone" id="drawerGrabZone" onclick="BottomDrawerController.cycleSnap()">
+  <div class="drawer-grab-zone" id="drawerGrabZone" role="button" tabindex="0" aria-label="ลากหรือแตะเพื่อปรับระดับลิ้นชัก">
     <div class="grab-bar"></div>
   </div>
 
@@ -724,26 +756,57 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 
   <!-- Expandable Drawer Workspace (Half / Full) -->
   <div class="drawer-body" id="drawerBody">
+    <!-- FIX #4: 6 Subtabs Using Lightweight Inline SVG Icons -->
     <div class="subtab-strip" id="subtabStrip">
-      <button type="button" class="subtab-chip active" data-tab="chat" onclick="BottomDrawerController.selectTab('chat')">💬 แชท</button>
-      <button type="button" class="subtab-chip" data-tab="notes" onclick="BottomDrawerController.selectTab('notes')">📝 โน้ต</button>
-      <button type="button" class="subtab-chip" data-tab="schedule" onclick="BottomDrawerController.selectTab('schedule')">📅 นัดหมาย</button>
-      <button type="button" class="subtab-chip" data-tab="drone" onclick="BottomDrawerController.selectTab('drone')">🛸 โดรน/คลัง</button>
-      <button type="button" class="subtab-chip" data-tab="upgrade" onclick="BottomDrawerController.selectTab('upgrade')">🔧 อัปเกรด</button>
-      <button type="button" class="subtab-chip" data-tab="room" onclick="BottomDrawerController.selectTab('room')">🏠 ห้อง/ชุด</button>
+      <button type="button" class="subtab-chip active" data-tab="chat" onclick="BottomDrawerController.selectTab('chat')">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <span>แชท</span>
+      </button>
+      <button type="button" class="subtab-chip" data-tab="notes" onclick="BottomDrawerController.selectTab('notes')">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="14" y2="17"></line></svg>
+        <span>โน้ต</span>
+      </button>
+      <button type="button" class="subtab-chip" data-tab="schedule" onclick="BottomDrawerController.selectTab('schedule')">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>นัดหมาย</span>
+      </button>
+      <button type="button" class="subtab-chip" data-tab="drone" onclick="BottomDrawerController.selectTab('drone')">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><polygon points="12 2 19 21 12 17 5 21 12 2"></polygon></svg>
+        <span>โดรน/คลัง</span>
+      </button>
+      <button type="button" class="subtab-chip" data-tab="upgrade" onclick="BottomDrawerController.selectTab('upgrade')">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+        <span>อัปเกรด</span>
+      </button>
+      <button type="button" class="subtab-chip" data-tab="room" onclick="BottomDrawerController.selectTab('room')">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>ห้อง/ชุด</span>
+      </button>
     </div>
 
     <!-- TAB 1: CHAT & ASSISTANT -->
     <div class="tab-pane active" id="pane-chat">
       <div class="assist-chips">
-        <button type="button" class="assist-chip" onclick="runExecutiveBriefing('ON_DEMAND')">📋 บรีฟงานวันนี้</button>
-        <button type="button" class="assist-chip" onclick="BottomDrawerController.selectTab('notes')">📝 สมุดบันทึก</button>
-        <button type="button" class="assist-chip" onclick="BottomDrawerController.selectTab('schedule')">📅 ตารางนัด</button>
-        <button type="button" class="assist-chip" onclick="toggleLiveCall()">🎙️ คุยสด LIVE</button>
+        <button type="button" class="assist-chip" onclick="runExecutiveBriefing('ON_DEMAND')">
+          <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect></svg>
+          <span>บรีฟงานวันนี้</span>
+        </button>
+        <button type="button" class="assist-chip" onclick="BottomDrawerController.selectTab('notes')">
+          <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+          <span>สมุดบันทึก</span>
+        </button>
+        <button type="button" class="assist-chip" onclick="BottomDrawerController.selectTab('schedule')">
+          <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span>ตารางนัด</span>
+        </button>
+        <button type="button" class="assist-chip" onclick="toggleLiveCall()">
+          <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
+          <span>คุยสด LIVE</span>
+        </button>
       </div>
       <div class="console-box" id="consoleBox">
         <div class="msg nira" id="welcomeMsg">
-          <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.0 (Standard Home Shell)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
+          <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.1 (Standard Home Shell • VC 19)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
           <div class="msg-meta" id="welcomeMeta"></div>
         </div>
       </div>
@@ -752,7 +815,7 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
     <!-- TAB 2: PERSONAL NOTES -->
     <div class="tab-pane" id="pane-notes">
       <div class="card-box">
-        <div class="card-title"><span>📝 สมุดบันทึกส่วนตัว (Local Vault)</span></div>
+        <div class="card-title"><span class="ico-inline"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>สมุดบันทึกส่วนตัว (Local Vault)</span></div>
         <div class="row-inline">
           <select class="field-sel" id="noteCategory" style="flex:1;"><option value="EXECUTIVE">EXECUTIVE</option><option value="PERSONAL">PERSONAL</option><option value="REMINDER">REMINDER</option></select>
           <select class="field-sel" id="notePriority" style="flex:1;"><option value="NORMAL">NORMAL</option><option value="HIGH">HIGH</option></select>
@@ -772,7 +835,10 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
     <!-- TAB 3: SCHEDULE -->
     <div class="tab-pane" id="pane-schedule">
       <div class="card-box">
-        <div class="card-title"><span>📅 ตารางนัดหมายผู้บริหาร</span><button type="button" class="btn-mini" onclick="runExecutiveBriefing('ON_DEMAND')">📋 บรีฟ</button></div>
+        <div class="card-title">
+          <span class="ico-inline"><svg class="ui-ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>ตารางนัดหมายผู้บริหาร</span>
+          <button type="button" class="btn-mini" onclick="runExecutiveBriefing('ON_DEMAND')">บรีฟ</button>
+        </div>
         <div class="row-inline">
           <input type="time" class="field-in" id="schedTime" value="09:00" style="width:104px;flex-shrink:0;">
           <input type="text" class="field-in" id="schedTitle" placeholder="ระบุหัวข้อนัดหมาย..." onkeydown="if(event.key==='Enter') addScheduleItem()">
@@ -789,7 +855,7 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
     <!-- TAB 4 (PHASE B SHELL): DRONE & INVENTORY -->
     <div class="tab-pane" id="pane-drone">
       <div class="card-box">
-        <div class="card-title"><span>🛸 โดรนเก็บกู้ชิ้นส่วน & คลัง</span><span class="phase-badge">Phase B Ready</span></div>
+        <div class="card-title"><span class="ico-inline"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="12 2 19 21 12 17 5 21 12 2"></polygon></svg>โดรนเก็บกู้ชิ้นส่วน &amp; คลัง</span><span class="phase-badge">Phase B Ready</span></div>
         <p style="font-size:11.6px;color:var(--txt-dim);line-height:1.5;">ช่องสำหรับระบบส่งโดรนสำรวจเก็บชิ้นส่วน Core Assembly และกล่องสุ่มอุปกรณ์ (พร้อมเปิดใช้งานในเฟส B โดยไม่รื้อโครงสร้างหน้า Home)</p>
       </div>
     </div>
@@ -797,13 +863,13 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
     <!-- TAB 5 (PHASE B SHELL + ASSEMBLY PREVIEW): UPGRADE & REPAIR -->
     <div class="tab-pane" id="pane-upgrade">
       <div class="card-box">
-        <div class="card-title"><span>🔧 ประกอบร่าง 30 ชิ้น & ซ่อมบำรุง</span><span class="phase-badge" id="upgradeCountBadge">18/30</span></div>
+        <div class="card-title"><span class="ico-inline"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>ประกอบร่าง 30 ชิ้น &amp; ซ่อมบำรุง</span><span class="phase-badge" id="upgradeCountBadge">0/30</span></div>
         <p style="font-size:11.4px;color:var(--txt-dim);">ความคืบหน้าการประกอบร่าง 5 โซน (โซนละ 6 ชิ้น) — ปลดล็อกร่างจริงสีเต็ม 100% ที่ 30/30 ชิ้น</p>
         <div class="zone-pills" id="upgradeZonePills"></div>
-        <div class="row-inline" style="margin-top:4px;">
+        <div class="row-inline" style="margin-top:4px;flex-wrap:wrap;">
           <button type="button" class="btn-pill" onclick="AvatarStage.setAssemblyCount(Math.max(0, AvatarStage.getAssemblyCount() - 6))">-6 ชิ้น</button>
           <button type="button" class="btn-pill primary" onclick="AvatarStage.setAssemblyCount(Math.min(30, AvatarStage.getAssemblyCount() + 6))">+6 ชิ้น</button>
-          <button type="button" class="btn-pill" onclick="AvatarStage.setAssemblyCount(30)">✨ ปลดล็อก 30/30</button>
+          <button type="button" class="btn-pill" onclick="AvatarStage.setAssemblyCount(30)">ปลดล็อก 30/30</button>
         </div>
       </div>
     </div>
@@ -811,10 +877,10 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
     <!-- TAB 6 (PHASE B SHELL + HOLO/SOLID SWITCH): ROOM & OUTFIT -->
     <div class="tab-pane" id="pane-room">
       <div class="card-box">
-        <div class="card-title"><span>🏠 ห้องพัก & โหมดการแสดงผล</span><span class="phase-badge">Phase B Ready</span></div>
+        <div class="card-title"><span class="ico-inline"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>ห้องพัก &amp; โหมดการแสดงผล</span><span class="phase-badge">Phase B Ready</span></div>
         <div class="ld-row">
           <span>โหมดตัวละคร (Hologram / Solid)</span>
-          <button type="button" class="btn-pill" id="btnRoomHoloToggle" onclick="AvatarStage.toggleForceSolid()">สลับโหมด</button>
+          <button type="button" class="btn-pill" id="btnRoomHoloToggle" onclick="AvatarStage.toggleForceSolid()">Hologram</button>
         </div>
         <div class="ld-row">
           <span>บรรยากาศพื้นหลัง</span>
@@ -828,36 +894,55 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
     </div>
   </div>
 
-  <!-- Compact Bottom Bar (Quick Input <-> 4-Button Nav) -->
+  <!-- Compact Bottom Bar (FIX #4: Inline SVG Mic, Send, Mode Swap & 5-Button Nav) -->
   <div class="bottom-bar-wrap">
     <div class="input-row" id="quickInputRow">
-      <button type="button" class="btn-mic-round" id="btnMic" onclick="toggleMic()" title="Mic / Live Voice">🎙️</button>
+      <button type="button" class="btn-mic-round" id="btnMic" onclick="toggleMic()" title="Mic / Live Voice" aria-label="Microphone">
+        <svg class="ui-ico ui-ico-md" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+      </button>
       <input type="text" class="cmd-input" id="cmdInput" placeholder="พิมพ์คำสั่งหรือคุยกับ NIRA..." onfocus="BottomDrawerController.snapTo('half')" oninput="handleDraftInput()" onkeydown="if(event.key==='Enter') handleInputSend()">
       <label class="autosend-mini" title="Auto-Send 1.8s"><input type="checkbox" id="chkAutoSend" onchange="toggleAutoSendSetting()"><span>1.8s</span></label>
       <button type="button" class="btn-send-round" id="btnSend" onclick="handleInputSend()" aria-label="Send">
-        <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        <svg class="ui-ico" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
       </button>
-      <button type="button" class="btn-mode-swap" onclick="toggleBottomBarMode()" title="สลับแถบนำทาง">☰</button>
+      <button type="button" class="btn-mode-swap" onclick="toggleBottomBarMode()" title="สลับแถบนำทาง" aria-label="Switch Bottom Bar">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
+      </button>
     </div>
     <div class="nav-bottom-bar" id="navBottomBar">
-      <button type="button" class="nav-bar-btn active" onclick="BottomDrawerController.snapTo('peek')">🏠 Home</button>
-      <button type="button" class="nav-bar-btn" onclick="BottomDrawerController.selectTab('chat'); BottomDrawerController.snapTo('half');">💬 แชท</button>
-      <button type="button" class="nav-bar-btn" onclick="BottomDrawerController.selectTab('schedule'); BottomDrawerController.snapTo('half');">📅 นัด</button>
-      <button type="button" class="nav-bar-btn" onclick="LeftDrawerController.open()">👤 เมนู</button>
-      <button type="button" class="nav-bar-btn" onclick="toggleBottomBarMode()">⌨️ พิมพ์</button>
+      <button type="button" class="nav-bar-btn active" onclick="BottomDrawerController.snapTo('peek')">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="nav-bar-btn" onclick="BottomDrawerController.selectTab('chat'); BottomDrawerController.snapTo('half');">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <span>แชท</span>
+      </button>
+      <button type="button" class="nav-bar-btn" onclick="BottomDrawerController.selectTab('schedule'); BottomDrawerController.snapTo('half');">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>นัด</span>
+      </button>
+      <button type="button" class="nav-bar-btn" onclick="LeftDrawerController.open()">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <span>เมนู</span>
+      </button>
+      <button type="button" class="nav-bar-btn" onclick="toggleBottomBarMode()">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"></rect><line x1="6" y1="10" x2="6" y2="10"></line><line x1="10" y1="10" x2="10" y2="10"></line><line x1="14" y1="10" x2="14" y2="10"></line><line x1="18" y1="10" x2="18" y2="10"></line><line x1="8" y1="14" x2="16" y2="14"></line></svg>
+        <span>พิมพ์</span>
+      </button>
     </div>
   </div>
 </section>
 
-<!-- LEFT NAVIGATION & SYSTEM DRAWER (5 STANDARD CATEGORIES) -->
+<!-- LEFT NAVIGATION & SYSTEM DRAWER (5 STANDARD CATEGORIES + FIX #3A LEFT-MENU SLOT) -->
 <div class="drawer-backdrop" id="leftDrawerBackdrop" onclick="LeftDrawerController.close()"></div>
 <aside class="left-drawer" id="leftDrawer" aria-label="Navigation & System Drawer">
   <div class="ld-head">
     <div>
-      <div class="ld-brand">NIRA V3.3.0</div>
-      <div class="ld-sub">Standard Home Shell • VC 18</div>
+      <div class="ld-brand">NIRA V3.3.1</div>
+      <div class="ld-sub">Standard Home Shell • VC 19</div>
     </div>
-    <button type="button" class="btn-mini" onclick="LeftDrawerController.close()">✕</button>
+    <button type="button" class="btn-mini" onclick="LeftDrawerController.close()" aria-label="Close">✕</button>
   </div>
 
   <!-- 1. โปรไฟล์และสถานะ NIRA -->
@@ -872,19 +957,28 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
       <button type="button" class="btn-pill" id="btnHoloToggle" onclick="AvatarStage.toggleForceSolid()">Hologram</button>
     </div>
     <div class="field-grp">
-      <label>Preview Assembly Slider: <b id="sliderValLabel">18/30 (60%)</b></label>
-      <input type="range" class="ld-slider" id="assemblySlider" min="0" max="30" value="18" oninput="AvatarStage.setAssemblyCount(Number(this.value))">
+      <label>Preview Assembly Slider: <b id="sliderValLabel">0/30 (0%)</b></label>
+      <input type="range" class="ld-slider" id="assemblySlider" min="0" max="30" value="0" oninput="AvatarStage.setAssemblyCount(Number(this.value))">
     </div>
     <div class="zone-pills" id="ldZonePills"></div>
   </div>
 
-  <!-- 2. งานผู้ช่วยส่วนตัว -->
+  <!-- 2. งานผู้ช่วยส่วนตัว (FIX #4: Inline SVG Tool Icons) -->
   <div class="ld-section">
     <div class="ld-sec-title">2. งานผู้ช่วยส่วนตัว</div>
     <div class="row-inline" style="flex-wrap:wrap;">
-      <button type="button" class="btn-pill" onclick="LeftDrawerController.close(); BottomDrawerController.selectTab('notes'); BottomDrawerController.snapTo('full');">📝 สมุดบันทึก</button>
-      <button type="button" class="btn-pill" onclick="LeftDrawerController.close(); BottomDrawerController.selectTab('schedule'); BottomDrawerController.snapTo('full');">📅 ตารางนัด</button>
-      <button type="button" class="btn-pill primary" onclick="LeftDrawerController.close(); BottomDrawerController.selectTab('chat'); BottomDrawerController.snapTo('half'); runExecutiveBriefing('ON_DEMAND');">📋 บรีฟงานวันนี้</button>
+      <button type="button" class="btn-pill" onclick="LeftDrawerController.close(); BottomDrawerController.selectTab('notes'); BottomDrawerController.snapTo('full');">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+        <span>สมุดบันทึก</span>
+      </button>
+      <button type="button" class="btn-pill" onclick="LeftDrawerController.close(); BottomDrawerController.selectTab('schedule'); BottomDrawerController.snapTo('full');">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span>ตารางนัด</span>
+      </button>
+      <button type="button" class="btn-pill primary" onclick="LeftDrawerController.close(); BottomDrawerController.selectTab('chat'); BottomDrawerController.snapTo('half'); runExecutiveBriefing('ON_DEMAND');">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path><rect x="9" y="3" width="6" height="4" rx="1"></rect></svg>
+        <span>บรีฟงานวันนี้</span>
+      </button>
     </div>
   </div>
 
@@ -913,19 +1007,26 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
     </div>
   </div>
 
-  <!-- 4. ศูนย์ปลั๊กอินเสริม (NiraPluginRegistry) -->
+  <!-- 4. ศูนย์ปลั๊กอินเสริม (NiraPluginRegistry + FIX #3A: #nira-plugin-slot-left-menu) -->
   <div class="ld-section">
     <div class="ld-sec-title">4. ศูนย์ปลั๊กอินเสริม (Plug-in Hub)</div>
     <div id="pluginHubList"></div>
+    <div id="nira-plugin-slot-left-menu" hidden></div>
   </div>
 
-  <!-- 5. การตั้งค่าและ Local Vault -->
+  <!-- 5. การตั้งค่าและ Local Vault (FIX #4: Inline SVG Tool Icons) -->
   <div class="ld-section">
     <div class="ld-sec-title">5. การตั้งค่าและ Local Vault</div>
     <div style="font-size:10.5px;color:var(--txt-dim);" id="vaultHealthLine">3-Layer NiraVault: Checking...</div>
     <div class="row-inline" style="flex-wrap:wrap;">
-      <button type="button" class="btn-pill primary" onclick="LeftDrawerController.close(); openSettings();">⚙️ ตั้งค่า & API Key</button>
-      <button type="button" class="btn-pill danger" onclick="clearAppCacheSafely()">🧹 ล้างแคช / รีโหลด</button>
+      <button type="button" class="btn-pill primary" onclick="LeftDrawerController.close(); openSettings();">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path></svg>
+        <span>ตั้งค่า &amp; API Key</span>
+      </button>
+      <button type="button" class="btn-pill danger" onclick="clearAppCacheSafely()">
+        <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+        <span>ล้างแคช / รีโหลด</span>
+      </button>
     </div>
   </div>
 </aside>
@@ -935,7 +1036,7 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 <aside class="right-plugin-drawer" id="rightPluginDrawer" aria-label="Plug-in Drawer">
   <div class="plugin-drawer-head">
     <div style="font-size:13px;font-weight:700;color:#7dd3fc;" id="rightPluginTitle">Plug-in Slot</div>
-    <button type="button" class="btn-mini" onclick="window.NiraPluginRegistry.closeRightPluginDrawer()">✕</button>
+    <button type="button" class="btn-mini" onclick="window.NiraPluginRegistry.closeRightPluginDrawer()" aria-label="Close">✕</button>
   </div>
   <div id="nira-plugin-slot-right-drawer">
     <div class="hint-box">Trading Drawer Slot: Standby / Not Installed<br>พร้อมรองรับปลั๊กอินเสริมผ่าน <code>window.NiraPluginRegistry.register()</code></div>
@@ -945,15 +1046,18 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 <!-- SETTINGS MODAL (PRESERVES DORMANT VAULT KEYS 100%) -->
 <div class="modal-backdrop" id="settingsModal">
   <div class="modal">
-    <h3>⚙️ ตั้งค่า NIRA V3.3.0 & 3-Layer Local Vault</h3>
-    <div class="modal-sep">👤 บุคลิกภาพ & ภาษา (Zero-PII Local Vault)</div>
+    <h3>
+      <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path></svg>
+      <span>ตั้งค่า NIRA V3.3.1 &amp; 3-Layer Local Vault</span>
+    </h3>
+    <div class="modal-sep">1) บุคลิกภาพ &amp; ภาษา (Zero-PII Local Vault)</div>
     <div class="field-grp"><label>ชื่อเรียกผู้บริหาร (เก็บเฉพาะในเครื่อง)</label><input type="text" class="field-in" id="cfgOwnerName" placeholder="เช่น คุณผู้บริหาร (เว้นว่างได้)" autocomplete="off"></div>
     <div class="field-grp"><label>สไตล์สรรพนามภาษาไทย (ลงท้าย "ค่ะ" เสมอ)</label>
       <select class="field-sel" id="cfgPersonaStyle"><option value="exec">ทางการ (ใช้ "ดิฉัน / ค่ะ")</option><option value="friendly">ยืดหยุ่น (บริหาร "ดิฉัน/ค่ะ" • ผ่อนคลาย "หนู/ค่ะ")</option></select>
     </div>
     <div class="field-grp"><label>ภาษา (Real-Time i18n)</label><select class="field-sel" id="cfgLang"><option value="th-TH">ไทย (TH)</option><option value="en-US">English (EN)</option></select></div>
 
-    <div class="modal-sep">🎙️ Full-Duplex Live Voice Engine</div>
+    <div class="modal-sep">2) Full-Duplex Live Voice Engine</div>
     <div class="field-grp"><label>Live API Provider</label><select class="field-sel" id="cfgLiveProvider"><option value="gemini">Gemini Live API (WebSocket Native Audio)</option><option value="openai">OpenAI Realtime API (WebRTC Full-Duplex)</option></select></div>
     <div class="field-grp"><label>Live API Key (Gemini / OpenAI — Local Vault Only)</label><input type="password" class="field-in" id="cfgLiveKey" placeholder="AIza... or sk-..." autocomplete="off"></div>
     <div class="field-grp"><label>Live Model Override (เว้นว่างใช้ค่าเริ่มต้น)</label><input type="text" class="field-in" id="cfgLiveModel" placeholder="gemini-2.5-flash-native-audio-preview-12-2025"></div>
@@ -961,7 +1065,7 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
       <select class="field-sel" id="cfgLiveVoice"><option value="Kore">Kore (หญิง คมชัด มั่นใจ — แนะนำ)</option><option value="Aoede">Aoede (หญิง นุ่มนวล สุภาพ)</option><option value="shimmer">shimmer (OpenAI Female)</option><option value="coral">coral (OpenAI Female)</option><option value="sage">sage (OpenAI Calm)</option></select>
     </div>
 
-    <div class="modal-sep">🛡️ Core Security Layer (Zero-PII Local Vault — พร้อมสำหรับปลั๊กอิน)</div>
+    <div class="modal-sep">3) Core Security Layer (Zero-PII Local Vault — พร้อมสำหรับปลั๊กอิน)</div>
     <div class="field-grp"><label>Admin Chat ID (5–15 หลัก — Exact Match Local Vault)</label><input type="text" class="field-in" id="cfgChatId" placeholder="ตัวเลข 5–15 หลัก" inputmode="numeric" autocomplete="off"></div>
     <div class="field-grp"><label>2FA PIN (4–8 หลัก — สำหรับคำสั่งวิกฤตผ่านปลั๊กอิน)</label><input type="password" class="field-in" id="cfgPin" placeholder="ตั้งรหัส 4–8 หลัก" maxlength="8" inputmode="numeric" autocomplete="new-password"></div>
     <div class="hint-box" id="vaultStatusInfo">กำลังตรวจสอบ 3-Layer NiraVault...</div>
@@ -975,10 +1079,13 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 <!-- NOTIFICATIONS MODAL -->
 <div class="modal-backdrop" id="notifModal">
   <div class="modal">
-    <h3>🔔 การแจ้งเตือนและสถานะระบบ</h3>
+    <h3>
+      <svg class="ui-ico" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+      <span>การแจ้งเตือนและสถานะระบบ</span>
+    </h3>
     <div class="item-list" id="notifList"></div>
     <div class="row-inline" style="justify-content:space-between;margin-top:4px;">
-      <button type="button" class="btn-pill" onclick="requestNotifPermission()">🔔 เปิดสิทธิ์แจ้งเตือน</button>
+      <button type="button" class="btn-pill" onclick="requestNotifPermission()">เปิดสิทธิ์แจ้งเตือน</button>
       <button type="button" class="btn-pill primary" onclick="closeModal('notifModal')">ปิด</button>
     </div>
   </div>
@@ -987,7 +1094,13 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 <!-- CORE 2FA CLARITY CARD (ZERO-PII MANUAL VERIFICATION — PLUG-IN READY) -->
 <div class="modal-backdrop" id="pinModal">
   <div class="modal modal-2fa">
-    <div class="tfa-banner"><div style="font-size:13px;font-weight:800;" id="pinTitle">🚨 ยืนยันคำสั่งวิกฤต (2FA)</div><div class="tfa-timer" id="pinTimerBadge">⏱️ 30s</div></div>
+    <div class="tfa-banner">
+      <div class="ico-inline" style="font-size:13px;font-weight:800;" id="pinTitle">
+        <svg class="ui-ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <span>ยืนยันคำสั่งวิกฤต (2FA)</span>
+      </div>
+      <div class="tfa-timer" id="pinTimerBadge">30s</div>
+    </div>
     <div class="tfa-impact" id="pinCmdImpact">คำสั่งวิกฤต: -</div>
     <div class="tfa-dest" id="pinDestBox">Core Security Layer | Admin ID: Local Vault</div>
     <div class="tfa-cooldown" id="pinCooldownBox"></div>
@@ -1002,15 +1115,15 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 <audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
 <script>
 /* ============================================================================
- * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.0 (STANDARD HOME & DRAWER SHELL)
- * Delivery: index_V3.3.0.html (Runtime: index.html) | Package: com.htmltoapk.nira
- * Directive: NIRA-SPEC-2026-V33-0-HOME-DRAWER-SHELL-01 | Version Code: 18 (VC 17 -> 18)
- * Architecture:
- *   - Clean Home Shell (Trading HUD & Background Trading Polling Decoupled 100%)
- *   - Dual-State Avatar Stage (Hologram 0/30 -> 30/30 5-Zone Mask + 360° Turntable/2.5D)
- *   - 3-Snap-Point Bottom Drawer (Peek / Half / Full) + Left System Drawer
- *   - Standardized Plug-in Registry (window.NiraPluginRegistry) with Scoped hostApi
- *   - 3-Layer NiraVault (Dormant Keys Preserved 100%) + Zero-PII Core 2FA Guard
+ * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.1 (BUGFIX & PLUG-IN HARDENING)
+ * Delivery: index_V3.3.1.html (Runtime: index.html) | Package: com.htmltoapk.nira
+ * Directive: NIRA-SPEC-2026-V33-1-BUGFIX-HARDEN-01 | Version Code: 19 (VC 18 -> 19)
+ * Patched Summary:
+ *   - Fix #1: BottomDrawerController unified tap/drag threshold (< 6px tap, >= 6px drag)
+ *   - Fix #2: AvatarStage.init strict NaN check supporting 0/30 persistence cleanly
+ *   - Fix #3A/3B: Added #nira-plugin-slot-left-menu + Hardened Scoped Vault R/W & Namespace Lock
+ *   - Fix #4: Pure UTF-8 (Zero Mojibake) + Lightweight Inline SVG UI Icons
+ *   - Fix #5: Responsive Peek Drawer height (auto / min 134px+clearance / max 36dvh)
  * ============================================================================ */
 
 function escapeHtml(s) {
@@ -1046,8 +1159,8 @@ const I18N_PACKS = {
     live_start: 'LIVE', live_end: 'END LIVE',
     placeholder: 'พิมพ์คำสั่งหรือคุยกับ NIRA...',
     trading_isolated: 'ขณะนี้ระบบอยู่ในโหมดหน้า Home มาตรฐานและยังไม่ได้ติดตั้งปลั๊กอินระบบเทรดค่ะ สามารถใช้งานคุยสด บรีฟงาน จดโน้ต และตารางนัดหมายได้เต็มที่ค่ะ',
-    tfa_no_pin: '⚠️ ยังไม่ได้ตั้งค่ารหัส 2FA PIN ใน ⚙️ ตั้งค่า กรุณาตั้งรหัส 4–8 หลักก่อนยืนยันคำสั่งวิกฤตค่ะ',
-    tfa_expired: '⏱️ หมดเวลา 30 วินาที — ยกเลิกคำขอคำสั่งวิกฤตอัตโนมัติค่ะ'
+    tfa_no_pin: '[2FA] ยังไม่ได้ตั้งค่ารหัส 2FA PIN ในเมนูตั้งค่า กรุณาตั้งรหัส 4–8 หลักก่อนยืนยันคำสั่งวิกฤตค่ะ',
+    tfa_expired: '[2FA] หมดเวลา 30 วินาที — ยกเลิกคำขอคำสั่งวิกฤตอัตโนมัติค่ะ'
   },
   'en-US': {
     code: 'EN', htmlLang: 'en',
@@ -1056,8 +1169,8 @@ const I18N_PACKS = {
     live_start: 'LIVE', live_end: 'END LIVE',
     placeholder: 'Message or talk with NIRA...',
     trading_isolated: 'NIRA is currently in Standard Home Mode and the Trading Plug-in is not installed yet. Personal assistant features (Live Voice, Notes, Schedule, Briefing) are fully active.',
-    tfa_no_pin: '⚠️ No 2FA PIN configured yet. Please set a 4-8 digit PIN in Settings first.',
-    tfa_expired: '⏱️ 30-second window expired — critical confirmation cancelled automatically.'
+    tfa_no_pin: '[2FA] No 2FA PIN configured yet. Please set a 4-8 digit PIN in Settings first.',
+    tfa_expired: '[2FA] 30-second window expired — critical confirmation cancelled automatically.'
   }
 };
 let currentLang = 'th-TH';
@@ -1077,12 +1190,12 @@ function getSystemPrompt() {
   const owner = getOwnerDisplayName();
   const pStyle = NiraVault.get('nira_persona_style', 'exec');
   if (currentLang === 'en-US') {
-    return 'You are NIRA, ' + owner + "'s calm, intelligent female executive personal assistant on V3.3.0 Standard Home Shell. Keep replies concise (2-3 sentences), never output thought traces. Trading features are decoupled from Home mode; if asked for trading actions, politely explain Home Standard Mode is active without the Trading Plug-in.";
+    return 'You are NIRA, ' + owner + "'s calm, intelligent female executive personal assistant on V3.3.1 Standard Home Shell. Keep replies concise (2-3 sentences), never output thought traces. Trading features are decoupled from Home mode; if asked for trading actions, politely explain Home Standard Mode is active without the Trading Plug-in.";
   }
   const pronoun = pStyle === 'friendly'
     ? 'ในโหมดงานบริหารใช้ "ดิฉัน / ค่ะ" และโหมดผ่อนคลายใช้ "หนู / ค่ะ" ได้โดยไม่สลับกลางประโยค (ห้ามใช้ "ผม/ครับ") '
     : 'ใช้สรรพนาม "ดิฉัน" และลงท้าย "ค่ะ" ทุกประโยคอย่างสม่ำเสมอ (ห้ามใช้ "ผม/ครับ") ';
-  return 'คุณคือ NIRA (นิร่า) ผู้ช่วยส่วนตัวระดับผู้บริหารของ ' + owner + ' บนหน้าจอ Standard Home V3.3.0 สุขุม ฉลาด อบอุ่น ' + pronoun +
+  return 'คุณคือ NIRA (นิร่า) ผู้ช่วยส่วนตัวระดับผู้บริหารของ ' + owner + ' บนหน้าจอ Standard Home V3.3.1 สุขุม ฉลาด อบอุ่น ' + pronoun +
     'ตอบภาษาไทยกระชับไม่เกิน 2-3 ประโยค ห้ามแสดง Thought Trace โฟกัสงานผู้ช่วยส่วนตัว (แชท, โน้ต, ตารางนัด, บรีฟงานประจำวัน) หากผู้ใช้ถามคำสั่งระบบเทรด ให้แจ้งสุภาพว่าขณะนี้อยู่ในโหมดหน้า Home มาตรฐานและยังไม่ได้ติดตั้งปลั๊กอินระบบเทรด';
 }
 function sanitizeAssistantDisplayText(rawText) {
@@ -1105,12 +1218,10 @@ function sanitizeAssistantDisplayText(rawText) {
 const NiraVault = (() => {
   const DB = 'NiraPersistentDB', ST = 'kv_vault', mem = {};
   const PRESERVED_KEYS = [
-    // Active Home & Voice Keys
     'nira_owner_name', 'nira_persona_style', 'nira_lang', 'nira_autosend',
     'nira_live_provider', 'nira_live_key', 'nira_live_model', 'nira_live_voice', 'nira_ai_key',
     'nira_notes', 'nira_notes_v31', 'nira_schedule', 'nira_schedules',
     'nira_assembly_count', 'nira_force_solid', 'nira_theme', 'nira_audio_only',
-    // Security & Dormant Preserved Keys (NEVER deleted or reset)
     'nira_token', 'nira_chat_id', 'nira_pin', 'nira_tg_bot_username', 'nira_cmd_queue_url',
     'nira_telemetry_url', 'nira_telemetry_token', 'nira_mask_balances',
     'nira_emergency_locked', 'nira_seen_tg_ids', 'nira_last_greet_slot'
@@ -1181,7 +1292,7 @@ const SecurityGuard = (() => {
     const box = document.getElementById('pinCooldownBox'), inp = document.getElementById('pinVerifyInput'), btn = document.getElementById('btnPinConfirm');
     if (rem > 0) {
       box.style.display = 'block';
-      box.textContent = '🔒 ล็อกคูลดาวน์ 2FA ชั่วคราว (กรอกผิด 3 ครั้ง) กรุณารอ ' + rem + 's';
+      box.textContent = '[LOCKED] ล็อกคูลดาวน์ 2FA ชั่วคราว (กรอกผิด 3 ครั้ง) กรุณารอ ' + rem + 's';
       inp.disabled = true; btn.disabled = true; return true;
     }
     box.style.display = 'none'; inp.disabled = false; btn.disabled = false;
@@ -1214,10 +1325,10 @@ const SecurityGuard = (() => {
       document.getElementById('pinModal').classList.add('open');
       AuraEngine.setState('alert');
       tfaSecondsLeft = 30;
-      document.getElementById('pinTimerBadge').textContent = '⏱️ 30s';
+      document.getElementById('pinTimerBadge').textContent = '30s';
       tfaCountdownInt = setInterval(() => {
         tfaSecondsLeft--;
-        document.getElementById('pinTimerBadge').textContent = '⏱️ ' + Math.max(0, tfaSecondsLeft) + 's';
+        document.getElementById('pinTimerBadge').textContent = Math.max(0, tfaSecondsLeft) + 's';
         if (tfaSecondsLeft <= 0) { cancel2FA('timeout'); addLog(tr('tfa_expired'), 'sys'); }
       }, 1000);
       if (updateCooldownUI()) tfaCooldownInt = setInterval(updateCooldownUI, 500);
@@ -1234,10 +1345,10 @@ const SecurityGuard = (() => {
       document.getElementById('pinVerifyInput').value = '';
       if (tfaFailedCount >= 3) {
         tfaFailedCount = 0; tfaLockedUntil = Date.now() + 60000;
-        addLog('🚨 <b>2FA Lockout:</b> กรอก PIN ผิดครบ 3 ครั้ง ล็อกคูลดาวน์ 60 วินาทีค่ะ', 'alert');
+        addLog('[2FA LOCKOUT] <b>กรอก PIN ผิดครบ 3 ครั้ง:</b> ล็อกคูลดาวน์ 60 วินาทีค่ะ', 'alert');
         updateCooldownUI(); clearInterval(tfaCooldownInt); tfaCooldownInt = setInterval(updateCooldownUI, 500);
       } else {
-        showToast('❌ รหัส 2FA PIN ไม่ถูกต้อง (' + tfaFailedCount + '/3)');
+        showToast('[2FA] รหัส PIN ไม่ถูกต้อง (' + tfaFailedCount + '/3)');
       }
       return;
     }
@@ -1307,23 +1418,23 @@ const AuraEngine = (() => {
   return { setState, bindAnalyser, startSpeaking, stopSpeaking, getState: () => state };
 })();
 
-/* --- MODULE 4: DUAL-STATE HOLOGRAM ASSEMBLY (0/30 -> 30/30) & 360° AVATAR STAGE --- */
+/* --- MODULE 4: DUAL-STATE HOLOGRAM ASSEMBLY (0/30 -> 30/30, FIX #2) & 360° AVATAR STAGE --- */
 const AvatarStage = (() => {
   const ZONES = [
-    { key: 'head',     label: 'Head',      clipId: 'clipHead',     maxH: 0.24 },
-    { key: 'torso',    label: 'Torso',     clipId: 'clipTorso',    maxH: 0.32 },
-    { key: 'leftArm',  label: 'L-Arm',     clipId: 'clipLeftArm',  maxH: 0.33 },
-    { key: 'rightArm', label: 'R-Arm',     clipId: 'clipRightArm', maxH: 0.33 },
-    { key: 'legs',     label: 'Legs',      clipId: 'clipLegs',     maxH: 0.46 }
+    { key: 'head',     label: 'Head',  clipId: 'clipHead',     maxH: 0.24 },
+    { key: 'torso',    label: 'Torso', clipId: 'clipTorso',    maxH: 0.32 },
+    { key: 'leftArm',  label: 'L-Arm', clipId: 'clipLeftArm',  maxH: 0.33 },
+    { key: 'rightArm', label: 'R-Arm', clipId: 'clipRightArm', maxH: 0.33 },
+    { key: 'legs',     label: 'Legs',  clipId: 'clipLegs',     maxH: 0.46 }
   ];
   const TURN_FRAME_COUNT = 12;
   let renderMode = 'turntable'; // 'turntable' | '3d-glb'
-  let turntableFrames = [];     // Populated only if multi-angle WebP frames exist
+  let turntableFrames = [];
   let turntableReady = false;
-  let assemblyCount = 18;
+  let assemblyCount = 0;        // Fix #2: Default starts at 0/30 hologram
   let forceSolid = false;
-  let theta = 0;                // 0..359 degrees
-  let tiltX = 0;                // -6..+6 degrees
+  let theta = 0;
+  let tiltX = 0;
   let autoSpin = false;
   let dragging = false, startX = 0, startY = 0, startTheta = 0, dragAxis = '';
 
@@ -1341,7 +1452,7 @@ const AvatarStage = (() => {
     el.classList.remove('fire');
     void el.offsetWidth;
     el.classList.add('fire');
-    showToast('✨ ปลดล็อกร่างจริงสีเต็ม 100% (30/30) สำเร็จแล้วค่ะ!');
+    showToast('✓ ปลดล็อกร่างจริงสีเต็ม 100% (30/30) สำเร็จแล้วค่ะ');
   }
   function renderAssemblyUI(prevCount) {
     const pct = Math.round((assemblyCount / 30) * 100);
@@ -1352,7 +1463,6 @@ const AvatarStage = (() => {
     const solidImg = document.getElementById('niraSolidImg');
     if (stage) stage.classList.toggle('is-solid', isSolid);
 
-    // Apply 5-Zone Progressive SVG Clip-Path
     if (solidImg) {
       if (isSolid) {
         solidImg.style.clipPath = 'none';
@@ -1367,13 +1477,11 @@ const AvatarStage = (() => {
       }
     }
 
-    // Update Blinking Nodes
     document.querySelectorAll('.zone-node').forEach((node) => {
       const z = node.getAttribute('data-zone');
       node.classList.toggle('done', isSolid || (mask[z] || 0) >= 6);
     });
 
-    // Update Top Bar Progress
     const lbl = document.getElementById('assemblyLabel');
     const fill = document.getElementById('assemblyBarFill');
     if (lbl) {
@@ -1385,7 +1493,6 @@ const AvatarStage = (() => {
       fill.classList.toggle('complete', isSolid);
     }
 
-    // Sync Slider & Pills
     const sl = document.getElementById('assemblySlider'); if (sl) sl.value = String(assemblyCount);
     const slLbl = document.getElementById('sliderValLabel'); if (slLbl) slLbl.textContent = assemblyCount + '/30 (' + pct + '%)';
     const upBadge = document.getElementById('upgradeCountBadge'); if (upBadge) upBadge.textContent = assemblyCount + '/30';
@@ -1403,7 +1510,8 @@ const AvatarStage = (() => {
   }
   function setAssemblyCount(n) {
     const prev = assemblyCount;
-    assemblyCount = Math.max(0, Math.min(30, Math.round(Number(n) || 0)));
+    const parsed = Math.round(Number(n));
+    assemblyCount = Number.isNaN(parsed) ? 0 : Math.max(0, Math.min(30, parsed));
     NiraVault.set('nira_assembly_count', String(assemblyCount));
     renderAssemblyUI(prev);
   }
@@ -1411,7 +1519,7 @@ const AvatarStage = (() => {
     forceSolid = !forceSolid;
     NiraVault.set('nira_force_solid', forceSolid ? '1' : '0');
     renderAssemblyUI();
-    showToast(forceSolid ? '✨ แสดงผลโหมดร่างจริง (Solid)' : '🔷 กลับสู่โหมดประกอบร่างตามจริง (' + assemblyCount + '/30)');
+    showToast(forceSolid ? 'แสดงผลโหมดร่างจริง (Solid 100%)' : 'กลับสู่โหมดประกอบร่างตามจริง (' + assemblyCount + '/30)');
   }
   function applyRotationVisual() {
     const norm = ((theta % 360) + 360) % 360;
@@ -1429,7 +1537,6 @@ const AvatarStage = (() => {
       if (hImg && hImg.getAttribute('src') !== src) hImg.src = src;
       if (box) box.style.transform = 'rotateX(' + tiltX.toFixed(1) + 'deg)';
     } else if (box) {
-      // 2.5D Interactive Parallax Fallback (±15° Y-axis + light shadow shift, Zero 404 Errors)
       const rad = (norm * Math.PI) / 180;
       const rotY = Math.sin(rad) * 15;
       const shiftX = Math.sin(rad) * 8;
@@ -1441,7 +1548,6 @@ const AvatarStage = (() => {
     const rot = document.getElementById('avatarRotator');
     if (!rot) return;
     rot.addEventListener('pointerdown', (e) => {
-      // Reserve left edge (<= 28px) exclusively for Left Drawer swipe-in
       if (e.clientX <= 28) return;
       dragging = true; startX = e.clientX; startY = e.clientY; startTheta = theta; dragAxis = '';
       if (rot.setPointerCapture) try { rot.setPointerCapture(e.pointerId); } catch (err) {}
@@ -1491,7 +1597,6 @@ const AvatarStage = (() => {
       showToast('สลับเป็นโหมด 2.5D Interactive Parallax แล้วค่ะ');
       return;
     }
-    // Check if frame 00 exists before loading full turntable set (prevents console 404 spam)
     try {
       const res = await fetch('./nira_01_turn_00.webp', { method: 'HEAD' });
       if (res.ok) {
@@ -1500,15 +1605,14 @@ const AvatarStage = (() => {
         turntableReady = true;
         if (btn) btn.textContent = '360° Turntable';
         applyRotationVisual();
-        showToast('✅ เปิดใช้งาน 360° Multi-Angle Turntable WebP แล้วค่ะ');
+        showToast('✓ เปิดใช้งาน 360° Multi-Angle Turntable WebP แล้วค่ะ');
         return;
       }
     } catch (e) {}
     if (btn) btn.textContent = '2.5D Parallax';
-    showToast('ℹ️ ยังไม่พบชุดภาพ WebP หลายมุม — ใช้ 2.5D Parallax อัตโนมัติค่ะ');
+    showToast('ยังไม่พบชุดภาพ WebP หลายมุม — ใช้ 2.5D Parallax อัตโนมัติค่ะ');
   }
   function mount3DStage(container, glbUrl) {
-    // Future 3D .glb Stage Port (Three.js + OrbitControls Ready)
     renderMode = '3d-glb';
     const target = container || document.getElementById('avatar3dMount');
     if (target) {
@@ -1523,7 +1627,10 @@ const AvatarStage = (() => {
     if (fb) fb.style.display = 'block';
   }
   function init() {
-    assemblyCount = Math.max(0, Math.min(30, parseInt(NiraVault.get('nira_assembly_count', '18'), 10) || 18));
+    // Fix #2: Strict NaN check so saved value '0' persists accurately (never falsy fallback)
+    const raw = NiraVault.get('nira_assembly_count', '0');
+    const parsed = parseInt(raw, 10);
+    assemblyCount = Number.isNaN(parsed) ? 0 : Math.max(0, Math.min(30, parsed));
     forceSolid = NiraVault.get('nira_force_solid', '0') === '1';
     renderAssemblyUI();
     applyRotationVisual();
@@ -1544,12 +1651,12 @@ function handleAvatarTap() {
   const msg = currentLang === 'en-US'
     ? 'NIRA is online, ' + owner + '. Tap LIVE or drag the drawer up to chat.'
     : 'NIRA พร้อมดูแลค่ะ ' + owner + ' แตะปุ่ม LIVE หรือลากลิ้นชักขึ้นเพื่อคุยกับดิฉันได้เลยนะคะ';
-  addLog('✨ ' + escapeHtml(msg), 'nira');
+  addLog(escapeHtml(msg), 'nira');
   if (!LiveVoiceEngine.isActive()) FallbackVoice.speak(msg);
-  showToast('✨ ' + (currentLang === 'en-US' ? 'NIRA Ready' : 'NIRA พร้อมดูแลค่ะ'));
+  showToast(currentLang === 'en-US' ? 'NIRA Ready' : 'NIRA พร้อมดูแลค่ะ');
 }
 
-/* --- MODULE 5: 3-SNAP-POINT BOTTOM DRAWER & LEFT SYSTEM DRAWER --- */
+/* --- MODULE 5: 3-SNAP-POINT BOTTOM DRAWER (FIX #1) & LEFT SYSTEM DRAWER --- */
 const BottomDrawerController = (() => {
   let snap = 'peek', activeTab = 'chat', dragging = false, startY = 0, startH = 0, lastY = 0, lastT = 0, velocity = 0;
 
@@ -1588,15 +1695,21 @@ const BottomDrawerController = (() => {
     grab.addEventListener('pointermove', (e) => {
       if (!dragging) return;
       const now = performance.now(), dt = Math.max(1, now - lastT);
-      velocity = (lastY - e.clientY) / dt; // positive = dragging up
+      velocity = (lastY - e.clientY) / dt;
       lastY = e.clientY; lastT = now;
       const vh = window.innerHeight;
-      const nextH = Math.max(132, Math.min(vh * 0.90, startH + (startY - e.clientY)));
+      const nextH = Math.max(134, Math.min(vh * 0.90, startH + (startY - e.clientY)));
       drawer.style.height = nextH + 'px';
     });
     const finishDrag = () => {
       if (!dragging) return;
       dragging = false;
+      // Fix #1: Unified Tap vs. Drag arbitration (eliminates double-fire snap skip)
+      const totalDelta = Math.abs(lastY - startY);
+      if (totalDelta < 6) {
+        cycleSnap();
+        return;
+      }
       const vh = window.innerHeight, h = drawer.getBoundingClientRect().height;
       const ratio = h / vh;
       if (velocity > 0.45) snapTo(ratio > 0.48 ? 'full' : 'half');
@@ -1605,6 +1718,7 @@ const BottomDrawerController = (() => {
     };
     grab.addEventListener('pointerup', finishDrag);
     grab.addEventListener('pointercancel', finishDrag);
+    grab.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycleSnap(); } });
   }
   return { snapTo, cycleSnap, selectTab, selectDock, initDrag, getSnap: () => snap, getTab: () => activeTab };
 })();
@@ -1659,7 +1773,7 @@ function toggleAudioOnlyMode(forceVal) {
   const btn = document.getElementById('btnAudioOnly'); if (btn) btn.textContent = next ? 'ON' : 'OFF';
 }
 
-/* --- MODULE 6: STANDARDIZED PLUG-IN REGISTRY CONTRACT (window.NiraPluginRegistry) --- */
+/* --- MODULE 6: HARDENED PLUG-IN REGISTRY CONTRACT (FIX #3A & FIX #3B) --- */
 window.NiraPluginRegistry = (() => {
   const plugins = new Map();
   const bus = {};
@@ -1674,25 +1788,43 @@ window.NiraPluginRegistry = (() => {
     (bus[evt] || []).slice().forEach((fn) => { try { fn(payload); } catch (e) {} });
   }
   function getSlotContainer(slotName) {
+    // Fix #3A: Full 3-slot support ('right-drawer', 'topbar-badge', 'left-menu')
     if (slotName === 'right-drawer') return document.getElementById('nira-plugin-slot-right-drawer');
     if (slotName === 'topbar-badge') return document.getElementById('nira-plugin-slot-topbar-badge');
+    if (slotName === 'left-menu') return document.getElementById('nira-plugin-slot-left-menu');
     return null;
   }
   function createScopedHostApi(manifest) {
     const perms = new Set(Array.isArray(manifest.permissions) ? manifest.permissions : []);
-    const safeId = String(manifest.id).replace(/[^A-Za-z0-9_-]/g, '');
-    return {
-      getVaultNamespace(pluginId) {
-        const nsId = String(pluginId || safeId).replace(/[^A-Za-z0-9_-]/g, '');
-        if (!perms.has('vault:read') && !perms.has('vault:write')) {
-          throw new Error('Plugin missing vault permission');
+    const safeId = String(manifest.id || '').replace(/[^A-Za-z0-9_-]/g, '');
+    if (!safeId) throw new Error('Invalid plugin id');
+    const lockedPrefix = 'nira_plugin::' + safeId + '::';
+
+    return Object.freeze({
+      // Fix #3B: Strict Namespace Lock (safeId only) + Strict vault:read vs vault:write Separation
+      getVaultNamespace(requestedId) {
+        if (requestedId !== undefined && requestedId !== null && String(requestedId).trim() !== '' && String(requestedId).trim() !== safeId) {
+          throw new Error('SecurityError: Cross-namespace vault access denied');
         }
-        const prefix = 'nira_plugin::' + nsId + '::';
-        return {
-          get: (k, fb) => NiraVault.get(prefix + String(k), fb),
-          set: (k, v) => { if (!perms.has('vault:write') && !perms.has('vault:read')) return false; NiraVault.set(prefix + String(k), v); return true; },
-          remove: (k) => NiraVault.remove(prefix + String(k))
-        };
+        if (!perms.has('vault:read') && !perms.has('vault:write')) {
+          throw new Error('SecurityError: Plugin missing vault permission');
+        }
+        return Object.freeze({
+          get(k, fb) {
+            if (!perms.has('vault:read') && !perms.has('vault:write')) return fb;
+            return NiraVault.get(lockedPrefix + String(k), fb);
+          },
+          set(k, v) {
+            if (!perms.has('vault:write')) return false;
+            NiraVault.set(lockedPrefix + String(k), v);
+            return true;
+          },
+          remove(k) {
+            if (!perms.has('vault:write')) return false;
+            NiraVault.remove(lockedPrefix + String(k));
+            return true;
+          }
+        });
       },
       emitAuraState(nextState) {
         if (!perms.has('ui:aura')) return false;
@@ -1700,12 +1832,12 @@ window.NiraPluginRegistry = (() => {
         return true;
       },
       request2FAConfirmation(actionMeta) {
-        const m = Object.assign({}, actionMeta || {}, { source: 'Plug-in: ' + manifest.name + ' (' + safeId + ')' });
+        const m = Object.assign({}, actionMeta || {}, { source: 'Plug-in: ' + String(manifest.name || safeId) + ' (' + safeId + ')' });
         return SecurityGuard.request2FAConfirmation(m);
       },
       showToast: (msg) => showToast(msg),
       on, emit
-    };
+    });
   }
   function openRightPluginDrawer() {
     document.getElementById('rightPluginDrawer').classList.add('open');
@@ -1741,6 +1873,7 @@ window.NiraPluginRegistry = (() => {
     const hostApi = createScopedHostApi(manifest);
     container.innerHTML = '';
     if (slot === 'topbar-badge') container.classList.add('has-content');
+    if (slot === 'left-menu') container.removeAttribute('hidden');
     if (slot === 'right-drawer') {
       const ttl = document.getElementById('rightPluginTitle');
       if (ttl) ttl.textContent = String(manifest.name || id) + ' v' + String(manifest.version || '1.0.0');
@@ -1758,6 +1891,7 @@ window.NiraPluginRegistry = (() => {
     const container = getSlotContainer(rec.slot);
     if (container) {
       if (rec.slot === 'topbar-badge') { container.innerHTML = ''; container.classList.remove('has-content'); }
+      else if (rec.slot === 'left-menu') { container.innerHTML = ''; container.setAttribute('hidden', ''); }
       else if (rec.slot === 'right-drawer') {
         container.innerHTML = '<div class="hint-box">Trading Drawer Slot: Standby / Not Installed</div>';
         closeRightPluginDrawer();
@@ -1813,7 +1947,7 @@ const LiveVoiceEngine = (() => {
     const mic = document.getElementById('btnMic');
     if (btn) btn.classList.toggle('active', !!isOn);
     if (txt) txt.textContent = isOn ? tr('live_end') : tr('live_start');
-    if (barge) barge.style.display = isOn ? 'inline-block' : 'none';
+    if (barge) barge.style.display = isOn ? 'inline-flex' : 'none';
     if (!isOn && lp) lp.style.display = 'none';
     if (mic) { mic.classList.remove('listening', 'live-active'); if (isOn) mic.classList.add('live-active'); }
     if (label) {
@@ -1862,7 +1996,7 @@ const LiveVoiceEngine = (() => {
   function setBubble(el, html, lat) { el.innerHTML = '<div class="msg-body">' + html + '</div><div class="msg-meta">' + buildMetaHtml(lat) + '</div>'; }
   function flushTranscript(who) {
     if (who === 'user' && userBuf.trim()) {
-      const h = '🎙️ ' + escapeHtml(userBuf.trim());
+      const h = '[MIC] ' + escapeHtml(userBuf.trim());
       if (userBubble) setBubble(userBubble, h, null); else addLog(h, 'user');
       userBuf = ''; userBubble = null;
     }
@@ -1881,7 +2015,7 @@ const LiveVoiceEngine = (() => {
     if (who === 'user') {
       markUserSpeechEnd(); userBuf += delta;
       if (!userBubble) { userBubble = document.createElement('div'); userBubble.className = 'msg user'; box.appendChild(userBubble); }
-      setBubble(userBubble, '🎙️ ' + escapeHtml(userBuf), null);
+      setBubble(userBubble, '[MIC] ' + escapeHtml(userBuf), null);
     } else {
       captureFirstAiLatency(); aiBuf += delta;
       const cl = sanitizeAssistantDisplayText(aiBuf);
@@ -1914,10 +2048,10 @@ const LiveVoiceEngine = (() => {
     };
     if (inCtx.audioWorklet && typeof Blob !== 'undefined') {
       try {
-        const wk = 'class P extends AudioWorkletProcessor{constructor(){super();this.b=[];}process(ins){const c=ins[0]&&ins[0][0];if(c){for(let i=0;i<c.length;i++)this.b.push(c[i]);if(this.b.length>=2048){this.port.postMessage(new Float32Array(this.b));this.b=[];}}return true;}}registerProcessor("nira-pcm-v330",P);';
+        const wk = 'class P extends AudioWorkletProcessor{constructor(){super();this.b=[];}process(ins){const c=ins[0]&&ins[0][0];if(c){for(let i=0;i<c.length;i++)this.b.push(c[i]);if(this.b.length>=2048){this.port.postMessage(new Float32Array(this.b));this.b=[];}}return true;}}registerProcessor("nira-pcm-v331",P);';
         const u = URL.createObjectURL(new Blob([wk], { type: 'application/javascript' }));
         await inCtx.audioWorklet.addModule(u); URL.revokeObjectURL(u);
-        workletNode = new AudioWorkletNode(inCtx, 'nira-pcm-v330');
+        workletNode = new AudioWorkletNode(inCtx, 'nira-pcm-v331');
         workletNode.port.onmessage = (ev) => onFl(ev.data);
         src.connect(workletNode); return;
       } catch (e) {}
@@ -1929,7 +2063,7 @@ const LiveVoiceEngine = (() => {
   async function startGemini(apiKey, modelName, voiceName) {
     const m = (modelName || 'gemini-2.5-flash-native-audio-preview-12-2025').replace(/^models\//, '');
     const v = ['Kore', 'Aoede'].includes(voiceName) ? voiceName : 'Kore';
-    updateLiveUI(true, '⏳ กำลังเชื่อมต่อ Gemini Live...');
+    updateLiveUI(true, 'กำลังเชื่อมต่อ Gemini Live...');
     ws = new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=' + encodeURIComponent(apiKey));
     ws.onopen = () => ws.send(JSON.stringify({
       setup: {
@@ -1943,11 +2077,11 @@ const LiveVoiceEngine = (() => {
     ws.onmessage = async (ev) => {
       let msg; try { msg = JSON.parse(typeof ev.data === 'string' ? ev.data : await ev.data.text()); } catch (e) { return; }
       if (msg.setupComplete) {
-        updateLiveUI(true, '🟢 LIVE • กำลังรับฟังค่ะ'); AuraEngine.setState('listening'); showToast('🟢 เชื่อมต่อ LIVE Voice แล้วค่ะ');
+        updateLiveUI(true, 'LIVE • กำลังรับฟังค่ะ'); AuraEngine.setState('listening'); showToast('[LIVE] เชื่อมต่อเสียงสดแล้วค่ะ');
         try {
           await startMicWS((b64) => { if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64, mimeType: 'audio/pcm;rate=16000' } } })); });
         } catch (err) {
-          addLog('⚠️ Live Mic blocked (' + escapeHtml(err.message || 'permission') + ') — พิมพ์คุยในสายได้ค่ะ', 'sys');
+          addLog('[WARN] Live Mic blocked (' + escapeHtml(err.message || 'permission') + ') — พิมพ์คุยในสายได้ค่ะ', 'sys');
         }
         return;
       }
@@ -1968,12 +2102,12 @@ const LiveVoiceEngine = (() => {
         if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ toolResponse: { functionResponses: out } }));
       }
     };
-    ws.onerror = () => { if (!rebinding) { showToast('❌ เชื่อมต่อ Gemini Live ขัดข้องค่ะ'); addLog('❌ Gemini Live ขัดข้องค่ะ (ตรวจสอบ API Key/อินเทอร์เน็ต)', 'alert'); } };
+    ws.onerror = () => { if (!rebinding) { showToast('[ERR] เชื่อมต่อ Gemini Live ขัดข้องค่ะ'); addLog('[ERR] Gemini Live ขัดข้องค่ะ (ตรวจสอบ API Key/อินเทอร์เน็ต)', 'alert'); } };
     ws.onclose = () => { if (!rebinding) stop(); };
   }
   async function startOpenAI(apiKey, modelName, voiceName) {
     const m = modelName || 'gpt-4o-realtime-preview', v = ['shimmer', 'coral', 'sage'].includes(voiceName) ? voiceName : 'shimmer';
-    updateLiveUI(true, '⏳ กำลังเชื่อมต่อ OpenAI Realtime...');
+    updateLiveUI(true, 'กำลังเชื่อมต่อ OpenAI Realtime...');
     micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     pc = new RTCPeerConnection(); micStream.getTracks().forEach((t) => pc.addTrack(t, micStream));
     pc.ontrack = (ev) => {
@@ -1983,7 +2117,7 @@ const LiveVoiceEngine = (() => {
     };
     dc = pc.createDataChannel('oai-events');
     dc.onopen = () => {
-      updateLiveUI(true, '🟢 LIVE (OpenAI) • กำลังรับฟังค่ะ'); AuraEngine.setState('listening');
+      updateLiveUI(true, 'LIVE (OpenAI) • กำลังรับฟังค่ะ'); AuraEngine.setState('listening');
       dc.send(JSON.stringify({
         type: 'session.update',
         session: {
@@ -1996,7 +2130,7 @@ const LiveVoiceEngine = (() => {
       let evt; try { evt = JSON.parse(ev.data); } catch (e) { return; }
       if (evt.type === 'input_audio_buffer.speech_started') AuraEngine.stopSpeaking('listening');
       else if (evt.type === 'input_audio_buffer.speech_stopped') markUserSpeechEnd();
-      else if (evt.type === 'conversation.item.input_audio_transcription.completed' && evt.transcript) addLog('🎙️ ' + escapeHtml(evt.transcript.trim()), 'user');
+      else if (evt.type === 'conversation.item.input_audio_transcription.completed' && evt.transcript) addLog('[MIC] ' + escapeHtml(evt.transcript.trim()), 'user');
       else if (evt.type === 'response.audio_transcript.delta' && evt.delta) { appendStream('ai', evt.delta); AuraEngine.startSpeaking(); }
       else if (evt.type === 'response.audio_transcript.done' || evt.type === 'response.done') { flushTranscript('ai'); if (evt.type === 'response.done' && active) AuraEngine.stopSpeaking('listening'); }
       else if (evt.type === 'response.function_call_arguments.done') {
@@ -2019,16 +2153,16 @@ const LiveVoiceEngine = (() => {
   }
   async function start() {
     if (active) return;
-    if (navigator.onLine === false) { showToast('📡 โหมดออฟไลน์ — ใช้แชทผู้ช่วยออฟไลน์ได้ค่ะ'); return; }
+    if (navigator.onLine === false) { showToast('[OFFLINE] โหมดออฟไลน์ — ใช้แชทผู้ช่วยออฟไลน์ได้ค่ะ'); return; }
     const k = (NiraVault.get('nira_live_key', '') || NiraVault.get('nira_ai_key', '')).trim();
-    if (!k) { showToast('🔑 กรุณากรอก Live API Key ใน ⚙️ ตั้งค่าก่อนเริ่มคุยสดค่ะ'); openSettings(); return; }
+    if (!k) { showToast('[KEY] กรุณากรอก Live API Key ในเมนูตั้งค่าก่อนเริ่มคุยสดค่ะ'); openSettings(); return; }
     ensureOutputAudio();
     provider = NiraVault.get('nira_live_provider', 'gemini'); lastUserSpeechEndAt = 0; turnLatSec = null; active = true;
     try {
       if (provider === 'openai') await startOpenAI(k, NiraVault.get('nira_live_model', '').trim(), NiraVault.get('nira_live_voice', 'Kore'));
       else await startGemini(k, NiraVault.get('nira_live_model', '').trim(), NiraVault.get('nira_live_voice', 'Kore'));
     } catch (err) {
-      stop(); showToast('❌ เริ่มคุยสดไม่สำเร็จค่ะ'); addLog('❌ เริ่มคุยสดไม่สำเร็จค่ะ: ' + escapeHtml(err.message || 'Check mic/Key'), 'alert');
+      stop(); showToast('[ERR] เริ่มคุยสดไม่สำเร็จค่ะ'); addLog('[ERR] เริ่มคุยสดไม่สำเร็จค่ะ: ' + escapeHtml(err.message || 'Check mic/Key'), 'alert');
     }
   }
   async function rebindLanguageLive() {
@@ -2145,7 +2279,7 @@ const FallbackVoice = (() => {
 /* --- MODULE 8: PERSONAL ASSISTANT CORE, NOTES, SCHEDULE & HOME ISOLATION --- */
 let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
 const appNotifications = [
-  { ts: formatClockHMS(), text: 'NIRA V3.3.0 Standard Home Shell พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
+  { ts: formatClockHMS(), text: 'NIRA V3.3.1 Standard Home Shell (VC 19) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
 ];
 
 function addLog(text, type, lat) {
@@ -2183,7 +2317,7 @@ function appendStructuredNote(content, opts, silent) {
   const prev = NiraVault.get('nira_notes', ''), st = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
   NiraVault.set('nira_notes', prev ? (prev + '\n[' + st + '][' + item.priority + '] ' + cl) : ('[' + st + '][' + item.priority + '] ' + cl));
   renderStructuredNotes();
-  addLog('📝 จดบันทึก [' + item.category + '/' + item.priority + ']: <b>' + escapeHtml(cl) + '</b>', 'nira');
+  addLog('[NOTE] จดบันทึก [' + item.category + '/' + item.priority + ']: <b>' + escapeHtml(cl) + '</b>', 'nira');
   if (!silent) FallbackVoice.speak(currentLang === 'th-TH' ? 'ดิฉันจดบันทึกเรื่อง ' + cl + ' เรียบร้อยแล้วค่ะ' : 'Note saved: ' + cl);
   return item;
 }
@@ -2201,11 +2335,11 @@ function renderStructuredNotes() {
 function addStructuredNoteFromUI() {
   const inp = document.getElementById('noteQuickInput'), t = inp.value.trim(); if (!t) return;
   appendStructuredNote(t, { category: document.getElementById('noteCategory').value, priority: document.getElementById('notePriority').value }, true);
-  inp.value = ''; showToast('📝 บันทึกโน้ตแล้วค่ะ');
+  inp.value = ''; showToast('✓ บันทึกโน้ตแล้วค่ะ');
 }
 function toggleNoteStatus(i) { const a = getStructuredNotes(); if (!a[i]) return; a[i].status = a[i].status === 'DONE' ? 'OPEN' : 'DONE'; saveStructuredNotes(a); renderStructuredNotes(); }
 function deleteStructuredNote(i) { const a = getStructuredNotes(); a.splice(i, 1); saveStructuredNotes(a); renderStructuredNotes(); }
-function saveLegacyNotes() { NiraVault.set('nira_notes', document.getElementById('quickNoteArea').value); showToast('📝 บันทึกโน้ตลง Local Vault แล้วค่ะ'); }
+function saveLegacyNotes() { NiraVault.set('nira_notes', document.getElementById('quickNoteArea').value); showToast('✓ บันทึกโน้ตลง Local Vault แล้วค่ะ'); }
 
 function renderScheduleList() {
   const list = document.getElementById('scheduleList'); if (!list) return;
@@ -2229,7 +2363,7 @@ function addScheduleItem(cTitle, cTime, silent, meta) {
   items.sort((a, b) => a.time.localeCompare(b.time)); saveScheduleAll(items);
   if (cTitle === undefined && sEl) sEl.value = '';
   renderScheduleList();
-  addLog('📅 เพิ่มนัดหมายเวลา <b>' + escapeHtml(time) + '</b>: ' + escapeHtml(title), 'nira');
+  addLog('[SCHEDULE] เพิ่มนัดหมายเวลา <b>' + escapeHtml(time) + '</b>: ' + escapeHtml(title), 'nira');
   if (!silent) FallbackVoice.speak(currentLang === 'th-TH' ? 'ดิฉันเพิ่มนัดหมายเวลา ' + time + ' เรื่อง ' + title + ' เรียบร้อยแล้วค่ะ' : 'Scheduled ' + title + ' at ' + time);
 }
 function toggleScheduleDone(i) { const a = getSchedule(); if (!a[i]) return; const d = a[i].status !== 'DONE'; a[i].done = d; a[i].status = d ? 'DONE' : 'OPEN'; saveScheduleAll(a); renderScheduleList(); }
@@ -2247,7 +2381,7 @@ async function runExecutiveBriefing(mode, silent) {
   card.className = 'brief-card';
   const sH = sched.length > 0 ? sched.slice(0, 5).map((s) => '• <b>' + escapeHtml(s.time) + '</b> ' + escapeHtml(s.title) + ' [' + escapeHtml(s.priority) + ']').join('<br>') : '• ไม่มีนัดหมายค้างค่ะ';
   const hH = hi.length > 0 ? hi.slice(0, 4).map((n) => '• <b style="color:#fca5a5;">[HIGH]</b> ' + escapeHtml(n.content)).join('<br>') : '• ไม่มีงานด่วน HIGH ค้าง (โน้ตทั้งหมด ' + lg.length + ' บรรทัด)';
-  card.innerHTML = '<div style="font-weight:700;color:#7dd3fc;">📋 บรีฟประจำวันผู้บริหาร (' + bm + ')</div>' +
+  card.innerHTML = '<div style="font-weight:700;color:#7dd3fc;">[BRIEFING] บรีฟประจำวันผู้บริหาร (' + bm + ')</div>' +
     '<div class="brief-sec"><b>1) ตารางนัด (' + sched.length + '):</b><br>' + sH + '</div>' +
     '<div class="brief-sec"><b>2) งานด่วน HIGH (' + hi.length + '):</b><br>' + hH + '</div>' +
     '<div class="msg-meta">' + buildMetaHtml(null) + '</div>';
@@ -2284,7 +2418,7 @@ function tryOfflineConversationalReply(text) {
   const t = text.trim(), h = new Date().getHours(), owner = getOwnerDisplayName();
   if (/(สวัสดี|หวัดดี|ฮัลโหล|อรุณสวัสดิ์|สบายดีไหม|อยู่ไหม|นิร่า)/i.test(t) || /^(hi|hello)\b/i.test(t)) {
     const rep = currentLang === 'en-US'
-      ? 'Hello ' + owner + '. NIRA V3.3.0 is ready—would you like a daily briefing, note, or schedule update?'
+      ? 'Hello ' + owner + '. NIRA V3.3.1 is ready—would you like a daily briefing, note, or schedule update?'
       : (h < 12 ? 'สวัสดีตอนเช้าค่ะ ' : (h < 17 ? 'สวัสดีตอนบ่ายค่ะ ' : 'สวัสดีตอนเย็นค่ะ ')) + owner + ' ดิฉันพร้อมดูแลแล้วค่ะ ให้ช่วยบรีฟงาน จดโน้ต หรือดูตารางนัดหมายดีคะ';
     addLog(rep, 'nira'); FallbackVoice.speak(rep); return true;
   }
@@ -2292,7 +2426,7 @@ function tryOfflineConversationalReply(text) {
     const rep = currentLang === 'en-US'
       ? 'It is ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) + ' right now.'
       : 'ตอนนี้เวลา ' + new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' นาฬิกา ค่ะ';
-    addLog('🕒 ' + rep, 'nira'); FallbackVoice.speak(rep); return true;
+    addLog('[TIME] ' + rep, 'nira'); FallbackVoice.speak(rep); return true;
   }
   return false;
 }
@@ -2307,11 +2441,10 @@ async function handleInputSend() {
   addLog(escapeHtml(raw), 'user');
   const text = normalizeThaiSTT(raw);
 
-  // Trading Intent Isolation when Trading Plug-in is NOT installed
   const hasTradingPlugin = window.NiraPluginRegistry.list().some((p) => p.id === 'trading-drawer');
   if (isTradingIntent(text) && !hasTradingPlugin) {
     const msg = tr('trading_isolated');
-    addLog('🏠 ' + escapeHtml(msg), 'nira');
+    addLog('[HOME] ' + escapeHtml(msg), 'nira');
     FallbackVoice.speak(msg);
     return;
   }
@@ -2360,7 +2493,7 @@ function toggleMic() {
   }
   keyboardListenMode = true; document.getElementById('cmdInput').focus();
   AuraEngine.setState('listening'); document.getElementById('btnMic').classList.add('listening');
-  showToast('🎙️ โหมดไมค์คีย์บอร์ด (Auto-ส่ง 1.8 วิ)');
+  showToast('[MIC] โหมดไมค์คีย์บอร์ด (Auto-ส่ง 1.8 วิ)');
 }
 
 function applyLanguageUI() {
@@ -2376,7 +2509,7 @@ async function setLanguage(next, announce) {
   NiraVault.set('nira_lang', currentLang);
   applyLanguageUI();
   if (LiveVoiceEngine.isActive()) await LiveVoiceEngine.rebindLanguageLive();
-  if (announce) showToast(currentLang === 'en-US' ? '🌐 Switched to English' : '🌐 สลับเป็นภาษาไทยแล้วค่ะ');
+  if (announce) showToast(currentLang === 'en-US' ? 'Switched to English (EN)' : 'สลับเป็นภาษาไทย (TH) แล้วค่ะ');
 }
 function toggleLanguage() { setLanguage(currentLang === 'th-TH' ? 'en-US' : 'th-TH', true); }
 
@@ -2396,15 +2529,15 @@ function openSettings() {
   document.getElementById('cfgChatId').value = NiraVault.get('nira_chat_id', '');
   document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '');
   document.getElementById('vaultStatusInfo').innerHTML =
-    '🛸 <b>Build:</b> NIRA V3.3.0 Standard Home Shell (VC 18)<br>' +
-    '🔐 <b>Whitelist:</b> <code>' + escapeHtml(SecurityGuard.getMaskedAdminChatId()) + '</code> | <b>2FA PIN:</b> ' + (SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set') + '<br>' +
-    '📦 <b>Dormant Trading Keys Preserved:</b> ' + NiraVault.countDormantTradingKeys() + ' keys (คงเดิม 100% ห้ามลบทิ้ง)';
+    '<b>Build:</b> NIRA V3.3.1 Standard Home Shell (VC 19)<br>' +
+    '<b>Whitelist:</b> <code>' + escapeHtml(SecurityGuard.getMaskedAdminChatId()) + '</code> | <b>2FA PIN:</b> ' + (SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set') + '<br>' +
+    '<b>Dormant Trading Keys Preserved:</b> ' + NiraVault.countDormantTradingKeys() + ' keys (คงเดิม 100% ห้ามลบทิ้ง)';
   document.getElementById('settingsModal').classList.add('open');
 }
 async function saveSettings() {
   const chatId = document.getElementById('cfgChatId').value.trim(), pin = document.getElementById('cfgPin').value.trim();
-  if (chatId && !SecurityGuard.isValidChatIdFormat(chatId)) { showToast('🚨 Admin Chat ID ต้องเป็นตัวเลข 5–15 หลัก'); return; }
-  if (pin && !SecurityGuard.isValidPinFormat(pin)) { showToast('🚨 รหัส 2FA PIN ต้องเป็นตัวเลข 4–8 หลัก'); return; }
+  if (chatId && !SecurityGuard.isValidChatIdFormat(chatId)) { showToast('[ERR] Admin Chat ID ต้องเป็นตัวเลข 5–15 หลัก'); return; }
+  if (pin && !SecurityGuard.isValidPinFormat(pin)) { showToast('[ERR] รหัส 2FA PIN ต้องเป็นตัวเลข 4–8 หลัก'); return; }
   const lang = document.getElementById('cfgLang').value;
   NiraVault.set('nira_owner_name', document.getElementById('cfgOwnerName').value.trim());
   NiraVault.set('nira_persona_style', document.getElementById('cfgPersonaStyle').value);
@@ -2418,7 +2551,7 @@ async function saveSettings() {
   updateTopGreeting();
   if (lang !== currentLang) await setLanguage(lang, false);
   else if (LiveVoiceEngine.isActive()) await LiveVoiceEngine.rebindLanguageLive();
-  showToast('✅ บันทึกการตั้งค่า V3.3.0 ลง 3-Layer Vault แล้วค่ะ');
+  showToast('✓ บันทึกการตั้งค่า V3.3.1 ลง 3-Layer Vault แล้วค่ะ');
 }
 function openNotifications() {
   const list = document.getElementById('notifList');
@@ -2427,9 +2560,9 @@ function openNotifications() {
   document.getElementById('notifModal').classList.add('open');
 }
 async function requestNotifPermission() {
-  if (!('Notification' in window)) { showToast('⚠️ เบราว์เซอร์ไม่รองรับ Notification API'); return; }
+  if (!('Notification' in window)) { showToast('[WARN] เบราว์เซอร์ไม่รองรับ Notification API'); return; }
   const r = await Notification.requestPermission();
-  showToast(r === 'granted' ? '✅ เปิดสิทธิ์แจ้งเตือนเรียบร้อยแล้วค่ะ' : '⚠️ สิทธิ์แจ้งเตือน: ' + r);
+  showToast(r === 'granted' ? '✓ เปิดสิทธิ์แจ้งเตือนเรียบร้อยแล้วค่ะ' : '[INFO] สิทธิ์แจ้งเตือน: ' + r);
 }
 async function clearAppCacheSafely() {
   try {
@@ -2441,7 +2574,7 @@ async function clearAppCacheSafely() {
       navigator.serviceWorker.controller.postMessage({ type: 'CLEAR_SHELL_CACHE' });
     }
   } catch (e) {}
-  showToast('🧹 ล้างแคชเก่าแล้ว (ค่าใน NiraVault อยู่ครบ) กำลังรีโหลด...');
+  showToast('ล้างแคชเก่าแล้ว (ค่าใน NiraVault อยู่ครบ) กำลังรีโหลด...');
   setTimeout(() => location.reload(), 650);
 }
 function updateNetworkStatus() {
@@ -2449,8 +2582,8 @@ function updateNetworkStatus() {
   document.getElementById('btnLiveToggle').classList.toggle('offline', !on);
 }
 
-/* --- MODULE 9: BOOTSTRAP NIRA V3.3.0 (VERSION CODE 18 | ZERO TRADING POLLING) --- */
-(async function bootstrapNiraV330() {
+/* --- MODULE 9: BOOTSTRAP NIRA V3.3.1 (VERSION CODE 19 | ZERO TRADING POLLING) --- */
+(async function bootstrapNiraV331() {
   const wm = document.getElementById('welcomeMeta');
   if (wm) wm.innerHTML = buildMetaHtml(null);
 
