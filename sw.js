@@ -1,18 +1,18 @@
 /* ============================================================================
- * NIRA — Personal Executive AI Avatar V3.3.0 (Standard Home & Drawer Shell)
- * Delivery File: sw_V3.2.6.js (Runtime: sw.js)
- * Directive: NIRA-SPEC-2026-V33-0-HOME-DRAWER-SHELL-01
- * Upgraded From: sw_V3.2.5.js (Modified-Only Stepwise Versioning)
+ * NIRA — Personal Executive AI Avatar V3.3.2 (3D GLB Stage & Bright Studio SW)
+ * Delivery File: sw_V3.2.7.js (Runtime: sw.js)
+ * Directive: NIRA-SPEC-2026-V33-2-3D-GLB-STAGE-01
+ * Upgraded From: sw_V3.2.6.js (Modified-Only Stepwise Versioning)
  * Policy:
- *  - Precache App Shell + nira_01_avatar.png under Network-First architecture.
- *  - Purges legacy V3.2.7 and older caches (nira-pwa-v327-*, nira-pwa-v325-*, etc.) on activate.
- *  - Strictly bypasses WebSocket, non-GET, and cross-origin external API traffic
- *    (Gemini Live, OpenAI Realtime, etc.).
- *  - Background Notification Bridge with Strict Privilege Wall
- *    (NEVER auto-execute critical commands).
+ *  - Precache lightweight App Shell + nira_01_avatar.png (2D Auto-Fallback).
+ *  - Purges legacy V3.3.1 / V3.3.0 / V3.2.7 caches (nira-pwa-v330-shell, etc.) on activate.
+ *  - Strictly BYPASSES Shell Cache for .glb / .gltf / .bin / .wasm 3D model files
+ *    and all cross-origin CDNs / Workers / R2 / Live Voice APIs so SW install
+ *    never hangs and cache never bloats on mobile vivo.
+ *  - Background Notification Bridge with Strict Privilege Wall (Zero Auto-Execute).
  * ============================================================================ */
 
-const SHELL_CACHE = 'nira-pwa-v330-shell';
+const SHELL_CACHE = 'nira-pwa-v332-3d-shell';
 
 const APP_SHELL = [
   './',
@@ -20,6 +20,10 @@ const APP_SHELL = [
   './manifest.json',
   './nira_01_avatar.png'
 ];
+
+function isHeavy3DAssetPath(pathname) {
+  return /\.(?:glb|gltf|bin|wasm|hdr|exr)$/i.test(pathname || '');
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -51,11 +55,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Strictly bypass cross-origin & non-HTTP(S) traffic (Gemini Live, OpenAI Realtime, etc.)
+  // Strictly bypass cross-origin traffic (Three.js CDN, Draco CDN, Cloudflare Worker/R2, Gemini Live, OpenAI Realtime)
   if (url.origin !== self.location.origin) return;
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
-  // Network-First for App Shell and nira_01_avatar.png
+  // Strictly bypass heavy 3D assets (.glb/.gltf/.bin/.wasm) from Shell Cache to prevent cache bloat
+  if (isHeavy3DAssetPath(url.pathname)) {
+    return;
+  }
+
+  // Network-First for lightweight App Shell and nira_01_avatar.png (2D Auto-Fallback)
   event.respondWith(
     fetch(req)
       .then((res) => {
@@ -90,7 +99,7 @@ self.addEventListener('message', (event) => {
   const title = String(data.title || 'NIRA Executive AI').slice(0, 80);
   const body = String(data.body || '').slice(0, 180);
   const level = data.level === 'critical' ? 'critical' : 'routine';
-  const tag = String(data.tag || ('nira-v330-' + level));
+  const tag = String(data.tag || ('nira-v332-' + level));
   const safePanel = ['home', 'notifications', 'plugin'].includes(data.openPanel) ? data.openPanel : 'home';
 
   event.waitUntil(
