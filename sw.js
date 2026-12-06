@@ -1,24 +1,29 @@
 /* ============================================================================
- * NIRA — Personal Executive AI Avatar V3.3.2 (3D GLB Stage & Bright Studio SW)
- * Delivery File: sw_V3.2.7.js (Runtime: sw.js)
- * Directive: NIRA-SPEC-2026-V33-2-3D-GLB-STAGE-01
- * Upgraded From: sw_V3.2.6.js (Modified-Only Stepwise Versioning)
+ * NIRA — Personal Executive AI Avatar V3.3.3 (Phase B Modular Shell SW)
+ * Delivery File : sw_V3.2.8.js (Runtime: sw.js)
+ * Directive     : NIRA-SPEC-2026-V33-3-PHASE-B-ENGINE-01 (Batch 3/4 — Rev.1.1)
+ * Upgraded From : sw_V3.2.7.js (Modified-Only Stepwise Versioning)
  * Policy:
- *  - Precache lightweight App Shell + nira_01_avatar.png (2D Auto-Fallback).
- *  - Purges legacy V3.3.1 / V3.3.0 / V3.2.7 caches (nira-pwa-v330-shell, etc.) on activate.
- *  - Strictly BYPASSES Shell Cache for .glb / .gltf / .bin / .wasm 3D model files
- *    and all cross-origin CDNs / Workers / R2 / Live Voice APIs so SW install
- *    never hangs and cache never bloats on mobile vivo.
+ *  - Precache lightweight App Shell + nira_01_avatar.png (2D Auto-Fallback)
+ *    + Phase B External Modules (./nira_phase_b_engine.js, ./nira_phase_b_ui.js)
+ *    using Network-First strategy.
+ *  - Automatically purges legacy caches (nira-pwa-v332-3d-shell and earlier)
+ *    during activate event.
+ *  - Strictly BYPASSES Shell Cache for .glb / .gltf / .bin / .wasm / .hdr / .exr
+ *    3D model assets and all cross-origin CDNs / Workers / R2 / Live Voice APIs
+ *    so SW install never hangs and cache never bloats on mobile vivo.
  *  - Background Notification Bridge with Strict Privilege Wall (Zero Auto-Execute).
  * ============================================================================ */
 
-const SHELL_CACHE = 'nira-pwa-v332-3d-shell';
+const SHELL_CACHE = 'nira-pwa-v333-phaseb-shell';
 
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './nira_01_avatar.png'
+  './nira_01_avatar.png',
+  './nira_phase_b_engine.js',
+  './nira_phase_b_ui.js'
 ];
 
 function isHeavy3DAssetPath(pathname) {
@@ -64,7 +69,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-First for lightweight App Shell and nira_01_avatar.png (2D Auto-Fallback)
+  // Network-First for lightweight App Shell, Phase B modules, and nira_01_avatar.png (2D Auto-Fallback)
   event.respondWith(
     fetch(req)
       .then((res) => {
@@ -99,7 +104,7 @@ self.addEventListener('message', (event) => {
   const title = String(data.title || 'NIRA Executive AI').slice(0, 80);
   const body = String(data.body || '').slice(0, 180);
   const level = data.level === 'critical' ? 'critical' : 'routine';
-  const tag = String(data.tag || ('nira-v332-' + level));
+  const tag = String(data.tag || ('nira-v333-' + level));
   const safePanel = ['home', 'notifications', 'plugin'].includes(data.openPanel) ? data.openPanel : 'home';
 
   event.waitUntil(
@@ -138,3 +143,4 @@ self.addEventListener('notificationclick', (event) => {
     })
   );
 });
+// EOF_VERIFIED: sw_V3.2.8.js
