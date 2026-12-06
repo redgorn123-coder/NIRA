@@ -9,13 +9,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%230d1d33'/%3E%3Cstop offset='100%25' stop-color='%23060b14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='50' fill='none' stroke='%2338bdf8' stroke-width='4.5'/%3E%3Cellipse cx='64' cy='96' rx='36' ry='10' fill='none' stroke='%2310b981' stroke-width='3.5'/%3E%3Ccircle cx='64' cy='50' r='16' fill='none' stroke='%237dd3fc' stroke-width='3.5'/%3E%3C/svg%3E">
-<title>NIRA V3.3.2 — Personal Executive AI 3D Stage &amp; Home Shell</title>
+<title>NIRA V3.3.3 — Personal Executive AI 3D Stage &amp; Phase B Shell</title>
 <style>
 /* ============================================================================
- * NIRA V3.3.2 — THREE.JS 3D GLB STAGE & BRIGHT STUDIO LIGHTING (VERSION CODE 20)
- * Ref Design: 1000027637_2.jpg (Dark Minimal + Grounded Oval Pedestal + Glass Capsule)
- * Directive: NIRA-SPEC-2026-V33-2-3D-GLB-STAGE-01
- * Upgraded From: index_V3.3.1.html (VC 19 -> VC 20 | Pure Additive 3D GLB + 5-Layer Lighting)
+ * NIRA V3.3.3 — PHASE B MODULAR ENGINE & 3D GLB STAGE (VERSION CODE 21)
+ * Ref Design: 1000027637_2.jpg + 7150.jpg (Geometric 4-Col Inventory + 6-Tier Mythic/Ultra)
+ * Directive: NIRA-SPEC-2026-V33-3-PHASE-B-ENGINE-01 (Batch 4/4 — Surgical Patch)
+ * Upgraded From: index_V3.3.2.html (VC 20 -> VC 21 | Pure Additive Phase B Hooks)
  * ============================================================================ */
 :root {
  --bg-core: #060b14;
@@ -309,8 +309,8 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 }
 
 .avatar-3d-mount {
-  position: absolute; inset: 0; z-index: 7; display: none;
-  touch-action: none;
+ position: absolute; inset: 0; z-index: 7; display: none;
+ touch-action: none;
 }
 .avatar-3d-mount.active { display: block; }
 .avatar-3d-mount canvas { width: 100% !important; height: 100% !important; display: block; outline: none; }
@@ -319,16 +319,16 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 .avatar-stage.is-3d-active .holo-zone-nodes,
 .avatar-stage.is-3d-active .avatar-fallback { opacity: 0; pointer-events: none; }
 .avatar-stage.is-3d-active .avatar-rotator {
-  width: 100vw; height: 100%; max-width: none; margin-bottom: 0;
-  position: absolute; inset: 0; z-index: 6;
+ width: 100vw; height: 100%; max-width: none; margin-bottom: 0;
+ position: absolute; inset: 0; z-index: 6;
 }
 .stage-3d-badge {
-  position: absolute; top: 8px; left: 14px; z-index: 14;
-  padding: 4px 10px; border-radius: 999px;
-  background: rgba(10, 22, 40, 0.62); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(125, 211, 252, 0.28); color: #bae6fd;
-  font-size: 9.8px; font-weight: 600; max-width: 58vw;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+ position: absolute; top: 8px; left: 14px; z-index: 14;
+ padding: 4px 10px; border-radius: 999px;
+ background: rgba(10, 22, 40, 0.62); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+ border: 1px solid rgba(125, 211, 252, 0.28); color: #bae6fd;
+ font-size: 9.8px; font-weight: 600; max-width: 58vw;
+ white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .stage-3d-badge.is-3d { border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; }
 .stage-3d-badge.is-loading { border-color: rgba(56, 189, 248, 0.65); color: #7dd3fc; }
@@ -337,10 +337,10 @@ body.ui-hidden .bottom-drawer,
 body.ui-hidden .stage-tools,
 body.ui-hidden .stage-3d-badge { opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
 .btn-restore-ui {
-  position: fixed; top: calc(12px + var(--safe-top)); right: 14px; z-index: 35;
-  display: none; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px;
-  background: rgba(10, 22, 40, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(125, 211, 252, 0.45); color: #e0f2fe; font-size: 10.5px; font-weight: 700; cursor: pointer;
+ position: fixed; top: calc(12px + var(--safe-top)); right: 14px; z-index: 35;
+ display: none; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px;
+ background: rgba(10, 22, 40, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+ border: 1px solid rgba(125, 211, 252, 0.45); color: #e0f2fe; font-size: 10.5px; font-weight: 700; cursor: pointer;
 }
 body.ui-hidden .btn-restore-ui { display: inline-flex; }
 .avatar-fallback {
@@ -716,24 +716,24 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="stage-ambient-glow" aria-hidden="true"></div>
 
  <div class="stage-3d-badge" id="stage3dDiagBadge">2D Classic Stage</div>
-  <div class="stage-tools">
-    <button type="button" class="stage-pill-btn" id="btnHideUi" onclick="toggleHideUi()" title="ซ่อน UI">
-      <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-      <span>ซ่อน UI</span>
-    </button>
-    <button type="button" class="stage-pill-btn" id="btnQuickLight" onclick="Stage3DController.toggleLightingPreset()" title="สลับโหมดแสง Bright Studio / Cyber Night">
-      <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
-      <span id="quickLightLabel">Studio</span>
-    </button>
-    <button type="button" class="stage-pill-btn" id="btnAutoSpin" onclick="AvatarStage.toggleAutoSpin()">
-      <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>
-      <span>360°</span>
-    </button>
-    <button type="button" class="stage-pill-btn" id="btnResetView" onclick="AvatarStage.resetView()">
-      <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line></svg>
-      <span id="angleBadge">0°</span>
-    </button>
-  </div>
+ <div class="stage-tools">
+ <button type="button" class="stage-pill-btn" id="btnHideUi" onclick="toggleHideUi()" title="ซ่อน UI">
+ <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+ <span>ซ่อน UI</span>
+ </button>
+ <button type="button" class="stage-pill-btn" id="btnQuickLight" onclick="Stage3DController.toggleLightingPreset()" title="สลับโหมดแสง Bright Studio / Cyber Night">
+ <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
+ <span id="quickLightLabel">Studio</span>
+ </button>
+ <button type="button" class="stage-pill-btn" id="btnAutoSpin" onclick="AvatarStage.toggleAutoSpin()">
+ <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>
+ <span>360°</span>
+ </button>
+ <button type="button" class="stage-pill-btn" id="btnResetView" onclick="AvatarStage.resetView()">
+ <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line></svg>
+ <span id="angleBadge">0°</span>
+ </button>
+ </div>
 
  <!-- Grounded Glowing Oval Pedestal (#avatarPedestal) -->
  <div class="avatar-pedestal" id="avatarPedestal" aria-hidden="true">
@@ -849,7 +849,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="console-box" id="consoleBox">
  <div class="msg nira" id="welcomeMsg">
- <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.2 (3D GLB Stage • VC 20)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
+ <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.3 (Phase B • 3D GLB Stage • VC 21)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
  <div class="msg-meta" id="welcomeMeta"></div>
  </div>
  </div>
@@ -982,8 +982,8 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <aside class="left-drawer" id="leftDrawer" aria-label="Navigation & System Drawer">
  <div class="ld-head">
  <div>
- <div class="ld-brand">NIRA V3.3.2</div>
- <div class="ld-sub">3D GLB Stage • VC 20</div>
+ <div class="ld-brand">NIRA V3.3.3</div>
+ <div class="ld-sub">Phase B • 3D GLB • VC 21</div>
  </div>
  <button type="button" class="btn-mini" onclick="LeftDrawerController.close()" aria-label="Close">✕</button>
  </div>
@@ -1048,29 +1048,29 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <option value="warm">Warm Lounge</option>
  </select>
  </div>
-    <div class="ld-row">
-      <span>โหมดเวทีตัวละคร</span>
-      <button type="button" class="btn-pill primary" id="btn3dModeToggle" onclick="Stage3DController.toggle3DEnabled()">3D GLB</button>
-    </div>
-    <div class="ld-row">
-      <span>สูตรจัดแสง 3D</span>
-      <select class="field-sel" id="selLdLightPreset" style="width:145px;" onchange="Stage3DController.setLightingPreset(this.value)">
-        <option value="bright_studio">Bright Studio</option>
-        <option value="cyber_night">Cyber Night</option>
-      </select>
-    </div>
-    <div class="ld-row">
-      <span>Soft Selective Bloom</span>
-      <button type="button" class="btn-pill" id="btnLdBloom" onclick="Stage3DController.toggleBloom()">ON</button>
-    </div>
-    <div class="field-grp">
-      <label>Custom 3D Model URL (.glb — Worker / R2)</label>
-      <div class="row-inline">
-        <input type="url" class="field-in" id="ldCustomGlbUrl" placeholder="./nira_01_model.glb (เว้นว่างใช้ค่าเริ่มต้น)" autocomplete="off">
-        <button type="button" class="btn-mini" onclick="Stage3DController.saveCustomUrlFromDrawer()">โหลด</button>
-      </div>
-    </div>
-    <div style="font-size:10px;color:var(--txt-muted);" id="stage3dDiagLine">3D Stage: Standby</div>
+ <div class="ld-row">
+ <span>โหมดเวทีตัวละคร</span>
+ <button type="button" class="btn-pill primary" id="btn3dModeToggle" onclick="Stage3DController.toggle3DEnabled()">3D GLB</button>
+ </div>
+ <div class="ld-row">
+ <span>สูตรจัดแสง 3D</span>
+ <select class="field-sel" id="selLdLightPreset" style="width:145px;" onchange="Stage3DController.setLightingPreset(this.value)">
+ <option value="bright_studio">Bright Studio</option>
+ <option value="cyber_night">Cyber Night</option>
+ </select>
+ </div>
+ <div class="ld-row">
+ <span>Soft Selective Bloom</span>
+ <button type="button" class="btn-pill" id="btnLdBloom" onclick="Stage3DController.toggleBloom()">ON</button>
+ </div>
+ <div class="field-grp">
+ <label>Custom 3D Model URL (.glb — Worker / R2)</label>
+ <div class="row-inline">
+ <input type="url" class="field-in" id="ldCustomGlbUrl" placeholder="./nira_01_model.glb (เว้นว่างใช้ค่าเริ่มต้น)" autocomplete="off">
+ <button type="button" class="btn-mini" onclick="Stage3DController.saveCustomUrlFromDrawer()">โหลด</button>
+ </div>
+ </div>
+ <div style="font-size:10px;color:var(--txt-muted);" id="stage3dDiagLine">3D Stage: Standby</div>
  </div>
 
  <!-- 4. ศูนย์ปลั๊กอินเสริม (NiraPluginRegistry + FIX #3A: #nira-plugin-slot-left-menu) -->
@@ -1093,6 +1093,10 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
  <span>ล้างแคช / รีโหลด</span>
  </button>
+ <button type="button" class="btn-pill danger" id="btnResetPhaseB" onclick="resetPhaseBDataSafely()">
+ <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+ <span>รีเซ็ตข้อมูลเฟส B</span>
+ </button>
  </div>
  </div>
 </aside>
@@ -1114,7 +1118,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="modal">
  <h3>
  <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path></svg>
- <span>ตั้งค่า NIRA V3.3.2 &amp; 3-Layer Local Vault</span>
+ <span>ตั้งค่า NIRA V3.3.3 &amp; 3-Layer Local Vault</span>
  </h3>
  <div class="modal-sep">1) บุคลิกภาพ &amp; ภาษา (Zero-PII Local Vault)</div>
  <div class="field-grp"><label>ชื่อเรียกผู้บริหาร (เก็บเฉพาะในเครื่อง)</label><input type="text" class="field-in" id="cfgOwnerName" placeholder="เช่น คุณผู้บริหาร (เว้นว่างได้)" autocomplete="off"></div>
@@ -1123,20 +1127,20 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="field-grp"><label>ภาษา (Real-Time i18n)</label><select class="field-sel" id="cfgLang"><option value="th-TH">ไทย (TH)</option><option value="en-US">English (EN)</option></select></div>
 
-     <div class="modal-sep">1.5) เวที 3D GLB &amp; สูตรจัดแสงสว่าง (V3.3.2)</div>
-    <div class="field-grp"><label>โหมดแสดงผลตัวละคร</label>
-      <select class="field-sel" id="cfg3dEnabled"><option value="1">3D GLB Stage (Auto-Fallback 2D)</option><option value="0">2D Classic Stage (ประหยัดพลังงาน)</option></select>
-    </div>
-    <div class="field-grp"><label>พรีเซ็ตจัดแสง 5 ชั้น</label>
-      <select class="field-sel" id="cfg3dLightPreset"><option value="bright_studio">Bright Studio (ค่าเริ่มต้น — สว่างคมชัด)</option><option value="cyber_night">Cyber Night (โทนเข้มเน้น Rim &amp; แท่น)</option></select>
-    </div>
-    <div class="field-grp"><label>Soft Selective Bloom (เส้นไฟไซบอร์ก)</label>
-      <select class="field-sel" id="cfg3dBloom"><option value="1">เปิด (ON — แนะนำ)</option><option value="0">ปิด (OFF — ประหยัด GPU)</option></select>
-    </div>
-    <div class="field-grp"><label>Custom 3D Model URL (ไม่บังคับ — Cloudflare Worker / R2)</label>
-      <input type="url" class="field-in" id="cfg3dModelUrl" placeholder="เว้นว่างเพื่อใช้ ./nira_01_model.glb" autocomplete="off">
-    </div>
-    <div class="modal-sep">2) Full-Duplex Live Voice Engine</div>
+ <div class="modal-sep">1.5) เวที 3D GLB &amp; สูตรจัดแสงสว่าง (V3.3.2)</div>
+ <div class="field-grp"><label>โหมดแสดงผลตัวละคร</label>
+ <select class="field-sel" id="cfg3dEnabled"><option value="1">3D GLB Stage (Auto-Fallback 2D)</option><option value="0">2D Classic Stage (ประหยัดพลังงาน)</option></select>
+ </div>
+ <div class="field-grp"><label>พรีเซ็ตจัดแสง 5 ชั้น</label>
+ <select class="field-sel" id="cfg3dLightPreset"><option value="bright_studio">Bright Studio (ค่าเริ่มต้น — สว่างคมชัด)</option><option value="cyber_night">Cyber Night (โทนเข้มเน้น Rim &amp; แท่น)</option></select>
+ </div>
+ <div class="field-grp"><label>Soft Selective Bloom (เส้นไฟไซบอร์ก)</label>
+ <select class="field-sel" id="cfg3dBloom"><option value="1">เปิด (ON — แนะนำ)</option><option value="0">ปิด (OFF — ประหยัด GPU)</option></select>
+ </div>
+ <div class="field-grp"><label>Custom 3D Model URL (ไม่บังคับ — Cloudflare Worker / R2)</label>
+ <input type="url" class="field-in" id="cfg3dModelUrl" placeholder="เว้นว่างเพื่อใช้ ./nira_01_model.glb" autocomplete="off">
+ </div>
+ <div class="modal-sep">2) Full-Duplex Live Voice Engine</div>
  <div class="field-grp"><label>Live API Provider</label><select class="field-sel" id="cfgLiveProvider"><option value="gemini">Gemini Live API (WebSocket Native Audio)</option><option value="openai">OpenAI Realtime API (WebRTC Full-Duplex)</option></select></div>
  <div class="field-grp"><label>Live API Key (Gemini / OpenAI — Local Vault Only)</label><input type="password" class="field-in" id="cfgLiveKey" placeholder="AIza... or sk-..." autocomplete="off"></div>
  <div class="field-grp"><label>Live Model Override (เว้นว่างใช้ค่าเริ่มต้น)</label><input type="text" class="field-in" id="cfgLiveModel" placeholder="gemini-2.5-flash-native-audio-preview-12-2025"></div>
@@ -1194,9 +1198,9 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
 <script>
 /* ============================================================================
- * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.2 (3D GLB STAGE & BRIGHT STUDIO)
- * Delivery: index_V3.3.2.html (Runtime: index.html) | Package: com.htmltoapk.nira
- * Directive: NIRA-SPEC-2026-V33-2-3D-GLB-STAGE-01 | Version Code: 20 (VC 19 -> 20)
+ * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.3 (PHASE B MODULAR + 3D GLB STAGE)
+ * Delivery: index_V3.3.3.html (Runtime: index.html) | Package: com.htmltoapk.nira
+ * Directive: NIRA-SPEC-2026-V33-3-PHASE-B-ENGINE-01 | Version Code: 21 (VC 20 -> 21)
  * Patched Summary:
  * - Fix #1: BottomDrawerController unified tap/drag threshold (< 6px tap, >= 6px drag)
  * - Fix #2: AvatarStage.init strict NaN check supporting 0/30 persistence cleanly
@@ -1265,17 +1269,24 @@ function updateTopGreeting() {
  const el = document.getElementById('topGreeting');
  if (el) el.textContent = owner ? (base + ', ' + owner) : base;
 }
+function getPhaseBPromptSuffix() {
+ try {
+ const inst = window.NiraPhaseBEngine && window.NiraPhaseBEngine.instance;
+ return (inst && typeof inst.buildAIChatSystemPrompt === 'function') ? ('\n\n' + inst.buildAIChatSystemPrompt()) : '';
+ } catch (e) { return ''; }
+}
 function getSystemPrompt() {
  const owner = getOwnerDisplayName();
  const pStyle = NiraVault.get('nira_persona_style', 'exec');
+ const pbCtx = getPhaseBPromptSuffix();
  if (currentLang === 'en-US') {
- return 'You are NIRA, ' + owner + "'s calm, intelligent female executive personal assistant on V3.3.2 3D GLB Stage Shell. Keep replies concise (2-3 sentences), never output thought traces. Trading features are decoupled from Home mode; if asked for trading actions, politely explain Home Standard Mode is active without the Trading Plug-in.";
+ return 'You are NIRA, ' + owner + "'s calm, intelligent female executive personal assistant on V3.3.3 Phase B & 3D GLB Stage Shell. Keep replies concise (2-3 sentences), never output thought traces. Trading features are decoupled from Home mode; if asked for trading actions, politely explain Home Standard Mode is active without the Trading Plug-in." + pbCtx;
  }
  const pronoun = pStyle === 'friendly'
  ? 'ในโหมดงานบริหารใช้ "ดิฉัน / ค่ะ" และโหมดผ่อนคลายใช้ "หนู / ค่ะ" ได้โดยไม่สลับกลางประโยค (ห้ามใช้ "ผม/ครับ") '
  : 'ใช้สรรพนาม "ดิฉัน" และลงท้าย "ค่ะ" ทุกประโยคอย่างสม่ำเสมอ (ห้ามใช้ "ผม/ครับ") ';
- return 'คุณคือ NIRA (นิร่า) ผู้ช่วยส่วนตัวระดับผู้บริหารของ ' + owner + ' บนหน้าจอ 3D Stage Home V3.3.2 สุขุม ฉลาด อบอุ่น ' + pronoun +
- 'ตอบภาษาไทยกระชับไม่เกิน 2-3 ประโยค ห้ามแสดง Thought Trace โฟกัสงานผู้ช่วยส่วนตัว (แชท, โน้ต, ตารางนัด, บรีฟงานประจำวัน) หากผู้ใช้ถามคำสั่งระบบเทรด ให้แจ้งสุภาพว่าขณะนี้อยู่ในโหมดหน้า Home มาตรฐานและยังไม่ได้ติดตั้งปลั๊กอินระบบเทรด';
+ return 'คุณคือ NIRA (นิร่า) ผู้ช่วยส่วนตัวระดับผู้บริหารของ ' + owner + ' บนหน้าจอ 3D Stage Home V3.3.3 สุขุม ฉลาด อบอุ่น ' + pronoun +
+ 'ตอบภาษาไทยกระชับไม่เกิน 2-3 ประโยค ห้ามแสดง Thought Trace โฟกัสงานผู้ช่วยส่วนตัว (แชท, โน้ต, ตารางนัด, บรีฟงานประจำวัน) หากผู้ใช้ถามคำสั่งระบบเทรด ให้แจ้งสุภาพว่าขณะนี้อยู่ในโหมดหน้า Home มาตรฐานและยังไม่ได้ติดตั้งปลั๊กอินระบบเทรด' + pbCtx;
 }
 function sanitizeAssistantDisplayText(rawText) {
  let txt = String(rawText || '');
@@ -1716,568 +1727,579 @@ const AvatarStage = (() => {
  applyRotationVisual();
  bindStagePointers();
  }
+ function setOverdriveMode(on) {
+ document.body.classList.toggle('pb-overdrive-on', !!on);
+ if (typeof Stage3DController !== 'undefined' && typeof Stage3DController.setOverdriveMode === 'function') Stage3DController.setOverdriveMode(!!on);
+ }
  return {
  get renderMode() { return renderMode; },
  set renderMode(v) { renderMode = v === '3d-glb' ? '3d-glb' : 'turntable'; },
- init, setAssemblyCount, getAssemblyCount: () => assemblyCount,
+ init, setAssemblyCount, getAssemblyCount: () => assemblyCount, setOverdriveMode,
  toggleForceSolid, toggleAutoSpin, resetView, tickSpin, toggleTurntableProbe,
  mount3DStage, handleImageError
  };
 })();
+window.AvatarStage = AvatarStage;
 
 
 /* --- MODULE 4B: THREE.JS 3D GLB STAGE & 5-LAYER BRIGHT STUDIO LIGHTING ENGINE (V3.3.2) --- */
 function toggleHideUi(forceVal) {
-  const next = typeof forceVal === 'boolean' ? forceVal : !document.body.classList.contains('ui-hidden');
-  document.body.classList.toggle('ui-hidden', next);
+ const next = typeof forceVal === 'boolean' ? forceVal : !document.body.classList.contains('ui-hidden');
+ document.body.classList.toggle('ui-hidden', next);
 }
 
 const Stage3DController = (() => {
-  const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0';
-  const DRACO_CDN = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
-  const AURA_COLORS = {
-    ready: 0x10b981,
-    listening: 0x38bdf8,
-    speaking: 0xf59e0b,
-    alert: 0xef4444
-  };
-  const LIGHTING_PRESETS = {
-    bright_studio: {
-      label: 'Bright Studio', shortLabel: 'Studio',
-      exposure: 1.25, hemiInt: 1.25, keyInt: 2.6, fillInt: 1.15, rimInt: 2.8,
-      pedestalBase: 1.2, envInt: 1.35, bloomStrength: 0.35, bloomThreshold: 0.88, bloomRadius: 0.28
-    },
-    cyber_night: {
-      label: 'Cyber Night', shortLabel: 'Cyber',
-      exposure: 0.98, hemiInt: 0.72, keyInt: 1.6, fillInt: 0.65, rimInt: 3.2,
-      pedestalBase: 1.85, envInt: 1.05, bloomStrength: 0.50, bloomThreshold: 0.80, bloomRadius: 0.34
-    }
-  };
+ const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0';
+ const DRACO_CDN = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
+ const AURA_COLORS = {
+ ready: 0x10b981,
+ listening: 0x38bdf8,
+ speaking: 0xf59e0b,
+ alert: 0xef4444
+ };
+ const LIGHTING_PRESETS = {
+ bright_studio: {
+ label: 'Bright Studio', shortLabel: 'Studio',
+ exposure: 1.25, hemiInt: 1.25, keyInt: 2.6, fillInt: 1.15, rimInt: 2.8,
+ pedestalBase: 1.2, envInt: 1.35, bloomStrength: 0.35, bloomThreshold: 0.88, bloomRadius: 0.28
+ },
+ cyber_night: {
+ label: 'Cyber Night', shortLabel: 'Cyber',
+ exposure: 0.98, hemiInt: 0.72, keyInt: 1.6, fillInt: 0.65, rimInt: 3.2,
+ pedestalBase: 1.85, envInt: 1.05, bloomStrength: 0.50, bloomThreshold: 0.80, bloomRadius: 0.34
+ }
+ };
 
-  let THREE = null, GLTFLoaderCls = null, DRACOLoaderCls = null, OrbitControlsCls = null, RoomEnvCls = null;
-  let EffectComposerCls = null, RenderPassCls = null, UnrealBloomPassCls = null, OutputPassCls = null;
-  let libsLoaded = false, libsFailed = false;
+ let THREE = null, GLTFLoaderCls = null, DRACOLoaderCls = null, OrbitControlsCls = null, RoomEnvCls = null;
+ let EffectComposerCls = null, RenderPassCls = null, UnrealBloomPassCls = null, OutputPassCls = null;
+ let libsLoaded = false, libsFailed = false;
 
-  let enabled3D = true;
-  let active3D = false;
-  let lightingPreset = 'bright_studio';
-  let bloomEnabled = true;
-  let currentAuraState = 'ready';
-  let currentPulse = 0;
-  let currentAssembly = 0;
-  let currentIsSolid = false;
+ let enabled3D = true;
+ let active3D = false;
+ let lightingPreset = 'bright_studio';
+ let bloomEnabled = true;
+ let currentAuraState = 'ready';
+ let currentPulse = 0;
+ let currentAssembly = 0;
+ let currentIsSolid = false;
 
-  let mountEl = null, renderer = null, scene = null, camera = null, controls = null;
-  let composer = null, bloomPass = null, envRT = null;
-  let hemiLight = null, keyLight = null, fillLight = null, rimLight = null, pedestalLight = null;
-  let modelRoot = null, modelBaseScaleY = 1, modelBaseY = 0;
-  let originalMatCache = new Map();
-  let holoMatCache = null;
-  let rafId = null, isPaused = false, lastTapTime = 0;
-  let defaultCamPos = { x: 0, y: 1.08, z: 2.55 }, defaultTarget = { x: 0, y: 0.92, z: 0 };
+ let mountEl = null, renderer = null, scene = null, camera = null, controls = null;
+ let composer = null, bloomPass = null, envRT = null;
+ let hemiLight = null, keyLight = null, fillLight = null, rimLight = null, pedestalLight = null;
+ let modelRoot = null, modelBaseScaleY = 1, modelBaseY = 0;
+ let originalMatCache = new Map();
+ let holoMatCache = null;
+ let rafId = null, isPaused = false, lastTapTime = 0;
+ let defaultCamPos = { x: 0, y: 1.08, z: 2.55 }, defaultTarget = { x: 0, y: 0.92, z: 0 };
 
-  function setDiag(text, modeClass) {
-    const b = document.getElementById('stage3dDiagBadge');
-    const l = document.getElementById('stage3dDiagLine');
-    if (b) {
-      b.textContent = text;
-      b.classList.remove('is-3d', 'is-loading');
-      if (modeClass) b.classList.add(modeClass);
-    }
-    if (l) l.textContent = '3D Stage: ' + text;
-  }
+ function setDiag(text, modeClass) {
+ const b = document.getElementById('stage3dDiagBadge');
+ const l = document.getElementById('stage3dDiagLine');
+ if (b) {
+ b.textContent = text;
+ b.classList.remove('is-3d', 'is-loading');
+ if (modeClass) b.classList.add(modeClass);
+ }
+ if (l) l.textContent = '3D Stage: ' + text;
+ }
 
-  function syncControlLabels() {
-    const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
-    const ql = document.getElementById('quickLightLabel'); if (ql) ql.textContent = p.shortLabel;
-    const sel = document.getElementById('selLdLightPreset'); if (sel) sel.value = lightingPreset;
-    const b3d = document.getElementById('btn3dModeToggle'); if (b3d) b3d.textContent = enabled3D ? '3D GLB' : '2D Classic';
-    const bbl = document.getElementById('btnLdBloom'); if (bbl) bbl.textContent = bloomEnabled ? 'ON' : 'OFF';
-    const urlIn = document.getElementById('ldCustomGlbUrl');
-    if (urlIn && document.activeElement !== urlIn) urlIn.value = NiraVault.get('nira_3d_model_url', '');
-  }
+ function syncControlLabels() {
+ const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
+ const ql = document.getElementById('quickLightLabel'); if (ql) ql.textContent = p.shortLabel;
+ const sel = document.getElementById('selLdLightPreset'); if (sel) sel.value = lightingPreset;
+ const b3d = document.getElementById('btn3dModeToggle'); if (b3d) b3d.textContent = enabled3D ? '3D GLB' : '2D Classic';
+ const bbl = document.getElementById('btnLdBloom'); if (bbl) bbl.textContent = bloomEnabled ? 'ON' : 'OFF';
+ const urlIn = document.getElementById('ldCustomGlbUrl');
+ if (urlIn && document.activeElement !== urlIn) urlIn.value = NiraVault.get('nira_3d_model_url', '');
+ }
 
-  function fallbackTo2D(reason) {
-    active3D = false;
-    stopLoop();
-    const stage = document.getElementById('avatarStage');
-    const m = document.getElementById('avatar3dMount');
-    if (stage) stage.classList.remove('is-3d-active');
-    if (m) m.classList.remove('active');
-    AvatarStage.renderMode = 'turntable';
-    setDiag(reason || '2D Auto-Fallback (nira_01_avatar.png)', '');
-  }
+ function fallbackTo2D(reason) {
+ active3D = false;
+ stopLoop();
+ const stage = document.getElementById('avatarStage');
+ const m = document.getElementById('avatar3dMount');
+ if (stage) stage.classList.remove('is-3d-active');
+ if (m) m.classList.remove('active');
+ AvatarStage.renderMode = 'turntable';
+ setDiag(reason || '2D Auto-Fallback (nira_01_avatar.png)', '');
+ }
 
-  function activate3DView() {
-    active3D = true;
-    const stage = document.getElementById('avatarStage');
-    const m = document.getElementById('avatar3dMount');
-    if (stage) stage.classList.add('is-3d-active');
-    if (m) m.classList.add('active');
-    AvatarStage.renderMode = '3d-glb';
-    const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
-    setDiag('3D GLB • ' + p.label, 'is-3d');
-    startLoop();
-  }
+ function activate3DView() {
+ active3D = true;
+ const stage = document.getElementById('avatarStage');
+ const m = document.getElementById('avatar3dMount');
+ if (stage) stage.classList.add('is-3d-active');
+ if (m) m.classList.add('active');
+ AvatarStage.renderMode = '3d-glb';
+ const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
+ setDiag('3D GLB • ' + p.label, 'is-3d');
+ startLoop();
+ }
 
-  async function ensureThreeLibs() {
-    if (libsLoaded) return true;
-    if (libsFailed) return false;
-    try {
-      const [threeMod, gltfMod, dracoMod, orbitMod, roomMod] = await Promise.all([
-        import(THREE_CDN + '/build/three.module.js'),
-        import(THREE_CDN + '/examples/jsm/loaders/GLTFLoader.js'),
-        import(THREE_CDN + '/examples/jsm/loaders/DRACOLoader.js'),
-        import(THREE_CDN + '/examples/jsm/controls/OrbitControls.js'),
-        import(THREE_CDN + '/examples/jsm/environments/RoomEnvironment.js')
-      ]);
-      THREE = threeMod;
-      GLTFLoaderCls = gltfMod.GLTFLoader;
-      DRACOLoaderCls = dracoMod.DRACOLoader;
-      OrbitControlsCls = orbitMod.OrbitControls;
-      RoomEnvCls = roomMod.RoomEnvironment;
-      // Optional Soft Selective Bloom postprocessing (non-fatal if unavailable)
-      try {
-        const [compMod, rpMod, bloomMod, outMod] = await Promise.all([
-          import(THREE_CDN + '/examples/jsm/postprocessing/EffectComposer.js'),
-          import(THREE_CDN + '/examples/jsm/postprocessing/RenderPass.js'),
-          import(THREE_CDN + '/examples/jsm/postprocessing/UnrealBloomPass.js'),
-          import(THREE_CDN + '/examples/jsm/postprocessing/OutputPass.js')
-        ]);
-        EffectComposerCls = compMod.EffectComposer;
-        RenderPassCls = rpMod.RenderPass;
-        UnrealBloomPassCls = bloomMod.UnrealBloomPass;
-        OutputPassCls = outMod.OutputPass;
-      } catch (bloomErr) {
-        EffectComposerCls = null;
-      }
-      libsLoaded = true;
-      return true;
-    } catch (e) {
-      libsFailed = true;
-      return false;
-    }
-  }
+ async function ensureThreeLibs() {
+ if (libsLoaded) return true;
+ if (libsFailed) return false;
+ try {
+ const [threeMod, gltfMod, dracoMod, orbitMod, roomMod] = await Promise.all([
+ import(THREE_CDN + '/build/three.module.js'),
+ import(THREE_CDN + '/examples/jsm/loaders/GLTFLoader.js'),
+ import(THREE_CDN + '/examples/jsm/loaders/DRACOLoader.js'),
+ import(THREE_CDN + '/examples/jsm/controls/OrbitControls.js'),
+ import(THREE_CDN + '/examples/jsm/environments/RoomEnvironment.js')
+ ]);
+ THREE = threeMod;
+ GLTFLoaderCls = gltfMod.GLTFLoader;
+ DRACOLoaderCls = dracoMod.DRACOLoader;
+ OrbitControlsCls = orbitMod.OrbitControls;
+ RoomEnvCls = roomMod.RoomEnvironment;
+ // Optional Soft Selective Bloom postprocessing (non-fatal if unavailable)
+ try {
+ const [compMod, rpMod, bloomMod, outMod] = await Promise.all([
+ import(THREE_CDN + '/examples/jsm/postprocessing/EffectComposer.js'),
+ import(THREE_CDN + '/examples/jsm/postprocessing/RenderPass.js'),
+ import(THREE_CDN + '/examples/jsm/postprocessing/UnrealBloomPass.js'),
+ import(THREE_CDN + '/examples/jsm/postprocessing/OutputPass.js')
+ ]);
+ EffectComposerCls = compMod.EffectComposer;
+ RenderPassCls = rpMod.RenderPass;
+ UnrealBloomPassCls = bloomMod.UnrealBloomPass;
+ OutputPassCls = outMod.OutputPass;
+ } catch (bloomErr) {
+ EffectComposerCls = null;
+ }
+ libsLoaded = true;
+ return true;
+ } catch (e) {
+ libsFailed = true;
+ return false;
+ }
+ }
 
-  function disposeCurrentModel() {
-    if (!modelRoot) return;
-    if (scene) scene.remove(modelRoot);
-    modelRoot.traverse((obj) => {
-      if (obj.isMesh) {
-        if (obj.geometry) obj.geometry.dispose();
-        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-        mats.forEach((m) => {
-          if (!m || m === holoMatCache) return;
-          ['map', 'normalMap', 'metalnessMap', 'roughnessMap', 'emissiveMap', 'aoMap'].forEach((k) => {
-            if (m[k] && typeof m[k].dispose === 'function') m[k].dispose();
-          });
-          if (typeof m.dispose === 'function') m.dispose();
-        });
-      }
-    });
-    originalMatCache.clear();
-    modelRoot = null;
-  }
+ function disposeCurrentModel() {
+ if (!modelRoot) return;
+ if (scene) scene.remove(modelRoot);
+ modelRoot.traverse((obj) => {
+ if (obj.isMesh) {
+ if (obj.geometry) obj.geometry.dispose();
+ const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+ mats.forEach((m) => {
+ if (!m || m === holoMatCache) return;
+ ['map', 'normalMap', 'metalnessMap', 'roughnessMap', 'emissiveMap', 'aoMap'].forEach((k) => {
+ if (m[k] && typeof m[k].dispose === 'function') m[k].dispose();
+ });
+ if (typeof m.dispose === 'function') m.dispose();
+ });
+ }
+ });
+ originalMatCache.clear();
+ modelRoot = null;
+ }
 
-  function ensureScene(container) {
-    mountEl = container || document.getElementById('avatar3dMount');
-    if (!mountEl || !THREE) return false;
-    if (renderer) return true;
+ function ensureScene(container) {
+ mountEl = container || document.getElementById('avatar3dMount');
+ if (!mountEl || !THREE) return false;
+ if (renderer) return true;
 
-    const w = Math.max(240, mountEl.clientWidth || window.innerWidth);
-    const h = Math.max(320, mountEl.clientHeight || window.innerHeight);
+ const w = Math.max(240, mountEl.clientWidth || window.innerWidth);
+ const h = Math.max(320, mountEl.clientHeight || window.innerHeight);
 
-    // Layer 1: Renderer & Color Pipeline (SRGB + ACESFilmic + DPR <= 2.0 + Transparent Alpha)
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-    } catch (e) {
-      return false;
-    }
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = LIGHTING_PRESETS[lightingPreset].exposure;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(w, h);
-    renderer.setClearColor(0x000000, 0);
+ // Layer 1: Renderer & Color Pipeline (SRGB + ACESFilmic + DPR <= 2.0 + Transparent Alpha)
+ try {
+ renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+ } catch (e) {
+ return false;
+ }
+ renderer.outputColorSpace = THREE.SRGBColorSpace;
+ renderer.toneMapping = THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure = LIGHTING_PRESETS[lightingPreset].exposure;
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+ renderer.setSize(w, h);
+ renderer.setClearColor(0x000000, 0);
 
-    mountEl.innerHTML = '';
-    mountEl.appendChild(renderer.domElement);
+ mountEl.innerHTML = '';
+ mountEl.appendChild(renderer.domElement);
 
-    renderer.domElement.addEventListener('webglcontextlost', (ev) => {
-      ev.preventDefault();
-      fallbackTo2D('WebGL Context Lost -> 2D Fallback');
-    }, false);
+ renderer.domElement.addEventListener('webglcontextlost', (ev) => {
+ ev.preventDefault();
+ fallbackTo2D('WebGL Context Lost -> 2D Fallback');
+ }, false);
 
-    // Double-Tap Reset Camera on 3D Canvas
-    renderer.domElement.addEventListener('pointerup', (ev) => {
-      if (ev.button !== 0 && ev.pointerType === 'mouse') return;
-      const now = Date.now();
-      if (now - lastTapTime < 300) {
-        resetCamera();
-        showToast('รีเซ็ตมุมกล้อง 3D แล้วค่ะ');
-        lastTapTime = 0;
-      } else {
-        lastTapTime = now;
-      }
-    });
+ // Double-Tap Reset Camera on 3D Canvas
+ renderer.domElement.addEventListener('pointerup', (ev) => {
+ if (ev.button !== 0 && ev.pointerType === 'mouse') return;
+ const now = Date.now();
+ if (now - lastTapTime < 300) {
+ resetCamera();
+ showToast('รีเซ็ตมุมกล้อง 3D แล้วค่ะ');
+ lastTapTime = 0;
+ } else {
+ lastTapTime = now;
+ }
+ });
 
-    scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 30);
-    camera.position.set(defaultCamPos.x, defaultCamPos.y, defaultCamPos.z);
+ scene = new THREE.Scene();
+ camera = new THREE.PerspectiveCamera(34, w / h, 0.1, 30);
+ camera.position.set(defaultCamPos.x, defaultCamPos.y, defaultCamPos.z);
 
-    // Layer 2: Procedural Studio Environment Map (PMREMGenerator + RoomEnvironment, zero heavy HDRI)
-    try {
-      const pmrem = new THREE.PMREMGenerator(renderer);
-      const roomEnv = new RoomEnvCls();
-      envRT = pmrem.fromScene(roomEnv, 0.04);
-      scene.environment = envRT.texture;
-      if (typeof roomEnv.dispose === 'function') roomEnv.dispose();
-      pmrem.dispose();
-    } catch (e) {}
+ // Layer 2: Procedural Studio Environment Map (PMREMGenerator + RoomEnvironment, zero heavy HDRI)
+ try {
+ const pmrem = new THREE.PMREMGenerator(renderer);
+ const roomEnv = new RoomEnvCls();
+ envRT = pmrem.fromScene(roomEnv, 0.04);
+ scene.environment = envRT.texture;
+ if (typeof roomEnv.dispose === 'function') roomEnv.dispose();
+ pmrem.dispose();
+ } catch (e) {}
 
-    // Layer 3: 3-Point Bright Studio Lights + Ambient Fill
-    hemiLight = new THREE.HemisphereLight(0xe8f4ff, 0x475569, 1.25);
-    scene.add(hemiLight);
+ // Layer 3: 3-Point Bright Studio Lights + Ambient Fill
+ hemiLight = new THREE.HemisphereLight(0xe8f4ff, 0x475569, 1.25);
+ scene.add(hemiLight);
 
-    keyLight = new THREE.DirectionalLight(0xfff9f2, 2.6);
-    keyLight.position.set(2.0, 3.0, 3.2);
-    keyLight.target.position.set(0, 1.05, 0);
-    scene.add(keyLight);
-    scene.add(keyLight.target);
+ keyLight = new THREE.DirectionalLight(0xfff9f2, 2.6);
+ keyLight.position.set(2.0, 3.0, 3.2);
+ keyLight.target.position.set(0, 1.05, 0);
+ scene.add(keyLight);
+ scene.add(keyLight.target);
 
-    fillLight = new THREE.DirectionalLight(0xdbeafe, 1.15);
-    fillLight.position.set(-2.6, 1.9, 2.2);
-    scene.add(fillLight);
+ fillLight = new THREE.DirectionalLight(0xdbeafe, 1.15);
+ fillLight.position.set(-2.6, 1.9, 2.2);
+ scene.add(fillLight);
 
-    // Layer 4: Mobile-Game Rim Light & Pedestal Up-Light (Aura-Synced)
-    rimLight = new THREE.DirectionalLight(0x60c8ff, 2.8);
-    rimLight.position.set(-0.4, 2.5, -2.8);
-    scene.add(rimLight);
+ // Layer 4: Mobile-Game Rim Light & Pedestal Up-Light (Aura-Synced)
+ rimLight = new THREE.DirectionalLight(0x60c8ff, 2.8);
+ rimLight.position.set(-0.4, 2.5, -2.8);
+ scene.add(rimLight);
 
-    pedestalLight = new THREE.PointLight(AURA_COLORS[currentAuraState] || 0x38bdf8, 1.2, 2.4);
-    pedestalLight.position.set(0, 0.20, 0.45);
-    scene.add(pedestalLight);
+ pedestalLight = new THREE.PointLight(AURA_COLORS[currentAuraState] || 0x38bdf8, 1.2, 2.4);
+ pedestalLight.position.set(0, 0.20, 0.45);
+ scene.add(pedestalLight);
 
-    // OrbitControls (360° Smooth Damping, No Pan, Clamped Polar & Zoom)
-    controls = new OrbitControlsCls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.08;
-    controls.enablePan = false;
-    controls.minPolarAngle = 0.45;
-    controls.maxPolarAngle = 1.62;
-    controls.minDistance = 1.1;
-    controls.maxDistance = 3.6;
-    controls.autoRotate = false;
-    controls.autoRotateSpeed = 1.6;
-    controls.target.set(defaultTarget.x, defaultTarget.y, defaultTarget.z);
-    controls.update();
+ // OrbitControls (360° Smooth Damping, No Pan, Clamped Polar & Zoom)
+ controls = new OrbitControlsCls(camera, renderer.domElement);
+ controls.enableDamping = true;
+ controls.dampingFactor = 0.08;
+ controls.enablePan = false;
+ controls.minPolarAngle = 0.45;
+ controls.maxPolarAngle = 1.62;
+ controls.minDistance = 1.1;
+ controls.maxDistance = 3.6;
+ controls.autoRotate = false;
+ controls.autoRotateSpeed = 1.6;
+ controls.target.set(defaultTarget.x, defaultTarget.y, defaultTarget.z);
+ controls.update();
 
-    // Layer 5: Soft Selective Bloom Composer (Optional & Toggleable)
-    if (EffectComposerCls && RenderPassCls && UnrealBloomPassCls) {
-      try {
-        composer = new EffectComposerCls(renderer);
-        composer.addPass(new RenderPassCls(scene, camera));
-        const p = LIGHTING_PRESETS[lightingPreset];
-        bloomPass = new UnrealBloomPassCls(new THREE.Vector2(w, h), p.bloomStrength, p.bloomRadius, p.bloomThreshold);
-        composer.addPass(bloomPass);
-        if (OutputPassCls) composer.addPass(new OutputPassCls());
-      } catch (e) {
-        composer = null;
-        bloomPass = null;
-      }
-    }
+ // Layer 5: Soft Selective Bloom Composer (Optional & Toggleable)
+ if (EffectComposerCls && RenderPassCls && UnrealBloomPassCls) {
+ try {
+ composer = new EffectComposerCls(renderer);
+ composer.addPass(new RenderPassCls(scene, camera));
+ const p = LIGHTING_PRESETS[lightingPreset];
+ bloomPass = new UnrealBloomPassCls(new THREE.Vector2(w, h), p.bloomStrength, p.bloomRadius, p.bloomThreshold);
+ composer.addPass(bloomPass);
+ if (OutputPassCls) composer.addPass(new OutputPassCls());
+ } catch (e) {
+ composer = null;
+ bloomPass = null;
+ }
+ }
 
-    // Shared Hologram Material for 0/30 -> 29/30 Assembly State
-    holoMatCache = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8,
-      emissive: 0x0ea5e9,
-      emissiveIntensity: 0.65,
-      roughness: 0.3,
-      metalness: 0.4,
-      transparent: true,
-      opacity: 0.42,
-      wireframe: false
-    });
+ // Shared Hologram Material for 0/30 -> 29/30 Assembly State
+ holoMatCache = new THREE.MeshStandardMaterial({
+ color: 0x38bdf8,
+ emissive: 0x0ea5e9,
+ emissiveIntensity: 0.65,
+ roughness: 0.3,
+ metalness: 0.4,
+ transparent: true,
+ opacity: 0.42,
+ wireframe: false
+ });
 
-    window.addEventListener('resize', handleResize);
-    applyLightingPresetInternal();
-    return true;
-  }
+ window.addEventListener('resize', handleResize);
+ applyLightingPresetInternal();
+ return true;
+ }
 
-  function handleResize() {
-    if (!renderer || !camera || !mountEl) return;
-    const w = Math.max(240, mountEl.clientWidth || window.innerWidth);
-    const h = Math.max(320, mountEl.clientHeight || window.innerHeight);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-    if (composer) composer.setSize(w, h);
-  }
+ function handleResize() {
+ if (!renderer || !camera || !mountEl) return;
+ const w = Math.max(240, mountEl.clientWidth || window.innerWidth);
+ const h = Math.max(320, mountEl.clientHeight || window.innerHeight);
+ camera.aspect = w / h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w, h);
+ if (composer) composer.setSize(w, h);
+ }
 
-  function applyLightingPresetInternal() {
-    const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
-    if (renderer) renderer.toneMappingExposure = p.exposure;
-    if (hemiLight) hemiLight.intensity = p.hemiInt;
-    if (keyLight) keyLight.intensity = p.keyInt;
-    if (fillLight) fillLight.intensity = p.fillInt;
-    if (rimLight) rimLight.intensity = p.rimInt;
-    if (pedestalLight) pedestalLight.intensity = p.pedestalBase;
-    if (bloomPass) {
-      bloomPass.strength = p.bloomStrength;
-      bloomPass.threshold = p.bloomThreshold;
-      bloomPass.radius = p.bloomRadius;
-    }
-    if (modelRoot) {
-      originalMatCache.forEach((mats) => {
-        mats.forEach((m) => { if (m && m.isMeshStandardMaterial) m.envMapIntensity = p.envInt; });
-      });
-    }
-    if (active3D) setDiag('3D GLB • ' + p.label, 'is-3d');
-    syncControlLabels();
-  }
+ function applyLightingPresetInternal() {
+ const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
+ if (renderer) renderer.toneMappingExposure = p.exposure;
+ if (hemiLight) hemiLight.intensity = p.hemiInt;
+ if (keyLight) keyLight.intensity = p.keyInt;
+ if (fillLight) fillLight.intensity = p.fillInt;
+ if (rimLight) rimLight.intensity = p.rimInt;
+ if (pedestalLight) pedestalLight.intensity = p.pedestalBase;
+ if (bloomPass) {
+ bloomPass.strength = p.bloomStrength;
+ bloomPass.threshold = p.bloomThreshold;
+ bloomPass.radius = p.bloomRadius;
+ }
+ if (modelRoot) {
+ originalMatCache.forEach((mats) => {
+ mats.forEach((m) => { if (m && m.isMeshStandardMaterial) m.envMapIntensity = p.envInt; });
+ });
+ }
+ if (active3D) setDiag('3D GLB • ' + p.label, 'is-3d');
+ syncControlLabels();
+ }
 
-  function enhanceModelMaterials(root) {
-    const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
-    originalMatCache.clear();
-    root.traverse((obj) => {
-      if (!obj.isMesh || !obj.material) return;
-      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-      mats.forEach((m) => {
-        if (m && m.isMeshStandardMaterial) {
-          m.envMapIntensity = p.envInt;
-          if (m.normalMap && m.normalScale) m.normalScale.set(1.15, 1.15);
-          if (typeof m.roughness === 'number' && m.roughness < 0.25) m.roughness = 0.25;
-          m.needsUpdate = true;
-        }
-      });
-      originalMatCache.set(obj.uuid, mats);
-    });
-  }
+ function enhanceModelMaterials(root) {
+ const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
+ originalMatCache.clear();
+ root.traverse((obj) => {
+ if (!obj.isMesh || !obj.material) return;
+ const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+ mats.forEach((m) => {
+ if (m && m.isMeshStandardMaterial) {
+ m.envMapIntensity = p.envInt;
+ if (m.normalMap && m.normalScale) m.normalScale.set(1.15, 1.15);
+ if (typeof m.roughness === 'number' && m.roughness < 0.25) m.roughness = 0.25;
+ m.needsUpdate = true;
+ }
+ });
+ originalMatCache.set(obj.uuid, mats);
+ });
+ }
 
-  function syncAssemblyVisual(count, isSolid) {
-    currentAssembly = Math.max(0, Math.min(30, Number(count) || 0));
-    currentIsSolid = !!isSolid || currentAssembly >= 30;
-    if (!modelRoot || !holoMatCache) return;
+ function syncAssemblyVisual(count, isSolid) {
+ currentAssembly = Math.max(0, Math.min(30, Number(count) || 0));
+ currentIsSolid = !!isSolid || currentAssembly >= 30;
+ if (!modelRoot || !holoMatCache) return;
 
-    const progress = currentAssembly / 30;
-    holoMatCache.opacity = 0.30 + progress * 0.48;
-    holoMatCache.wireframe = currentAssembly < 12;
+ const progress = currentAssembly / 30;
+ holoMatCache.opacity = 0.30 + progress * 0.48;
+ holoMatCache.wireframe = currentAssembly < 12;
 
-    modelRoot.traverse((obj) => {
-      if (!obj.isMesh) return;
-      const orig = originalMatCache.get(obj.uuid);
-      if (!orig) return;
-      if (currentIsSolid) {
-        obj.material = orig.length === 1 ? orig[0] : orig;
-      } else {
-        obj.material = holoMatCache;
-      }
-    });
-  }
+ modelRoot.traverse((obj) => {
+ if (!obj.isMesh) return;
+ const orig = originalMatCache.get(obj.uuid);
+ if (!orig) return;
+ if (currentIsSolid) {
+ obj.material = orig.length === 1 ? orig[0] : orig;
+ } else {
+ obj.material = holoMatCache;
+ }
+ });
+ }
 
-  function syncAuraColor(stateName) {
-    currentAuraState = stateName || 'ready';
-    if (pedestalLight && THREE) {
-      pedestalLight.color.setHex(AURA_COLORS[currentAuraState] || 0x38bdf8);
-    }
-  }
+ let overdriveMode3D = false;
+ function syncAuraColor(stateName) {
+ currentAuraState = stateName || 'ready';
+ if (pedestalLight && THREE) {
+ pedestalLight.color.setHex(overdriveMode3D ? 0xff1e56 : (AURA_COLORS[currentAuraState] || 0x38bdf8));
+ }
+ if (rimLight && THREE) rimLight.color.setHex(overdriveMode3D ? 0xfbbf24 : 0x60c8ff);
+ }
+ function setOverdriveMode(on) {
+ overdriveMode3D = !!on;
+ syncAuraColor(currentAuraState);
+ }
 
-  function setAudioPulse(pulse) {
-    currentPulse = Number(pulse) || 0;
-  }
+ function setAudioPulse(pulse) {
+ currentPulse = Number(pulse) || 0;
+ }
 
-  function frameModelOnPedestal(root) {
-    // Auto-normalize model height to ~1.65m and ground feet strictly at Y = 0.00
-    const box = new THREE.Box3().setFromObject(root);
-    const size = new THREE.Vector3();
-    const center = new THREE.Vector3();
-    box.getSize(size);
-    box.getCenter(center);
+ function frameModelOnPedestal(root) {
+ // Auto-normalize model height to ~1.65m and ground feet strictly at Y = 0.00
+ const box = new THREE.Box3().setFromObject(root);
+ const size = new THREE.Vector3();
+ const center = new THREE.Vector3();
+ box.getSize(size);
+ box.getCenter(center);
 
-    const h = Math.max(0.01, size.y);
-    const targetH = 1.65;
-    const scale = targetH / h;
-    root.scale.setScalar(scale);
+ const h = Math.max(0.01, size.y);
+ const targetH = 1.65;
+ const scale = targetH / h;
+ root.scale.setScalar(scale);
 
-    // Recompute bounds after scaling
-    const box2 = new THREE.Box3().setFromObject(root);
-    const center2 = new THREE.Vector3();
-    box2.getCenter(center2);
-    root.position.x -= center2.x;
-    root.position.z -= center2.z;
-    root.position.y -= box2.min.y; // Feet grounded at Y = 0.00
+ // Recompute bounds after scaling
+ const box2 = new THREE.Box3().setFromObject(root);
+ const center2 = new THREE.Vector3();
+ box2.getCenter(center2);
+ root.position.x -= center2.x;
+ root.position.z -= center2.z;
+ root.position.y -= box2.min.y; // Feet grounded at Y = 0.00
 
-    modelBaseScaleY = scale;
-    modelBaseY = root.position.y;
+ modelBaseScaleY = scale;
+ modelBaseY = root.position.y;
 
-    defaultTarget = { x: 0, y: 0.88, z: 0 };
-    defaultCamPos = { x: 0, y: 1.04, z: 2.65 };
-    resetCamera();
-  }
+ defaultTarget = { x: 0, y: 0.88, z: 0 };
+ defaultCamPos = { x: 0, y: 1.04, z: 2.65 };
+ resetCamera();
+ }
 
-  function resetCamera() {
-    if (!camera || !controls) return;
-    camera.position.set(defaultCamPos.x, defaultCamPos.y, defaultCamPos.z);
-    controls.target.set(defaultTarget.x, defaultTarget.y, defaultTarget.z);
-    controls.update();
-  }
+ function resetCamera() {
+ if (!camera || !controls) return;
+ camera.position.set(defaultCamPos.x, defaultCamPos.y, defaultCamPos.z);
+ controls.target.set(defaultTarget.x, defaultTarget.y, defaultTarget.z);
+ controls.update();
+ }
 
-  function setAutoRotate(on) {
-    if (controls) controls.autoRotate = !!on;
-  }
+ function setAutoRotate(on) {
+ if (controls) controls.autoRotate = !!on;
+ }
 
-  function renderTick(now) {
-    if (isPaused || !active3D || !renderer || !scene || !camera) {
-      rafId = null;
-      return;
-    }
-    const t = now * 0.001;
-    // Subtle millimeter breathing keeping feet grounded at Y = 0.00
-    if (modelRoot) {
-      const breath = 1 + Math.sin(t * 2.1) * 0.0045;
-      modelRoot.scale.y = modelBaseScaleY * breath;
-      modelRoot.position.y = modelBaseY;
-    }
-    // Sync Pedestal Up-Light & Rim Light with Audio RMS pulse
-    const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
-    if (pedestalLight) pedestalLight.intensity = p.pedestalBase + currentPulse * 1.4;
-    if (rimLight) rimLight.intensity = p.rimInt + currentPulse * 0.65;
+ function renderTick(now) {
+ if (isPaused || !active3D || !renderer || !scene || !camera) {
+ rafId = null;
+ return;
+ }
+ const t = now * 0.001;
+ // Subtle millimeter breathing keeping feet grounded at Y = 0.00
+ if (modelRoot) {
+ const breath = 1 + Math.sin(t * 2.1) * 0.0045;
+ modelRoot.scale.y = modelBaseScaleY * breath;
+ modelRoot.position.y = modelBaseY;
+ }
+ // Sync Pedestal Up-Light & Rim Light with Audio RMS pulse
+ const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
+ if (pedestalLight) pedestalLight.intensity = p.pedestalBase + currentPulse * 1.4;
+ if (rimLight) rimLight.intensity = p.rimInt + currentPulse * 0.65;
 
-    if (controls) controls.update();
-    if (bloomEnabled && composer) {
-      composer.render();
-    } else {
-      renderer.render(scene, camera);
-    }
-    rafId = requestAnimationFrame(renderTick);
-  }
+ if (controls) controls.update();
+ if (bloomEnabled && composer) {
+ composer.render();
+ } else {
+ renderer.render(scene, camera);
+ }
+ rafId = requestAnimationFrame(renderTick);
+ }
 
-  function startLoop() {
-    if (!rafId && !isPaused && active3D) rafId = requestAnimationFrame(renderTick);
-  }
-  function stopLoop() {
-    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-  }
+ function startLoop() {
+ if (!rafId && !isPaused && active3D) rafId = requestAnimationFrame(renderTick);
+ }
+ function stopLoop() {
+ if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+ }
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) { isPaused = true; stopLoop(); }
-    else { isPaused = false; if (active3D) startLoop(); }
-  });
+ document.addEventListener('visibilitychange', () => {
+ if (document.hidden) { isPaused = true; stopLoop(); }
+ else { isPaused = false; if (active3D) startLoop(); }
+ });
 
-  async function initAndLoad(overrideUrl, container) {
-    enabled3D = NiraVault.get('nira_3d_enabled', '1') !== '0';
-    lightingPreset = LIGHTING_PRESETS[NiraVault.get('nira_3d_lighting_preset', 'bright_studio')] ? NiraVault.get('nira_3d_lighting_preset', 'bright_studio') : 'bright_studio';
-    bloomEnabled = NiraVault.get('nira_3d_bloom_enabled', '1') !== '0';
-    syncControlLabels();
+ async function initAndLoad(overrideUrl, container) {
+ enabled3D = NiraVault.get('nira_3d_enabled', '1') !== '0';
+ lightingPreset = LIGHTING_PRESETS[NiraVault.get('nira_3d_lighting_preset', 'bright_studio')] ? NiraVault.get('nira_3d_lighting_preset', 'bright_studio') : 'bright_studio';
+ bloomEnabled = NiraVault.get('nira_3d_bloom_enabled', '1') !== '0';
+ syncControlLabels();
 
-    if (!enabled3D) {
-      fallbackTo2D('2D Classic Stage (ผู้ใช้เลือก)');
-      return false;
-    }
-    if (navigator.onLine === false && !libsLoaded) {
-      fallbackTo2D('Offline -> 2D Auto-Fallback');
-      return false;
-    }
+ if (!enabled3D) {
+ fallbackTo2D('2D Classic Stage (ผู้ใช้เลือก)');
+ return false;
+ }
+ if (navigator.onLine === false && !libsLoaded) {
+ fallbackTo2D('Offline -> 2D Auto-Fallback');
+ return false;
+ }
 
-    const customUrl = String(overrideUrl !== undefined ? overrideUrl : NiraVault.get('nira_3d_model_url', '')).trim();
-    const targetUrl = customUrl || './nira_01_model.glb';
+ const customUrl = String(overrideUrl !== undefined ? overrideUrl : NiraVault.get('nira_3d_model_url', '')).trim();
+ const targetUrl = customUrl || './nira_01_model.glb';
 
-    // Quick HEAD check for local relative .glb to avoid unnecessary Three.js download when model isn't deployed yet
-    if (!customUrl) {
-      try {
-        const headRes = await fetch(targetUrl, { method: 'HEAD', cache: 'no-store' });
-        if (!headRes.ok) {
-          fallbackTo2D('2D Auto-Fallback (รอไฟล์ nira_01_model.glb)');
-          return false;
-        }
-      } catch (e) {
-        fallbackTo2D('2D Auto-Fallback (รอไฟล์ nira_01_model.glb)');
-        return false;
-      }
-    }
+ // Quick HEAD check for local relative .glb to avoid unnecessary Three.js download when model isn't deployed yet
+ if (!customUrl) {
+ try {
+ const headRes = await fetch(targetUrl, { method: 'HEAD', cache: 'no-store' });
+ if (!headRes.ok) {
+ fallbackTo2D('2D Auto-Fallback (รอไฟล์ nira_01_model.glb)');
+ return false;
+ }
+ } catch (e) {
+ fallbackTo2D('2D Auto-Fallback (รอไฟล์ nira_01_model.glb)');
+ return false;
+ }
+ }
 
-    setDiag('กำลังโหลดโมเดล 3D GLB...', 'is-loading');
-    const libsOk = await ensureThreeLibs();
-    if (!libsOk) {
-      fallbackTo2D('2D Auto-Fallback (โหลด Three.js ไม่สำเร็จ)');
-      return false;
-    }
-    if (!ensureScene(container)) {
-      fallbackTo2D('2D Auto-Fallback (ไม่รองรับ WebGL)');
-      return false;
-    }
+ setDiag('กำลังโหลดโมเดล 3D GLB...', 'is-loading');
+ const libsOk = await ensureThreeLibs();
+ if (!libsOk) {
+ fallbackTo2D('2D Auto-Fallback (โหลด Three.js ไม่สำเร็จ)');
+ return false;
+ }
+ if (!ensureScene(container)) {
+ fallbackTo2D('2D Auto-Fallback (ไม่รองรับ WebGL)');
+ return false;
+ }
 
-    try {
-      const loader = new GLTFLoaderCls();
-      const draco = new DRACOLoaderCls();
-      draco.setDecoderPath(DRACO_CDN);
-      loader.setDRACOLoader(draco);
+ try {
+ const loader = new GLTFLoaderCls();
+ const draco = new DRACOLoaderCls();
+ draco.setDecoderPath(DRACO_CDN);
+ loader.setDRACOLoader(draco);
 
-      const gltf = await new Promise((resolve, reject) => {
-        loader.load(targetUrl, resolve, undefined, reject);
-      });
+ const gltf = await new Promise((resolve, reject) => {
+ loader.load(targetUrl, resolve, undefined, reject);
+ });
 
-      disposeCurrentModel();
-      modelRoot = gltf.scene || (gltf.scenes && gltf.scenes[0]);
-      if (!modelRoot) throw new Error('Empty GLB scene');
+ disposeCurrentModel();
+ modelRoot = gltf.scene || (gltf.scenes && gltf.scenes[0]);
+ if (!modelRoot) throw new Error('Empty GLB scene');
 
-      enhanceModelMaterials(modelRoot);
-      scene.add(modelRoot);
-      frameModelOnPedestal(modelRoot);
-      syncAssemblyVisual(AvatarStage.getAssemblyCount(), NiraVault.get('nira_force_solid', '0') === '1');
-      syncAuraColor(AuraEngine.getState());
-      activate3DView();
-      draco.dispose();
-      return true;
-    } catch (err) {
-      fallbackTo2D('2D Auto-Fallback (โหลด .glb ไม่สำเร็จ)');
-      return false;
-    }
-  }
+ enhanceModelMaterials(modelRoot);
+ scene.add(modelRoot);
+ frameModelOnPedestal(modelRoot);
+ syncAssemblyVisual(AvatarStage.getAssemblyCount(), NiraVault.get('nira_force_solid', '0') === '1');
+ syncAuraColor(AuraEngine.getState());
+ activate3DView();
+ draco.dispose();
+ return true;
+ } catch (err) {
+ fallbackTo2D('2D Auto-Fallback (โหลด .glb ไม่สำเร็จ)');
+ return false;
+ }
+ }
 
-  function setLightingPreset(preset) {
-    if (!LIGHTING_PRESETS[preset]) return;
-    lightingPreset = preset;
-    NiraVault.set('nira_3d_lighting_preset', lightingPreset);
-    applyLightingPresetInternal();
-    showToast('สลับโหมดแสงเป็น ' + LIGHTING_PRESETS[lightingPreset].label + ' แล้วค่ะ');
-  }
-  function toggleLightingPreset() {
-    setLightingPreset(lightingPreset === 'bright_studio' ? 'cyber_night' : 'bright_studio');
-  }
-  function toggleBloom() {
-    bloomEnabled = !bloomEnabled;
-    NiraVault.set('nira_3d_bloom_enabled', bloomEnabled ? '1' : '0');
-    syncControlLabels();
-    showToast('Soft Selective Bloom: ' + (bloomEnabled ? 'ON' : 'OFF'));
-  }
-  async function toggle3DEnabled(forceVal) {
-    enabled3D = typeof forceVal === 'boolean' ? forceVal : !enabled3D;
-    NiraVault.set('nira_3d_enabled', enabled3D ? '1' : '0');
-    syncControlLabels();
-    if (enabled3D) {
-      await initAndLoad();
-    } else {
-      disposeCurrentModel();
-      fallbackTo2D('2D Classic Stage (ผู้ใช้เลือก)');
-      showToast('สลับเป็นโหมด 2D Classic แล้วค่ะ');
-    }
-  }
-  async function saveCustomUrlFromDrawer() {
-    const inp = document.getElementById('ldCustomGlbUrl');
-    const val = inp ? inp.value.trim() : '';
-    NiraVault.set('nira_3d_model_url', val);
-    NiraVault.set('nira_3d_enabled', '1');
-    enabled3D = true;
-    showToast(val ? 'กำลังโหลดโมเดลจาก Custom URL...' : 'กำลังโหลด ./nira_01_model.glb...');
-    await initAndLoad(val);
-  }
+ function setLightingPreset(preset) {
+ if (!LIGHTING_PRESETS[preset]) return;
+ lightingPreset = preset;
+ NiraVault.set('nira_3d_lighting_preset', lightingPreset);
+ applyLightingPresetInternal();
+ showToast('สลับโหมดแสงเป็น ' + LIGHTING_PRESETS[lightingPreset].label + ' แล้วค่ะ');
+ }
+ function toggleLightingPreset() {
+ setLightingPreset(lightingPreset === 'bright_studio' ? 'cyber_night' : 'bright_studio');
+ }
+ function toggleBloom() {
+ bloomEnabled = !bloomEnabled;
+ NiraVault.set('nira_3d_bloom_enabled', bloomEnabled ? '1' : '0');
+ syncControlLabels();
+ showToast('Soft Selective Bloom: ' + (bloomEnabled ? 'ON' : 'OFF'));
+ }
+ async function toggle3DEnabled(forceVal) {
+ enabled3D = typeof forceVal === 'boolean' ? forceVal : !enabled3D;
+ NiraVault.set('nira_3d_enabled', enabled3D ? '1' : '0');
+ syncControlLabels();
+ if (enabled3D) {
+ await initAndLoad();
+ } else {
+ disposeCurrentModel();
+ fallbackTo2D('2D Classic Stage (ผู้ใช้เลือก)');
+ showToast('สลับเป็นโหมด 2D Classic แล้วค่ะ');
+ }
+ }
+ async function saveCustomUrlFromDrawer() {
+ const inp = document.getElementById('ldCustomGlbUrl');
+ const val = inp ? inp.value.trim() : '';
+ NiraVault.set('nira_3d_model_url', val);
+ NiraVault.set('nira_3d_enabled', '1');
+ enabled3D = true;
+ showToast(val ? 'กำลังโหลดโมเดลจาก Custom URL...' : 'กำลังโหลด ./nira_01_model.glb...');
+ await initAndLoad(val);
+ }
 
-  return {
-    initAndLoad, setLightingPreset, toggleLightingPreset, toggleBloom, toggle3DEnabled,
-    saveCustomUrlFromDrawer, syncAssemblyVisual, syncAuraColor, setAudioPulse,
-    resetCamera, setAutoRotate, isActive: () => active3D
-  };
+ return {
+ initAndLoad, setLightingPreset, toggleLightingPreset, toggleBloom, toggle3DEnabled,
+ saveCustomUrlFromDrawer, syncAssemblyVisual, syncAuraColor, setOverdriveMode, setAudioPulse,
+ resetCamera, setAutoRotate, isActive: () => active3D
+ };
 })();
 
 function handleAvatarTap() {
@@ -2914,7 +2936,7 @@ const FallbackVoice = (() => {
 /* --- MODULE 8: PERSONAL ASSISTANT CORE, NOTES, SCHEDULE & HOME ISOLATION --- */
 let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
 const appNotifications = [
- { ts: formatClockHMS(), text: 'NIRA V3.3.2 3D GLB Stage Shell (VC 19) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
+ { ts: formatClockHMS(), text: 'NIRA V3.3.3 Phase B & 3D GLB Stage (VC 21) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
 ];
 
 function addLog(text, type, lat) {
@@ -3097,27 +3119,27 @@ async function handleInputSend() {
  if (cl) { addScheduleItem(cl, tm); return; }
  BottomDrawerController.selectTab('schedule'); return;
  }
-   if (/(แสงสว่าง|โหมดสว่าง|bright\s*studio)/i.test(text)) {
-    Stage3DController.setLightingPreset('bright_studio');
-    const r = currentLang === 'en-US' ? 'Switched 3D lighting to Bright Studio preset.' : 'ปรับสูตรจัดแสงเป็นโหมดแสงสว่าง Bright Studio เรียบร้อยแล้วค่ะ';
-    addLog(r, 'nira'); FallbackVoice.speak(r); return;
-  }
-  if (/(แสงไซเบอร์|โหมดมืด|cyber\s*night)/i.test(text)) {
-    Stage3DController.setLightingPreset('cyber_night');
-    const r = currentLang === 'en-US' ? 'Switched 3D lighting to Cyber Night preset.' : 'ปรับสูตรจัดแสงเป็นโหมดแสงไซเบอร์ Cyber Night เรียบร้อยแล้วค่ะ';
-    addLog(r, 'nira'); FallbackVoice.speak(r); return;
-  }
-  if (/(เปิดโหมด\s*3d|โหมด\s*3d|3d\s*mode)/i.test(text)) {
-    Stage3DController.toggle3DEnabled(true);
-    const r = currentLang === 'en-US' ? 'Activating 3D GLB Stage with 2D Auto-Fallback.' : 'กำลังเปิดใช้งานเวที 3D GLB ให้แล้วค่ะ';
-    addLog(r, 'nira'); FallbackVoice.speak(r); return;
-  }
-  if (/(ปิดโหมด\s*3d|โหมด\s*2d|2d\s*classic)/i.test(text)) {
-    Stage3DController.toggle3DEnabled(false);
-    const r = currentLang === 'en-US' ? 'Switched back to 2D Classic Stage.' : 'สลับกลับสู่โหมดภาพ 2D Classic เรียบร้อยแล้วค่ะ';
-    addLog(r, 'nira'); FallbackVoice.speak(r); return;
-  }
-  if (tryOfflineConversationalReply(text)) return;
+ if (/(แสงสว่าง|โหมดสว่าง|bright\s*studio)/i.test(text)) {
+ Stage3DController.setLightingPreset('bright_studio');
+ const r = currentLang === 'en-US' ? 'Switched 3D lighting to Bright Studio preset.' : 'ปรับสูตรจัดแสงเป็นโหมดแสงสว่าง Bright Studio เรียบร้อยแล้วค่ะ';
+ addLog(r, 'nira'); FallbackVoice.speak(r); return;
+ }
+ if (/(แสงไซเบอร์|โหมดมืด|cyber\s*night)/i.test(text)) {
+ Stage3DController.setLightingPreset('cyber_night');
+ const r = currentLang === 'en-US' ? 'Switched 3D lighting to Cyber Night preset.' : 'ปรับสูตรจัดแสงเป็นโหมดแสงไซเบอร์ Cyber Night เรียบร้อยแล้วค่ะ';
+ addLog(r, 'nira'); FallbackVoice.speak(r); return;
+ }
+ if (/(เปิดโหมด\s*3d|โหมด\s*3d|3d\s*mode)/i.test(text)) {
+ Stage3DController.toggle3DEnabled(true);
+ const r = currentLang === 'en-US' ? 'Activating 3D GLB Stage with 2D Auto-Fallback.' : 'กำลังเปิดใช้งานเวที 3D GLB ให้แล้วค่ะ';
+ addLog(r, 'nira'); FallbackVoice.speak(r); return;
+ }
+ if (/(ปิดโหมด\s*3d|โหมด\s*2d|2d\s*classic)/i.test(text)) {
+ Stage3DController.toggle3DEnabled(false);
+ const r = currentLang === 'en-US' ? 'Switched back to 2D Classic Stage.' : 'สลับกลับสู่โหมดภาพ 2D Classic เรียบร้อยแล้วค่ะ';
+ addLog(r, 'nira'); FallbackVoice.speak(r); return;
+ }
+ if (tryOfflineConversationalReply(text)) return;
  if (await FallbackVoice.askCloudAIFallback(raw)) return;
  const rep = currentLang === 'en-US'
  ? 'Understood. You can tap LIVE for voice or open Notes and Schedule in the drawer.'
@@ -3188,7 +3210,7 @@ function openSettings() {
  document.getElementById('cfgChatId').value = NiraVault.get('nira_chat_id', '');
  document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '');
  document.getElementById('vaultStatusInfo').innerHTML =
- '<b>Build:</b> NIRA V3.3.2 3D GLB Stage Shell (VC 19)<br>' +
+ '<b>Build:</b> NIRA V3.3.3 Phase B & 3D GLB Stage (VC 21)<br>' +
  '<b>Whitelist:</b> <code>' + escapeHtml(SecurityGuard.getMaskedAdminChatId()) + '</code> | <b>2FA PIN:</b> ' + (SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set') + '<br>' +
  '<b>Dormant Trading Keys Preserved:</b> ' + NiraVault.countDormantTradingKeys() + ' keys (คงเดิม 100% ห้ามลบทิ้ง)';
  document.getElementById('settingsModal').classList.add('open');
@@ -3219,7 +3241,7 @@ async function saveSettings() {
  updateTopGreeting();
  if (lang !== currentLang) await setLanguage(lang, false);
  else if (LiveVoiceEngine.isActive()) await LiveVoiceEngine.rebindLanguageLive();
- showToast('✓ บันทึกการตั้งค่า V3.3.2 ลง 3-Layer Vault แล้วค่ะ');
+ showToast('✓ บันทึกการตั้งค่า V3.3.3 ลง 3-Layer Vault แล้วค่ะ');
 }
 function openNotifications() {
  const list = document.getElementById('notifList');
@@ -3245,12 +3267,24 @@ async function clearAppCacheSafely() {
  showToast('ล้างแคชเก่าแล้ว (ค่าใน NiraVault อยู่ครบ) กำลังรีโหลด...');
  setTimeout(() => location.reload(), 650);
 }
+function resetPhaseBDataSafely() {
+ const inst = window.NiraPhaseBEngine && window.NiraPhaseBEngine.instance;
+ if (!inst || typeof inst.resetState !== 'function') { showToast('ยังไม่พบโมดูลเฟส B'); return; }
+ if (!window.confirm('ยืนยันรีเซ็ตข้อมูลมินิเกมเฟส B (ชิ้นส่วน/ขยะ/โดรน) กลับสู่ค่าเริ่มต้น?\nหมายเหตุ: คีย์ API, โน้ต, นัดหมาย และคีย์ระบบเทรดเดิมจะคงอยู่ 100%')) return;
+ const res = inst.resetState();
+ showToast((res && res.message) || 'รีเซ็ตข้อมูลเฟส B เรียบร้อยแล้วค่ะ');
+}
+window.addEventListener('nira:phase-b-sync', (ev) => {
+ if (ev && ev.detail && typeof AvatarStage !== 'undefined' && typeof AvatarStage.setOverdriveMode === 'function') {
+ AvatarStage.setOverdriveMode(!!ev.detail.overdrive);
+ }
+});
 function updateNetworkStatus() {
  const on = navigator.onLine !== false;
  document.getElementById('btnLiveToggle').classList.toggle('offline', !on);
 }
 
-/* --- MODULE 9: BOOTSTRAP NIRA V3.3.1 (VERSION CODE 20 | ZERO TRADING POLLING) --- */
+/* --- MODULE 9: BOOTSTRAP NIRA V3.3.3 (VERSION CODE 21 | PHASE B + ZERO TRADING POLLING) --- */
 (async function bootstrapNiraV332() {
  const wm = document.getElementById('welcomeMeta');
  if (wm) wm.innerHTML = buildMetaHtml(null);
@@ -3292,5 +3326,8 @@ function updateNetworkStatus() {
  }
 })();
 </script>
+<script src="./nira_phase_b_engine.js"></script>
+<script src="./nira_phase_b_ui.js"></script>
 </body>
 </html>
+<!-- EOF_VERIFIED: index_V3.3.3.html -->
