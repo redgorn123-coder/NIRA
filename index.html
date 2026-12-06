@@ -9,13 +9,21 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%230d1d33'/%3E%3Cstop offset='100%25' stop-color='%23060b14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='50' fill='none' stroke='%2338bdf8' stroke-width='4.5'/%3E%3Cellipse cx='64' cy='96' rx='36' ry='10' fill='none' stroke='%2310b981' stroke-width='3.5'/%3E%3Ccircle cx='64' cy='50' r='16' fill='none' stroke='%237dd3fc' stroke-width='3.5'/%3E%3C/svg%3E">
-<title>NIRA V3.3.5 — Personal Executive AI 3D Stage &amp; NIRA01 Phase B Shell</title>
+<title>NIRA V3.3.6 — Personal Executive AI 3D Stage &amp; NIRA01 Phase B Shell</title>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
 <style>
 /* ============================================================================
- * NIRA V3.3.5 — NIRA01 PHASE B MODULAR ENGINE & 3D GLB STAGE (VERSION CODE 23)
+ * NIRA V3.3.6 — THREE.JS IMPORT MAP & MULTI-CDN 3D GLB STAGE (VERSION CODE 24)
  * Ref Design: 1000027637_2.jpg + 7150.jpg (Geometric 4-Col Inventory + 6-Tier Mythic/Ultra)
- * Directive: NIRA-SPEC-2026-V33-5-NIRA01-UI-OVERHAUL-01 (QA Remediation Patch)
- * Upgraded From: index_V3.3.4.html (VC 22 -> VC 23 | Window Exports + Version Parity)
+ * Directive: NIRA-SPEC-2026-V33-6-THREEJS-LOADER-FIX-01 (Surgical Patch)
+ * Upgraded From: index_V3.3.5.html (VC 23 -> VC 24 | Import Map + Multi-CDN + GLB Progress)
  * ============================================================================ */
 :root {
  --bg-core: #060b14;
@@ -849,7 +857,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="console-box" id="consoleBox">
  <div class="msg nira" id="welcomeMsg">
- <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.5 (NIRA01 Phase B • 3D GLB Stage • VC 23)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
+ <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.6 (NIRA01 Phase B • 3D GLB Stage • VC 24)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
  <div class="msg-meta" id="welcomeMeta"></div>
  </div>
  </div>
@@ -982,8 +990,8 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <aside class="left-drawer" id="leftDrawer" aria-label="Navigation & System Drawer">
  <div class="ld-head">
  <div>
- <div class="ld-brand">NIRA V3.3.5</div>
- <div class="ld-sub">NIRA01 Phase B • VC 23</div>
+ <div class="ld-brand">NIRA V3.3.6</div>
+ <div class="ld-sub">NIRA01 Phase B • VC 24</div>
  </div>
  <button type="button" class="btn-mini" onclick="LeftDrawerController.close()" aria-label="Close">✕</button>
  </div>
@@ -1118,7 +1126,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="modal">
  <h3>
  <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path></svg>
- <span>ตั้งค่า NIRA V3.3.5 (VC 23) &amp; 3-Layer Local Vault</span>
+ <span>ตั้งค่า NIRA V3.3.6 (VC 24) &amp; 3-Layer Local Vault</span>
  </h3>
  <div class="modal-sep">1) บุคลิกภาพ &amp; ภาษา (Zero-PII Local Vault)</div>
  <div class="field-grp"><label>ชื่อเรียกผู้บริหาร (เก็บเฉพาะในเครื่อง)</label><input type="text" class="field-in" id="cfgOwnerName" placeholder="เช่น คุณผู้บริหาร (เว้นว่างได้)" autocomplete="off"></div>
@@ -1198,9 +1206,9 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
 <script>
 /* ============================================================================
- * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.5 (NIRA01 PHASE B + 3D GLB STAGE)
- * Delivery: index_V3.3.5.html (Runtime: index.html) | Package: com.htmltoapk.nira
- * Directive: NIRA-SPEC-2026-V33-5-NIRA01-UI-OVERHAUL-01 | Version Code: 23 (VC 22 -> 23)
+ * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.6 (THREE.JS IMPORT MAP + MULTI-CDN 3D GLB)
+ * Delivery: index_V3.3.6.html (Runtime: index.html) | Package: com.htmltoapk.nira
+ * Directive: NIRA-SPEC-2026-V33-6-THREEJS-LOADER-FIX-01 | Version Code: 24 (VC 23 -> 24)
  * Patched Summary:
  * - Fix #1: BottomDrawerController unified tap/drag threshold (< 6px tap, >= 6px drag)
  * - Fix #2: AvatarStage.init strict NaN check supporting 0/30 persistence cleanly
@@ -1280,12 +1288,12 @@ function getSystemPrompt() {
  const pStyle = NiraVault.get('nira_persona_style', 'exec');
  const pbCtx = getPhaseBPromptSuffix();
  if (currentLang === 'en-US') {
- return 'You are NIRA, ' + owner + "'s calm, intelligent female executive personal assistant on V3.3.5 (VC 23) NIRA01 Phase B & 3D GLB Stage Shell. Keep replies concise (2-3 sentences), never output thought traces. Trading features are decoupled from Home mode; if asked for trading actions, politely explain Home Standard Mode is active without the Trading Plug-in." + pbCtx;
+ return 'You are NIRA, ' + owner + "'s calm, intelligent female executive personal assistant on V3.3.6 (VC 24) NIRA01 Phase B & 3D GLB Stage Shell. Keep replies concise (2-3 sentences), never output thought traces. Trading features are decoupled from Home mode; if asked for trading actions, politely explain Home Standard Mode is active without the Trading Plug-in." + pbCtx;
  }
  const pronoun = pStyle === 'friendly'
  ? 'ในโหมดงานบริหารใช้ "ดิฉัน / ค่ะ" และโหมดผ่อนคลายใช้ "หนู / ค่ะ" ได้โดยไม่สลับกลางประโยค (ห้ามใช้ "ผม/ครับ") '
  : 'ใช้สรรพนาม "ดิฉัน" และลงท้าย "ค่ะ" ทุกประโยคอย่างสม่ำเสมอ (ห้ามใช้ "ผม/ครับ") ';
- return 'คุณคือ NIRA (นิร่า) ผู้ช่วยส่วนตัวระดับผู้บริหารของ ' + owner + ' บนหน้าจอ 3D Stage Home V3.3.5 (VC 23) สุขุม ฉลาด อบอุ่น ' + pronoun +
+ return 'คุณคือ NIRA (นิร่า) ผู้ช่วยส่วนตัวระดับผู้บริหารของ ' + owner + ' บนหน้าจอ 3D Stage Home V3.3.6 (VC 24) สุขุม ฉลาด อบอุ่น ' + pronoun +
  'ตอบภาษาไทยกระชับไม่เกิน 2-3 ประโยค ห้ามแสดง Thought Trace โฟกัสงานผู้ช่วยส่วนตัว (แชท, โน้ต, ตารางนัด, บรีฟงานประจำวัน) หากผู้ใช้ถามคำสั่งระบบเทรด ให้แจ้งสุภาพว่าขณะนี้อยู่ในโหมดหน้า Home มาตรฐานและยังไม่ได้ติดตั้งปลั๊กอินระบบเทรด' + pbCtx;
 }
 function sanitizeAssistantDisplayText(rawText) {
@@ -1770,9 +1778,61 @@ const Stage3DController = (() => {
  }
  };
 
+ const LIB_TIMEOUT_MS = 12000;
+ const LIB_PROVIDERS = [
+  {
+   name: 'ImportMap/jsDelivr',
+   core: [
+    'three',
+    'three/addons/loaders/GLTFLoader.js',
+    'three/addons/loaders/DRACOLoader.js',
+    'three/addons/controls/OrbitControls.js',
+    'three/addons/environments/RoomEnvironment.js'
+   ],
+   post: [
+    'three/addons/postprocessing/EffectComposer.js',
+    'three/addons/postprocessing/RenderPass.js',
+    'three/addons/postprocessing/UnrealBloomPass.js',
+    'three/addons/postprocessing/OutputPass.js'
+   ]
+  },
+  {
+   name: 'esm.sh',
+   core: [
+    'https://esm.sh/three@0.170.0',
+    'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js',
+    'https://esm.sh/three@0.170.0/examples/jsm/loaders/DRACOLoader.js',
+    'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js',
+    'https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js'
+   ],
+   post: [
+    'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js',
+    'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/RenderPass.js',
+    'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js',
+    'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/OutputPass.js'
+   ]
+  },
+  {
+   name: 'jsDelivr+esm',
+   core: [
+    'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm',
+    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js/+esm',
+    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/DRACOLoader.js/+esm',
+    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm',
+    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js/+esm'
+   ],
+   post: [
+    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js/+esm',
+    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/RenderPass.js/+esm',
+    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js/+esm',
+    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/OutputPass.js/+esm'
+   ]
+  }
+ ];
+
  let THREE = null, GLTFLoaderCls = null, DRACOLoaderCls = null, OrbitControlsCls = null, RoomEnvCls = null;
  let EffectComposerCls = null, RenderPassCls = null, UnrealBloomPassCls = null, OutputPassCls = null;
- let libsLoaded = false, libsFailed = false;
+ let libsLoaded = false, libsLoadingPromise = null, activeProviderName = '', lastLibError = '';
 
  let enabled3D = true;
  let active3D = false;
@@ -1792,7 +1852,7 @@ const Stage3DController = (() => {
  let rafId = null, isPaused = false, lastTapTime = 0;
  let defaultCamPos = { x: 0, y: 1.08, z: 2.55 }, defaultTarget = { x: 0, y: 0.92, z: 0 };
 
- function setDiag(text, modeClass) {
+ function setDiag(text, modeClass, detailText) {
  const b = document.getElementById('stage3dDiagBadge');
  const l = document.getElementById('stage3dDiagLine');
  if (b) {
@@ -1800,7 +1860,7 @@ const Stage3DController = (() => {
  b.classList.remove('is-3d', 'is-loading');
  if (modeClass) b.classList.add(modeClass);
  }
- if (l) l.textContent = '3D Stage: ' + text;
+ if (l) l.textContent = '3D Stage: ' + text + (detailText ? ' | ' + detailText : '');
  }
 
  function syncControlLabels() {
@@ -1813,7 +1873,7 @@ const Stage3DController = (() => {
  if (urlIn && document.activeElement !== urlIn) urlIn.value = NiraVault.get('nira_3d_model_url', '');
  }
 
- function fallbackTo2D(reason) {
+ function fallbackTo2D(reason, diagDetail) {
  active3D = false;
  stopLoop();
  const stage = document.getElementById('avatarStage');
@@ -1821,7 +1881,7 @@ const Stage3DController = (() => {
  if (stage) stage.classList.remove('is-3d-active');
  if (m) m.classList.remove('active');
  AvatarStage.renderMode = 'turntable';
- setDiag(reason || '2D Auto-Fallback (nira_01_avatar.png)', '');
+ setDiag(reason || '2D Auto-Fallback (nira_01_avatar.png)', '', diagDetail || '');
  }
 
  function activate3DView() {
@@ -1832,46 +1892,77 @@ const Stage3DController = (() => {
  if (m) m.classList.add('active');
  AvatarStage.renderMode = '3d-glb';
  const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
- setDiag('3D GLB • ' + p.label, 'is-3d');
+ setDiag('3D GLB • ' + p.label, 'is-3d', activeProviderName ? ('CDN: ' + activeProviderName) : '');
  startLoop();
+ }
+
+ function importWithTimeout(promise, ms, label) {
+ let timer = null;
+ return Promise.race([
+ promise,
+ new Promise((_, reject) => {
+ timer = setTimeout(() => reject(new Error('Timeout ' + ms + 'ms (' + label + ')')), ms);
+ })
+ ]).finally(() => { if (timer) clearTimeout(timer); });
  }
 
  async function ensureThreeLibs() {
  if (libsLoaded) return true;
- if (libsFailed) return false;
+ if (libsLoadingPromise) return libsLoadingPromise;
+ libsLoadingPromise = (async () => {
+ lastLibError = '';
+ const errNotes = [];
+ for (let i = 0; i < LIB_PROVIDERS.length; i++) {
+ const prov = LIB_PROVIDERS[i];
  try {
- const [threeMod, gltfMod, dracoMod, orbitMod, roomMod] = await Promise.all([
- import(THREE_CDN + '/build/three.module.js'),
- import(THREE_CDN + '/examples/jsm/loaders/GLTFLoader.js'),
- import(THREE_CDN + '/examples/jsm/loaders/DRACOLoader.js'),
- import(THREE_CDN + '/examples/jsm/controls/OrbitControls.js'),
- import(THREE_CDN + '/examples/jsm/environments/RoomEnvironment.js')
- ]);
- THREE = threeMod;
+ const [threeMod, gltfMod, dracoMod, orbitMod, roomMod] = await importWithTimeout(
+ Promise.all(prov.core.map((u) => import(u))),
+ LIB_TIMEOUT_MS,
+ prov.name
+ );
+ const resolvedThree = (threeMod && threeMod.WebGLRenderer)
+ ? threeMod
+ : (threeMod && threeMod.default && threeMod.default.WebGLRenderer ? threeMod.default : threeMod);
+ if (!resolvedThree || !resolvedThree.WebGLRenderer || !gltfMod || !gltfMod.GLTFLoader || !dracoMod || !dracoMod.DRACOLoader || !orbitMod || !orbitMod.OrbitControls || !roomMod || !roomMod.RoomEnvironment) {
+ throw new Error('Incomplete Three.js module exports');
+ }
+ THREE = resolvedThree;
  GLTFLoaderCls = gltfMod.GLTFLoader;
  DRACOLoaderCls = dracoMod.DRACOLoader;
  OrbitControlsCls = orbitMod.OrbitControls;
  RoomEnvCls = roomMod.RoomEnvironment;
- // Optional Soft Selective Bloom postprocessing (non-fatal if unavailable)
+ // Optional Soft Selective Bloom postprocessing from the SAME provider (non-fatal if unavailable)
  try {
- const [compMod, rpMod, bloomMod, outMod] = await Promise.all([
- import(THREE_CDN + '/examples/jsm/postprocessing/EffectComposer.js'),
- import(THREE_CDN + '/examples/jsm/postprocessing/RenderPass.js'),
- import(THREE_CDN + '/examples/jsm/postprocessing/UnrealBloomPass.js'),
- import(THREE_CDN + '/examples/jsm/postprocessing/OutputPass.js')
- ]);
- EffectComposerCls = compMod.EffectComposer;
- RenderPassCls = rpMod.RenderPass;
- UnrealBloomPassCls = bloomMod.UnrealBloomPass;
- OutputPassCls = outMod.OutputPass;
+ const [compMod, rpMod, bloomMod, outMod] = await importWithTimeout(
+ Promise.all(prov.post.map((u) => import(u))),
+ LIB_TIMEOUT_MS,
+ prov.name + '-post'
+ );
+ EffectComposerCls = compMod && compMod.EffectComposer ? compMod.EffectComposer : null;
+ RenderPassCls = rpMod && rpMod.RenderPass ? rpMod.RenderPass : null;
+ UnrealBloomPassCls = bloomMod && bloomMod.UnrealBloomPass ? bloomMod.UnrealBloomPass : null;
+ OutputPassCls = outMod && outMod.OutputPass ? outMod.OutputPass : null;
  } catch (bloomErr) {
  EffectComposerCls = null;
+ console.warn('[NIRA 3D]', prov.name + ' postprocessing optional skip:', bloomErr);
  }
+ activeProviderName = prov.name;
+ lastLibError = '';
  libsLoaded = true;
  return true;
- } catch (e) {
- libsFailed = true;
+ } catch (err) {
+ const msg = (err && err.message ? err.message : String(err || 'import_error')).slice(0, 80);
+ errNotes.push(prov.name + ': ' + msg);
+ console.warn('[NIRA 3D]', prov.name, err);
+ }
+ }
+ lastLibError = errNotes.join(' ; ').slice(0, 160);
  return false;
+ })();
+ try {
+ return await libsLoadingPromise;
+ } finally {
+ libsLoadingPromise = null;
  }
  }
 
@@ -2048,7 +2139,7 @@ const Stage3DController = (() => {
  mats.forEach((m) => { if (m && m.isMeshStandardMaterial) m.envMapIntensity = p.envInt; });
  });
  }
- if (active3D) setDiag('3D GLB • ' + p.label, 'is-3d');
+ if (active3D) setDiag('3D GLB • ' + p.label, 'is-3d', activeProviderName ? ('CDN: ' + activeProviderName) : '');
  syncControlLabels();
  }
 
@@ -2218,10 +2309,10 @@ const Stage3DController = (() => {
  }
  }
 
- setDiag('กำลังโหลดโมเดล 3D GLB...', 'is-loading');
+ setDiag('กำลังโหลดเอนจิน Three.js...', 'is-loading');
  const libsOk = await ensureThreeLibs();
  if (!libsOk) {
- fallbackTo2D('2D Auto-Fallback (โหลด Three.js ไม่สำเร็จ)');
+ fallbackTo2D('2D Auto-Fallback (โหลด Three.js ไม่สำเร็จ)', lastLibError);
  return false;
  }
  if (!ensureScene(container)) {
@@ -2229,14 +2320,30 @@ const Stage3DController = (() => {
  return false;
  }
 
+ let draco = null;
  try {
+ setDiag('กำลังโหลดโมเดล 3D GLB... 0%', 'is-loading', activeProviderName ? ('CDN: ' + activeProviderName) : '');
  const loader = new GLTFLoaderCls();
- const draco = new DRACOLoaderCls();
+ draco = new DRACOLoaderCls();
  draco.setDecoderPath(DRACO_CDN);
  loader.setDRACOLoader(draco);
 
  const gltf = await new Promise((resolve, reject) => {
- loader.load(targetUrl, resolve, undefined, reject);
+ loader.load(
+ targetUrl,
+ resolve,
+ (xhr) => {
+ if (!xhr) return;
+ if (xhr.lengthComputable && xhr.total > 0) {
+ const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
+ setDiag('กำลังโหลดโมเดล 3D GLB... ' + pct + '%', 'is-loading', activeProviderName ? ('CDN: ' + activeProviderName) : '');
+ } else if (xhr.loaded > 0) {
+ const mb = (xhr.loaded / (1024 * 1024)).toFixed(1);
+ setDiag('กำลังโหลดโมเดล 3D GLB... ' + mb + ' MB', 'is-loading', activeProviderName ? ('CDN: ' + activeProviderName) : '');
+ }
+ },
+ reject
+ );
  });
 
  disposeCurrentModel();
@@ -2249,11 +2356,14 @@ const Stage3DController = (() => {
  syncAssemblyVisual(AvatarStage.getAssemblyCount(), NiraVault.get('nira_force_solid', '0') === '1');
  syncAuraColor(AuraEngine.getState());
  activate3DView();
- draco.dispose();
  return true;
  } catch (err) {
- fallbackTo2D('2D Auto-Fallback (โหลด .glb ไม่สำเร็จ)');
+ console.error('[NIRA 3D GLB]', err);
+ const shortErr = (err && err.message ? err.message : String(err || 'glb_load_error')).slice(0, 100);
+ fallbackTo2D('2D Auto-Fallback (โหลด .glb ไม่สำเร็จ)', shortErr);
  return false;
+ } finally {
+ if (draco) { try { draco.dispose(); } catch (_) {} }
  }
  }
 
@@ -2939,7 +3049,7 @@ window.FallbackVoice = FallbackVoice;
 /* --- MODULE 8: PERSONAL ASSISTANT CORE, NOTES, SCHEDULE & HOME ISOLATION --- */
 let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
 const appNotifications = [
- { ts: formatClockHMS(), text: 'NIRA V3.3.5 NIRA01 Phase B & 3D GLB Stage (VC 23) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
+ { ts: formatClockHMS(), text: 'NIRA V3.3.6 NIRA01 Phase B & 3D GLB Stage (VC 24) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
 ];
 
 function addLog(text, type, lat) {
@@ -3078,7 +3188,7 @@ function tryOfflineConversationalReply(text) {
  const t = text.trim(), h = new Date().getHours(), owner = getOwnerDisplayName();
  if (/(สวัสดี|หวัดดี|ฮัลโหล|อรุณสวัสดิ์|สบายดีไหม|อยู่ไหม|นิร่า)/i.test(t) || /^(hi|hello)\b/i.test(t)) {
  const rep = currentLang === 'en-US'
- ? 'Hello ' + owner + '. NIRA V3.3.5 is ready—would you like a daily briefing, note, or schedule update?'
+ ? 'Hello ' + owner + '. NIRA V3.3.6 is ready—would you like a daily briefing, note, or schedule update?'
  : (h < 12 ? 'สวัสดีตอนเช้าค่ะ ' : (h < 17 ? 'สวัสดีตอนบ่ายค่ะ ' : 'สวัสดีตอนเย็นค่ะ ')) + owner + ' ดิฉันพร้อมดูแลแล้วค่ะ ให้ช่วยบรีฟงาน จดโน้ต หรือดูตารางนัดหมายดีคะ';
  addLog(rep, 'nira'); FallbackVoice.speak(rep); return true;
  }
@@ -3213,7 +3323,7 @@ function openSettings() {
  document.getElementById('cfgChatId').value = NiraVault.get('nira_chat_id', '');
  document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '');
  document.getElementById('vaultStatusInfo').innerHTML =
- '<b>Build:</b> NIRA V3.3.5 NIRA01 Phase B & 3D GLB Stage (VC 23)<br>' +
+ '<b>Build:</b> NIRA V3.3.6 NIRA01 Phase B & 3D GLB Stage (VC 24)<br>' +
  '<b>Whitelist:</b> <code>' + escapeHtml(SecurityGuard.getMaskedAdminChatId()) + '</code> | <b>2FA PIN:</b> ' + (SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set') + '<br>' +
  '<b>Dormant Trading Keys Preserved:</b> ' + NiraVault.countDormantTradingKeys() + ' keys (คงเดิม 100% ห้ามลบทิ้ง)';
  document.getElementById('settingsModal').classList.add('open');
@@ -3244,7 +3354,7 @@ async function saveSettings() {
  updateTopGreeting();
  if (lang !== currentLang) await setLanguage(lang, false);
  else if (LiveVoiceEngine.isActive()) await LiveVoiceEngine.rebindLanguageLive();
- showToast('✓ บันทึกการตั้งค่า V3.3.5 (VC 23) ลง 3-Layer Vault แล้วค่ะ');
+ showToast('✓ บันทึกการตั้งค่า V3.3.6 (VC 24) ลง 3-Layer Vault แล้วค่ะ');
 }
 function openNotifications() {
  const list = document.getElementById('notifList');
@@ -3287,7 +3397,7 @@ function updateNetworkStatus() {
  document.getElementById('btnLiveToggle').classList.toggle('offline', !on);
 }
 
-/* --- MODULE 9: BOOTSTRAP NIRA V3.3.5 (VERSION CODE 23 | NIRA01 PHASE B + ZERO TRADING POLLING) --- */
+/* --- MODULE 9: BOOTSTRAP NIRA V3.3.6 (VERSION CODE 24 | NIRA01 PHASE B + THREE.JS MULTI-CDN) --- */
 (async function bootstrapNiraV332() {
  const wm = document.getElementById('welcomeMeta');
  if (wm) wm.innerHTML = buildMetaHtml(null);
@@ -3334,4 +3444,4 @@ function updateNetworkStatus() {
 <script src="./nira_phase_b_views.js"></script>
 </body>
 </html>
-<!-- EOF_VERIFIED: index_V3.3.5.html -->
+<!-- EOF_VERIFIED: index_V3.3.6.html -->
