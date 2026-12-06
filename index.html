@@ -12,10 +12,10 @@
 <title>NIRA V3.3.5 — Personal Executive AI 3D Stage &amp; NIRA01 Phase B Shell</title>
 <style>
 /* ============================================================================
- * NIRA V3.3.3 — PHASE B MODULAR ENGINE & 3D GLB STAGE (VERSION CODE 21)
+ * NIRA V3.3.5 — NIRA01 PHASE B MODULAR ENGINE & 3D GLB STAGE (VERSION CODE 23)
  * Ref Design: 1000027637_2.jpg + 7150.jpg (Geometric 4-Col Inventory + 6-Tier Mythic/Ultra)
- * Directive: NIRA-SPEC-2026-V33-3-PHASE-B-ENGINE-01 (Batch 4/4 — Surgical Patch)
- * Upgraded From: index_V3.3.2.html (VC 20 -> VC 21 | Pure Additive Phase B Hooks)
+ * Directive: NIRA-SPEC-2026-V33-5-NIRA01-UI-OVERHAUL-01 (QA Remediation Patch)
+ * Upgraded From: index_V3.3.4.html (VC 22 -> VC 23 | Window Exports + Version Parity)
  * ============================================================================ */
 :root {
  --bg-core: #060b14;
@@ -758,7 +758,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="unlock-burst" id="unlockBurst" aria-hidden="true"></div>
  <div class="avatar-3d-mount" id="avatar3dMount"></div>
  <div class="avatar-fallback" id="avatarFallback">
- <b>[NIRA 01 AVATAR SLOT]</b><br>ไม่พบไฟล์ <code>nira_01_avatar.png</code><br>กรุณาซิงก์ผ่าน NIRA_Auto_Deploy_Bridge_V1.4
+ <b>[NIRA 01 AVATAR SLOT]</b><br>ไม่พบไฟล์ <code>nira_01_avatar.png</code><br>กรุณาซิงก์ผ่าน NIRA_Auto_Deploy_Bridge_V1.7
  </div>
  </div>
  </div>
@@ -849,7 +849,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="console-box" id="consoleBox">
  <div class="msg nira" id="welcomeMsg">
- <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.5 (NIRA01 Phase B • 3D GLB Stage • VC 22)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
+ <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.5 (NIRA01 Phase B • 3D GLB Stage • VC 23)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
  <div class="msg-meta" id="welcomeMeta"></div>
  </div>
  </div>
@@ -983,7 +983,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="ld-head">
  <div>
  <div class="ld-brand">NIRA V3.3.5</div>
- <div class="ld-sub">NIRA01 Phase B • VC 22</div>
+ <div class="ld-sub">NIRA01 Phase B • VC 23</div>
  </div>
  <button type="button" class="btn-mini" onclick="LeftDrawerController.close()" aria-label="Close">✕</button>
  </div>
@@ -1118,7 +1118,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="modal">
  <h3>
  <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path></svg>
- <span>ตั้งค่า NIRA V3.3.3 &amp; 3-Layer Local Vault</span>
+ <span>ตั้งค่า NIRA V3.3.5 (VC 23) &amp; 3-Layer Local Vault</span>
  </h3>
  <div class="modal-sep">1) บุคลิกภาพ &amp; ภาษา (Zero-PII Local Vault)</div>
  <div class="field-grp"><label>ชื่อเรียกผู้บริหาร (เก็บเฉพาะในเครื่อง)</label><input type="text" class="field-in" id="cfgOwnerName" placeholder="เช่น คุณผู้บริหาร (เว้นว่างได้)" autocomplete="off"></div>
@@ -1198,9 +1198,9 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
 <script>
 /* ============================================================================
- * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.3 (PHASE B MODULAR + 3D GLB STAGE)
- * Delivery: index_V3.3.3.html (Runtime: index.html) | Package: com.htmltoapk.nira
- * Directive: NIRA-SPEC-2026-V33-3-PHASE-B-ENGINE-01 | Version Code: 21 (VC 20 -> 21)
+ * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.5 (NIRA01 PHASE B + 3D GLB STAGE)
+ * Delivery: index_V3.3.5.html (Runtime: index.html) | Package: com.htmltoapk.nira
+ * Directive: NIRA-SPEC-2026-V33-5-NIRA01-UI-OVERHAUL-01 | Version Code: 23 (VC 22 -> 23)
  * Patched Summary:
  * - Fix #1: BottomDrawerController unified tap/drag threshold (< 6px tap, >= 6px drag)
  * - Fix #2: AvatarStage.init strict NaN check supporting 0/30 persistence cleanly
@@ -1280,12 +1280,12 @@ function getSystemPrompt() {
  const pStyle = NiraVault.get('nira_persona_style', 'exec');
  const pbCtx = getPhaseBPromptSuffix();
  if (currentLang === 'en-US') {
- return 'You are NIRA, ' + owner + "'s calm, intelligent female executive personal assistant on V3.3.3 Phase B & 3D GLB Stage Shell. Keep replies concise (2-3 sentences), never output thought traces. Trading features are decoupled from Home mode; if asked for trading actions, politely explain Home Standard Mode is active without the Trading Plug-in." + pbCtx;
+ return 'You are NIRA, ' + owner + "'s calm, intelligent female executive personal assistant on V3.3.5 (VC 23) NIRA01 Phase B & 3D GLB Stage Shell. Keep replies concise (2-3 sentences), never output thought traces. Trading features are decoupled from Home mode; if asked for trading actions, politely explain Home Standard Mode is active without the Trading Plug-in." + pbCtx;
  }
  const pronoun = pStyle === 'friendly'
  ? 'ในโหมดงานบริหารใช้ "ดิฉัน / ค่ะ" และโหมดผ่อนคลายใช้ "หนู / ค่ะ" ได้โดยไม่สลับกลางประโยค (ห้ามใช้ "ผม/ครับ") '
  : 'ใช้สรรพนาม "ดิฉัน" และลงท้าย "ค่ะ" ทุกประโยคอย่างสม่ำเสมอ (ห้ามใช้ "ผม/ครับ") ';
- return 'คุณคือ NIRA (นิร่า) ผู้ช่วยส่วนตัวระดับผู้บริหารของ ' + owner + ' บนหน้าจอ 3D Stage Home V3.3.3 สุขุม ฉลาด อบอุ่น ' + pronoun +
+ return 'คุณคือ NIRA (นิร่า) ผู้ช่วยส่วนตัวระดับผู้บริหารของ ' + owner + ' บนหน้าจอ 3D Stage Home V3.3.5 (VC 23) สุขุม ฉลาด อบอุ่น ' + pronoun +
  'ตอบภาษาไทยกระชับไม่เกิน 2-3 ประโยค ห้ามแสดง Thought Trace โฟกัสงานผู้ช่วยส่วนตัว (แชท, โน้ต, ตารางนัด, บรีฟงานประจำวัน) หากผู้ใช้ถามคำสั่งระบบเทรด ให้แจ้งสุภาพว่าขณะนี้อยู่ในโหมดหน้า Home มาตรฐานและยังไม่ได้ติดตั้งปลั๊กอินระบบเทรด' + pbCtx;
 }
 function sanitizeAssistantDisplayText(rawText) {
@@ -2379,6 +2379,7 @@ const BottomDrawerController = (() => {
  }
  return { snapTo, cycleSnap, selectTab, selectDock, initDrag, getSnap: () => snap, getTab: () => activeTab };
 })();
+window.BottomDrawerController = BottomDrawerController;
 
 const LeftDrawerController = (() => {
  let isOpen = false, edgeTracking = false, eStartX = 0, eStartY = 0;
@@ -2858,6 +2859,7 @@ const LiveVoiceEngine = (() => {
  }
  return { start, stop, cutOutputBuffer, sendTextInLive, rebindLanguageLive, playDecodedBase64Audio, ensureOutputAudio, isActive: () => active };
 })();
+window.LiveVoiceEngine = LiveVoiceEngine;
 
 const FallbackVoice = (() => {
  let stopT = null;
@@ -2932,11 +2934,12 @@ const FallbackVoice = (() => {
  }
  return { speak, askCloudAIFallback };
 })();
+window.FallbackVoice = FallbackVoice;
 
 /* --- MODULE 8: PERSONAL ASSISTANT CORE, NOTES, SCHEDULE & HOME ISOLATION --- */
 let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
 const appNotifications = [
- { ts: formatClockHMS(), text: 'NIRA V3.3.3 Phase B & 3D GLB Stage (VC 21) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
+ { ts: formatClockHMS(), text: 'NIRA V3.3.5 NIRA01 Phase B & 3D GLB Stage (VC 23) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
 ];
 
 function addLog(text, type, lat) {
@@ -3075,7 +3078,7 @@ function tryOfflineConversationalReply(text) {
  const t = text.trim(), h = new Date().getHours(), owner = getOwnerDisplayName();
  if (/(สวัสดี|หวัดดี|ฮัลโหล|อรุณสวัสดิ์|สบายดีไหม|อยู่ไหม|นิร่า)/i.test(t) || /^(hi|hello)\b/i.test(t)) {
  const rep = currentLang === 'en-US'
- ? 'Hello ' + owner + '. NIRA V3.3.2 is ready—would you like a daily briefing, note, or schedule update?'
+ ? 'Hello ' + owner + '. NIRA V3.3.5 is ready—would you like a daily briefing, note, or schedule update?'
  : (h < 12 ? 'สวัสดีตอนเช้าค่ะ ' : (h < 17 ? 'สวัสดีตอนบ่ายค่ะ ' : 'สวัสดีตอนเย็นค่ะ ')) + owner + ' ดิฉันพร้อมดูแลแล้วค่ะ ให้ช่วยบรีฟงาน จดโน้ต หรือดูตารางนัดหมายดีคะ';
  addLog(rep, 'nira'); FallbackVoice.speak(rep); return true;
  }
@@ -3210,7 +3213,7 @@ function openSettings() {
  document.getElementById('cfgChatId').value = NiraVault.get('nira_chat_id', '');
  document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '');
  document.getElementById('vaultStatusInfo').innerHTML =
- '<b>Build:</b> NIRA V3.3.5 NIRA01 Phase B & 3D GLB Stage (VC 22)<br>' +
+ '<b>Build:</b> NIRA V3.3.5 NIRA01 Phase B & 3D GLB Stage (VC 23)<br>' +
  '<b>Whitelist:</b> <code>' + escapeHtml(SecurityGuard.getMaskedAdminChatId()) + '</code> | <b>2FA PIN:</b> ' + (SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set') + '<br>' +
  '<b>Dormant Trading Keys Preserved:</b> ' + NiraVault.countDormantTradingKeys() + ' keys (คงเดิม 100% ห้ามลบทิ้ง)';
  document.getElementById('settingsModal').classList.add('open');
@@ -3241,7 +3244,7 @@ async function saveSettings() {
  updateTopGreeting();
  if (lang !== currentLang) await setLanguage(lang, false);
  else if (LiveVoiceEngine.isActive()) await LiveVoiceEngine.rebindLanguageLive();
- showToast('✓ บันทึกการตั้งค่า V3.3.3 ลง 3-Layer Vault แล้วค่ะ');
+ showToast('✓ บันทึกการตั้งค่า V3.3.5 (VC 23) ลง 3-Layer Vault แล้วค่ะ');
 }
 function openNotifications() {
  const list = document.getElementById('notifList');
@@ -3284,7 +3287,7 @@ function updateNetworkStatus() {
  document.getElementById('btnLiveToggle').classList.toggle('offline', !on);
 }
 
-/* --- MODULE 9: BOOTSTRAP NIRA V3.3.3 (VERSION CODE 21 | PHASE B + ZERO TRADING POLLING) --- */
+/* --- MODULE 9: BOOTSTRAP NIRA V3.3.5 (VERSION CODE 23 | NIRA01 PHASE B + ZERO TRADING POLLING) --- */
 (async function bootstrapNiraV332() {
  const wm = document.getElementById('welcomeMeta');
  if (wm) wm.innerHTML = buildMetaHtml(null);
@@ -3331,4 +3334,4 @@ function updateNetworkStatus() {
 <script src="./nira_phase_b_views.js"></script>
 </body>
 </html>
-<!-- EOF_VERIFIED: index_V3.3.4.html -->
+<!-- EOF_VERIFIED: index_V3.3.5.html -->
