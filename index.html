@@ -9,21 +9,21 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%230d1d33'/%3E%3Cstop offset='100%25' stop-color='%23060b14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='50' fill='none' stroke='%2338bdf8' stroke-width='4.5'/%3E%3Cellipse cx='64' cy='96' rx='36' ry='10' fill='none' stroke='%2310b981' stroke-width='3.5'/%3E%3Ccircle cx='64' cy='50' r='16' fill='none' stroke='%237dd3fc' stroke-width='3.5'/%3E%3C/svg%3E">
-<title>NIRA V3.3.6 — Personal Executive AI 3D Stage &amp; NIRA01 Phase B Shell</title>
+<title>NIRA V3.3.7 — Character Studio, 3D GLB Stage &amp; NIRA01 Phase B Shell</title>
 <script type="importmap">
 {
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
+ "imports": {
+ "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+ "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+ }
 }
 </script>
 <style>
 /* ============================================================================
- * NIRA V3.3.6 — THREE.JS IMPORT MAP & MULTI-CDN 3D GLB STAGE (VERSION CODE 24)
- * Ref Design: 1000027637_2.jpg + 7150.jpg (Geometric 4-Col Inventory + 6-Tier Mythic/Ultra)
- * Directive: NIRA-SPEC-2026-V33-6-THREEJS-LOADER-FIX-01 (Surgical Patch)
- * Upgraded From: index_V3.3.5.html (VC 23 -> VC 24 | Import Map + Multi-CDN + GLB Progress)
+ * NIRA V3.3.7 — CHARACTER STUDIO & LARGE-GLB 3D STAGE (VERSION CODE 25)
+ * Ref Design: 1000027637_2.jpg + 7150.jpg (Character Studio 10 Features + Large-GLB 20-35 MB)
+ * Directive: NIRA-SPEC-2026-V33-7-CHARACTER-STUDIO-GLB-01 (Batch 3/3 Surgical Patch)
+ * Upgraded From: index_V3.3.6.html (VC 24 -> VC 25 | Character Studio + Auto Spec + 45s GLB)
  * ============================================================================ */
 :root {
  --bg-core: #060b14;
@@ -729,6 +729,14 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
  <span>ซ่อน UI</span>
  </button>
+ <button type="button" class="stage-pill-btn" id="btnStageRetry3d" style="display:none;border-color:rgba(245,158,11,0.65);color:#fde68a;" onclick="Stage3DController.retryLoad3D()" title="ลองโหลดโมเดล 3D ใหม่">
+ <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+ <span>โหลด 3D ใหม่</span>
+ </button>
+ <button type="button" class="stage-pill-btn" id="btnQuickBgm" onclick="toggleStudioBgmSafely()" title="เปิด/ปิดเพลงคลอเบาๆ (BGM)">
+ <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+ <span id="quickBgmLabel">BGM</span>
+ </button>
  <button type="button" class="stage-pill-btn" id="btnQuickLight" onclick="Stage3DController.toggleLightingPreset()" title="สลับโหมดแสง Bright Studio / Cyber Night">
  <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
  <span id="quickLightLabel">Studio</span>
@@ -766,7 +774,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="unlock-burst" id="unlockBurst" aria-hidden="true"></div>
  <div class="avatar-3d-mount" id="avatar3dMount"></div>
  <div class="avatar-fallback" id="avatarFallback">
- <b>[NIRA 01 AVATAR SLOT]</b><br>ไม่พบไฟล์ <code>nira_01_avatar.png</code><br>กรุณาซิงก์ผ่าน NIRA_Auto_Deploy_Bridge_V1.7
+ <b>[NIRA 01 AVATAR SLOT]</b><br>ไม่พบไฟล์ <code>nira_01_avatar.png</code><br>กรุณาซิงก์ผ่าน NIRA_Auto_Deploy_Bridge_V1.8
  </div>
  </div>
  </div>
@@ -857,7 +865,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="console-box" id="consoleBox">
  <div class="msg nira" id="welcomeMsg">
- <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.6 (NIRA01 Phase B • 3D GLB Stage • VC 24)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
+ <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.7 (Character Studio • 3D GLB Stage • VC 25)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
  <div class="msg-meta" id="welcomeMeta"></div>
  </div>
  </div>
@@ -990,8 +998,8 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <aside class="left-drawer" id="leftDrawer" aria-label="Navigation & System Drawer">
  <div class="ld-head">
  <div>
- <div class="ld-brand">NIRA V3.3.6</div>
- <div class="ld-sub">NIRA01 Phase B • VC 24</div>
+ <div class="ld-brand">NIRA V3.3.7</div>
+ <div class="ld-sub">Character Studio • VC 25</div>
  </div>
  <button type="button" class="btn-mini" onclick="LeftDrawerController.close()" aria-label="Close">✕</button>
  </div>
@@ -1078,7 +1086,20 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <button type="button" class="btn-mini" onclick="Stage3DController.saveCustomUrlFromDrawer()">โหลด</button>
  </div>
  </div>
+ <div class="ld-row">
+ <span>ตั้งค่าตัวละคร (Character Studio)</span>
+ <button type="button" class="btn-pill primary" id="btnLdOpenCharStudio" onclick="openCharacterStudioSafely('voice')">เปิดสตูดิโอ</button>
+ </div>
+ <div class="ld-row">
+ <span>เพลงคลอเบาๆ (Ambient BGM)</span>
+ <button type="button" class="btn-pill" id="btnLdBgmToggle" onclick="toggleStudioBgmSafely()">BGM OFF</button>
+ </div>
+ <div class="ld-row">
+ <span>กราฟิก / DPR (Auto Spec)</span>
+ <button type="button" class="btn-pill" id="btnLdGfxCycle" onclick="cycleStudioDprSafely()">1.5x (Balanced)</button>
+ </div>
  <div style="font-size:10px;color:var(--txt-muted);" id="stage3dDiagLine">3D Stage: Standby</div>
+ <button type="button" class="btn-pill" id="btnRetry3dStage" style="display:none;" onclick="Stage3DController.retryLoad3D()">ลองโหลด 3D ใหม่</button>
  </div>
 
  <!-- 4. ศูนย์ปลั๊กอินเสริม (NiraPluginRegistry + FIX #3A: #nira-plugin-slot-left-menu) -->
@@ -1126,7 +1147,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="modal">
  <h3>
  <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path></svg>
- <span>ตั้งค่า NIRA V3.3.6 (VC 24) &amp; 3-Layer Local Vault</span>
+ <span>ตั้งค่า NIRA V3.3.7 (VC 25) &amp; 3-Layer Local Vault</span>
  </h3>
  <div class="modal-sep">1) บุคลิกภาพ &amp; ภาษา (Zero-PII Local Vault)</div>
  <div class="field-grp"><label>ชื่อเรียกผู้บริหาร (เก็บเฉพาะในเครื่อง)</label><input type="text" class="field-in" id="cfgOwnerName" placeholder="เช่น คุณผู้บริหาร (เว้นว่างได้)" autocomplete="off"></div>
@@ -1135,7 +1156,11 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="field-grp"><label>ภาษา (Real-Time i18n)</label><select class="field-sel" id="cfgLang"><option value="th-TH">ไทย (TH)</option><option value="en-US">English (EN)</option></select></div>
 
- <div class="modal-sep">1.5) เวที 3D GLB &amp; สูตรจัดแสงสว่าง (V3.3.2)</div>
+ <div class="row-inline" style="justify-content:space-between;background:rgba(14,34,62,0.58);border:1px solid rgba(56,189,248,0.34);border-radius:12px;padding:8px 10px;">
+ <div style="font-size:11px;color:#bae6fd;"><b>Character Studio V3.3.7</b><br><span style="font-size:10px;color:var(--txt-dim);">ปรับเสียง นิสัย เพลงคลอ กราฟิก และความทรงจำ</span></div>
+ <button type="button" class="btn-pill primary" id="btnCfgOpenCharStudio" onclick="closeModal('settingsModal'); openCharacterStudioSafely('voice');">ตั้งค่าตัวละคร</button>
+ </div>
+ <div class="modal-sep">1.5) เวที 3D GLB &amp; สูตรจัดแสงสว่าง (V3.3.7)</div>
  <div class="field-grp"><label>โหมดแสดงผลตัวละคร</label>
  <select class="field-sel" id="cfg3dEnabled"><option value="1">3D GLB Stage (Auto-Fallback 2D)</option><option value="0">2D Classic Stage (ประหยัดพลังงาน)</option></select>
  </div>
@@ -1206,9 +1231,9 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
 <script>
 /* ============================================================================
- * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.6 (THREE.JS IMPORT MAP + MULTI-CDN 3D GLB)
- * Delivery: index_V3.3.6.html (Runtime: index.html) | Package: com.htmltoapk.nira
- * Directive: NIRA-SPEC-2026-V33-6-THREEJS-LOADER-FIX-01 | Version Code: 24 (VC 23 -> 24)
+ * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.7 (CHARACTER STUDIO + LARGE-GLB 3D STAGE)
+ * Delivery: index_V3.3.7.html (Runtime: index.html) | Package: com.htmltoapk.nira
+ * Directive: NIRA-SPEC-2026-V33-7-CHARACTER-STUDIO-GLB-01 | Version Code: 25 (VC 24 -> 25)
  * Patched Summary:
  * - Fix #1: BottomDrawerController unified tap/drag threshold (< 6px tap, >= 6px drag)
  * - Fix #2: AvatarStage.init strict NaN check supporting 0/30 persistence cleanly
@@ -1283,18 +1308,93 @@ function getPhaseBPromptSuffix() {
  return (inst && typeof inst.buildAIChatSystemPrompt === 'function') ? ('\n\n' + inst.buildAIChatSystemPrompt()) : '';
  } catch (e) { return ''; }
 }
+function getCharacterStudioPromptSuffix() {
+ try {
+ const cs = window.NiraCharacterStudio;
+ return (cs && typeof cs.buildCompanionPromptBlock === 'function') ? ('\n\n' + cs.buildCompanionPromptBlock()) : '';
+ } catch (e) { return ''; }
+}
+let _csDuckNotified = false;
+function syncStudioVoiceDucking(isVoiceBusy) {
+ const next = Boolean(isVoiceBusy);
+ if (next === _csDuckNotified) return;
+ _csDuckNotified = next;
+ try {
+ if (window.NiraCharacterStudio && typeof window.NiraCharacterStudio.notifyVoiceActivity === 'function') {
+ window.NiraCharacterStudio.notifyVoiceActivity(next);
+ }
+ } catch (e) {}
+}
+function getStudioVoiceParamsSafe() {
+ try {
+ if (window.NiraCharacterStudio && typeof window.NiraCharacterStudio.getVoiceParams === 'function') {
+ return window.NiraCharacterStudio.getVoiceParams();
+ }
+ } catch (e) {}
+ return null;
+}
+function openCharacterStudioSafely(tabName) {
+ if (typeof LeftDrawerController !== 'undefined') LeftDrawerController.close();
+ if (window.NiraCharacterStudio && typeof window.NiraCharacterStudio.openStudioModal === 'function') {
+ window.NiraCharacterStudio.openStudioModal(tabName || 'voice');
+ } else {
+ showToast('กำลังโหลดโมดูล Character Studio...');
+ }
+}
+function syncCharacterStudioControlsUI(prof) {
+ const p = prof || (window.NiraCharacterStudio && typeof window.NiraCharacterStudio.getProfile === 'function' ? window.NiraCharacterStudio.getProfile() : null);
+ if (!p) return;
+ const b1 = document.getElementById('btnLdBgmToggle');
+ if (b1) {
+ b1.textContent = p.bgm && p.bgm.enabled ? 'BGM ON' : 'BGM OFF';
+ b1.classList.toggle('primary', !!(p.bgm && p.bgm.enabled));
+ }
+ const bq = document.getElementById('btnQuickBgm');
+ if (bq) bq.classList.toggle('active', !!(p.bgm && p.bgm.enabled));
+ const ql = document.getElementById('quickBgmLabel');
+ if (ql) ql.textContent = p.bgm && p.bgm.enabled ? 'BGM ON' : 'BGM';
+ const bgfx = document.getElementById('btnLdGfxCycle');
+ if (bgfx && p.graphics) {
+ const dprTxt = Number(p.graphics.dpr || 1.5).toFixed(p.graphics.dpr % 1 === 0 ? 1 : 2);
+ bgfx.textContent = dprTxt + 'x (' + String(p.graphics.profile || 'balanced') + ')';
+ }
+}
+function toggleStudioBgmSafely() {
+ if (window.NiraCharacterStudio && typeof window.NiraCharacterStudio.toggleBgm === 'function') {
+ window.NiraCharacterStudio.toggleBgm();
+ syncCharacterStudioControlsUI();
+ } else {
+ showToast('ยังไม่พบโมดูล Character Studio');
+ }
+}
+function cycleStudioDprSafely() {
+ const cs = window.NiraCharacterStudio;
+ if (!cs || typeof cs.getProfile !== 'function' || typeof cs.updateProfile !== 'function') {
+ showToast('ยังไม่พบโมดูล Character Studio');
+ return;
+ }
+ const cur = cs.getProfile();
+ const steps = [{ dpr: 1.0, profile: 'eco', bloom: false, shadows: false, targetFps: 30 }, { dpr: 1.5, profile: 'balanced', bloom: true, shadows: false, targetFps: 60 }, { dpr: 2.0, profile: 'ultra', bloom: true, shadows: true, targetFps: 60 }];
+ const curDpr = Number(cur.graphics && cur.graphics.dpr) || 1.5;
+ const nextIdx = curDpr < 1.25 ? 1 : (curDpr < 1.75 ? 2 : 0);
+ const nextSpec = steps[nextIdx];
+ cs.updateProfile({ graphics: nextSpec });
+ syncCharacterStudioControlsUI();
+ showToast('ปรับกราฟิกเป็น ' + nextSpec.profile.toUpperCase() + ' (DPR ' + nextSpec.dpr.toFixed(1) + 'x) แล้วค่ะ');
+}
 function getSystemPrompt() {
  const owner = getOwnerDisplayName();
  const pStyle = NiraVault.get('nira_persona_style', 'exec');
  const pbCtx = getPhaseBPromptSuffix();
+ const csCtx = getCharacterStudioPromptSuffix();
  if (currentLang === 'en-US') {
- return 'You are NIRA, ' + owner + "'s calm, intelligent female executive personal assistant on V3.3.6 (VC 24) NIRA01 Phase B & 3D GLB Stage Shell. Keep replies concise (2-3 sentences), never output thought traces. Trading features are decoupled from Home mode; if asked for trading actions, politely explain Home Standard Mode is active without the Trading Plug-in." + pbCtx;
+ return 'You are NIRA, ' + owner + "'s calm, intelligent female executive personal assistant on V3.3.7 (VC 25) Character Studio, NIRA01 Phase B & 3D GLB Stage Shell. Keep replies concise (2-3 sentences), never output thought traces. Trading features are decoupled from Home mode; if asked for trading actions, politely explain Home Standard Mode is active without the Trading Plug-in." + pbCtx + csCtx;
  }
  const pronoun = pStyle === 'friendly'
  ? 'ในโหมดงานบริหารใช้ "ดิฉัน / ค่ะ" และโหมดผ่อนคลายใช้ "หนู / ค่ะ" ได้โดยไม่สลับกลางประโยค (ห้ามใช้ "ผม/ครับ") '
  : 'ใช้สรรพนาม "ดิฉัน" และลงท้าย "ค่ะ" ทุกประโยคอย่างสม่ำเสมอ (ห้ามใช้ "ผม/ครับ") ';
- return 'คุณคือ NIRA (นิร่า) ผู้ช่วยส่วนตัวระดับผู้บริหารของ ' + owner + ' บนหน้าจอ 3D Stage Home V3.3.6 (VC 24) สุขุม ฉลาด อบอุ่น ' + pronoun +
- 'ตอบภาษาไทยกระชับไม่เกิน 2-3 ประโยค ห้ามแสดง Thought Trace โฟกัสงานผู้ช่วยส่วนตัว (แชท, โน้ต, ตารางนัด, บรีฟงานประจำวัน) หากผู้ใช้ถามคำสั่งระบบเทรด ให้แจ้งสุภาพว่าขณะนี้อยู่ในโหมดหน้า Home มาตรฐานและยังไม่ได้ติดตั้งปลั๊กอินระบบเทรด' + pbCtx;
+ return 'คุณคือ NIRA (นิร่า) ผู้ช่วยส่วนตัวระดับผู้บริหารของ ' + owner + ' บนหน้าจอ 3D Stage Home V3.3.7 (VC 25) สุขุม ฉลาด อบอุ่น ' + pronoun +
+ 'ตอบภาษาไทยกระชับไม่เกิน 2-3 ประโยค ห้ามแสดง Thought Trace โฟกัสงานผู้ช่วยส่วนตัว (แชท, โน้ต, ตารางนัด, บรีฟงานประจำวัน) หากผู้ใช้ถามคำสั่งระบบเทรด ให้แจ้งสุภาพว่าขณะนี้อยู่ในโหมดหน้า Home มาตรฐานและยังไม่ได้ติดตั้งปลั๊กอินระบบเทรด' + pbCtx + csCtx;
 }
 function sanitizeAssistantDisplayText(rawText) {
  let txt = String(rawText || '');
@@ -1321,6 +1421,7 @@ const NiraVault = (() => {
  'nira_notes', 'nira_notes_v31', 'nira_schedule', 'nira_schedules',
  'nira_assembly_count', 'nira_force_solid', 'nira_theme', 'nira_audio_only',
  'nira_3d_enabled', 'nira_3d_lighting_preset', 'nira_3d_bloom_enabled', 'nira_3d_model_url',
+ 'nira_character_studio_v1',
  'nira_token', 'nira_chat_id', 'nira_pin', 'nira_tg_bot_username', 'nira_cmd_queue_url',
  'nira_telemetry_url', 'nira_telemetry_token', 'nira_mask_balances',
  'nira_emergency_locked', 'nira_seen_tg_ids', 'nira_last_greet_slot'
@@ -1479,10 +1580,11 @@ const AuraEngine = (() => {
  }
  function setState(next) { state = VALID.includes(next) ? next : 'ready'; applyBodyState(state); }
  function bindAnalyser(node) { boundAnalyser = node || null; if (boundAnalyser) timeBuf = new Uint8Array(boundAnalyser.fftSize); }
- function startSpeaking() { speakingActive = true; if (state !== 'alert') setState('speaking'); }
+ function startSpeaking() { speakingActive = true; syncStudioVoiceDucking(true); if (state !== 'alert') setState('speaking'); }
  function stopSpeaking(next) {
  speakingActive = false; smoothPulse = 0;
  document.documentElement.style.setProperty('--aura-pulse', '0');
+ if (!LiveVoiceEngine.isActive()) syncStudioVoiceDucking(false);
  if (state !== 'alert') setState(next || (LiveVoiceEngine.isActive() ? 'listening' : 'ready'));
  }
  function tick(now) {
@@ -1779,55 +1881,56 @@ const Stage3DController = (() => {
  };
 
  const LIB_TIMEOUT_MS = 12000;
+ const GLB_LOAD_TIMEOUT_MS = 45000;
  const LIB_PROVIDERS = [
-  {
-   name: 'ImportMap/jsDelivr',
-   core: [
-    'three',
-    'three/addons/loaders/GLTFLoader.js',
-    'three/addons/loaders/DRACOLoader.js',
-    'three/addons/controls/OrbitControls.js',
-    'three/addons/environments/RoomEnvironment.js'
-   ],
-   post: [
-    'three/addons/postprocessing/EffectComposer.js',
-    'three/addons/postprocessing/RenderPass.js',
-    'three/addons/postprocessing/UnrealBloomPass.js',
-    'three/addons/postprocessing/OutputPass.js'
-   ]
-  },
-  {
-   name: 'esm.sh',
-   core: [
-    'https://esm.sh/three@0.170.0',
-    'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js',
-    'https://esm.sh/three@0.170.0/examples/jsm/loaders/DRACOLoader.js',
-    'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js',
-    'https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js'
-   ],
-   post: [
-    'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js',
-    'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/RenderPass.js',
-    'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js',
-    'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/OutputPass.js'
-   ]
-  },
-  {
-   name: 'jsDelivr+esm',
-   core: [
-    'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm',
-    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js/+esm',
-    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/DRACOLoader.js/+esm',
-    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm',
-    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js/+esm'
-   ],
-   post: [
-    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js/+esm',
-    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/RenderPass.js/+esm',
-    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js/+esm',
-    'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/OutputPass.js/+esm'
-   ]
-  }
+ {
+ name: 'ImportMap/jsDelivr',
+ core: [
+ 'three',
+ 'three/addons/loaders/GLTFLoader.js',
+ 'three/addons/loaders/DRACOLoader.js',
+ 'three/addons/controls/OrbitControls.js',
+ 'three/addons/environments/RoomEnvironment.js'
+ ],
+ post: [
+ 'three/addons/postprocessing/EffectComposer.js',
+ 'three/addons/postprocessing/RenderPass.js',
+ 'three/addons/postprocessing/UnrealBloomPass.js',
+ 'three/addons/postprocessing/OutputPass.js'
+ ]
+ },
+ {
+ name: 'esm.sh',
+ core: [
+ 'https://esm.sh/three@0.170.0',
+ 'https://esm.sh/three@0.170.0/examples/jsm/loaders/GLTFLoader.js',
+ 'https://esm.sh/three@0.170.0/examples/jsm/loaders/DRACOLoader.js',
+ 'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js',
+ 'https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js'
+ ],
+ post: [
+ 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js',
+ 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/RenderPass.js',
+ 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js',
+ 'https://esm.sh/three@0.170.0/examples/jsm/postprocessing/OutputPass.js'
+ ]
+ },
+ {
+ name: 'jsDelivr+esm',
+ core: [
+ 'https://cdn.jsdelivr.net/npm/three@0.170.0/+esm',
+ 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js/+esm',
+ 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/DRACOLoader.js/+esm',
+ 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm',
+ 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js/+esm'
+ ],
+ post: [
+ 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/EffectComposer.js/+esm',
+ 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/RenderPass.js/+esm',
+ 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/UnrealBloomPass.js/+esm',
+ 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/postprocessing/OutputPass.js/+esm'
+ ]
+ }
  ];
 
  let THREE = null, GLTFLoaderCls = null, DRACOLoaderCls = null, OrbitControlsCls = null, RoomEnvCls = null;
@@ -1849,7 +1952,8 @@ const Stage3DController = (() => {
  let modelRoot = null, modelBaseScaleY = 1, modelBaseY = 0;
  let originalMatCache = new Map();
  let holoMatCache = null;
- let rafId = null, isPaused = false, lastTapTime = 0;
+ let rafId = null, isPaused = false, lastTapTime = 0, lastRenderAt = 0, loadSeq = 0;
+ let appliedGraphicSpec = { profile: 'balanced', dpr: Math.min(window.devicePixelRatio || 1, 1.5), shadows: false, bloom: true, targetFps: 60 };
  let defaultCamPos = { x: 0, y: 1.08, z: 2.55 }, defaultTarget = { x: 0, y: 0.92, z: 0 };
 
  function setDiag(text, modeClass, detailText) {
@@ -1873,7 +1977,14 @@ const Stage3DController = (() => {
  if (urlIn && document.activeElement !== urlIn) urlIn.value = NiraVault.get('nira_3d_model_url', '');
  }
 
- function fallbackTo2D(reason, diagDetail) {
+ function setRetryButtonsVisible(show) {
+ const b1 = document.getElementById('btnRetry3dStage');
+ const b2 = document.getElementById('btnStageRetry3d');
+ if (b1) b1.style.display = show ? 'inline-flex' : 'none';
+ if (b2) b2.style.display = show ? 'inline-flex' : 'none';
+ }
+
+ function fallbackTo2D(reason, diagDetail, allowRetry) {
  active3D = false;
  stopLoop();
  const stage = document.getElementById('avatarStage');
@@ -1882,6 +1993,7 @@ const Stage3DController = (() => {
  if (m) m.classList.remove('active');
  AvatarStage.renderMode = 'turntable';
  setDiag(reason || '2D Auto-Fallback (nira_01_avatar.png)', '', diagDetail || '');
+ setRetryButtonsVisible(Boolean(allowRetry));
  }
 
  function activate3DView() {
@@ -1891,8 +2003,9 @@ const Stage3DController = (() => {
  if (stage) stage.classList.add('is-3d-active');
  if (m) m.classList.add('active');
  AvatarStage.renderMode = '3d-glb';
+ setRetryButtonsVisible(false);
  const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
- setDiag('3D GLB • ' + p.label, 'is-3d', activeProviderName ? ('CDN: ' + activeProviderName) : '');
+ setDiag('3D GLB • ' + p.label, 'is-3d', activeProviderName ? ('CDN: ' + activeProviderName + ' • DPR ' + appliedGraphicSpec.dpr + 'x') : ('DPR ' + appliedGraphicSpec.dpr + 'x'));
  startLoop();
  }
 
@@ -2003,7 +2116,9 @@ const Stage3DController = (() => {
  renderer.outputColorSpace = THREE.SRGBColorSpace;
  renderer.toneMapping = THREE.ACESFilmicToneMapping;
  renderer.toneMappingExposure = LIGHTING_PRESETS[lightingPreset].exposure;
- renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+ const initDpr = Math.min(2, Math.max(1, Number(appliedGraphicSpec.dpr) || Math.min(window.devicePixelRatio || 1, 1.5)));
+ renderer.setPixelRatio(initDpr);
+ renderer.shadowMap.enabled = Boolean(appliedGraphicSpec.shadows);
  renderer.setSize(w, h);
  renderer.setClearColor(0x000000, 0);
 
@@ -2012,7 +2127,12 @@ const Stage3DController = (() => {
 
  renderer.domElement.addEventListener('webglcontextlost', (ev) => {
  ev.preventDefault();
- fallbackTo2D('WebGL Context Lost -> 2D Fallback');
+ console.warn('[NIRA 3D] WebGL context lost — switching to 2D Auto-Fallback');
+ disposeCurrentModel();
+ try { if (composer) composer.dispose(); } catch (_) {}
+ composer = null; bloomPass = null; renderer = null; scene = null; camera = null; controls = null;
+ fallbackTo2D('2D Auto-Fallback (WebGL Context Lost)', 'GPU Context Lost — แตะปุ่มลองโหลด 3D ใหม่', true);
+ showToast('WebGL หลุดการเชื่อมต่อ — สลับเป็น 2D สำรองอัตโนมัติค่ะ');
  }, false);
 
  // Double-Tap Reset Camera on 3D Canvas
@@ -2244,6 +2364,11 @@ const Stage3DController = (() => {
  rafId = null;
  return;
  }
+ if (appliedGraphicSpec.targetFps <= 30 && (now - lastRenderAt) < 31) {
+ rafId = requestAnimationFrame(renderTick);
+ return;
+ }
+ lastRenderAt = now;
  const t = now * 0.001;
  // Subtle millimeter breathing keeping feet grounded at Y = 0.00
  if (modelRoot) {
@@ -2320,32 +2445,45 @@ const Stage3DController = (() => {
  return false;
  }
 
+ const mySeq = ++loadSeq;
  let draco = null;
+ let loadTimer = null;
  try {
- setDiag('กำลังโหลดโมเดล 3D GLB... 0%', 'is-loading', activeProviderName ? ('CDN: ' + activeProviderName) : '');
+ setRetryButtonsVisible(false);
+ setDiag('กำลังโหลดโมเดล 3D... 0%', 'is-loading', activeProviderName ? ('CDN: ' + activeProviderName) : '');
  const loader = new GLTFLoaderCls();
  draco = new DRACOLoaderCls();
  draco.setDecoderPath(DRACO_CDN);
  loader.setDRACOLoader(draco);
 
  const gltf = await new Promise((resolve, reject) => {
+ let settled = false;
+ loadTimer = setTimeout(() => {
+ if (settled) return;
+ settled = true;
+ reject(new Error('GLB Download Timeout (' + Math.round(GLB_LOAD_TIMEOUT_MS / 1000) + 's)'));
+ }, GLB_LOAD_TIMEOUT_MS);
  loader.load(
  targetUrl,
- resolve,
+ (res) => { if (settled) return; settled = true; clearTimeout(loadTimer); resolve(res); },
  (xhr) => {
- if (!xhr) return;
+ if (settled || mySeq !== loadSeq || !xhr) return;
+ const cdnNote = activeProviderName ? ('CDN: ' + activeProviderName) : '';
  if (xhr.lengthComputable && xhr.total > 0) {
  const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
- setDiag('กำลังโหลดโมเดล 3D GLB... ' + pct + '%', 'is-loading', activeProviderName ? ('CDN: ' + activeProviderName) : '');
+ const loadedMB = (xhr.loaded / (1024 * 1024)).toFixed(1);
+ const totalMB = (xhr.total / (1024 * 1024)).toFixed(1);
+ setDiag('กำลังโหลดโมเดล 3D... ' + pct + '% (' + loadedMB + ' / ' + totalMB + ' MB)', 'is-loading', cdnNote);
  } else if (xhr.loaded > 0) {
- const mb = (xhr.loaded / (1024 * 1024)).toFixed(1);
- setDiag('กำลังโหลดโมเดล 3D GLB... ' + mb + ' MB', 'is-loading', activeProviderName ? ('CDN: ' + activeProviderName) : '');
+ const loadedMB = (xhr.loaded / (1024 * 1024)).toFixed(1);
+ setDiag('กำลังโหลดโมเดล 3D... ' + loadedMB + ' MB', 'is-loading', cdnNote);
  }
  },
- reject
+ (e) => { if (settled) return; settled = true; clearTimeout(loadTimer); reject(e); }
  );
  });
 
+ if (mySeq !== loadSeq) return false;
  disposeCurrentModel();
  modelRoot = gltf.scene || (gltf.scenes && gltf.scenes[0]);
  if (!modelRoot) throw new Error('Empty GLB scene');
@@ -2355,14 +2493,16 @@ const Stage3DController = (() => {
  frameModelOnPedestal(modelRoot);
  syncAssemblyVisual(AvatarStage.getAssemblyCount(), NiraVault.get('nira_force_solid', '0') === '1');
  syncAuraColor(AuraEngine.getState());
+ applyGraphicSpec(appliedGraphicSpec);
  activate3DView();
  return true;
  } catch (err) {
  console.error('[NIRA 3D GLB]', err);
- const shortErr = (err && err.message ? err.message : String(err || 'glb_load_error')).slice(0, 100);
- fallbackTo2D('2D Auto-Fallback (โหลด .glb ไม่สำเร็จ)', shortErr);
+ const shortErr = (err && err.message ? err.message : String(err || 'glb_load_error')).slice(0, 110);
+ fallbackTo2D('2D Auto-Fallback (โหลด .glb ไม่สำเร็จ)', shortErr, true);
  return false;
  } finally {
+ if (loadTimer) clearTimeout(loadTimer);
  if (draco) { try { draco.dispose(); } catch (_) {} }
  }
  }
@@ -2405,12 +2545,47 @@ const Stage3DController = (() => {
  await initAndLoad(val);
  }
 
+ function applyGraphicSpec(spec) {
+ if (!spec || typeof spec !== 'object') return;
+ const nextDpr = Math.min(2, Math.max(1, Number(spec.dpr) || appliedGraphicSpec.dpr || 1.5));
+ const nextShadows = Boolean(spec.shadows);
+ const nextBloom = spec.bloom !== undefined ? Boolean(spec.bloom) : bloomEnabled;
+ const nextFps = Number(spec.targetFps) === 30 ? 30 : 60;
+ appliedGraphicSpec = {
+ profile: String(spec.profile || appliedGraphicSpec.profile || 'balanced'),
+ dpr: nextDpr,
+ shadows: nextShadows,
+ bloom: nextBloom,
+ targetFps: nextFps
+ };
+ bloomEnabled = nextBloom;
+ if (renderer) {
+ renderer.setPixelRatio(nextDpr);
+ renderer.shadowMap.enabled = nextShadows;
+ if (keyLight) keyLight.castShadow = nextShadows;
+ handleResize();
+ }
+ syncControlLabels();
+ if (active3D) {
+ const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
+ setDiag('3D GLB • ' + p.label, 'is-3d', (activeProviderName ? ('CDN: ' + activeProviderName + ' • ') : '') + 'DPR ' + nextDpr + 'x/' + nextFps + 'fps');
+ }
+ }
+
+ async function retryLoad3D() {
+ enabled3D = true;
+ NiraVault.set('nira_3d_enabled', '1');
+ showToast('กำลังลองโหลดเวที 3D GLB ใหม่ค่ะ');
+ return initAndLoad();
+ }
+
  return {
- initAndLoad, setLightingPreset, toggleLightingPreset, toggleBloom, toggle3DEnabled,
+ initAndLoad, retryLoad3D, applyGraphicSpec, setLightingPreset, toggleLightingPreset, toggleBloom, toggle3DEnabled,
  saveCustomUrlFromDrawer, syncAssemblyVisual, syncAuraColor, setOverdriveMode, setAudioPulse,
  resetCamera, setAutoRotate, isActive: () => active3D
  };
 })();
+window.Stage3DController = Stage3DController;
 
 function handleAvatarTap() {
  if (BottomDrawerController.getSnap() !== 'peek') { BottomDrawerController.snapTo('peek'); return; }
@@ -2499,6 +2674,7 @@ const LeftDrawerController = (() => {
  document.getElementById('leftDrawerBackdrop').classList.add('open');
  updateVaultHealthUI();
  window.NiraPluginRegistry.renderHubUI();
+ syncCharacterStudioControlsUI();
  }
  function close() {
  isOpen = false;
@@ -2764,7 +2940,9 @@ const LiveVoiceEngine = (() => {
  function setBubble(el, html, lat) { el.innerHTML = '<div class="msg-body">' + html + '</div><div class="msg-meta">' + buildMetaHtml(lat) + '</div>'; }
  function flushTranscript(who) {
  if (who === 'user' && userBuf.trim()) {
- const h = '[MIC] ' + escapeHtml(userBuf.trim());
+ const spokenTxt = userBuf.trim();
+ try { if (window.NiraCharacterStudio && typeof window.NiraCharacterStudio.recordUserMessage === 'function') window.NiraCharacterStudio.recordUserMessage(spokenTxt); } catch (e) {}
+ const h = '[MIC] ' + escapeHtml(spokenTxt);
  if (userBubble) setBubble(userBubble, h, null); else addLog(h, 'user');
  userBuf = ''; userBubble = null;
  }
@@ -2926,9 +3104,12 @@ const LiveVoiceEngine = (() => {
  if (!k) { showToast('[KEY] กรุณากรอก Live API Key ในเมนูตั้งค่าก่อนเริ่มคุยสดค่ะ'); openSettings(); return; }
  ensureOutputAudio();
  provider = NiraVault.get('nira_live_provider', 'gemini'); lastUserSpeechEndAt = 0; turnLatSec = null; active = true;
+ syncStudioVoiceDucking(true);
+ const svp = getStudioVoiceParamsSafe();
+ const resolvedVoice = (svp && svp.baseVoice) ? svp.baseVoice : NiraVault.get('nira_live_voice', 'Kore');
  try {
- if (provider === 'openai') await startOpenAI(k, NiraVault.get('nira_live_model', '').trim(), NiraVault.get('nira_live_voice', 'Kore'));
- else await startGemini(k, NiraVault.get('nira_live_model', '').trim(), NiraVault.get('nira_live_voice', 'Kore'));
+ if (provider === 'openai') await startOpenAI(k, NiraVault.get('nira_live_model', '').trim(), NiraVault.get('nira_live_voice', 'shimmer'));
+ else await startGemini(k, NiraVault.get('nira_live_model', '').trim(), resolvedVoice);
  } catch (err) {
  stop(); showToast('[ERR] เริ่มคุยสดไม่สำเร็จค่ะ'); addLog('[ERR] เริ่มคุยสดไม่สำเร็จค่ะ: ' + escapeHtml(err.message || 'Check mic/Key'), 'alert');
  }
@@ -2941,7 +3122,9 @@ const LiveVoiceEngine = (() => {
  rebinding = true;
  const k = (NiraVault.get('nira_live_key', '') || NiraVault.get('nira_ai_key', '')).trim();
  if (ws) { try { ws.onclose = null; ws.close(1000, 'rebind'); } catch (e) {} ws = null; }
- try { await startGemini(k, NiraVault.get('nira_live_model', '').trim(), NiraVault.get('nira_live_voice', 'Kore')); } finally { rebinding = false; }
+ const svpR = getStudioVoiceParamsSafe();
+ const rVoice = (svpR && svpR.baseVoice) ? svpR.baseVoice : NiraVault.get('nira_live_voice', 'Kore');
+ try { await startGemini(k, NiraVault.get('nira_live_model', '').trim(), rVoice); } finally { rebinding = false; }
  }
  }
  function stop() {
@@ -2954,6 +3137,7 @@ const LiveVoiceEngine = (() => {
  if (dc) { try { dc.close(); } catch (e) {} dc = null; }
  if (pc) { try { pc.close(); } catch (e) {} pc = null; }
  const el = document.getElementById('rtcRemoteAudio'); if (el) el.srcObject = null;
+ syncStudioVoiceDucking(false);
  updateLiveUI(false, 'Audio-Only Mode • NIRA พร้อมรับฟังค่ะ');
  AuraEngine.setState('ready');
  }
@@ -2996,7 +3180,12 @@ const FallbackVoice = (() => {
  const lv = vs.filter((v) => v.lang && v.lang.toLowerCase().startsWith(px));
  const fv = lv.find((v) => /(female|premwadee|kanya|samantha|victoria|google ไทย)/i.test(v.name)) || lv[0];
  if (fv) u.voice = fv;
- u.lang = currentLang; u.rate = 1.02; u.pitch = 1.08;
+ const vp = getStudioVoiceParamsSafe();
+ u.lang = currentLang;
+ u.rate = vp && typeof vp.rate === 'number' ? vp.rate : 1.02;
+ u.pitch = vp && typeof vp.pitch === 'number' ? vp.pitch : 1.08;
+ u.volume = vp && typeof vp.voiceVolume === 'number' ? vp.voiceVolume : 0.95;
+ syncStudioVoiceDucking(true);
  let started = false;
  const w = setTimeout(() => { if (!started) AuraEngine.stopSpeaking('ready'); }, 1500);
  u.onstart = () => { started = true; clearTimeout(w); AuraEngine.startSpeaking(); stopT = setTimeout(() => AuraEngine.stopSpeaking('ready'), Math.max(2200, clean.length * 125)); };
@@ -3049,7 +3238,7 @@ window.FallbackVoice = FallbackVoice;
 /* --- MODULE 8: PERSONAL ASSISTANT CORE, NOTES, SCHEDULE & HOME ISOLATION --- */
 let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
 const appNotifications = [
- { ts: formatClockHMS(), text: 'NIRA V3.3.6 NIRA01 Phase B & 3D GLB Stage (VC 24) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
+ { ts: formatClockHMS(), text: 'NIRA V3.3.7 Character Studio, Phase B & 3D GLB Stage (VC 25) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
 ];
 
 function addLog(text, type, lat) {
@@ -3188,7 +3377,7 @@ function tryOfflineConversationalReply(text) {
  const t = text.trim(), h = new Date().getHours(), owner = getOwnerDisplayName();
  if (/(สวัสดี|หวัดดี|ฮัลโหล|อรุณสวัสดิ์|สบายดีไหม|อยู่ไหม|นิร่า)/i.test(t) || /^(hi|hello)\b/i.test(t)) {
  const rep = currentLang === 'en-US'
- ? 'Hello ' + owner + '. NIRA V3.3.6 is ready—would you like a daily briefing, note, or schedule update?'
+ ? 'Hello ' + owner + '. NIRA V3.3.7 is ready—would you like a daily briefing, note, or schedule update?'
  : (h < 12 ? 'สวัสดีตอนเช้าค่ะ ' : (h < 17 ? 'สวัสดีตอนบ่ายค่ะ ' : 'สวัสดีตอนเย็นค่ะ ')) + owner + ' ดิฉันพร้อมดูแลแล้วค่ะ ให้ช่วยบรีฟงาน จดโน้ต หรือดูตารางนัดหมายดีคะ';
  addLog(rep, 'nira'); FallbackVoice.speak(rep); return true;
  }
@@ -3210,6 +3399,11 @@ async function handleInputSend() {
  if (BottomDrawerController.getSnap() === 'peek') BottomDrawerController.snapTo('half');
  addLog(escapeHtml(raw), 'user');
  const text = normalizeThaiSTT(raw);
+ try {
+ if (window.NiraCharacterStudio && typeof window.NiraCharacterStudio.recordUserMessage === 'function') {
+ window.NiraCharacterStudio.recordUserMessage(raw);
+ }
+ } catch (e) {}
 
  const hasTradingPlugin = window.NiraPluginRegistry.list().some((p) => p.id === 'trading-drawer');
  if (isTradingIntent(text) && !hasTradingPlugin) {
@@ -3323,7 +3517,7 @@ function openSettings() {
  document.getElementById('cfgChatId').value = NiraVault.get('nira_chat_id', '');
  document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '');
  document.getElementById('vaultStatusInfo').innerHTML =
- '<b>Build:</b> NIRA V3.3.6 NIRA01 Phase B & 3D GLB Stage (VC 24)<br>' +
+ '<b>Build:</b> NIRA V3.3.7 Character Studio, Phase B & 3D GLB Stage (VC 25)<br>' +
  '<b>Whitelist:</b> <code>' + escapeHtml(SecurityGuard.getMaskedAdminChatId()) + '</code> | <b>2FA PIN:</b> ' + (SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set') + '<br>' +
  '<b>Dormant Trading Keys Preserved:</b> ' + NiraVault.countDormantTradingKeys() + ' keys (คงเดิม 100% ห้ามลบทิ้ง)';
  document.getElementById('settingsModal').classList.add('open');
@@ -3354,7 +3548,7 @@ async function saveSettings() {
  updateTopGreeting();
  if (lang !== currentLang) await setLanguage(lang, false);
  else if (LiveVoiceEngine.isActive()) await LiveVoiceEngine.rebindLanguageLive();
- showToast('✓ บันทึกการตั้งค่า V3.3.6 (VC 24) ลง 3-Layer Vault แล้วค่ะ');
+ showToast('✓ บันทึกการตั้งค่า V3.3.7 (VC 25) ลง 3-Layer Vault แล้วค่ะ');
 }
 function openNotifications() {
  const list = document.getElementById('notifList');
@@ -3392,13 +3586,22 @@ window.addEventListener('nira:phase-b-sync', (ev) => {
  AvatarStage.setOverdriveMode(!!ev.detail.overdrive);
  }
 });
+window.addEventListener('nira:character-studio-updated', (ev) => {
+ syncCharacterStudioControlsUI(ev && ev.detail ? ev.detail.profile : null);
+});
+window.addEventListener('nira:graphics-spec-applied', (ev) => {
+ if (ev && ev.detail && typeof Stage3DController !== 'undefined' && typeof Stage3DController.applyGraphicSpec === 'function') {
+ Stage3DController.applyGraphicSpec(ev.detail);
+ }
+ syncCharacterStudioControlsUI();
+});
 function updateNetworkStatus() {
  const on = navigator.onLine !== false;
  document.getElementById('btnLiveToggle').classList.toggle('offline', !on);
 }
 
-/* --- MODULE 9: BOOTSTRAP NIRA V3.3.6 (VERSION CODE 24 | NIRA01 PHASE B + THREE.JS MULTI-CDN) --- */
-(async function bootstrapNiraV332() {
+/* --- MODULE 9: BOOTSTRAP NIRA V3.3.7 (VERSION CODE 25 | CHARACTER STUDIO + LARGE-GLB) --- */
+(async function bootstrapNiraV337() {
  const wm = document.getElementById('welcomeMeta');
  if (wm) wm.innerHTML = buildMetaHtml(null);
 
@@ -3442,6 +3645,7 @@ function updateNetworkStatus() {
 <script src="./nira_phase_b_engine.js"></script>
 <script src="./nira_phase_b_ui.js"></script>
 <script src="./nira_phase_b_views.js"></script>
+<script src="./nira_character_studio.js"></script>
 </body>
 </html>
-<!-- EOF_VERIFIED: index_V3.3.6.html -->
+<!-- EOF_VERIFIED: index_V3.3.7.html -->
