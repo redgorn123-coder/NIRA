@@ -1,8 +1,8 @@
 /* ============================================================================
- * NIRA — Personal Executive AI Avatar V3.3.6 (NIRA01 UI Shell & Tabs 2-3 — QA P2 Fix)
- * Delivery File : nira_phase_b_ui_V3.3.6.js (Runtime: nira_phase_b_ui.js)
- * Directive : NIRA-SPEC-2026-V33-5-NIRA01-UI-OVERHAUL-01 (QA Remediation Patch)
- * Upgraded From : nira_phase_b_ui_V3.3.5.js (Modified-Only Stepwise)
+ * NIRA — Personal Executive AI Avatar V3.3.7 (NIRA01 UI Shell + Blueprint Lore Hooks)
+ * Delivery File : nira_phase_b_ui_V3.3.7.js (Runtime: nira_phase_b_ui.js)
+ * Directive : NIRA-SPEC-2026-V33-15-BLUEPRINT-LORE-01 (Batch 2/3 Surgical Patch)
+ * Upgraded From : nira_phase_b_ui_V3.3.6.js (Modified-Only Stepwise)
  * Architecture : Vanilla ES6+ IIFE | Scoped CSS (.pb-*) | 100% Inline SVG
  * Performance : 60fps | Zero 1s syncDroneState | Timer Paused on hidden
  * Safety : Playful Layer Only | Zero-PII | Strict Privilege Wall
@@ -10,7 +10,7 @@
 (function (global) {
  'use strict';
 
- const VERSION = '3.3.6';
+ const VERSION = '3.3.7';
  const STYLE_ID = 'nira-phase-b-styles';
  const MODAL_ID = 'pbDetailModal';
  const SUBVIEW_ID = 'pbSubViewOverlay';
@@ -160,6 +160,11 @@ body.pb-overdrive-on .stage-ambient-glow{background:radial-gradient(circle,rgba(
  const st = document.createElement('style');
  st.id = STYLE_ID;
  st.textContent = SCOPED_CSS;
+ st.textContent += '.pb-lore-box{margin-top:4px;padding:8px 10px;border-radius:11px;background:rgba(12,28,52,0.72);border:1px solid rgba(56,189,248,0.34);border-left:3px solid #38bdf8;display:flex;flex-direction:column;gap:4px;}' +
+ '.pb-lore-ttl{font-size:9.8px;font-weight:800;color:#7dd3fc;letter-spacing:0.2px;}' +
+ '.pb-lore-txt{font-size:11px;color:#e0f2fe;line-height:1.48;}' +
+ '.pb-lore-enc{font-size:10.4px;color:#94a3b8;font-family:monospace;}' +
+ '.pb-lore-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:12px;background:linear-gradient(135deg,rgba(14,34,64,0.88),rgba(8,20,40,0.92));border:1px solid rgba(56,189,248,0.38);}';
  document.head.appendChild(st);
  }
 
@@ -535,7 +540,11 @@ body.pb-overdrive-on .stage-ambient-glow{background:radial-gradient(circle,rgba(
  '</div>' + apexBox;
  }
 
- return '<div class="pb-root">' + renderResourceBar(st, prog, drone) + subTabs + bodyHtml + '</div>';
+ const loreUnlocked = (global.NiraStoryLore && typeof global.NiraStoryLore.getUnlockedCount === 'function') ? global.NiraStoryLore.getUnlockedCount() : 1;
+ const loreTotal = (global.NiraStoryLore && global.NiraStoryLore.DATA && Array.isArray(global.NiraStoryLore.DATA.chapters)) ? global.NiraStoryLore.DATA.chapters.length : 8;
+ const loreShortcut = '<div class="pb-lore-bar"><div><div class="pb-lore-ttl">สมุดพิมพ์เขียวความทรงจำ NIRA</div><div class="pb-sub">กู้คืนแฟ้มอดีตตามจำนวนชิ้นส่วน 0/30 → 30/30</div></div>' +
+ '<button type="button" class="pb-btn pb-btn-sm" data-pb-act="open-story-lore">สมุดพิมพ์เขียวความทรงจำ (' + loreUnlocked + '/' + loreTotal + ')</button></div>';
+ return '<div class="pb-root">' + renderResourceBar(st, prog, drone) + subTabs + loreShortcut + bodyHtml + '</div>';
  }
 
  // ============================================================================
@@ -636,6 +645,15 @@ body.pb-overdrive-on .stage-ambient-glow{background:radial-gradient(circle,rgba(
  '<div class="pb-item-info"><div class="pb-item-ttl" style="color:' + meta.color + '">' + esc(p.id + ' • ' + meta.label) + '</div>' +
  '<div class="pb-item-ttl">' + esc(p.name) + '</div><div class="pb-item-sub">' + esc(p.geometryTh || p.geometry) + ' | x' + qty + ' (ว่าง ' + spare + ') | ' + dur + '%</div></div></div>' +
  '<div class="pb-sub">' + esc(p.effect || p.desc) + '</div>' +
+ (function () {
+ if (!global.NiraStoryLore || typeof global.NiraStoryLore.getPartMemoryFragment !== 'function') return '';
+ const hasPart = qty > 0 || eqOnChar;
+ const frag = global.NiraStoryLore.getPartMemoryFragment(p.id);
+ if (!frag) return '';
+ return '<div class="pb-lore-box"><div class="pb-lore-ttl">เศษความทรงจำที่กู้คืนได้</div>' +
+ (hasPart ? '<div class="pb-lore-txt">' + esc(frag) + '</div>' : '<div class="pb-lore-enc">[ENCRYPTED // เก็บกู้ชิ้นส่วนนี้เพื่ออ่านความทรงจำ]</div>') +
+ '</div>';
+ })() +
  '<div class="pb-row">' + eqBtn + lockBtn + '<button type="button" class="pb-btn pb-btn-danger" data-pb-act="deconstruct" data-pb-id="' + p.id + '"' + (decOff ? ' disabled' : '') + '>' + (isU ? 'ห้ามย่อยถาวร' : 'ย่อย +' + p.deconstructShards) + '</button></div>' +
  '<button type="button" class="pb-btn pb-btn-sm" data-pb-act="close-modal">ปิด</button></div>';
  } else {
@@ -671,6 +689,7 @@ body.pb-overdrive-on .stage-ambient-glow{background:radial-gradient(circle,rgba(
  if (act === 'preview-part') { uiState.previewPartId = id; renderAll(); return; }
  if (act === 'inspect-part') { uiState.modalItem = { type: 'part', id }; renderAll(); return; }
  if (act === 'inspect-junk') { uiState.modalItem = { type: 'junk', id }; renderAll(); return; }
+ if (act === 'open-story-lore') { if (global.NiraStoryLore && typeof global.NiraStoryLore.openModal === 'function') global.NiraStoryLore.openModal(); else notify('กำลังโหลดสมุดพิมพ์เขียวความทรงจำ...', false); return; }
  if (act === 'close-modal') { closeDetailModal(); return; }
  if (act === 'close-sub') { closeSubView(); return; }
  if (act === 'open-sub') { openSubView(id, { slot: Number(btn.getAttribute('data-pb-slot') || 0) }); return; }
@@ -827,4 +846,4 @@ body.pb-overdrive-on .stage-ambient-glow{background:radial-gradient(circle,rgba(
  formatSec: fmtSec, getUiState: () => Object.assign({}, uiState)
  });
 })(typeof window !== 'undefined' ? window : globalThis);
-// EOF_VERIFIED: nira_phase_b_ui_V3.3.6.js
+// EOF_VERIFIED: nira_phase_b_ui_V3.3.7.js
