@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%230d1d33'/%3E%3Cstop offset='100%25' stop-color='%23060b14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='50' fill='none' stroke='%2338bdf8' stroke-width='4.5'/%3E%3Cellipse cx='64' cy='96' rx='36' ry='10' fill='none' stroke='%2310b981' stroke-width='3.5'/%3E%3Ccircle cx='64' cy='50' r='16' fill='none' stroke='%237dd3fc' stroke-width='3.5'/%3E%3C/svg%3E">
-<title>NIRA V3.3.10 — Unified Master Stage, Close-Up Zoom &amp; Cyber Lab</title>
+<title>NIRA V3.3.11 — Cyber Lab Stage, 3-Tier Memory Brain &amp; Cloud Sync</title>
 <script type="importmap">
 {
  "imports": {
@@ -20,10 +20,10 @@
 </script>
 <style>
 /* ============================================================================
- * NIRA V3.3.10 — UNIFIED MASTER STAGE, CLOSE-UP ZOOM & NATURAL CYBER LAB (VERSION CODE 28)
- * Ref Design: Cyber Lab Capsules + Unified MasterHoloPedestal + Overhead Lab Lighting + NIRA Profile UI
- * Directive: NIRA-SPEC-2026-V33-10-MASTER-STAGE-ZOOM-01 (Single-Track PWA Surgical Patch)
- * Upgraded From: index_V3.3.9.html (VC 27 -> VC 28 | SceneBackdropRegistry + MasterStage + Close-Up Zoom)
+ * NIRA V3.3.11 — CYBER LAB CAPSULE STAGE, 3-TIER MEMORY BRAIN & CLOUD BRIDGE (VERSION CODE 29)
+ * Ref Design: 7258.png (Clear Cyber Lab Capsules + Concentric Cyan Pedestal) + Fast-Response Brain
+ * Directive: NIRA-SPEC-2026-V33-11-LAB-STAGE-BRAIN-CLOUD-01 (Batch 4/4 — Single-Track PWA Surgical Patch)
+ * Upgraded From: index_V3.3.10.html (VC 28 -> VC 29 | Lab Backdrop + Cyan Pedestal + Brain/Cloud)
  * ============================================================================ */
 :root {
  --bg-core: #060b14;
@@ -895,7 +895,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="console-box" id="consoleBox">
  <div class="msg nira" id="welcomeMsg">
- <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.10 (Unified Master Stage • Close-Up Zoom • VC 28)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
+ <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.11 (Cyber Lab Stage • 3-Tier Brain • VC 29)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
  <div class="msg-meta" id="welcomeMeta"></div>
  </div>
  </div>
@@ -1028,8 +1028,8 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <aside class="left-drawer" id="leftDrawer" aria-label="Navigation & System Drawer">
  <div class="ld-head">
  <div>
- <div class="ld-brand">NIRA V3.3.10</div>
- <div class="ld-sub">Master Stage &amp; Zoom • VC 28</div>
+ <div class="ld-brand">NIRA V3.3.11</div>
+ <div class="ld-sub">Lab Stage • Brain &amp; Cloud • VC 29</div>
  </div>
  <button type="button" class="btn-mini" onclick="LeftDrawerController.close()" aria-label="Close">✕</button>
  </div>
@@ -1131,6 +1131,13 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <button type="button" class="btn-pill primary" id="btnLdOpenCharStudio" onclick="openCharacterStudioSafely('voice')">เปิดสตูดิโอ</button>
  </div>
  <div class="ld-row">
+ <span>ความจำ 3 ระดับ &amp; คลาวด์</span>
+ <div class="row-inline">
+ <button type="button" class="btn-pill" id="btnLdOpenMemoryBrain" onclick="openMemoryBrainSafely()">ความจำ 3 ระดับ</button>
+ <button type="button" class="btn-mini" id="btnLdOpenCloudSync" onclick="openCloudConnectorSafely()">คลาวด์</button>
+ </div>
+ </div>
+ <div class="ld-row">
  <span>เพลงคลอเบาๆ (Ambient BGM)</span>
  <button type="button" class="btn-pill" id="btnLdBgmToggle" onclick="toggleStudioBgmSafely()">BGM OFF</button>
  </div>
@@ -1187,7 +1194,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="modal">
  <h3>
  <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path></svg>
- <span>ตั้งค่า NIRA V3.3.10 (VC 28) &amp; 3-Layer Local Vault</span>
+ <span>ตั้งค่า NIRA V3.3.11 (VC 29) &amp; 3-Layer Local Vault</span>
  </h3>
  <div class="modal-sep">1) บุคลิกภาพ &amp; ภาษา (Zero-PII Local Vault)</div>
  <div class="field-grp"><label>ชื่อเรียกผู้บริหาร (เก็บเฉพาะในเครื่อง)</label><input type="text" class="field-in" id="cfgOwnerName" placeholder="เช่น คุณผู้บริหาร (เว้นว่างได้)" autocomplete="off"></div>
@@ -1200,7 +1207,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div style="font-size:11px;color:#bae6fd;"><b>Character Studio V3.3.7</b><br><span style="font-size:10px;color:var(--txt-dim);">ปรับเสียง นิสัย เพลงคลอ กราฟิก และความทรงจำ</span></div>
  <button type="button" class="btn-pill primary" id="btnCfgOpenCharStudio" onclick="closeModal('settingsModal'); openCharacterStudioSafely('voice');">ตั้งค่าตัวละคร</button>
  </div>
- <div class="modal-sep">1.5) เวที 3D GLB &amp; สูตรจัดแสงสว่าง (V3.3.10)</div>
+ <div class="modal-sep">1.5) เวที 3D GLB &amp; สูตรจัดแสงสว่าง (V3.3.11)</div>
  <div class="field-grp"><label>โหมดแสดงผลตัวละคร</label>
  <select class="field-sel" id="cfg3dEnabled"><option value="1">3D GLB Stage (Auto-Fallback 2D)</option><option value="0">2D Classic Stage (ประหยัดพลังงาน)</option></select>
  </div>
@@ -1271,9 +1278,9 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
 <script>
 /* ============================================================================
- * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.10 (UNIFIED MASTER STAGE & CLOSE-UP ZOOM)
- * Delivery: index_V3.3.10.html (Runtime: index.html) | Package: com.htmltoapk.nira
- * Directive: NIRA-SPEC-2026-V33-10-MASTER-STAGE-ZOOM-01 | Version Code: 28 (VC 27 -> 28)
+ * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.11 (LAB STAGE, 3-TIER BRAIN & CLOUD SYNC)
+ * Delivery: index_V3.3.11.html (Runtime: index.html) | Package: com.htmltoapk.nira
+ * Directive: NIRA-SPEC-2026-V33-11-LAB-STAGE-BRAIN-CLOUD-01 (Batch 4/4) | Version Code: 29 (VC 28 -> 29)
  * Patched Summary:
  * - Fix #1: BottomDrawerController unified tap/drag threshold (< 6px tap, >= 6px drag)
  * - Fix #2: AvatarStage.init strict NaN check supporting 0/30 persistence cleanly
@@ -1422,19 +1429,39 @@ function cycleStudioDprSafely() {
  syncCharacterStudioControlsUI();
  showToast('ปรับกราฟิกเป็น ' + nextSpec.profile.toUpperCase() + ' (DPR ' + nextSpec.dpr.toFixed(1) + 'x) แล้วค่ะ');
 }
-function getSystemPrompt() {
+function openMemoryBrainSafely(tabName) {
+ if (typeof LeftDrawerController !== 'undefined') LeftDrawerController.close();
+ if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.openMemoryModal === 'function') {
+ window.NiraMemoryBrain.openMemoryModal(tabName || 'long');
+ } else {
+ showToast('กำลังโหลดโมดูลความจำ 3 ระดับ...');
+ }
+}
+function openCloudConnectorSafely() {
+ if (typeof LeftDrawerController !== 'undefined') LeftDrawerController.close();
+ if (window.NiraCloudConnector && typeof window.NiraCloudConnector.openCloudModal === 'function') {
+ window.NiraCloudConnector.openCloudModal();
+ } else {
+ showToast('กำลังโหลดโมดูล Cloud Connector...');
+ }
+}
+function getSystemPrompt(userText, opts) {
  const owner = getOwnerDisplayName();
  const pStyle = NiraVault.get('nira_persona_style', 'exec');
- const pbCtx = getPhaseBPromptSuffix();
- const csCtx = getCharacterStudioPromptSuffix();
+ // V3.3.11 Patch 5: Fast-Response & On-Demand Token Optimizer via NiraMemoryBrain
+ try {
+ if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.buildOptimizedPrompt === 'function') {
+ return window.NiraMemoryBrain.buildOptimizedPrompt(userText || '', Object.assign({ lang: currentLang, ownerName: owner, personaStyle: pStyle }, opts || {}));
+ }
+ } catch (e) {}
  if (currentLang === 'en-US') {
- return 'You are NIRA, ' + owner + "'s calm, intelligent female executive personal assistant on V3.3.10 (VC 28) Unified Master Stage, Character Studio & NIRA01 Phase B Shell. Keep replies concise (2-3 sentences), never output thought traces. Trading features are decoupled from Home mode; if asked for trading actions, politely explain Home Standard Mode is active without the Trading Plug-in." + pbCtx + csCtx;
+ return 'You are NIRA, ' + owner + "'s calm female personal assistant on V3.3.11 (VC 29). Reply naturally in 1-2 short sentences, never output thought traces. Companion layer only (trading decoupled).";
  }
  const pronoun = pStyle === 'friendly'
- ? 'ในโหมดงานบริหารใช้ "ดิฉัน / ค่ะ" และโหมดผ่อนคลายใช้ "หนู / ค่ะ" ได้โดยไม่สลับกลางประโยค (ห้ามใช้ "ผม/ครับ") '
- : 'ใช้สรรพนาม "ดิฉัน" และลงท้าย "ค่ะ" ทุกประโยคอย่างสม่ำเสมอ (ห้ามใช้ "ผม/ครับ") ';
- return 'คุณคือ NIRA (นิร่า) ผู้ช่วยส่วนตัวระดับผู้บริหารของ ' + owner + ' บนหน้าจอ Unified Master Stage Home V3.3.10 (VC 28) สุขุม ฉลาด อบอุ่น ' + pronoun +
- 'ตอบภาษาไทยกระชับไม่เกิน 2-3 ประโยค ห้ามแสดง Thought Trace โฟกัสงานผู้ช่วยส่วนตัว (แชท, โน้ต, ตารางนัด, บรีฟงานประจำวัน) หากผู้ใช้ถามคำสั่งระบบเทรด ให้แจ้งสุภาพว่าขณะนี้อยู่ในโหมดหน้า Home มาตรฐานและยังไม่ได้ติดตั้งปลั๊กอินระบบเทรด' + pbCtx + csCtx;
+ ? 'ใช้ "ดิฉัน/ค่ะ" หรือ "หนู/ค่ะ" '
+ : 'ใช้ "ดิฉัน/ค่ะ" เสมอ ';
+ return 'คุณคือ NIRA ผู้ช่วยหญิงส่วนตัวของ ' + owner + ' (V3.3.11 VC 29) ' + pronoun +
+ 'ตอบสั้นกระชับ 1-2 ประโยคเป็นธรรมชาติ ไม่เกริ่นยาว ไม่ถามซ้ำทุกท้ายประโยค ห้ามแสดง Thought Trace และแยกส่วนจากระบบเทรด 100%';
 }
 function sanitizeAssistantDisplayText(rawText) {
  let txt = String(rawText || '');
@@ -1462,6 +1489,7 @@ const NiraVault = (() => {
  'nira_assembly_count', 'nira_force_solid', 'nira_theme', 'nira_audio_only',
  'nira_3d_enabled', 'nira_3d_lighting_preset', 'nira_3d_bloom_enabled', 'nira_3d_model_url',
  'nira_character_studio_v1', 'nira_screen_calib_v1', 'nira_3d_backdrop_id',
+ 'nira_memory_brain_v1', 'nira_cloud_connector_v1',
  'nira_token', 'nira_chat_id', 'nira_pin', 'nira_tg_bot_username', 'nira_cmd_queue_url',
  'nira_telemetry_url', 'nira_telemetry_token', 'nira_mask_balances',
  'nira_emergency_locked', 'nira_seen_tg_ids', 'nira_last_greet_slot'
@@ -1894,7 +1922,7 @@ const AvatarStage = (() => {
 window.AvatarStage = AvatarStage;
 
 
-/* --- MODULE 4B: THREE.JS UNIFIED MASTER STAGE, BACKDROP REGISTRY & CLOSE-UP ZOOM (V3.3.10) --- */
+/* --- MODULE 4B: THREE.JS CYBER LAB CAPSULE STAGE & CONCENTRIC CYAN PEDESTAL (V3.3.11) --- */
 function toggleHideUi(forceVal) {
  const next = typeof forceVal === 'boolean' ? forceVal : !document.body.classList.contains('ui-hidden');
  document.body.classList.toggle('ui-hidden', next);
@@ -1903,8 +1931,9 @@ function toggleHideUi(forceVal) {
 const Stage3DController = (() => {
  const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0';
  const DRACO_CDN = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
+ const PEDESTAL_READY_HEX = 0x00e5ff;
  const AURA_COLORS = {
- ready: 0x10b981,
+ ready: 0x00e5ff,
  listening: 0x38bdf8,
  speaking: 0xf59e0b,
  alert: 0xef4444
@@ -2001,7 +2030,7 @@ const Stage3DController = (() => {
  let labBgCanvas = null, labBgTexture = null, labBgNaturalW = 768, labBgNaturalH = 1366;
  let activeBackdropId = 'cyber_lab_capsules', backdropLoadSeq = 0;
  const BACKDROP_CATALOG = {
- cyber_lab_capsules: { id: 'cyber_lab_capsules', label: 'Cyber Lab Capsules', urls: ['./scene_lab.jpg', './scene_tactical.jpg'], blurPx: 4, brightness: 0.74, tint: 'rgba(12, 38, 72, 0.20)' },
+ cyber_lab_capsules: { id: 'cyber_lab_capsules', label: 'Cyber Lab Capsules', urls: ['./scene_lab.png', './scene_lab.jpg', './scene_tactical.jpg'], blurPx: 1.5, brightness: 0.88, tint: 'rgba(10, 32, 64, 0.10)' },
  tactical_ops: { id: 'tactical_ops', label: 'Tactical Ops', urls: ['./scene_tactical.jpg'], blurPx: 4, brightness: 0.72, tint: 'rgba(8, 28, 54, 0.26)' },
  morning_lounge: { id: 'morning_lounge', label: 'Morning Lounge', urls: ['./scene_morning.jpg', './scene_lab.jpg'], blurPx: 4, brightness: 0.80, tint: 'rgba(20, 48, 76, 0.16)' },
  exec_night: { id: 'exec_night', label: 'Exec Night', urls: ['./scene_exec_night.jpg', './scene_tactical.jpg'], blurPx: 4, brightness: 0.68, tint: 'rgba(6, 18, 38, 0.30)' },
@@ -2319,19 +2348,32 @@ const Stage3DController = (() => {
  ctx.lineTo(w - inset, y);
  ctx.stroke();
  }
- // Left & Right Cryo/Character Capsule Bays (Soft Depth-of-Field Silhouette)
- const capCoords = [[0.06, 0.20, 0.15, 0.44], [0.79, 0.20, 0.15, 0.44]];
+ // Overhead Rectangular Lab Ceiling Light Panels (7258.png style)
+ [[0.24, 0.04, 0.52, 0.022], [0.16, 0.09, 0.22, 0.014], [0.62, 0.09, 0.22, 0.014]].forEach(([lx, ly, lw, lh]) => {
+ ctx.fillStyle = 'rgba(218, 244, 255, 0.34)';
+ ctx.fillRect(lx * w, ly * h, lw * w, lh * h);
+ });
+ // Left & Right Cryo/Character Capsule Bays (Clear Futuristic Lab Silhouette)
+ const capCoords = [[0.04, 0.19, 0.18, 0.48], [0.78, 0.19, 0.18, 0.48]];
  capCoords.forEach(([cx, cy, cw, ch]) => {
  const x = cx * w, y = cy * h, rw = cw * w, rh = ch * h;
  const cg = ctx.createLinearGradient(x, y, x, y + rh);
- cg.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
- cg.addColorStop(0.5, 'rgba(14, 165, 233, 0.08)');
- cg.addColorStop(1, 'rgba(56, 189, 248, 0.20)');
+ cg.addColorStop(0, 'rgba(0, 229, 255, 0.32)');
+ cg.addColorStop(0.18, 'rgba(56, 189, 248, 0.14)');
+ cg.addColorStop(0.82, 'rgba(14, 165, 233, 0.14)');
+ cg.addColorStop(1, 'rgba(0, 229, 255, 0.34)');
  ctx.fillStyle = cg;
  ctx.fillRect(x, y, rw, rh);
- ctx.strokeStyle = 'rgba(125, 211, 252, 0.26)';
- ctx.lineWidth = 2;
+ ctx.strokeStyle = 'rgba(125, 211, 252, 0.44)';
+ ctx.lineWidth = 2.5;
  ctx.strokeRect(x, y, rw, rh);
+ // Top & bottom capsule metallic collars
+ ctx.fillStyle = 'rgba(12, 34, 62, 0.85)';
+ ctx.fillRect(x - 4, y - 10, rw + 8, 14);
+ ctx.fillRect(x - 4, y + rh - 4, rw + 8, 16);
+ ctx.fillStyle = 'rgba(0, 229, 255, 0.55)';
+ ctx.fillRect(x + 4, y + 4, rw - 8, 3);
+ ctx.fillRect(x + 4, y + rh - 7, rw - 8, 3);
  });
 
  // Subtle neural network grid in upper-mid background
@@ -2452,13 +2494,15 @@ const Stage3DController = (() => {
  const dw = iw * scale, dh = ih * scale;
  const dx = (cw - dw) * 0.5, dy = (ch - dh) * 0.5;
  c.save();
- c.filter = 'blur(' + (cfg.blurPx || 4) + 'px) brightness(' + (cfg.brightness || 0.74) + ') saturate(1.10)';
+ const blurVal = cfg.blurPx !== undefined ? cfg.blurPx : 1.5;
+ c.filter = 'blur(' + blurVal + 'px) brightness(' + (cfg.brightness || 0.88) + ') saturate(1.08)';
  c.drawImage(img, dx, dy, dw, dh);
  c.restore();
- const vig = c.createRadialGradient(cw * 0.5, ch * 0.42, cw * 0.16, cw * 0.5, ch * 0.48, ch * 0.72);
- vig.addColorStop(0, cfg.tint || 'rgba(12, 38, 72, 0.20)');
- vig.addColorStop(0.65, 'rgba(6, 18, 36, 0.46)');
- vig.addColorStop(1, 'rgba(3, 9, 20, 0.82)');
+ // V3.3.11 Patch 1: Gentle edge vignette preserving left/right capsule clarity
+ const vig = c.createRadialGradient(cw * 0.5, ch * 0.44, cw * 0.28, cw * 0.5, ch * 0.48, ch * 0.82);
+ vig.addColorStop(0, cfg.tint || 'rgba(10, 32, 64, 0.10)');
+ vig.addColorStop(0.72, 'rgba(6, 18, 36, 0.22)');
+ vig.addColorStop(1, 'rgba(3, 9, 20, 0.54)');
  c.fillStyle = vig;
  c.fillRect(0, 0, cw, ch);
  labBgTexture.needsUpdate = true;
@@ -2496,41 +2540,41 @@ const Stage3DController = (() => {
  getActiveBackdropId() { return activeBackdropId; }
  };
 
- // --- BLOCK 2: 3D Grounded Holographic Pedestal Ring (Y = 0.00) ---
+ // --- BLOCK 2: 3D Grounded Concentric Cyber Cyan Holo Pedestal (Y = 0.00 | 7258.png) ---
  function createMainRingCanvasTex() {
  const c = document.createElement('canvas');
  c.width = 512; c.height = 512;
  const ctx = c.getContext('2d');
  const cx = 256, cy = 256;
- // Inner Core Glow
- const innerG = ctx.createRadialGradient(cx, cy, 8, cx, cy, 240);
- innerG.addColorStop(0.0, 'rgba(255, 255, 255, 0.34)');
- innerG.addColorStop(0.32, 'rgba(186, 230, 253, 0.22)');
- innerG.addColorStop(0.72, 'rgba(56, 189, 248, 0.10)');
- innerG.addColorStop(0.86, 'rgba(186, 230, 253, 0.65)');
- innerG.addColorStop(0.92, 'rgba(255, 255, 255, 0.92)');
- innerG.addColorStop(1.0, 'rgba(56, 189, 248, 0.0)');
- ctx.fillStyle = innerG;
+ ctx.clearRect(0, 0, 512, 512);
+ // Transparent center with razor-sharp outer halo (zero solid opaque disk)
+ const halo = ctx.createRadialGradient(cx, cy, 130, cx, cy, 250);
+ halo.addColorStop(0.0, 'rgba(0, 229, 255, 0.00)');
+ halo.addColorStop(0.55, 'rgba(0, 229, 255, 0.08)');
+ halo.addColorStop(0.84, 'rgba(125, 244, 255, 0.42)');
+ halo.addColorStop(0.92, 'rgba(224, 252, 255, 0.85)');
+ halo.addColorStop(1.0, 'rgba(0, 229, 255, 0.00)');
+ ctx.fillStyle = halo;
  ctx.fillRect(0, 0, 512, 512);
-
- // Outer Rim Glow stroke
- ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
- ctx.lineWidth = 6;
- ctx.beginPath();
- ctx.arc(cx, cy, 224, 0, Math.PI * 2);
- ctx.stroke();
-
- // Mid ring & Tech Ticks
- ctx.strokeStyle = 'rgba(224, 242, 254, 0.72)';
- ctx.lineWidth = 2.5;
- ctx.beginPath();
- ctx.arc(cx, cy, 180, 0, Math.PI * 2);
- ctx.stroke();
-
- for (let i = 0; i < 36; i++) {
- const a = (i / 36) * Math.PI * 2;
- const r1 = i % 3 === 0 ? 186 : 196;
- const r2 = 212;
+ // 4 Concentric Cyber Tech Rings (open transparent core)
+ const rings = [
+ [236, 4.5, 'rgba(230, 252, 255, 0.96)'],
+ [214, 2.2, 'rgba(125, 240, 255, 0.78)'],
+ [184, 3.0, 'rgba(0, 229, 255, 0.88)'],
+ [142, 1.8, 'rgba(186, 244, 255, 0.52)']
+ ];
+ rings.forEach(([r, lw, col]) => {
+ ctx.strokeStyle = col; ctx.lineWidth = lw;
+ ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+ });
+ // 48 precision radial tech ticks between ring 2 and ring 3
+ ctx.strokeStyle = 'rgba(190, 248, 255, 0.82)';
+ for (let i = 0; i < 48; i++) {
+ const a = (i / 48) * Math.PI * 2;
+ const major = i % 4 === 0;
+ const r1 = major ? 186 : 196;
+ const r2 = major ? 212 : 208;
+ ctx.lineWidth = major ? 2.8 : 1.4;
  ctx.beginPath();
  ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
  ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
@@ -2572,16 +2616,22 @@ const Stage3DController = (() => {
  const c = document.createElement('canvas');
  c.width = 256; c.height = 256;
  const ctx = c.getContext('2d');
+ ctx.clearRect(0, 0, 256, 256);
  const grad = ctx.createLinearGradient(0, 256, 0, 0);
- grad.addColorStop(0.0, 'rgba(255, 255, 255, 0.55)');
- grad.addColorStop(0.45, 'rgba(125, 211, 252, 0.16)');
- grad.addColorStop(1.0, 'rgba(56, 189, 248, 0.0)');
+ grad.addColorStop(0.0, 'rgba(180, 250, 255, 0.46)');
+ grad.addColorStop(0.32, 'rgba(0, 229, 255, 0.14)');
+ grad.addColorStop(1.0, 'rgba(0, 229, 255, 0.0)');
  ctx.fillStyle = grad;
  ctx.fillRect(0, 0, 256, 256);
- // Subtle vertical holo scan streaks
- ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
- for (let x = 0; x < 256; x += 16) {
- ctx.fillRect(x, 60, 2, 196);
+ // Crisp slim vertical Cyber Cyan light beams around outer rim (7258.png)
+ for (let x = 4; x < 256; x += 10) {
+ const beamH = 110 + ((x * 37) % 120);
+ const bg = ctx.createLinearGradient(0, 256, 0, 256 - beamH);
+ bg.addColorStop(0.0, 'rgba(224, 252, 255, 0.72)');
+ bg.addColorStop(0.5, 'rgba(0, 229, 255, 0.28)');
+ bg.addColorStop(1.0, 'rgba(0, 229, 255, 0.0)');
+ ctx.fillStyle = bg;
+ ctx.fillRect(x, 256 - beamH, 1.6, beamH);
  }
  const tex = new THREE.CanvasTexture(c);
  tex.colorSpace = THREE.SRGBColorSpace;
@@ -2593,84 +2643,87 @@ const Stage3DController = (() => {
  pedestalGroup = new THREE.Group();
  pedestalGroup.position.set(0, 0, 0);
 
- // 1. Low metallic cylindrical platform base (r=0.62, h=0.045, y=-0.025 -> supports feet at Y=0.00)
- const baseGeo = new THREE.CylinderGeometry(0.62, 0.66, 0.045, 48);
+ // 1. Razor-thin metallic outer trim ring (keeps concentric hologram rings 100% unobstructed)
+ const baseGeo = new THREE.RingGeometry(0.76, 0.84, 64);
  const baseMat = new THREE.MeshStandardMaterial({
- color: 0x0b1a2e,
- metalness: 0.72,
- roughness: 0.34
+ color: 0x091728,
+ metalness: 0.82,
+ roughness: 0.28,
+ transparent: true,
+ opacity: 0.62,
+ side: THREE.DoubleSide
  });
  const baseMesh = new THREE.Mesh(baseGeo, baseMat);
- baseMesh.position.y = -0.025;
- baseMesh.receiveShadow = true;
+ baseMesh.rotation.x = -Math.PI / 2;
+ baseMesh.position.y = -0.002;
  pedestalGroup.add(baseMesh);
 
- const initHex = overdriveMode3D ? 0xff1e56 : (AURA_COLORS[currentAuraState] || 0x38bdf8);
+ const initHex = overdriveMode3D ? 0xff1e56 : (AURA_COLORS[currentAuraState] || PEDESTAL_READY_HEX);
 
- // 2. Main 3-layer glowing ring disc (1.48 x 1.48m at y=0.006, AdditiveBlending)
- const mainGeo = new THREE.PlaneGeometry(1.48, 1.48);
+ // 2. Main Unified Concentric Cyber Cyan Ring (1.74 x 1.74m at Y = 0.008, transparent center)
+ const mainGeo = new THREE.PlaneGeometry(1.74, 1.74);
  pedestalMainMat = new THREE.MeshBasicMaterial({
  map: createMainRingCanvasTex(),
  color: initHex,
  transparent: true,
- opacity: 0.88,
+ opacity: 0.92,
  blending: THREE.AdditiveBlending,
  depthWrite: false
  });
  const mainMesh = new THREE.Mesh(mainGeo, pedestalMainMat);
  mainMesh.rotation.x = -Math.PI / 2;
- mainMesh.position.y = 0.006;
+ mainMesh.position.y = 0.008;
  pedestalGroup.add(mainMesh);
 
- // 3. Rotating second tech ring (1.36 x 1.36m at y=0.012)
- const techGeo = new THREE.PlaneGeometry(1.36, 1.36);
+ // 3. Rotating second tech ring (1.58 x 1.58m at Y = 0.014)
+ const techGeo = new THREE.PlaneGeometry(1.58, 1.58);
  pedestalTechMat = new THREE.MeshBasicMaterial({
  map: createTechRingCanvasTex(),
  color: overdriveMode3D ? 0xfbbf24 : initHex,
  transparent: true,
- opacity: 0.75,
+ opacity: 0.78,
  blending: THREE.AdditiveBlending,
  depthWrite: false
  });
  pedestalTechMesh = new THREE.Mesh(techGeo, pedestalTechMat);
  pedestalTechMesh.rotation.x = -Math.PI / 2;
- pedestalTechMesh.position.y = 0.012;
+ pedestalTechMesh.position.y = 0.014;
  pedestalGroup.add(pedestalTechMesh);
 
- // 4. Translucent upward holographic light curtain (open-ended cylinder h=0.35m at y=0.18m)
- const curtainGeo = new THREE.CylinderGeometry(0.66, 0.62, 0.35, 48, 1, true);
+ // 4. Crisp vertical holographic light beams curtain around outer rim (h=0.46m at y=0.23m)
+ const curtainGeo = new THREE.CylinderGeometry(0.82, 0.78, 0.46, 64, 1, true);
  pedestalCurtainMat = new THREE.MeshBasicMaterial({
  map: createCurtainCanvasTex(),
  color: initHex,
  transparent: true,
- opacity: 0.24,
+ opacity: 0.34,
  blending: THREE.AdditiveBlending,
  depthWrite: false,
  side: THREE.DoubleSide
  });
  const curtainMesh = new THREE.Mesh(curtainGeo, pedestalCurtainMat);
- curtainMesh.position.y = 0.18;
+ curtainMesh.position.y = 0.23;
  pedestalGroup.add(curtainMesh);
 
- // 5. Rising vertical digital light particles around pedestal rim (96 pts Zero-GC TypedArray)
- const P_COUNT = 96;
+ // 5. Rising vertical digital light particles around pedestal outer rim (108 pts Zero-GC TypedArray)
+ const P_COUNT = 108;
  pedestalPointsPos = new Float32Array(P_COUNT * 3);
  pedestalPointsSpeed = new Float32Array(P_COUNT);
  for (let i = 0; i < P_COUNT; i++) {
- const ang = (i / P_COUNT) * Math.PI * 2 + (i % 7) * 0.19;
- const rad = 0.48 + ((i * 37) % 100) / 100 * 0.24;
+ const ang = (i / P_COUNT) * Math.PI * 2 + (i % 7) * 0.17;
+ const rad = 0.68 + ((i * 37) % 100) / 100 * 0.16;
  pedestalPointsPos[i * 3] = Math.cos(ang) * rad;
- pedestalPointsPos[i * 3 + 1] = ((i * 53) % 100) / 100 * 1.45;
+ pedestalPointsPos[i * 3 + 1] = ((i * 53) % 100) / 100 * 1.50;
  pedestalPointsPos[i * 3 + 2] = Math.sin(ang) * rad;
- pedestalPointsSpeed[i] = 0.18 + ((i * 29) % 100) / 100 * 0.28;
+ pedestalPointsSpeed[i] = 0.20 + ((i * 29) % 100) / 100 * 0.30;
  }
  const ptsGeo = new THREE.BufferGeometry();
  ptsGeo.setAttribute('position', new THREE.BufferAttribute(pedestalPointsPos, 3));
  pedestalPointsMat = new THREE.PointsMaterial({
  color: initHex,
- size: 0.028,
+ size: 0.024,
  transparent: true,
- opacity: 0.68,
+ opacity: 0.78,
  blending: THREE.AdditiveBlending,
  depthWrite: false
  });
@@ -3328,20 +3381,7 @@ const Stage3DController = (() => {
  const customUrl = String(overrideUrl !== undefined ? overrideUrl : NiraVault.get('nira_3d_model_url', '')).trim();
  const targetUrl = customUrl || './nira_01_model.glb';
 
- // Quick HEAD check for local relative .glb
- if (!customUrl) {
- try {
- const headRes = await fetch(targetUrl, { method: 'HEAD', cache: 'no-store' });
- if (!headRes.ok) {
- fallbackTo2D('2D Auto-Fallback (รอไฟล์ nira_01_model.glb)');
- return false;
- }
- } catch (e) {
- fallbackTo2D('2D Auto-Fallback (รอไฟล์ nira_01_model.glb)');
- return false;
- }
- }
-
+ // V3.3.11 Patch 3: Bypass HEAD guard — initialize 3D Cyber Lab & Pedestal directly, then load GLB (45s timeout)
  setDiag('กำลังโหลดเอนจิน Three.js...', 'is-loading');
  const libsOk = await ensureThreeLibs();
  if (!libsOk) {
@@ -3352,6 +3392,8 @@ const Stage3DController = (() => {
  fallbackTo2D('2D Auto-Fallback (ไม่รองรับ WebGL)');
  return false;
  }
+ // Activate 3D Lab Backdrop & Pedestal immediately while GLB streams in
+ activate3DView();
 
  const mySeq = ++loadSeq;
  let draco = null;
@@ -3772,7 +3814,9 @@ const HOME_LIVE_TOOL_SPECS = [
  { name: 'save_note', description: 'Save a personal or executive note into local NiraVault.', parameters: { type: 'object', properties: { content: { type: 'string' }, category: { type: 'string', enum: ['PERSONAL', 'EXECUTIVE', 'REMINDER'] }, priority: { type: 'string', enum: ['HIGH', 'NORMAL'] } }, required: ['content'] } },
  { name: 'read_notes', description: 'Read recent notes from local NiraVault.', parameters: { type: 'object', properties: {} } },
  { name: 'add_schedule', description: 'Add a schedule item to local calendar.', parameters: { type: 'object', properties: { time: { type: 'string' }, title: { type: 'string' }, category: { type: 'string', enum: ['PERSONAL', 'EXECUTIVE', 'REMINDER'] }, priority: { type: 'string', enum: ['HIGH', 'NORMAL'] } }, required: ['title'] } },
- { name: 'list_schedule', description: 'List pending schedules.', parameters: { type: 'object', properties: {} } }
+ { name: 'list_schedule', description: 'List pending schedules.', parameters: { type: 'object', properties: {} } },
+ { name: 'web_search_summary', description: 'On-demand internet search returning up to 3 concise findings via Cloud Connector proxy.', parameters: { type: 'object', properties: { query: { type: 'string' } }, required: ['query'] } },
+ { name: 'sync_cloud_memory', description: 'Sync 3-tier personal memory up or down via Google Cloud proxy.', parameters: { type: 'object', properties: { direction: { type: 'string', enum: ['up', 'down'] } } } }
 ];
 
 const LiveVoiceEngine = (() => {
@@ -3856,13 +3900,17 @@ const LiveVoiceEngine = (() => {
  if (who === 'user' && userBuf.trim()) {
  const spokenTxt = userBuf.trim();
  try { if (window.NiraCharacterStudio && typeof window.NiraCharacterStudio.recordUserMessage === 'function') window.NiraCharacterStudio.recordUserMessage(spokenTxt); } catch (e) {}
+ try { if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', spokenTxt); } catch (e) {}
  const h = '[MIC] ' + escapeHtml(spokenTxt);
  if (userBubble) setBubble(userBubble, h, null); else addLog(h, 'user');
  userBuf = ''; userBubble = null;
  }
  if (who === 'ai') {
  const cl = sanitizeAssistantDisplayText(aiBuf);
- if (cl) { if (aiBubble) setBubble(aiBubble, escapeHtml(cl), turnLatSec); else addLog(escapeHtml(cl), 'nira', turnLatSec); }
+ if (cl) {
+ try { if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('ai', cl, { skipAdapt: true }); } catch (e) {}
+ if (aiBubble) setBubble(aiBubble, escapeHtml(cl), turnLatSec); else addLog(escapeHtml(cl), 'nira', turnLatSec);
+ }
  else if (aiBubble && aiBubble.parentNode) aiBubble.parentNode.removeChild(aiBubble);
  aiBuf = ''; aiBubble = null; turnLatSec = null;
  }
@@ -3993,6 +4041,7 @@ const LiveVoiceEngine = (() => {
  else if (evt.type === 'conversation.item.input_audio_transcription.completed' && evt.transcript) {
  const oaiSpoken = evt.transcript.trim();
  try { if (window.NiraCharacterStudio && typeof window.NiraCharacterStudio.recordUserMessage === 'function') window.NiraCharacterStudio.recordUserMessage(oaiSpoken); } catch (e) {}
+ try { if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', oaiSpoken); } catch (e) {}
  addLog('[MIC] ' + escapeHtml(oaiSpoken), 'user');
  }
  else if (evt.type === 'response.audio_transcript.delta' && evt.delta) { appendStream('ai', evt.delta); AuraEngine.startSpeaking(); }
@@ -4122,16 +4171,17 @@ const FallbackVoice = (() => {
  const r = await fetch('https://api.openai.com/v1/chat/completions', {
  method: 'POST', signal: ac.signal,
  headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + k },
- body: JSON.stringify({ model: 'gpt-4o-mini', max_tokens: 180, messages: [{ role: 'system', content: getSystemPrompt() }, { role: 'user', content: userText }] })
+ body: JSON.stringify({ model: 'gpt-4o-mini', max_tokens: 180, messages: [{ role: 'system', content: getSystemPrompt(userText) }, { role: 'user', content: userText }] })
  });
  clearTimeout(tm); const d = await r.json();
  const rep = sanitizeAssistantDisplayText(d && d.choices && d.choices[0] && d.choices[0].message ? d.choices[0].message.content : '');
  if (!rep) return false;
+ try { if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('ai', rep, { skipAdapt: true }); } catch (e) {}
  addLog(escapeHtml(rep).replace(/\n/g, '<br>'), 'nira'); speak(rep); return true;
  } else {
  const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(k), {
  method: 'POST', signal: ac.signal, headers: { 'Content-Type': 'application/json' },
- body: JSON.stringify({ systemInstruction: { parts: [{ text: getSystemPrompt() }] }, contents: [{ role: 'user', parts: [{ text: userText }] }] })
+ body: JSON.stringify({ systemInstruction: { parts: [{ text: getSystemPrompt(userText) }] }, contents: [{ role: 'user', parts: [{ text: userText }] }] })
  });
  clearTimeout(tm); const d = await r.json();
  const parts = d && d.candidates && d.candidates[0] && d.candidates[0].content ? (d.candidates[0].content.parts || []) : [];
@@ -4143,7 +4193,10 @@ const FallbackVoice = (() => {
  }
  rep = sanitizeAssistantDisplayText(rep);
  if (!rep && !aud) return false;
- if (rep) addLog(escapeHtml(rep).replace(/\n/g, '<br>'), 'nira');
+ if (rep) {
+ try { if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('ai', rep, { skipAdapt: true }); } catch (e) {}
+ addLog(escapeHtml(rep).replace(/\n/g, '<br>'), 'nira');
+ }
  if (!aud && rep) speak(rep);
  return true;
  }
@@ -4156,7 +4209,7 @@ window.FallbackVoice = FallbackVoice;
 /* --- MODULE 8: PERSONAL ASSISTANT CORE, NOTES, SCHEDULE & HOME ISOLATION --- */
 let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
 const appNotifications = [
- { ts: formatClockHMS(), text: 'NIRA V3.3.10 Unified Master Stage, Close-Up Zoom & Cyber Lab (VC 28) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
+ { ts: formatClockHMS(), text: 'NIRA V3.3.11 Cyber Lab Stage, 3-Tier Memory Brain & Cloud Sync (VC 29) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
 ];
 
 function addLog(text, type, lat) {
@@ -4277,6 +4330,15 @@ async function executeHomeTool(name, args) {
  if (name === 'read_notes') { const s = getStructuredNotes().filter((n) => n.status !== 'DONE').slice(0, 6), l = NiraVault.get('nira_notes', '').trim().split('\n').filter(Boolean); return { ok: true, structured_open: s, legacy_count: l.length, recent_legacy: l.slice(-5) }; }
  if (name === 'add_schedule') { const t = String(args.title || '').trim(), tm = String(args.time || '09:00').trim(); if (!t) return { ok: false, error: 'missing_title' }; addScheduleItem(t, tm, true, args); return { ok: true, time: tm, title: t }; }
  if (name === 'list_schedule') { const p = getSchedule().filter((i) => i.status !== 'DONE'); return { ok: true, pending_count: p.length, items: p.slice(0, 6) }; }
+ if (name === 'web_search_summary') {
+ if (!window.NiraCloudConnector || typeof window.NiraCloudConnector.webSearchSummary !== 'function') return { ok: false, localOnly: true, summary: 'Cloud Connector ยังไม่พร้อมใช้งานค่ะ' };
+ return await window.NiraCloudConnector.webSearchSummary(String((args && args.query) || ''));
+ }
+ if (name === 'sync_cloud_memory') {
+ if (!window.NiraCloudConnector) return { ok: false, localOnly: true };
+ const dir = String((args && args.direction) || 'up').toLowerCase();
+ return dir === 'down' ? await window.NiraCloudConnector.syncMemoryDown() : await window.NiraCloudConnector.syncMemoryUp();
+ }
  return { ok: false, error: 'unknown_home_tool' };
  } catch (e) { return { ok: false, error: e.message || 'tool_error' }; }
 }
@@ -4295,7 +4357,7 @@ function tryOfflineConversationalReply(text) {
  const t = text.trim(), h = new Date().getHours(), owner = getOwnerDisplayName();
  if (/(สวัสดี|หวัดดี|ฮัลโหล|อรุณสวัสดิ์|สบายดีไหม|อยู่ไหม|นิร่า)/i.test(t) || /^(hi|hello)\b/i.test(t)) {
  const rep = currentLang === 'en-US'
- ? 'Hello ' + owner + '. NIRA V3.3.10 is ready—would you like a daily briefing, note, or schedule update?'
+ ? 'Hello ' + owner + '. NIRA V3.3.11 is ready—would you like a daily briefing, note, or schedule update?'
  : (h < 12 ? 'สวัสดีตอนเช้าค่ะ ' : (h < 17 ? 'สวัสดีตอนบ่ายค่ะ ' : 'สวัสดีตอนเย็นค่ะ ')) + owner + ' ดิฉันพร้อมดูแลแล้วค่ะ ให้ช่วยบรีฟงาน จดโน้ต หรือดูตารางนัดหมายดีคะ';
  addLog(rep, 'nira'); FallbackVoice.speak(rep); return true;
  }
@@ -4330,6 +4392,21 @@ async function handleInputSend() {
  FallbackVoice.speak(msg);
  return;
  }
+ // V3.3.11 Patch 5: 0ms Instant Local Reply + 3-Tier Memory Record & Autonomous Companion Adapt
+ try {
+ if (window.NiraMemoryBrain) {
+ if (typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', raw);
+ if (!LiveVoiceEngine.isActive() && typeof window.NiraMemoryBrain.tryInstantLocalReply === 'function') {
+ const instant = window.NiraMemoryBrain.tryInstantLocalReply(text, { lang: currentLang, ownerName: getOwnerDisplayName() });
+ if (instant && instant.handled && instant.reply) {
+ addLog(escapeHtml(instant.reply), 'nira', '0.0');
+ if (typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('ai', instant.reply, { skipAdapt: true });
+ FallbackVoice.speak(instant.reply);
+ return;
+ }
+ }
+ }
+ } catch (e) {}
  if (LiveVoiceEngine.isActive()) { if (LiveVoiceEngine.sendTextInLive(raw)) return; }
  if (text.includes('บรีฟ') || text.includes('สรุปงาน') || text.toLowerCase().includes('briefing')) { runExecutiveBriefing('ON_DEMAND'); return; }
  if (/^(จดว่า|จดบันทึก|บันทึก)/i.test(text)) {
@@ -4435,7 +4512,7 @@ function openSettings() {
  document.getElementById('cfgChatId').value = NiraVault.get('nira_chat_id', '');
  document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '');
  document.getElementById('vaultStatusInfo').innerHTML =
- '<b>Build:</b> NIRA V3.3.10 Unified Master Stage & Close-Up Zoom (VC 28)<br>' +
+ '<b>Build:</b> NIRA V3.3.11 Cyber Lab Stage, 3-Tier Brain & Cloud Sync (VC 29)<br>' +
  '<b>Whitelist:</b> <code>' + escapeHtml(SecurityGuard.getMaskedAdminChatId()) + '</code> | <b>2FA PIN:</b> ' + (SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set') + '<br>' +
  '<b>Dormant Trading Keys Preserved:</b> ' + NiraVault.countDormantTradingKeys() + ' keys (คงเดิม 100% ห้ามลบทิ้ง)';
  document.getElementById('settingsModal').classList.add('open');
@@ -4466,7 +4543,7 @@ async function saveSettings() {
  updateTopGreeting();
  if (lang !== currentLang) await setLanguage(lang, false);
  else if (LiveVoiceEngine.isActive()) await LiveVoiceEngine.rebindLanguageLive();
- showToast('✓ บันทึกการตั้งค่า V3.3.10 (VC 28) ลง 3-Layer Vault แล้วค่ะ');
+ showToast('✓ บันทึกการตั้งค่า V3.3.11 (VC 29) ลง 3-Layer Vault แล้วค่ะ');
 }
 function openNotifications() {
  const list = document.getElementById('notifList');
@@ -4518,8 +4595,8 @@ function updateNetworkStatus() {
  document.getElementById('btnLiveToggle').classList.toggle('offline', !on);
 }
 
-/* --- MODULE 9: BOOTSTRAP NIRA V3.3.10 (VERSION CODE 28 | UNIFIED MASTER STAGE + CLOSE-UP ZOOM) --- */
-(async function bootstrapNiraV3310() {
+/* --- MODULE 9: BOOTSTRAP NIRA V3.3.11 (VERSION CODE 29 | LAB STAGE + 3-TIER BRAIN + CLOUD) --- */
+(async function bootstrapNiraV3311() {
  const wm = document.getElementById('welcomeMeta');
  if (wm) wm.innerHTML = buildMetaHtml(null);
 
@@ -4565,6 +4642,8 @@ function updateNetworkStatus() {
 <script src="./nira_phase_b_ui.js"></script>
 <script src="./nira_phase_b_views.js"></script>
 <script src="./nira_character_studio.js"></script>
+<script src="./nira_memory_brain.js"></script>
+<script src="./nira_cloud_connector.js"></script>
 </body>
 </html>
-<!-- EOF_VERIFIED: index_V3.3.10.html -->
+<!-- EOF_VERIFIED: index_V3.3.11.html -->
