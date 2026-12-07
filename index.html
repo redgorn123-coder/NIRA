@@ -368,36 +368,7 @@ body.vp-wide .bottom-drawer { left: 50%; right: auto; transform: translateX(-50%
 body.ui-hidden .top-bar,
 body.ui-hidden .bottom-drawer,
 body.ui-hidden .stage-tools,
-body.ui-hidden .stage-3d-badge,
-body.ui-hidden .capsule-popup-pill,
-body.ui-hidden .btn-restore-nira { opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
-.btn-restore-nira {
- position: absolute; bottom: calc(154px + var(--bottom-clearance) + var(--safe-bottom)); left: 50%;
- transform: translateX(-50%); z-index: 22; display: none; align-items: center; gap: 6px;
- padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.65);
- background: linear-gradient(135deg, rgba(10, 32, 60, 0.92), rgba(6, 18, 36, 0.96));
- backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
- color: #e0f2fe; font-size: 11px; font-weight: 700; cursor: pointer;
- box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), 0 0 14px rgba(56, 189, 248, 0.35);
-}
-.btn-restore-nira.show { display: inline-flex; }
-.capsule-popup-pill {
- position: absolute; bottom: calc(154px + var(--bottom-clearance) + var(--safe-bottom)); left: 50%;
- transform: translateX(-50%); z-index: 26; display: none; flex-direction: column; gap: 7px;
- width: min(90vw, 336px); padding: 11px 13px; border-radius: 18px;
- background: linear-gradient(180deg, rgba(11, 26, 48, 0.95), rgba(6, 14, 28, 0.98));
- backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
- border: 1px solid rgba(56, 189, 248, 0.48);
- box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 18px rgba(56, 189, 248, 0.22);
-}
-.capsule-popup-pill.open { display: flex; }
-.cap-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.cap-pop-slot { font-size: 9.5px; font-weight: 700; color: #7dd3fc; text-transform: uppercase; letter-spacing: 0.4px; }
-.cap-pop-rarity { font-size: 9.2px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.45); color: #e0f2fe; }
-.cap-pop-title { font-size: 13px; font-weight: 800; color: #fff; }
-.cap-pop-sub { font-size: 10.6px; color: var(--txt-dim); }
-.cap-pop-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-.cap-pop-actions .btn-pill { flex: 1; padding: 6px 9px; font-size: 10.5px; }
+body.ui-hidden .stage-3d-badge { opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
 .btn-restore-ui {
  position: fixed; top: calc(12px + var(--safe-top)); right: 14px; z-index: 35;
  display: none; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px;
@@ -721,6 +692,34 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  opacity: 0; pointer-events: none; transition: all 0.22s ease; max-width: 90vw; text-align: center;
 }
 .nira-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* V3.3.14 Interactive 3D Showcase Capsule Popup Pill & Restore Chip */
+.capsule-popup-pill {
+ position: fixed; left: 50%; bottom: calc(156px + var(--bottom-clearance) + var(--safe-bottom));
+ transform: translateX(-50%) translateY(14px); z-index: 38;
+ width: min(92vw, 356px); padding: 11px 13px; border-radius: 18px;
+ background: linear-gradient(180deg, rgba(10, 22, 42, 0.94), rgba(6, 13, 26, 0.97));
+ backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+ border: 1px solid rgba(56, 189, 248, 0.48); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+ color: var(--txt); display: none; flex-direction: column; gap: 8px;
+ opacity: 0; transition: opacity 0.2s ease, transform 0.22s ease;
+}
+.capsule-popup-pill.open { display: flex; opacity: 1; transform: translateX(-50%) translateY(0); }
+.cap-pop-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.cap-pop-slot { font-size: 9.5px; font-weight: 700; color: #7dd3fc; letter-spacing: 0.4px; text-transform: uppercase; }
+.cap-pop-title { font-size: 13px; font-weight: 800; color: #f0f9ff; margin-top: 1px; }
+.cap-pop-desc { font-size: 10.6px; color: var(--txt-dim); line-height: 1.4; }
+.cap-pop-rarity { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 9px; font-weight: 800; text-transform: uppercase; border: 1px solid currentColor; }
+.cap-pop-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.cap-pop-actions .btn-pill { flex: 1; padding: 6px 9px; font-size: 10.5px; }
+.btn-restore-nira {
+ position: absolute; left: 14px; top: 38px; z-index: 15;
+ display: none; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px;
+ background: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(5, 150, 105, 0.92));
+ border: 1px solid rgba(167, 243, 208, 0.65); color: #fff;
+ font-size: 10px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 16px rgba(16, 185, 129, 0.38);
+}
+.btn-restore-nira.show { display: inline-flex; }
 </style>
 </head>
 <body class="state-ready">
@@ -779,6 +778,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="stage-ambient-glow" aria-hidden="true"></div>
 
  <div class="stage-3d-badge" id="stage3dDiagBadge">2D Classic Stage</div>
+ <button type="button" class="btn-restore-nira" id="btnStageRestoreNira" onclick="Stage3DController.CapsuleShowcase.restoreMainAvatar()" title="คืนร่างหลัก NIRA 01">คืนร่าง NIRA 01</button>
  <div class="stage-tools">
  <button type="button" class="stage-pill-btn" id="btnHideUi" onclick="toggleHideUi()" title="ซ่อน UI">
  <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
@@ -838,28 +838,6 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  </div>
 
- <!-- V3.3.14 Interactive 3D Showcase Capsule Controls -->
- <button type="button" class="btn-restore-nira" id="btnRestoreNiraMain" onclick="Stage3DController.CapsuleShowcase.restoreMainAvatar()">
- <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
- <span>คืนร่าง NIRA 01</span>
- </button>
- <div class="capsule-popup-pill" id="capsulePopupPill" role="dialog" aria-label="Showcase Capsule Control">
- <div class="cap-pop-head">
- <span class="cap-pop-slot" id="capPopSlotLabel">CAPSULE</span>
- <div class="row-inline">
- <span class="cap-pop-rarity" id="capPopRarity">RARE</span>
- <button type="button" class="btn-mini" onclick="Stage3DController.CapsuleShowcase.closePopup()" aria-label="Close">✕</button>
- </div>
- </div>
- <div class="cap-pop-title" id="capPopTitle">-</div>
- <div class="cap-pop-sub" id="capPopSub">-</div>
- <div class="cap-pop-actions">
- <button type="button" class="btn-pill" id="btnCapCycle" onclick="Stage3DController.CapsuleShowcase.cycleActivePopupItem()">เปลี่ยนรายการในตู้</button>
- <button type="button" class="btn-pill primary" id="btnCapPromote" onclick="Stage3DController.CapsuleShowcase.promoteActivePopupItem()">นำขึ้นแท่นกลาง</button>
- <button type="button" class="btn-pill" id="btnCapRestore" onclick="Stage3DController.CapsuleShowcase.restoreMainAvatar()">คืนร่าง NIRA 01</button>
- </div>
- </div>
-
  <!-- Audio-Only Mode Overlay -->
  <div class="audio-only-overlay" id="audioOnlyOverlay">
  <div class="audio-orb"></div>
@@ -867,6 +845,26 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <button type="button" class="btn-pill" onclick="toggleAudioOnlyMode(false)">กลับสู่หน้าจอตัวละคร</button>
  </div>
 </main>
+
+<!-- INTERACTIVE 3D CAPSULE POPUP PILL (V3.3.14) -->
+<div class="capsule-popup-pill" id="capsulePopupPill" role="dialog" aria-label="3D Showcase Capsule Controls">
+ <div class="cap-pop-head">
+ <div>
+ <div class="cap-pop-slot" id="capPopSlotLabel">CAPSULE LEFT • WARDROBE</div>
+ <div class="cap-pop-title" id="capPopTitle">Cyber-Composite</div>
+ </div>
+ <div class="row-inline">
+ <span class="cap-pop-rarity" id="capPopRarity">RARE</span>
+ <button type="button" class="btn-mini" onclick="Stage3DController.CapsuleShowcase.closePopup()" aria-label="Close">✕</button>
+ </div>
+ </div>
+ <div class="cap-pop-desc" id="capPopDesc">ชุดเกราะไซเบอร์คอมโพสิตมาตรฐานพร้อมแสดงผลบนแท่นกลาง</div>
+ <div class="cap-pop-actions">
+ <button type="button" class="btn-pill" id="btnCapCycleItem" onclick="Stage3DController.CapsuleShowcase.cycleActivePopupItem()">เปลี่ยนรายการในตู้</button>
+ <button type="button" class="btn-pill primary" id="btnCapToStage" onclick="Stage3DController.CapsuleShowcase.promoteActivePopupToStage()">นำขึ้นแท่นกลาง</button>
+ <button type="button" class="btn-pill" id="btnCapRestoreNira" onclick="Stage3DController.CapsuleShowcase.restoreMainAvatar()">คืนร่าง NIRA 01</button>
+ </div>
+</div>
 
 <!-- 3-SNAP-POINT BOTTOM CONTROL DOCK & DRAWER (FIX #1: NO INLINE ONCLICK CONFLICT) -->
 <section class="bottom-drawer snap-peek" id="bottomDrawer" aria-label="NIRA Control Drawer">
@@ -946,7 +944,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="console-box" id="consoleBox">
  <div class="msg nira" id="welcomeMsg">
- <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.14 (Interactive Capsules • Hybrid Lab • VC 32)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
+ <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.14 (Interactive 3D Capsules • Hybrid Lab • VC 32)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
  <div class="msg-meta" id="welcomeMeta"></div>
  </div>
  </div>
@@ -1080,7 +1078,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="ld-head">
  <div>
  <div class="ld-brand">NIRA V3.3.14</div>
- <div class="ld-sub">Interactive Capsules • VC 32</div>
+ <div class="ld-sub">3D Capsules • Hybrid Lab • VC 32</div>
  </div>
  <button type="button" class="btn-mini" onclick="LeftDrawerController.close()" aria-label="Close">✕</button>
  </div>
@@ -1182,14 +1180,6 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <button type="button" class="btn-pill primary" id="btnLdOpenCharStudio" onclick="openCharacterStudioSafely('voice')">เปิดสตูดิโอ</button>
  </div>
  <div class="ld-row">
- <span>ตู้จัดแสดง 3D (Capsules)</span>
- <div class="row-inline">
- <button type="button" class="btn-mini" onclick="LeftDrawerController.close(); Stage3DController.CapsuleShowcase.inspectCapsule('left')">ตู้ซ้าย</button>
- <button type="button" class="btn-mini" onclick="LeftDrawerController.close(); Stage3DController.CapsuleShowcase.inspectCapsule('right')">ตู้ขวา</button>
- <button type="button" class="btn-mini" onclick="LeftDrawerController.close(); Stage3DController.CapsuleShowcase.restoreMainAvatar()">ร่างหลัก</button>
- </div>
- </div>
- <div class="ld-row">
  <span>ความจำ 3 ระดับ &amp; คลาวด์</span>
  <div class="row-inline">
  <button type="button" class="btn-pill" id="btnLdOpenMemoryBrain" onclick="openMemoryBrainSafely()">ความจำ 3 ระดับ</button>
@@ -1266,7 +1256,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div style="font-size:11px;color:#bae6fd;"><b>Character Studio V3.3.7</b><br><span style="font-size:10px;color:var(--txt-dim);">ปรับเสียง นิสัย เพลงคลอ กราฟิก และความทรงจำ</span></div>
  <button type="button" class="btn-pill primary" id="btnCfgOpenCharStudio" onclick="closeModal('settingsModal'); openCharacterStudioSafely('voice');">ตั้งค่าตัวละคร</button>
  </div>
- <div class="modal-sep">1.5) เวที 3D GLB &amp; ตู้จัดแสดงแคปซูล (V3.3.14)</div>
+ <div class="modal-sep">1.5) เวที 3D GLB &amp; ตู้แคปซูลจัดแสดง (V3.3.14)</div>
  <div class="field-grp"><label>โหมดแสดงผลตัวละคร</label>
  <select class="field-sel" id="cfg3dEnabled"><option value="1">3D GLB Stage (Auto-Fallback 2D)</option><option value="0">2D Classic Stage (ประหยัดพลังงาน)</option></select>
  </div>
@@ -1337,7 +1327,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
 <script>
 /* ============================================================================
- * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.14 (INTERACTIVE CAPSULES & HYBRID GROUNDED STAGE)
+ * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.14 (INTERACTIVE 3D CAPSULES & HYBRID GROUNDED LAB)
  * Delivery: index_V3.3.14.html (Runtime: index.html) | Package: com.htmltoapk.nira
  * Directive: NIRA-SPEC-2026-V33-14-INTERACTIVE-CAPSULES-01 | Version Code: 32 (VC 31 -> 32)
  * Patched Summary:
@@ -1982,7 +1972,7 @@ const AvatarStage = (() => {
 window.AvatarStage = AvatarStage;
 
 
-/* --- MODULE 4B: THREE.JS HYBRID GROUNDED STAGE & INTERACTIVE 3D CAPSULES (V3.3.14) --- */
+/* --- MODULE 4B: THREE.JS HYBRID GROUNDED LAB STAGE & INTERACTIVE 3D CAPSULES (V3.3.14) --- */
 function toggleHideUi(forceVal) {
  const next = typeof forceVal === 'boolean' ? forceVal : !document.body.classList.contains('ui-hidden');
  document.body.classList.toggle('ui-hidden', next);
@@ -2096,13 +2086,32 @@ const Stage3DController = (() => {
  exec_night: { id: 'exec_night', label: 'Exec Night', urls: ['./scene_exec_night.jpg', './scene_tactical.jpg'], blurPx: 4, brightness: 0.68, tint: 'rgba(6, 18, 38, 0.30)' },
  cozy_night: { id: 'cozy_night', label: 'Cozy Night', urls: ['./scene_cozy_night.jpg', './scene_tactical.jpg'], blurPx: 4, brightness: 0.72, tint: 'rgba(18, 22, 46, 0.24)' }
  };
- // Block 2: Hybrid Grounded Lab Room (V3.3.13) + MasterHoloPedestal + Interactive 3D Showcase Capsules (V3.3.14)
- let labRoomGroup = null, labCylinderMesh = null, labFloorMesh = null;
+ // V3.3.13 Hybrid Grounded Stage: labRoomGroup + Curved Backdrop Cylinder + Reflective Lab Floor
+ let labRoomGroup = null, backdropCylMesh = null, backdropCylMat = null, labFloorMesh = null, labFloorMat = null;
+ // Block 2: Unified Grounded MasterHoloPedestal (2-Tier Metal + Contact Shadows + Cyan Rings + THREE.Points) & StageSubjectSlot
  let pedestalGroup = null, pedestalMainMat = null, pedestalTechMesh = null, pedestalTechMat = null, pedestalCurtainMat = null;
  let pedestalPoints = null, pedestalPointsMat = null, pedestalPointsPos = null, pedestalPointsSpeed = null;
  let stageSubjectGroup = null, currentStageSubjectType = 'character';
- let capsuleShowcaseGroup = null, capsuleHitMeshes = [], capsuleSlots = { left: null, right: null };
- let raycaster = null, _ndcVec = null, tapDownX = 0, tapDownY = 0, tapDownAt = 0, tapPointerId = null, activePopupSlot = null;
+ // V3.3.14 Interactive 3D Showcase Capsules + Raycaster Tap State
+ const CAPSULE_VAULT_KEY = 'nira_capsule_showcase_v1';
+ const RARITY_HEX = { common: 0xbae6fd, rare: 0x0284c7, epic: 0xa855f7, mythic: 0xf59e0b, mythic_ultra: 0xff1e56 };
+ const RARITY_CSS = { common: '#bae6fd', rare: '#38bdf8', epic: '#c084fc', mythic: '#fbbf24', mythic_ultra: '#fb7185' };
+ let capsuleShowcaseGroup = null, capsuleHitMeshes = [], raycaster = null, rayPointerNdc = null;
+ let capsuleNodes = { capsule_left: null, capsule_right: null };
+ let activePopupSlot = null, pointerDownPos = { x: 0, y: 0, t: 0 };
+ const DEFAULT_CAPSULE_ITEMS = {
+ capsule_left: [
+ { id: 'wardrobe_cyber_composite', name: 'Cyber-Composite', subtitle: 'ชุดเกราะไซเบอร์คอมโพสิต (Wardrobe)', rarity: 'rare', stageType: 'wardrobe', accentHex: '#38bdf8', builtIn: true },
+ { id: 'wardrobe_aegis_valkyrie', name: 'Aegis-Valkyrie', subtitle: 'ชุดเกราะวัลคิรีเอจิส (Wardrobe)', rarity: 'epic', stageType: 'wardrobe', accentHex: '#a855f7', builtIn: true },
+ { id: 'wardrobe_quantum_seraph', name: 'Quantum-Seraph', subtitle: 'ชุดเกราะควอนตัมเซราฟ (Wardrobe)', rarity: 'mythic', stageType: 'wardrobe', accentHex: '#f59e0b', builtIn: true }
+ ],
+ capsule_right: [
+ { id: 'drone_recon_mk1', name: 'Recon Drone Mk.I', subtitle: 'โดรนสำรวจอัตโนมัติ (Autonomous Scout)', rarity: 'rare', stageType: 'drone', accentHex: '#38bdf8', builtIn: true },
+ { id: 'core_mx00_sovereign', name: 'MX-00 Sovereign Heart', subtitle: 'แกนพลังงานราชันย์แดง-ทอง (Mythic Ultra)', rarity: 'mythic_ultra', stageType: 'item', accentHex: '#ff1e56', builtIn: true },
+ { id: 'acc_aegis_node', name: 'Aegis Holo Node', subtitle: 'อุปกรณ์เสริมม่านพลังงาน (Tactical Accessory)', rarity: 'epic', stageType: 'item', accentHex: '#a855f7', builtIn: true }
+ ]
+ };
+ let capsuleState = { leftItemId: 'wardrobe_cyber_composite', rightItemId: 'drone_recon_mk1', customRegistry: { capsule_left: [], capsule_right: [] } };
  // Block 3: Close-Up Zoom, Smart Target Shift, Clamped Pan & Smooth 1-Tap Lerp State
  let isCloseUpMode = false, userPannedManually = false, cameraLerpState = null;
  let _tmpCamVec = null, _lastPanX = 0, _lastPanY = 0, _lastPanZ = 0;
@@ -2292,6 +2301,7 @@ const Stage3DController = (() => {
  const visWorldH = 2 * dist * Math.tan(vFov / 2);
  const deltaPx = b.safeCenterY - (b.stageH / 2); // negative => safe area is above canvas center
  const rawTargetY = modelCenterY + (deltaPx / b.stageH) * visWorldH;
+ // V3.3.13 Perspective Camera Tilt: targetY 0.54-0.74m & camera elevated +0.52m to show grounded floor & capsules
  const targetY = Math.min(0.74, Math.max(0.54, rawTargetY));
 
  defaultTarget = { x: 0, y: Number(targetY.toFixed(3)), z: 0 };
@@ -2498,16 +2508,7 @@ const Stage3DController = (() => {
  }
 
  function updateBackdropAspect(w, h) {
- if (!labBgTexture) return;
- // Hybrid Grounded Stage: curved 3D backdrop cylinder wraps seamlessly across 360°
- if (labCylinderMesh) {
- labBgTexture.wrapS = THREE.RepeatWrapping;
- labBgTexture.wrapT = THREE.ClampToEdgeWrapping;
- labBgTexture.repeat.set(1, 1);
- labBgTexture.offset.set(0, 0);
- return;
- }
- if (!w || !h) return;
+ if (!labBgTexture || !w || !h) return;
  const viewAspect = w / h;
  const texAspect = (labBgNaturalW || 768) / (labBgNaturalH || 1366);
  if (viewAspect > texAspect) {
@@ -2519,114 +2520,6 @@ const Stage3DController = (() => {
  labBgTexture.repeat.set(rx, 1);
  labBgTexture.offset.set((1 - rx) * 0.5, 0);
  }
- }
-
- function createLabFloorCanvasTex() {
- const c = document.createElement('canvas');
- c.width = 512; c.height = 512;
- const ctx = c.getContext('2d');
- const cx = 256, cy = 256;
- ctx.clearRect(0, 0, 512, 512);
- // Metallic blue-gray reflective lab deck (#071324 -> #0c2038) + cyan reflection halo
- const baseG = ctx.createRadialGradient(cx, cy, 18, cx, cy, 248);
- baseG.addColorStop(0.0, '#102c4d');
- baseG.addColorStop(0.32, '#0c2038');
- baseG.addColorStop(0.68, '#071324');
- baseG.addColorStop(1.0, 'rgba(5, 16, 32, 0)');
- ctx.fillStyle = baseG;
- ctx.fillRect(0, 0, 512, 512);
- // Cyan bounce glow radiating under center pedestal
- const glowG = ctx.createRadialGradient(cx, cy, 24, cx, cy, 180);
- glowG.addColorStop(0.0, 'rgba(0, 229, 255, 0.24)');
- glowG.addColorStop(0.5, 'rgba(56, 189, 248, 0.10)');
- glowG.addColorStop(1.0, 'rgba(56, 189, 248, 0.0)');
- ctx.fillStyle = glowG;
- ctx.fillRect(0, 0, 512, 512);
- // Floor panel seams & subtle circuit lines
- ctx.strokeStyle = 'rgba(125, 211, 252, 0.16)';
- ctx.lineWidth = 1.4;
- for (let p = 64; p < 512; p += 64) {
- ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, 512); ctx.stroke();
- ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(512, p); ctx.stroke();
- }
- ctx.strokeStyle = 'rgba(0, 229, 255, 0.20)';
- ctx.lineWidth = 1.6;
- [112, 168, 218].forEach((r) => {
- ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
- });
- // Smooth radial alpha fade mask so outer floor edges melt cleanly into FogExp2
- ctx.globalCompositeOperation = 'destination-in';
- const maskG = ctx.createRadialGradient(cx, cy, 110, cx, cy, 252);
- maskG.addColorStop(0.0, 'rgba(255,255,255,1)');
- maskG.addColorStop(0.68, 'rgba(255,255,255,0.82)');
- maskG.addColorStop(1.0, 'rgba(255,255,255,0)');
- ctx.fillStyle = maskG;
- ctx.fillRect(0, 0, 512, 512);
- ctx.globalCompositeOperation = 'source-over';
- const tex = new THREE.CanvasTexture(c);
- tex.colorSpace = THREE.SRGBColorSpace;
- return tex;
- }
-
- function createContactShadowCanvasTex(isFoot) {
- const c = document.createElement('canvas');
- c.width = 256; c.height = 256;
- const ctx = c.getContext('2d');
- ctx.clearRect(0, 0, 256, 256);
- if (isFoot) {
- // Twin soft contact shadows beneath left & right boots (x ~ +-0.11m, z ~ 0.02m)
- [[96, 134], [160, 134]].forEach(([fx, fy]) => {
- const g = ctx.createRadialGradient(fx, fy, 4, fx, fy, 38);
- g.addColorStop(0.0, 'rgba(1, 4, 10, 0.78)');
- g.addColorStop(0.55, 'rgba(1, 4, 10, 0.34)');
- g.addColorStop(1.0, 'rgba(1, 4, 10, 0.0)');
- ctx.fillStyle = g;
- ctx.beginPath(); ctx.ellipse(fx, fy, 34, 24, 0, 0, Math.PI * 2); ctx.fill();
- });
- } else {
- const g = ctx.createRadialGradient(128, 128, 42, 128, 128, 124);
- g.addColorStop(0.0, 'rgba(1, 4, 10, 0.88)');
- g.addColorStop(0.62, 'rgba(1, 4, 10, 0.62)');
- g.addColorStop(1.0, 'rgba(1, 4, 10, 0.0)');
- ctx.fillStyle = g;
- ctx.fillRect(0, 0, 256, 256);
- }
- const tex = new THREE.CanvasTexture(c);
- tex.colorSpace = THREE.SRGBColorSpace;
- return tex;
- }
-
- function createLabRoomGroup(w, h) {
- if (!THREE || !scene) return null;
- labRoomGroup = new THREE.Group();
- labRoomGroup.position.set(0, 0, 0);
- const bgTex = buildCyberLabBackdropTexture(w, h);
- // 1. Curved 3D Lab Backdrop Cylinder (r=7.2, h=5.2, openEnded, inside-facing for 360° parallax)
- const cylGeo = new THREE.CylinderGeometry(7.2, 7.2, 5.2, 48, 1, true);
- const cylMat = new THREE.MeshBasicMaterial({
- map: bgTex,
- side: THREE.BackSide,
- depthWrite: false
- });
- labCylinderMesh = new THREE.Mesh(cylGeo, cylMat);
- labCylinderMesh.position.y = 1.9;
- labRoomGroup.add(labCylinderMesh);
- updateBackdropAspect(w, h);
- // 2. Reflective Metallic Lab Floor Plane (9.0 x 9.0m at Y = -0.058)
- const floorGeo = new THREE.PlaneGeometry(9.0, 9.0);
- const floorMat = new THREE.MeshStandardMaterial({
- map: createLabFloorCanvasTex(),
- roughness: 0.36,
- metalness: 0.65,
- transparent: true,
- depthWrite: false
- });
- labFloorMesh = new THREE.Mesh(floorGeo, floorMat);
- labFloorMesh.rotation.x = -Math.PI / 2;
- labFloorMesh.position.y = -0.058;
- labRoomGroup.add(labFloorMesh);
- scene.add(labRoomGroup);
- return labRoomGroup;
  }
 
  function buildCyberLabBackdropTexture(w, h) {
@@ -2720,7 +2613,520 @@ const Stage3DController = (() => {
  getActiveBackdropId() { return activeBackdropId; }
  };
 
- // --- BLOCK 2: 3D Grounded Concentric Cyber Cyan Holo Pedestal (Y = 0.00 | 7258.png) ---
+
+ // --- V3.3.13 HYBRID GROUNDED STAGE: PROCEDURAL REFLECTIVE LAB FLOOR & CONTACT SHADOWS ---
+ function createContactShadowTex(mode) {
+ const c = document.createElement('canvas');
+ c.width = 256; c.height = 256;
+ const ctx = c.getContext('2d');
+ ctx.clearRect(0, 0, 256, 256);
+ if (mode === 'foot') {
+ [[92, 134, 48, 30], [164, 134, 48, 30]].forEach(([fx, fy, rx, ry]) => {
+ ctx.save();
+ ctx.translate(fx, fy);
+ ctx.scale(1, ry / rx);
+ const g = ctx.createRadialGradient(0, 0, 4, 0, 0, rx);
+ g.addColorStop(0.0, 'rgba(1, 4, 10, 0.86)');
+ g.addColorStop(0.55, 'rgba(2, 6, 14, 0.44)');
+ g.addColorStop(1.0, 'rgba(2, 6, 14, 0.0)');
+ ctx.fillStyle = g;
+ ctx.beginPath(); ctx.arc(0, 0, rx, 0, Math.PI * 2); ctx.fill();
+ ctx.restore();
+ });
+ } else {
+ const g = ctx.createRadialGradient(128, 128, 36, 128, 128, 122);
+ g.addColorStop(0.0, 'rgba(1, 4, 10, 0.88)');
+ g.addColorStop(0.62, 'rgba(1, 4, 10, 0.68)');
+ g.addColorStop(0.84, 'rgba(1, 4, 10, 0.24)');
+ g.addColorStop(1.0, 'rgba(1, 4, 10, 0.0)');
+ ctx.fillStyle = g;
+ ctx.fillRect(0, 0, 256, 256);
+ }
+ const tex = new THREE.CanvasTexture(c);
+ tex.colorSpace = THREE.SRGBColorSpace;
+ return tex;
+ }
+
+ function createReflectiveLabFloorTex() {
+ const c = document.createElement('canvas');
+ c.width = 512; c.height = 512;
+ const ctx = c.getContext('2d');
+ const cx = 256, cy = 256;
+ ctx.clearRect(0, 0, 512, 512);
+ // Metallic lab floor base (#071324 -> #0c2038)
+ const baseG = ctx.createRadialGradient(cx, cy, 18, cx, cy, 248);
+ baseG.addColorStop(0.0, '#0f2a4a');
+ baseG.addColorStop(0.32, '#0c2038');
+ baseG.addColorStop(0.75, '#071324');
+ baseG.addColorStop(1.0, '#040b16');
+ ctx.fillStyle = baseG;
+ ctx.fillRect(0, 0, 512, 512);
+ // Cyan reflection glow radiating from center pedestal
+ const refG = ctx.createRadialGradient(cx, cy, 22, cx, cy, 168);
+ refG.addColorStop(0.0, 'rgba(0, 229, 255, 0.34)');
+ refG.addColorStop(0.45, 'rgba(56, 189, 248, 0.14)');
+ refG.addColorStop(1.0, 'rgba(0, 229, 255, 0.0)');
+ ctx.fillStyle = refG;
+ ctx.fillRect(0, 0, 512, 512);
+ // Metallic panel seams & subtle circuit lines
+ ctx.strokeStyle = 'rgba(125, 211, 252, 0.14)';
+ ctx.lineWidth = 1.2;
+ for (let p = 64; p < 512; p += 64) {
+ ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, 512); ctx.stroke();
+ ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(512, p); ctx.stroke();
+ }
+ ctx.strokeStyle = 'rgba(56, 189, 248, 0.18)';
+ [98, 152, 210].forEach((rad) => {
+ ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+ });
+ // Soft Radial Alpha Mask so outer edges melt seamlessly into FogExp2
+ ctx.globalCompositeOperation = 'destination-in';
+ const maskG = ctx.createRadialGradient(cx, cy, 90, cx, cy, 252);
+ maskG.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
+ maskG.addColorStop(0.72, 'rgba(255, 255, 255, 0.88)');
+ maskG.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+ ctx.fillStyle = maskG;
+ ctx.fillRect(0, 0, 512, 512);
+ ctx.globalCompositeOperation = 'source-over';
+ const tex = new THREE.CanvasTexture(c);
+ tex.colorSpace = THREE.SRGBColorSpace;
+ return tex;
+ }
+
+ function createHybridLabRoom() {
+ if (!THREE || !scene) return null;
+ labRoomGroup = new THREE.Group();
+ labRoomGroup.position.set(0, 0, 0);
+ // 1. Curved 3D Lab Backdrop Cylinder (7.2m radius, 5.2m height, open-ended, inward normals)
+ const cylGeo = new THREE.CylinderGeometry(7.2, 7.2, 5.2, 48, 1, true);
+ backdropCylMat = new THREE.MeshBasicMaterial({
+ map: labBgTexture,
+ side: THREE.DoubleSide,
+ depthWrite: false,
+ fog: true
+ });
+ backdropCylMesh = new THREE.Mesh(cylGeo, backdropCylMat);
+ backdropCylMesh.scale.x = -1;
+ backdropCylMesh.position.y = 1.9;
+ backdropCylMesh.rotation.y = Math.PI;
+ labRoomGroup.add(backdropCylMesh);
+ // 2. Reflective Metal Lab Floor Plane (9.0 x 9.0m at Y = -0.058m)
+ const floorGeo = new THREE.PlaneGeometry(9.0, 9.0);
+ labFloorMat = new THREE.MeshStandardMaterial({
+ map: createReflectiveLabFloorTex(),
+ roughness: 0.36,
+ metalness: 0.65,
+ transparent: true,
+ depthWrite: false
+ });
+ labFloorMesh = new THREE.Mesh(floorGeo, labFloorMat);
+ labFloorMesh.rotation.x = -Math.PI / 2;
+ labFloorMesh.position.y = -0.058;
+ labRoomGroup.add(labFloorMesh);
+ scene.add(labRoomGroup);
+ return labRoomGroup;
+ }
+
+ // --- V3.3.14 INTERACTIVE 3D SHOWCASE CAPSULES (LEFT & RIGHT) + REGISTRY ---
+ function loadCapsuleShowcaseState() {
+ const saved = (typeof NiraVault !== 'undefined' && typeof NiraVault.getJSON === 'function')
+ ? NiraVault.getJSON(CAPSULE_VAULT_KEY, null) : null;
+ if (!saved || typeof saved !== 'object') return;
+ const cr = saved.customRegistry && typeof saved.customRegistry === 'object' ? saved.customRegistry : {};
+ capsuleState.customRegistry = {
+ capsule_left: Array.isArray(cr.capsule_left) ? cr.capsule_left.slice(0, 12) : [],
+ capsule_right: Array.isArray(cr.capsule_right) ? cr.capsule_right.slice(0, 12) : []
+ };
+ const leftAll = getSlotItemList('capsule_left');
+ const rightAll = getSlotItemList('capsule_right');
+ if (saved.leftItemId && leftAll.some((x) => x.id === saved.leftItemId)) capsuleState.leftItemId = saved.leftItemId;
+ if (saved.rightItemId && rightAll.some((x) => x.id === saved.rightItemId)) capsuleState.rightItemId = saved.rightItemId;
+ }
+
+ function saveCapsuleShowcaseState() {
+ try {
+ if (typeof NiraVault !== 'undefined' && typeof NiraVault.setJSON === 'function') {
+ NiraVault.setJSON(CAPSULE_VAULT_KEY, {
+ leftItemId: capsuleState.leftItemId,
+ rightItemId: capsuleState.rightItemId,
+ customRegistry: capsuleState.customRegistry
+ });
+ }
+ } catch (_) {}
+ }
+
+ function getSlotItemList(slot) {
+ const key = slot === 'capsule_right' ? 'capsule_right' : 'capsule_left';
+ const base = DEFAULT_CAPSULE_ITEMS[key] || [];
+ const custom = (capsuleState.customRegistry && Array.isArray(capsuleState.customRegistry[key])) ? capsuleState.customRegistry[key] : [];
+ const seen = new Set();
+ return base.concat(custom).filter((it) => {
+ if (!it || !it.id || seen.has(it.id)) return false;
+ seen.add(it.id);
+ return true;
+ });
+ }
+
+ function getActiveSlotItem(slot) {
+ const list = getSlotItemList(slot);
+ const wantId = slot === 'capsule_right' ? capsuleState.rightItemId : capsuleState.leftItemId;
+ return list.find((x) => x.id === wantId) || list[0];
+ }
+
+ function createWardrobeHoloBillboardTex(item) {
+ const c = document.createElement('canvas');
+ c.width = 256; c.height = 512;
+ const ctx = c.getContext('2d');
+ ctx.clearRect(0, 0, 256, 512);
+ const col = (item && item.accentHex) || RARITY_CSS[(item && item.rarity) || 'rare'] || '#38bdf8';
+ // Hologram vertical glow aura
+ const bg = ctx.createRadialGradient(128, 240, 16, 128, 240, 140);
+ bg.addColorStop(0, col + '55');
+ bg.addColorStop(0.6, col + '18');
+ bg.addColorStop(1, 'rgba(0,0,0,0)');
+ ctx.fillStyle = bg;
+ ctx.fillRect(0, 0, 256, 512);
+ // Stylized 2.5D Exo-Armor Hologram Silhouette (Head, Visor, Shoulders, Core, Legs)
+ ctx.strokeStyle = col;
+ ctx.fillStyle = col + '36';
+ ctx.lineWidth = 3;
+ // Head + Visor
+ ctx.beginPath(); ctx.arc(128, 92, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+ ctx.fillStyle = '#ffffffcc';
+ ctx.fillRect(108, 86, 40, 7);
+ // Torso & Shoulder Plates
+ ctx.fillStyle = col + '38';
+ ctx.beginPath();
+ ctx.moveTo(74, 134); ctx.lineTo(182, 134); ctx.lineTo(164, 266); ctx.lineTo(92, 266); ctx.closePath();
+ ctx.fill(); ctx.stroke();
+ // Core Emblem Diamond
+ ctx.fillStyle = '#ffffffdd';
+ ctx.beginPath();
+ ctx.moveTo(128, 162); ctx.lineTo(144, 184); ctx.lineTo(128, 206); ctx.lineTo(112, 184); ctx.closePath();
+ ctx.fill();
+ // Arms & Legs
+ ctx.fillStyle = col + '2e';
+ [[62, 142, 18, 118], [176, 142, 18, 118], [94, 272, 26, 168], [136, 272, 26, 168]].forEach(([x, y, rw, rh]) => {
+ ctx.fillRect(x, y, rw, rh); ctx.strokeRect(x, y, rw, rh);
+ });
+ // Scanlines + Label Tag
+ ctx.fillStyle = 'rgba(224, 248, 255, 0.12)';
+ for (let sy = 40; sy < 460; sy += 8) ctx.fillRect(40, sy, 176, 1.5);
+ ctx.fillStyle = '#e0f2fe';
+ ctx.font = 'bold 18px sans-serif';
+ ctx.textAlign = 'center';
+ ctx.fillText(String((item && item.name) || 'WARDROBE').slice(0, 18), 128, 474);
+ const tex = new THREE.CanvasTexture(c);
+ tex.colorSpace = THREE.SRGBColorSpace;
+ return tex;
+ }
+
+ function disposeGroupResources(grp) {
+ if (!grp) return;
+ grp.traverse((obj) => {
+ if (obj.isMesh || obj.isLine || obj.isPoints) {
+ if (obj.geometry) obj.geometry.dispose();
+ const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+ mats.forEach((m) => {
+ if (!m) return;
+ if (m.map && typeof m.map.dispose === 'function') m.map.dispose();
+ if (typeof m.dispose === 'function') m.dispose();
+ });
+ }
+ });
+ }
+
+ function buildShowcaseItemMesh(item, scaleFactor) {
+ const g = new THREE.Group();
+ const sf = scaleFactor || 1.0;
+ const rKey = String((item && item.rarity) || 'rare').toLowerCase();
+ const hex = RARITY_HEX[rKey] || 0x38bdf8;
+ const stType = (item && item.stageType) || 'item';
+
+ if (stType === 'wardrobe') {
+ // 2.5D Dual-Plane Crossed Holographic Billboard (crisp from every 360° orbit angle, 0 MB extra asset)
+ const tex = createWardrobeHoloBillboardTex(item);
+ const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.94, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
+ const p1 = new THREE.Mesh(new THREE.PlaneGeometry(0.62 * sf, 1.24 * sf), mat);
+ const p2 = new THREE.Mesh(new THREE.PlaneGeometry(0.62 * sf, 1.24 * sf), mat);
+ p2.rotation.y = Math.PI / 2;
+ g.add(p1, p2);
+ const auraRing = new THREE.Mesh(
+ new THREE.TorusGeometry(0.24 * sf, 0.012 * sf, 10, 32),
+ new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.8 })
+ );
+ auraRing.rotation.x = Math.PI / 2;
+ auraRing.position.y = -0.52 * sf;
+ g.add(auraRing);
+ } else if (stType === 'drone') {
+ const bodyMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, metalness: 0.78, roughness: 0.24, emissive: hex, emissiveIntensity: 0.35 });
+ const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.20 * sf, 1), bodyMat);
+ core.scale.set(1.28, 0.56, 1.28);
+ g.add(core);
+ const podMat = new THREE.MeshStandardMaterial({ color: hex, emissive: hex, emissiveIntensity: 0.85, roughness: 0.2 });
+ [-0.25 * sf, 0.25 * sf].forEach((sx) => {
+ const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.055 * sf, 0.055 * sf, 0.08 * sf, 16), podMat);
+ pod.position.set(sx, 0.02 * sf, 0);
+ g.add(pod);
+ });
+ const halo = new THREE.Mesh(new THREE.TorusGeometry(0.29 * sf, 0.01 * sf, 8, 32), new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.7 }));
+ halo.rotation.x = Math.PI / 2;
+ g.add(halo);
+ } else {
+ const coreMat = new THREE.MeshStandardMaterial({ color: hex, metalness: 0.68, roughness: 0.22, emissive: hex, emissiveIntensity: 0.52 });
+ const crystal = new THREE.Mesh(new THREE.IcosahedronGeometry(0.20 * sf, 0), coreMat);
+ g.add(crystal);
+ const r1 = new THREE.Mesh(new THREE.TorusGeometry(0.28 * sf, 0.012 * sf, 10, 36), new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.82 }));
+ r1.rotation.x = Math.PI / 3;
+ const r2 = new THREE.Mesh(new THREE.TorusGeometry(0.32 * sf, 0.008 * sf, 10, 36), new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.65 }));
+ r2.rotation.y = Math.PI / 3;
+ g.add(r1, r2);
+ }
+ return g;
+ }
+
+ function populateCapsuleSlotMesh(slot) {
+ const node = capsuleNodes[slot];
+ if (!node || !THREE) return;
+ const item = getActiveSlotItem(slot);
+ if (!item) return;
+ const rKey = String(item.rarity || 'rare').toLowerCase();
+ const hex = RARITY_HEX[rKey] || 0x38bdf8;
+ if (node.ringMat) node.ringMat.color.setHex(hex);
+ if (node.topRingMat) node.topRingMat.color.setHex(hex);
+ while (node.anchor.children.length > 0) {
+ const ch = node.anchor.children[0];
+ node.anchor.remove(ch);
+ disposeGroupResources(ch);
+ }
+ const itemMesh = buildShowcaseItemMesh(item, 0.92);
+ node.anchor.add(itemMesh);
+ }
+
+ function buildSingle3DCapsule(slot, xPos, zPos) {
+ const grp = new THREE.Group();
+ grp.position.set(xPos, 0.00, zPos);
+
+ const metalMat = new THREE.MeshStandardMaterial({ color: 0x0b1c33, metalness: 0.82, roughness: 0.30 });
+ const baseCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.12, 32), metalMat);
+ baseCyl.position.y = 0.06;
+ grp.add(baseCyl);
+
+ const topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.42, 0.10, 32), metalMat);
+ topCap.position.y = 1.98;
+ grp.add(topCap);
+
+ const glassMat = new THREE.MeshStandardMaterial({
+ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.20,
+ roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.22,
+ depthWrite: false, side: THREE.DoubleSide
+ });
+ const glassTube = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.39, 1.82, 32, 1, true), glassMat);
+ glassTube.position.y = 1.03;
+ grp.add(glassTube);
+
+ const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+ const baseRing = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.45, 32), ringMat);
+ baseRing.rotation.x = -Math.PI / 2;
+ baseRing.position.y = 0.125;
+ grp.add(baseRing);
+
+ const topRingMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+ const topRing = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.43, 32), topRingMat);
+ topRing.rotation.x = -Math.PI / 2;
+ topRing.position.y = 1.925;
+ grp.add(topRing);
+
+ // Ground AO Contact Shadow under capsule base
+ const shMat = new THREE.MeshBasicMaterial({ map: createContactShadowTex('pedestal'), transparent: true, opacity: 0.82, depthWrite: false });
+ const shMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.25), shMat);
+ shMesh.rotation.x = -Math.PI / 2;
+ shMesh.position.y = -0.054;
+ grp.add(shMesh);
+
+ // Rotating showcase anchor inside glass tube
+ const anchor = new THREE.Group();
+ anchor.position.set(0, 1.02, 0);
+ grp.add(anchor);
+
+ // Invisible Raycast Hit Target for crisp mobile tap selection
+ const hitMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.0, depthWrite: false });
+ const hitMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.48, 2.05, 16), hitMat);
+ hitMesh.position.y = 1.02;
+ hitMesh.userData = { capsuleSlot: slot };
+ grp.add(hitMesh);
+ capsuleHitMeshes.push(hitMesh);
+
+ capsuleNodes[slot] = { group: grp, anchor, ringMat, topRingMat, hitMesh };
+ populateCapsuleSlotMesh(slot);
+ return grp;
+ }
+
+ function createInteractiveShowcaseCapsules() {
+ if (!THREE || !labRoomGroup) return null;
+ loadCapsuleShowcaseState();
+ capsuleShowcaseGroup = new THREE.Group();
+ capsuleHitMeshes = [];
+ capsuleShowcaseGroup.add(buildSingle3DCapsule('capsule_left', -1.65, -1.35));
+ capsuleShowcaseGroup.add(buildSingle3DCapsule('capsule_right', 1.65, -1.35));
+ labRoomGroup.add(capsuleShowcaseGroup);
+ if (!raycaster) raycaster = new THREE.Raycaster();
+ if (!rayPointerNdc) rayPointerNdc = new THREE.Vector2();
+ return capsuleShowcaseGroup;
+ }
+
+ function updateCapsulePopupUI() {
+ const pop = document.getElementById('capsulePopupPill');
+ if (!pop || !activePopupSlot) return;
+ const item = getActiveSlotItem(activePopupSlot);
+ if (!item) return;
+ const slotLbl = document.getElementById('capPopSlotLabel');
+ const titleEl = document.getElementById('capPopTitle');
+ const descEl = document.getElementById('capPopDesc');
+ const rarEl = document.getElementById('capPopRarity');
+ const list = getSlotItemList(activePopupSlot);
+ const idx = Math.max(0, list.findIndex((x) => x.id === item.id));
+ if (slotLbl) slotLbl.textContent = (activePopupSlot === 'capsule_left' ? 'CAPSULE LEFT • WARDROBE' : 'CAPSULE RIGHT • DRONE & CORE') + ' (' + (idx + 1) + '/' + list.length + ')';
+ if (titleEl) titleEl.textContent = item.name || item.id;
+ if (descEl) descEl.textContent = item.subtitle || 'วัตถุจัดแสดง 3 มิติพร้อมนำขึ้นแท่นกลาง Y = 0.00';
+ const rKey = String(item.rarity || 'rare').toLowerCase();
+ if (rarEl) {
+ rarEl.textContent = rKey.replace('_', ' ').toUpperCase();
+ rarEl.style.color = RARITY_CSS[rKey] || '#38bdf8';
+ }
+ }
+
+ function openCapsulePopup(slot) {
+ activePopupSlot = slot === 'capsule_right' ? 'capsule_right' : 'capsule_left';
+ updateCapsulePopupUI();
+ const pop = document.getElementById('capsulePopupPill');
+ if (pop) pop.classList.add('open');
+ }
+
+ function closeCapsulePopup() {
+ activePopupSlot = null;
+ const pop = document.getElementById('capsulePopupPill');
+ if (pop) pop.classList.remove('open');
+ }
+
+ function syncRestoreNiraButton() {
+ const btn = document.getElementById('btnStageRestoreNira');
+ if (btn) btn.classList.toggle('show', currentStageSubjectType !== 'character');
+ }
+
+ function handleCapsuleRaycastTap(ev) {
+ if (!active3D || !renderer || !camera || !raycaster || !rayPointerNdc || capsuleHitMeshes.length === 0) return false;
+ const rect = renderer.domElement.getBoundingClientRect();
+ if (!rect.width || !rect.height) return false;
+ rayPointerNdc.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+ rayPointerNdc.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+ raycaster.setFromCamera(rayPointerNdc, camera);
+ const hits = raycaster.intersectObjects(capsuleHitMeshes, false);
+ if (hits && hits.length > 0) {
+ const slot = hits[0].object && hits[0].object.userData ? hits[0].object.userData.capsuleSlot : null;
+ if (slot) {
+ openCapsulePopup(slot);
+ return true;
+ }
+ }
+ return false;
+ }
+
+ const CapsuleShowcase = {
+ registerItem(slot, itemSpec) {
+ const key = slot === 'capsule_right' ? 'capsule_right' : 'capsule_left';
+ if (!itemSpec || typeof itemSpec !== 'object' || !itemSpec.id) return false;
+ const cleanSpec = {
+ id: String(itemSpec.id).trim().slice(0, 48),
+ name: String(itemSpec.name || itemSpec.id).trim().slice(0, 48),
+ subtitle: String(itemSpec.subtitle || 'Custom Showcase Item').trim().slice(0, 96),
+ rarity: RARITY_HEX[String(itemSpec.rarity || 'rare').toLowerCase()] ? String(itemSpec.rarity).toLowerCase() : 'rare',
+ stageType: ['wardrobe', 'drone', 'item'].includes(itemSpec.stageType) ? itemSpec.stageType : (key === 'capsule_left' ? 'wardrobe' : 'item'),
+ accentHex: /^#[0-9a-fA-F]{6}$/.test(String(itemSpec.accentHex || '')) ? String(itemSpec.accentHex) : ''
+ };
+ const arr = capsuleState.customRegistry[key] || [];
+ const existingIdx = arr.findIndex((x) => x.id === cleanSpec.id);
+ if (existingIdx >= 0) arr[existingIdx] = cleanSpec;
+ else arr.push(cleanSpec);
+ capsuleState.customRegistry[key] = arr.slice(-12);
+ saveCapsuleShowcaseState();
+ if (itemSpec.selectNow) CapsuleShowcase.selectItem(key, cleanSpec.id);
+ return true;
+ },
+ registerShowcaseItem(slot, itemSpec) { return CapsuleShowcase.registerItem(slot, itemSpec); },
+ listItems(slot) { return getSlotItemList(slot); },
+ getState() {
+ return {
+ leftItemId: capsuleState.leftItemId,
+ rightItemId: capsuleState.rightItemId,
+ leftItem: getActiveSlotItem('capsule_left'),
+ rightItem: getActiveSlotItem('capsule_right'),
+ centerSubject: currentStageSubjectType
+ };
+ },
+ selectItem(slot, itemId) {
+ const key = slot === 'capsule_right' ? 'capsule_right' : 'capsule_left';
+ const list = getSlotItemList(key);
+ const target = list.find((x) => x.id === itemId);
+ if (!target) return false;
+ if (key === 'capsule_right') capsuleState.rightItemId = target.id;
+ else capsuleState.leftItemId = target.id;
+ saveCapsuleShowcaseState();
+ populateCapsuleSlotMesh(key);
+ if (activePopupSlot === key) updateCapsulePopupUI();
+ return true;
+ },
+ cycleItem(slot) {
+ const key = slot === 'capsule_right' ? 'capsule_right' : 'capsule_left';
+ const list = getSlotItemList(key);
+ if (list.length === 0) return null;
+ const curId = key === 'capsule_right' ? capsuleState.rightItemId : capsuleState.leftItemId;
+ const nextIdx = (Math.max(0, list.findIndex((x) => x.id === curId)) + 1) % list.length;
+ const nextItem = list[nextIdx];
+ CapsuleShowcase.selectItem(key, nextItem.id);
+ showToast((key === 'capsule_left' ? 'ตู้ซ้าย: ' : 'ตู้ขวา: ') + nextItem.name);
+ return nextItem;
+ },
+ cycleActivePopupItem() { if (activePopupSlot) return CapsuleShowcase.cycleItem(activePopupSlot); return null; },
+ inspectSlot(slot) {
+ const key = slot === 'capsule_right' ? 'capsule_right' : 'capsule_left';
+ openCapsulePopup(key);
+ if (camera && controls) {
+ const cx = key === 'capsule_left' ? -1.65 : 1.65;
+ startCameraLerp({ x: cx * 0.55, y: 1.28, z: 2.35 }, { x: cx * 0.82, y: 1.02, z: -1.10 }, false);
+ }
+ return getActiveSlotItem(key);
+ },
+ bringToCenterStage(slot) {
+ const key = slot === 'capsule_right' ? 'capsule_right' : 'capsule_left';
+ const item = getActiveSlotItem(key);
+ if (!item) return { ok: false };
+ const res = setStageSubject(item.stageType || (key === 'capsule_left' ? 'wardrobe' : 'drone'), item);
+ closeCapsulePopup();
+ showToast('นำ ' + item.name + ' ขึ้นแท่นกลางแล้วค่ะ');
+ return res;
+ },
+ promoteActivePopupToStage() { return activePopupSlot ? CapsuleShowcase.bringToCenterStage(activePopupSlot) : { ok: false }; },
+ restoreMainAvatar() {
+ closeCapsulePopup();
+ const res = setStageSubject('character');
+ showToast('คืนร่างหลัก NIRA 01 บนแท่นกลางแล้วค่ะ');
+ return res;
+ },
+ closePopup: closeCapsulePopup,
+ syncFromPhaseB(detail) {
+ if (!detail || typeof detail !== 'object') return;
+ if (detail.overdrive) {
+ CapsuleShowcase.selectItem('capsule_right', 'core_mx00_sovereign');
+ }
+ const outfit = String(detail.outfit || detail.wardrobeId || '').toLowerCase();
+ if (outfit.includes('seraph') || outfit.includes('quantum')) CapsuleShowcase.selectItem('capsule_left', 'wardrobe_quantum_seraph');
+ else if (outfit.includes('valkyrie') || outfit.includes('aegis')) CapsuleShowcase.selectItem('capsule_left', 'wardrobe_aegis_valkyrie');
+ else if (outfit.includes('cyber')) CapsuleShowcase.selectItem('capsule_left', 'wardrobe_cyber_composite');
+ }
+ };
+
+ // --- BLOCK 2: 3D Grounded Concentric Cyber Cyan Holo Pedestal (Y = 0.00 | V3.3.13+V3.3.14) ---
  function createMainRingCanvasTex() {
  const c = document.createElement('canvas');
  c.width = 512; c.height = 512;
@@ -2823,55 +3229,32 @@ const Stage3DController = (() => {
  pedestalGroup = new THREE.Group();
  pedestalGroup.position.set(0, 0, 0);
 
- // 1A. Grounded Solid Metallic Pedestal Base (r=0.86..0.92, h=0.055 at Y=-0.028)
- const baseGeo = new THREE.CylinderGeometry(0.86, 0.92, 0.055, 64);
- const baseMat = new THREE.MeshStandardMaterial({
- color: 0x091729,
- metalness: 0.78,
- roughness: 0.34
- });
- const baseMesh = new THREE.Mesh(baseGeo, baseMat);
- baseMesh.position.y = -0.028;
- pedestalGroup.add(baseMesh);
+ // 1A. V3.3.13 Grounded 2-Tier Metallic Pedestal Base (Thick Cylinder + Top Metallic Rim)
+ const baseCylGeo = new THREE.CylinderGeometry(0.86, 0.92, 0.055, 64);
+ const baseCylMat = new THREE.MeshStandardMaterial({ color: 0x091729, metalness: 0.78, roughness: 0.34 });
+ const baseCylMesh = new THREE.Mesh(baseCylGeo, baseCylMat);
+ baseCylMesh.position.y = -0.028;
+ pedestalGroup.add(baseCylMesh);
 
- // 1B. Top Metallic Bevel Trim Ring (Y = 0.002)
- const trimGeo = new THREE.RingGeometry(0.56, 0.87, 64);
- const trimMat = new THREE.MeshStandardMaterial({
- color: 0x0f2540,
- metalness: 0.82,
- roughness: 0.28,
- side: THREE.DoubleSide
- });
- const trimMesh = new THREE.Mesh(trimGeo, trimMat);
- trimMesh.rotation.x = -Math.PI / 2;
- trimMesh.position.y = 0.002;
- pedestalGroup.add(trimMesh);
+ const topRimGeo = new THREE.RingGeometry(0.56, 0.87, 64);
+ const topRimMat = new THREE.MeshStandardMaterial({ color: 0x0e223d, metalness: 0.82, roughness: 0.28, side: THREE.DoubleSide });
+ const topRimMesh = new THREE.Mesh(topRimGeo, topRimMat);
+ topRimMesh.rotation.x = -Math.PI / 2;
+ topRimMesh.position.y = 0.002;
+ pedestalGroup.add(topRimMesh);
 
- // 1C. Pedestal Ground Contact Shadow (2.35 x 2.35m at Y = -0.056, NormalBlending)
- const pedShadGeo = new THREE.PlaneGeometry(2.35, 2.35);
- const pedShadMat = new THREE.MeshBasicMaterial({
- map: createContactShadowCanvasTex(false),
- transparent: true,
- blending: THREE.NormalBlending,
- depthWrite: false
- });
- const pedShadMesh = new THREE.Mesh(pedShadGeo, pedShadMat);
- pedShadMesh.rotation.x = -Math.PI / 2;
- pedShadMesh.position.y = -0.056;
- pedestalGroup.add(pedShadMesh);
+ // 1B. V3.3.13 Zero-GC Dual AO Contact Shadows (Pedestal Ground Shadow + Dual Foot Shadow)
+ const pedShadowMat = new THREE.MeshBasicMaterial({ map: createContactShadowTex('pedestal'), transparent: true, opacity: 0.92, blending: THREE.NormalBlending, depthWrite: false });
+ const pedShadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 2.35), pedShadowMat);
+ pedShadowMesh.rotation.x = -Math.PI / 2;
+ pedShadowMesh.position.y = -0.056;
+ pedestalGroup.add(pedShadowMesh);
 
- // 1D. Character Foot Contact Shadow (0.95 x 0.65m at Y = 0.003, twin boot AO)
- const footShadGeo = new THREE.PlaneGeometry(0.95, 0.65);
- const footShadMat = new THREE.MeshBasicMaterial({
- map: createContactShadowCanvasTex(true),
- transparent: true,
- blending: THREE.NormalBlending,
- depthWrite: false
- });
- const footShadMesh = new THREE.Mesh(footShadGeo, footShadMat);
- footShadMesh.rotation.x = -Math.PI / 2;
- footShadMesh.position.y = 0.003;
- pedestalGroup.add(footShadMesh);
+ const footShadowMat = new THREE.MeshBasicMaterial({ map: createContactShadowTex('foot'), transparent: true, opacity: 0.78, blending: THREE.NormalBlending, depthWrite: false });
+ const footShadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.65), footShadowMat);
+ footShadowMesh.rotation.x = -Math.PI / 2;
+ footShadowMesh.position.y = 0.003;
+ pedestalGroup.add(footShadowMesh);
 
  const initHex = overdriveMode3D ? 0xff1e56 : (AURA_COLORS[currentAuraState] || PEDESTAL_READY_HEX);
 
@@ -2962,381 +3345,10 @@ const Stage3DController = (() => {
  stageSubjectGroup = null;
  }
 
- // --- V3.3.14 INTERACTIVE 3D SHOWCASE CAPSULES (capsule_left & capsule_right) + REGISTRY ---
- const CAPSULE_STORAGE_KEY = 'nira_capsule_showcase_v1';
- const CAPSULE_RARITY_HEX = { common: 0xdbeafe, rare: 0x0ea5e9, epic: 0xa855f7, mythic: 0xf59e0b, mythic_ultra: 0xff1e56 };
- const CAPSULE_RARITY_LABEL = { common: 'COMMON', rare: 'RARE', epic: 'EPIC', mythic: 'MYTHIC', mythic_ultra: 'MYTHIC ULTRA' };
- const CAPSULE_PII_GUARD_RE = /(github_pat_|AIza[0-9A-Za-z_-]{16,}|sk-[0-9A-Za-z_-]{16,}|pin\s*[:=]\s*\d{4,8})/i;
- const DEFAULT_CAPSULE_ITEMS = {
- left: [
- { id: 'wardrobe_cyber', name: 'Cyber-Composite', subtitle: 'ชุดเกราะไซเบอร์คอมโพสิต (Wardrobe)', type: 'wardrobe', rarity: 'rare', badge: 'WARDROBE' },
- { id: 'wardrobe_aegis', name: 'Aegis-Valkyrie', subtitle: 'ชุดเกราะเอจิส-วัลคิรี (Wardrobe)', type: 'wardrobe', rarity: 'epic', badge: 'WARDROBE' },
- { id: 'wardrobe_quantum', name: 'Quantum-Seraph', subtitle: 'ชุดเกราะควอนตัม-เซราฟ (Wardrobe)', type: 'wardrobe', rarity: 'mythic', badge: 'WARDROBE' }
- ],
- right: [
- { id: 'drone_recon_mk1', name: 'Recon Drone Mk.I', subtitle: 'โดรนสำรวจภาคสนาม (Phase B)', type: 'drone', rarity: 'rare', badge: 'DRONE' },
- { id: 'item_mx00_heart', name: 'MX-00 Sovereign Heart', subtitle: 'แกนพลังงานราชันย์แดง-ทอง', type: 'item', rarity: 'mythic_ultra', badge: 'APEX CORE' },
- { id: 'item_aegis_core', name: 'Quantum Core Module', subtitle: 'โมดูลแกนพลังงานระดับ Epic', type: 'item', rarity: 'epic', badge: 'ACCESSORY' }
- ]
- };
- let capsuleState = { leftItemId: 'wardrobe_cyber', rightItemId: 'drone_recon_mk1', customRegistry: { left: [], right: [] } };
-
- function normalizeCapsuleSlot(slot) {
- const s = String(slot || '').toLowerCase();
- return (s === 'right' || s === 'capsule_right') ? 'right' : 'left';
- }
- function loadCapsuleStateFromVault() {
- const saved = (typeof NiraVault !== 'undefined' && typeof NiraVault.getJSON === 'function') ? NiraVault.getJSON(CAPSULE_STORAGE_KEY, null) : null;
- const cleanCustom = { left: [], right: [] };
- if (saved && saved.customRegistry && typeof saved.customRegistry === 'object') {
- ['left', 'right'].forEach((sl) => {
- if (Array.isArray(saved.customRegistry[sl])) {
- cleanCustom[sl] = saved.customRegistry[sl].filter((it) => it && it.id && it.name && !CAPSULE_PII_GUARD_RE.test(JSON.stringify(it))).slice(0, 12);
- }
- });
- }
- capsuleState = {
- leftItemId: String((saved && saved.leftItemId) || 'wardrobe_cyber'),
- rightItemId: String((saved && saved.rightItemId) || 'drone_recon_mk1'),
- customRegistry: cleanCustom
- };
- }
- function saveCapsuleStateToVault() {
- try {
- if (typeof NiraVault !== 'undefined' && typeof NiraVault.setJSON === 'function') {
- NiraVault.setJSON(CAPSULE_STORAGE_KEY, capsuleState);
- }
- } catch (_) {}
- }
- function getCapsuleCatalog(slot) {
- const sl = normalizeCapsuleSlot(slot);
- const merged = DEFAULT_CAPSULE_ITEMS[sl].slice();
- (capsuleState.customRegistry[sl] || []).forEach((custom) => {
- if (!merged.some((x) => x.id === custom.id)) merged.push(custom);
- });
- return merged;
- }
- function getActiveCapsuleItem(slot) {
- const sl = normalizeCapsuleSlot(slot);
- const list = getCapsuleCatalog(sl);
- const targetId = sl === 'left' ? capsuleState.leftItemId : capsuleState.rightItemId;
- return list.find((x) => x.id === targetId) || list[0];
- }
- function createWardrobeHoloBillboardTex(item, hexColor) {
- const c = document.createElement('canvas');
- c.width = 256; c.height = 512;
- const ctx = c.getContext('2d');
- const hexStr = '#' + (hexColor || 0x0ea5e9).toString(16).padStart(6, '0');
- ctx.clearRect(0, 0, 256, 512);
- // Holographic scanline backdrop card
- const bg = ctx.createLinearGradient(0, 0, 0, 512);
- bg.addColorStop(0.0, 'rgba(6, 22, 44, 0.12)');
- bg.addColorStop(0.5, 'rgba(14, 52, 92, 0.36)');
- bg.addColorStop(1.0, 'rgba(6, 22, 44, 0.14)');
- ctx.fillStyle = bg;
- ctx.fillRect(14, 14, 228, 484);
- ctx.strokeStyle = hexStr;
- ctx.lineWidth = 3;
- ctx.strokeRect(14, 14, 228, 484);
- // Stylized armored cyber-suit hologram silhouette
- ctx.save();
- ctx.strokeStyle = hexStr;
- ctx.fillStyle = hexStr + '33';
- ctx.lineWidth = 2.6;
- // Head visor
- ctx.beginPath(); ctx.arc(128, 108, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
- // Shoulders & Armored Torso
- ctx.beginPath();
- ctx.moveTo(74, 152); ctx.lineTo(182, 152); ctx.lineTo(164, 272); ctx.lineTo(92, 272); ctx.closePath();
- ctx.fill(); ctx.stroke();
- // Core Reactor Diamond
- ctx.fillStyle = '#ffffff';
- ctx.beginPath(); ctx.moveTo(128, 178); ctx.lineTo(144, 202); ctx.lineTo(128, 226); ctx.lineTo(112, 202); ctx.closePath(); ctx.fill();
- // Lower Cyber Legs
- ctx.fillStyle = hexStr + '2b';
- ctx.fillRect(92, 280, 28, 128); ctx.strokeRect(92, 280, 28, 128);
- ctx.fillRect(136, 280, 28, 128); ctx.strokeRect(136, 280, 28, 128);
- // Scanlines
- ctx.fillStyle = 'rgba(224, 248, 255, 0.10)';
- for (let y = 24; y < 488; y += 10) ctx.fillRect(18, y, 220, 2);
- // Badge & Title
- ctx.fillStyle = '#e0f2fe';
- ctx.font = 'bold 16px sans-serif';
- ctx.textAlign = 'center';
- ctx.fillText(String(item.badge || 'WARDROBE').slice(0, 14), 128, 52);
- ctx.fillStyle = '#ffffff';
- ctx.font = 'bold 17px sans-serif';
- ctx.fillText(String(item.name || 'Armor').slice(0, 18), 128, 456);
- ctx.restore();
- const tex = new THREE.CanvasTexture(c);
- tex.colorSpace = THREE.SRGBColorSpace;
- return tex;
- }
- function buildShowcaseItemObject3D(item, scaleFactor) {
- const g = new THREE.Group();
- const sc = scaleFactor || 1.0;
- const rKey = String((item && item.rarity) || 'rare').toLowerCase();
- const hex = CAPSULE_RARITY_HEX[rKey] || 0x0ea5e9;
- const iType = String((item && item.type) || 'item').toLowerCase();
- if (iType === 'wardrobe' || iType === 'character') {
- const bbGeo = new THREE.PlaneGeometry(0.54 * sc, 1.12 * sc);
- const bbMat = new THREE.MeshBasicMaterial({
- map: createWardrobeHoloBillboardTex(item, hex),
- transparent: true,
- opacity: 0.92,
- side: THREE.DoubleSide,
- depthWrite: false
- });
- g.add(new THREE.Mesh(bbGeo, bbMat));
- const ringMat = new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false });
- const halo = new THREE.Mesh(new THREE.TorusGeometry(0.28 * sc, 0.012 * sc, 10, 36), ringMat);
- halo.rotation.x = Math.PI / 2;
- halo.position.y = -0.54 * sc;
- g.add(halo);
- } else if (iType === 'drone') {
- const bodyMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, metalness: 0.78, roughness: 0.25, emissive: hex, emissiveIntensity: 0.42 });
- const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.20 * sc, 1), bodyMat);
- core.scale.set(1.25, 0.58, 1.25);
- g.add(core);
- const podMat = new THREE.MeshStandardMaterial({ color: hex, emissive: hex, emissiveIntensity: 0.85, roughness: 0.2 });
- [-0.25 * sc, 0.25 * sc].forEach((sx) => {
- const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.05 * sc, 0.05 * sc, 0.09 * sc, 16), podMat);
- pod.position.set(sx, 0.02 * sc, 0);
- g.add(pod);
- });
- const scanRing = new THREE.Mesh(new THREE.TorusGeometry(0.26 * sc, 0.010 * sc, 10, 32), new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false }));
- scanRing.rotation.x = Math.PI / 2;
- g.add(scanRing);
- } else {
- const itemMat = new THREE.MeshStandardMaterial({ color: hex, metalness: 0.70, roughness: 0.20, emissive: hex, emissiveIntensity: 0.55 });
- g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.19 * sc, 0), itemMat));
- const accentHex = rKey === 'mythic_ultra' ? 0xfbbf24 : hex;
- const orbitRing = new THREE.Mesh(new THREE.TorusGeometry(0.27 * sc, 0.012 * sc, 10, 36), new THREE.MeshBasicMaterial({ color: accentHex, transparent: true, opacity: 0.82, blending: THREE.AdditiveBlending, depthWrite: false }));
- orbitRing.rotation.x = Math.PI / 3;
- g.add(orbitRing);
- }
- return g;
- }
- function disposeObjectGroupTree(grp) {
- if (!grp) return;
- grp.traverse((obj) => {
- if (obj.isMesh || obj.isLine || obj.isPoints) {
- if (obj.geometry) obj.geometry.dispose();
- const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
- mats.forEach((m) => {
- if (!m) return;
- if (m.map && typeof m.map.dispose === 'function') m.map.dispose();
- if (typeof m.dispose === 'function') m.dispose();
- });
- }
- });
- }
- function refreshCapsuleSlotVisual(slot) {
- const sl = normalizeCapsuleSlot(slot);
- const rec = capsuleSlots[sl];
- if (!rec || !THREE) return;
- const item = getActiveCapsuleItem(sl);
- const rKey = String((item && item.rarity) || 'rare').toLowerCase();
- const hex = CAPSULE_RARITY_HEX[rKey] || 0x0ea5e9;
- if (rec.ringMat) rec.ringMat.color.setHex(hex);
- if (rec.topRingMat) rec.topRingMat.color.setHex(hex);
- while (rec.anchor.children.length > 0) {
- const ch = rec.anchor.children[0];
- rec.anchor.remove(ch);
- disposeObjectGroupTree(ch);
- }
- rec.anchor.add(buildShowcaseItemObject3D(item, 0.92));
- if (activePopupSlot === sl) renderCapsulePopup(sl);
- }
- function createSingleShowcaseCapsule(slotKey, xPos, zPos, phaseOffset) {
- const grp = new THREE.Group();
- grp.name = 'capsule_' + slotKey;
- grp.position.set(xPos, 0.0, zPos);
- // 1. Metallic Bottom Base (Y = 0.00 grounded)
- const baseMat = new THREE.MeshStandardMaterial({ color: 0x0b1c33, metalness: 0.78, roughness: 0.30 });
- const baseMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.14, 32), baseMat);
- baseMesh.position.y = 0.07;
- grp.add(baseMesh);
- // 2. Metallic Top Cap
- const topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.42, 0.12, 32), baseMat);
- topCap.position.y = 1.92;
- grp.add(topCap);
- // 3. Rarity Status Rings (Base & Top)
- const ringMat = new THREE.MeshBasicMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.90, blending: THREE.AdditiveBlending, depthWrite: false });
- const baseRing = new THREE.Mesh(new THREE.TorusGeometry(0.41, 0.018, 12, 48), ringMat);
- baseRing.rotation.x = Math.PI / 2;
- baseRing.position.y = 0.145;
- grp.add(baseRing);
- const topRingMat = new THREE.MeshBasicMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false });
- const topRing = new THREE.Mesh(new THREE.TorusGeometry(0.40, 0.014, 10, 48), topRingMat);
- topRing.rotation.x = Math.PI / 2;
- topRing.position.y = 1.855;
- grp.add(topRing);
- // 4. Translucent Holographic Glass Tube (openEnded, opacity 0.22)
- const glassMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false });
- const glassTube = new THREE.Mesh(new THREE.CylinderGeometry(0.39, 0.39, 1.72, 32, 1, true), glassMat);
- glassTube.position.y = 1.00;
- grp.add(glassTube);
- // 5. Ground Contact Shadow under Capsule
- const shMat = new THREE.MeshBasicMaterial({ map: createContactShadowCanvasTex(false), transparent: true, blending: THREE.NormalBlending, depthWrite: false });
- const shMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.18, 1.18), shMat);
- shMesh.rotation.x = -Math.PI / 2;
- shMesh.position.y = -0.055;
- grp.add(shMesh);
- // 6. Rotating Showcase Anchor inside Capsule
- const anchor = new THREE.Group();
- anchor.position.set(0, 1.00, 0);
- grp.add(anchor);
- // 7. Raycaster Tap Hit Volume
- const hitMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.48, 2.02, 16), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.0, depthWrite: false }));
- hitMesh.position.y = 1.00;
- hitMesh.userData = { capsuleSlot: slotKey };
- grp.add(hitMesh);
- capsuleHitMeshes.push(hitMesh);
- capsuleSlots[slotKey] = { slot: slotKey, group: grp, anchor, ringMat, topRingMat, hitMesh, phase: phaseOffset };
- return grp;
- }
- function createShowcaseCapsules() {
- if (!THREE || !labRoomGroup) return null;
- loadCapsuleStateFromVault();
- capsuleHitMeshes = [];
- capsuleSlots = { left: null, right: null };
- capsuleShowcaseGroup = new THREE.Group();
- capsuleShowcaseGroup.position.set(0, 0, 0);
- capsuleShowcaseGroup.add(createSingleShowcaseCapsule('left', -1.65, -1.35, 0.0));
- capsuleShowcaseGroup.add(createSingleShowcaseCapsule('right', 1.65, -1.35, 1.7));
- labRoomGroup.add(capsuleShowcaseGroup);
- refreshCapsuleSlotVisual('left');
- refreshCapsuleSlotVisual('right');
- return capsuleShowcaseGroup;
- }
- function renderCapsulePopup(slot) {
- const sl = normalizeCapsuleSlot(slot);
- const item = getActiveCapsuleItem(sl);
- const pop = document.getElementById('capsulePopupPill');
- if (!pop || !item) return;
- const rKey = String(item.rarity || 'rare').toLowerCase();
- const sLbl = document.getElementById('capPopSlotLabel');
- if (sLbl) sLbl.textContent = sl === 'left' ? 'CAPSULE LEFT • WARDROBE' : 'CAPSULE RIGHT • DRONE / CORE';
- const rEl = document.getElementById('capPopRarity');
- if (rEl) rEl.textContent = CAPSULE_RARITY_LABEL[rKey] || 'RARE';
- const tEl = document.getElementById('capPopTitle');
- if (tEl) tEl.textContent = item.name;
- const subEl = document.getElementById('capPopSub');
- if (subEl) subEl.textContent = item.subtitle || '';
- pop.classList.add('open');
- }
- function closeCapsulePopup() {
- activePopupSlot = null;
- const pop = document.getElementById('capsulePopupPill');
- if (pop) pop.classList.remove('open');
- }
- function syncRestoreNiraPill() {
- const btn = document.getElementById('btnRestoreNiraMain');
- if (btn) btn.classList.toggle('show', currentStageSubjectType !== 'character');
- }
- const CapsuleShowcase = {
- registerItem(slot, itemSpec) {
- const sl = normalizeCapsuleSlot(slot);
- if (!itemSpec || typeof itemSpec !== 'object') return false;
- const id = String(itemSpec.id || '').trim().slice(0, 48);
- const name = String(itemSpec.name || '').trim().slice(0, 64);
- if (!id || !name) return false;
- const rawCheck = JSON.stringify(itemSpec);
- if (CAPSULE_PII_GUARD_RE.test(rawCheck)) return false;
- const clean = {
- id,
- name,
- subtitle: String(itemSpec.subtitle || '').trim().slice(0, 96),
- type: ['wardrobe', 'character', 'drone', 'item'].includes(itemSpec.type) ? itemSpec.type : (sl === 'left' ? 'wardrobe' : 'item'),
- rarity: CAPSULE_RARITY_HEX[itemSpec.rarity] ? itemSpec.rarity : 'rare',
- badge: String(itemSpec.badge || (sl === 'left' ? 'WARDROBE' : 'ITEM')).trim().slice(0, 16)
- };
- const arr = capsuleState.customRegistry[sl] || [];
- const idx = arr.findIndex((x) => x.id === id);
- if (idx >= 0) arr[idx] = clean; else arr.push(clean);
- capsuleState.customRegistry[sl] = arr.slice(0, 12);
- saveCapsuleStateToVault();
- refreshCapsuleSlotVisual(sl);
- return true;
- },
- registerShowcaseItem(slot, itemSpec) { return this.registerItem(slot, itemSpec); },
- selectItem(slot, itemId) {
- const sl = normalizeCapsuleSlot(slot);
- const list = getCapsuleCatalog(sl);
- const found = list.find((x) => x.id === itemId);
- if (!found) return false;
- if (sl === 'left') capsuleState.leftItemId = found.id; else capsuleState.rightItemId = found.id;
- saveCapsuleStateToVault();
- refreshCapsuleSlotVisual(sl);
- return true;
- },
- cycleItem(slot) {
- const sl = normalizeCapsuleSlot(slot);
- const list = getCapsuleCatalog(sl);
- const cur = getActiveCapsuleItem(sl);
- const idx = Math.max(0, list.findIndex((x) => x.id === (cur && cur.id)));
- const next = list[(idx + 1) % list.length];
- this.selectItem(sl, next.id);
- showToast('เปลี่ยนรายการตู้' + (sl === 'left' ? 'ซ้าย' : 'ขวา') + ': ' + next.name);
- return next;
- },
- inspectCapsule(slot) {
- const sl = normalizeCapsuleSlot(slot);
- activePopupSlot = sl;
- renderCapsulePopup(sl);
- const xPos = sl === 'left' ? -1.65 : 1.65;
- if (camera && controls) {
- controls.autoRotate = false;
- startCameraLerp({ x: xPos * 0.62, y: 1.32, z: 1.35 }, { x: xPos * 0.85, y: 1.02, z: -1.10 }, false);
- }
- return getActiveCapsuleItem(sl);
- },
- promoteToCenter(slot, overrideItemId) {
- const sl = normalizeCapsuleSlot(slot);
- if (overrideItemId) this.selectItem(sl, overrideItemId);
- const item = getActiveCapsuleItem(sl);
- if (!item) return false;
- closeCapsulePopup();
- setStageSubject(item.type || (sl === 'left' ? 'wardrobe' : 'item'), item);
- showToast('นำ ' + item.name + ' ขึ้นแท่นกลางแล้วค่ะ');
- return true;
- },
- cycleActivePopupItem() { if (activePopupSlot) this.cycleItem(activePopupSlot); },
- promoteActivePopupItem() { if (activePopupSlot) this.promoteToCenter(activePopupSlot); },
- restoreMainAvatar() {
- closeCapsulePopup();
- setStageSubject('character');
- showToast('คืนร่างหลัก NIRA 01 บนแท่นกลางแล้วค่ะ');
- return true;
- },
- closePopup: closeCapsulePopup,
- syncFromPhaseB(detail) {
- if (!detail || typeof detail !== 'object') return;
- if (detail.outfitId) {
- const mapOutfit = { cyber: 'wardrobe_cyber', aegis: 'wardrobe_aegis', quantum: 'wardrobe_quantum', exec: 'wardrobe_cyber', tactical: 'wardrobe_aegis' };
- const mapped = mapOutfit[String(detail.outfitId).toLowerCase()];
- if (mapped) this.selectItem('left', mapped);
- }
- if (detail.overdrive) {
- this.selectItem('right', 'item_mx00_heart');
- }
- },
- getState() {
- return {
- leftItemId: capsuleState.leftItemId,
- rightItemId: capsuleState.rightItemId,
- leftCatalog: getCapsuleCatalog('left'),
- rightCatalog: getCapsuleCatalog('right'),
- activeSubject: currentStageSubjectType
- };
- }
- };
-
  function setStageSubject(type, payload) {
- const nextType = ['character', 'drone', 'item', 'wardrobe'].includes(type) ? type : 'character';
+ const nextType = ['character', 'wardrobe', 'drone', 'item'].includes(type) ? type : 'character';
  currentStageSubjectType = nextType;
- syncRestoreNiraPill();
+ syncRestoreNiraButton();
  if (!THREE || !scene) return { ok: false, type: nextType };
  disposeStageSubjectGroup();
  if (nextType === 'character') {
@@ -3346,40 +3358,38 @@ const Stage3DController = (() => {
  return { ok: true, type: 'character' };
  }
  if (modelRoot) modelRoot.visible = false;
- stageSubjectGroup = new THREE.Group();
- const p = payload || {};
+ const p = Object.assign({ stageType: nextType, rarity: 'rare' }, payload || {});
  const rKey = String(p.rarity || 'rare').toLowerCase();
- const hex = CAPSULE_RARITY_HEX[rKey] || 0x38bdf8;
- const obj3d = buildShowcaseItemObject3D(Object.assign({ type: nextType, rarity: rKey, name: p.name || nextType, badge: p.badge || nextType.toUpperCase() }, p), nextType === 'wardrobe' ? 1.25 : 1.18);
- stageSubjectGroup.add(obj3d);
- stageSubjectGroup.position.set(0, nextType === 'wardrobe' ? 0.92 : 0.90, 0);
+ const hex = RARITY_HEX[rKey] || 0x38bdf8;
+ stageSubjectGroup = buildShowcaseItemMesh(p, nextType === 'wardrobe' ? 1.24 : 1.18);
+ stageSubjectGroup.position.set(0, nextType === 'wardrobe' ? 0.84 : 0.90, 0);
  if (pedestalMainMat) pedestalMainMat.color.setHex(hex);
- if (pedestalTechMat) pedestalTechMat.color.setHex(rKey === 'mythic_ultra' ? 0xfbbf24 : hex);
+ if (pedestalTechMat) pedestalTechMat.color.setHex(hex);
  if (pedestalPointsMat) pedestalPointsMat.color.setHex(hex);
- startCameraLerp({ x: 0, y: 1.12, z: 2.25 }, { x: 0, y: 0.90, z: 0 }, false);
+ if (pedestalLight) pedestalLight.color.setHex(hex);
+ if (nextType === 'wardrobe') {
+ startCameraLerp({ x: 0, y: 1.18, z: 2.55 }, { x: 0, y: 0.86, z: 0 }, false);
+ } else {
+ startCameraLerp({ x: 0, y: 1.08, z: 2.05 }, { x: 0, y: 0.88, z: 0 }, false);
+ }
  scene.add(stageSubjectGroup);
- return { ok: true, type: nextType };
+ return { ok: true, type: nextType, item: p };
  }
 
  function disposeBackdropAndPedestal() {
- closeCapsulePopup();
- if (capsuleShowcaseGroup) {
- if (labRoomGroup) labRoomGroup.remove(capsuleShowcaseGroup);
- disposeObjectGroupTree(capsuleShowcaseGroup);
- capsuleShowcaseGroup = null;
- capsuleHitMeshes = [];
- capsuleSlots = { left: null, right: null };
- }
- if (labRoomGroup) {
- if (scene) scene.remove(labRoomGroup);
- disposeObjectGroupTree(labRoomGroup);
- labRoomGroup = null;
- labCylinderMesh = null;
- labFloorMesh = null;
- }
  if (pedestalGroup) {
  if (scene) scene.remove(pedestalGroup);
- disposeObjectGroupTree(pedestalGroup);
+ pedestalGroup.traverse((obj) => {
+ if (obj.isMesh || obj.isPoints) {
+ if (obj.geometry) obj.geometry.dispose();
+ const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+ mats.forEach((m) => {
+ if (!m) return;
+ if (m.map && typeof m.map.dispose === 'function') m.map.dispose();
+ if (typeof m.dispose === 'function') m.dispose();
+ });
+ }
+ });
  pedestalGroup = null;
  pedestalMainMat = null;
  pedestalTechMesh = null;
@@ -3390,6 +3400,21 @@ const Stage3DController = (() => {
  pedestalPointsPos = null;
  pedestalPointsSpeed = null;
  disposeStageSubjectGroup();
+ }
+ if (capsuleShowcaseGroup) {
+ if (labRoomGroup) labRoomGroup.remove(capsuleShowcaseGroup);
+ disposeGroupResources(capsuleShowcaseGroup);
+ capsuleShowcaseGroup = null;
+ capsuleHitMeshes = [];
+ capsuleNodes = { capsule_left: null, capsule_right: null };
+ closeCapsulePopup();
+ }
+ if (labRoomGroup) {
+ if (scene) scene.remove(labRoomGroup);
+ disposeGroupResources(labRoomGroup);
+ labRoomGroup = null;
+ backdropCylMesh = null; backdropCylMat = null;
+ labFloorMesh = null; labFloorMat = null;
  }
  if (labBgTexture) {
  try { labBgTexture.dispose(); } catch (_) {}
@@ -3534,51 +3559,40 @@ const Stage3DController = (() => {
  showToast('WebGL หลุดการเชื่อมต่อ — สลับเป็น 2D สำรองอัตโนมัติค่ะ');
  }, false);
 
- // V3.3.14 Pointer Tracking: Distinguish Clean Tap (Raycaster on Capsules) vs Orbit Drag vs Double-Tap Reset
+ // Track pointerdown for Tap vs Orbit Drag distinction (V3.3.14 Raycaster + Double-Tap Reset)
  renderer.domElement.addEventListener('pointerdown', (ev) => {
  if (ev.button !== 0 && ev.pointerType === 'mouse') return;
- tapDownX = ev.clientX; tapDownY = ev.clientY; tapDownAt = Date.now(); tapPointerId = ev.pointerId;
- }, { passive: true });
+ pointerDownPos = { x: ev.clientX, y: ev.clientY, t: Date.now() };
+ });
  renderer.domElement.addEventListener('pointerup', (ev) => {
  if (ev.button !== 0 && ev.pointerType === 'mouse') return;
  const now = Date.now();
- const moved = Math.hypot(ev.clientX - tapDownX, ev.clientY - tapDownY);
- const isCleanTap = (tapPointerId === ev.pointerId) && moved < 8 && (now - tapDownAt) < 450;
- if (!isCleanTap) return;
- if (now - lastTapTime < 300) {
+ const moveDist = Math.hypot(ev.clientX - pointerDownPos.x, ev.clientY - pointerDownPos.y);
+ const isCleanTap = moveDist < 8 && (now - pointerDownPos.t) < 380;
+ if (isCleanTap && now - lastTapTime < 300) {
  closeCapsulePopup();
  resetCamera();
  showToast('รีเซ็ตมุมกล้อง 3D แล้วค่ะ');
  lastTapTime = 0;
  return;
  }
+ if (isCleanTap) {
+ const hitCap = handleCapsuleRaycastTap(ev);
+ if (!hitCap && activePopupSlot) closeCapsulePopup();
  lastTapTime = now;
- if (raycaster && _ndcVec && camera && capsuleHitMeshes.length > 0) {
- const rect = renderer.domElement.getBoundingClientRect();
- if (rect.width > 0 && rect.height > 0) {
- _ndcVec.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
- _ndcVec.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
- raycaster.setFromCamera(_ndcVec, camera);
- const hits = raycaster.intersectObjects(capsuleHitMeshes, false);
- if (hits && hits.length > 0 && hits[0].object && hits[0].object.userData && hits[0].object.userData.capsuleSlot) {
- CapsuleShowcase.inspectCapsule(hits[0].object.userData.capsuleSlot);
- }
- }
  }
  });
 
  scene = new THREE.Scene();
- // V3.3.13 Hybrid Grounded Stage: Deep Lab Color + FogExp2 + 3D Curved Lab Cylinder & Reflective Floor
+ // V3.3.13 Hybrid Grounded Stage: Deep Lab Color + FogExp2 + Curved 3D Cylinder Backdrop + Reflective Floor
  scene.background = new THREE.Color(0x051020);
  scene.fog = new THREE.FogExp2(0x051122, 0.038);
- createLabRoomGroup(w, h);
- // V3.3.14 Interactive 3D Showcase Capsules attached to labRoomGroup at Y = 0.00
- createShowcaseCapsules();
+ buildCyberLabBackdropTexture(w, h);
+ createHybridLabRoom();
+ createInteractiveShowcaseCapsules();
 
  camera = new THREE.PerspectiveCamera(34, w / h, 0.05, 45);
  _tmpCamVec = new THREE.Vector3();
- raycaster = new THREE.Raycaster();
- _ndcVec = new THREE.Vector2();
 
  // Layer 2: Procedural Studio Environment Map (PMREMGenerator + RoomEnvironment)
  try {
@@ -3883,18 +3897,18 @@ const Stage3DController = (() => {
  }
  pedestalPoints.geometry.attributes.position.needsUpdate = true;
  }
+ // V3.3.14 Smooth 60fps continuous rotation for Interactive 3D Showcase Capsules
+ if (capsuleNodes.capsule_left && capsuleNodes.capsule_left.anchor) {
+ capsuleNodes.capsule_left.anchor.rotation.y += dt * 0.48;
+ capsuleNodes.capsule_left.anchor.position.y = 1.02 + Math.sin(t * 1.9) * 0.025;
+ }
+ if (capsuleNodes.capsule_right && capsuleNodes.capsule_right.anchor) {
+ capsuleNodes.capsule_right.anchor.rotation.y -= dt * 0.62;
+ capsuleNodes.capsule_right.anchor.position.y = 1.02 + Math.cos(t * 2.1) * 0.025;
+ }
  if (stageSubjectGroup) {
  stageSubjectGroup.rotation.y += dt * 0.65;
- stageSubjectGroup.position.y = (currentStageSubjectType === 'wardrobe' ? 0.92 : 0.90) + Math.sin(t * 2.4) * 0.03;
- }
- // V3.3.14: Smooth 60fps Continuous Rotation for Showcase Capsules (Zero-GC)
- if (capsuleSlots.left && capsuleSlots.left.anchor) {
- capsuleSlots.left.anchor.rotation.y += dt * 0.72;
- capsuleSlots.left.anchor.position.y = 1.00 + Math.sin(t * 2.0) * 0.032;
- }
- if (capsuleSlots.right && capsuleSlots.right.anchor) {
- capsuleSlots.right.anchor.rotation.y += dt * 0.78;
- capsuleSlots.right.anchor.position.y = 1.00 + Math.sin(t * 2.0 + 1.7) * 0.032;
+ stageSubjectGroup.position.y = (currentStageSubjectType === 'wardrobe' ? 0.84 : (currentStageSubjectType === 'drone' ? 0.92 : 0.88)) + Math.sin(t * 2.4) * 0.03;
  }
 
  // Block 3: Smooth 60fps Camera Lerp (Full-Body <-> Close-Up Face)
@@ -4817,7 +4831,7 @@ window.FallbackVoice = FallbackVoice;
 /* --- MODULE 8: PERSONAL ASSISTANT CORE, NOTES, SCHEDULE & HOME ISOLATION --- */
 let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
 const appNotifications = [
- { ts: formatClockHMS(), text: 'NIRA V3.3.14 Interactive 3D Showcase Capsules & Hybrid Grounded Lab Stage (VC 32) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
+ { ts: formatClockHMS(), text: 'NIRA V3.3.14 Interactive 3D Showcase Capsules & Hybrid Grounded Lab (VC 32) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
 ];
 
 function addLog(text, type, lat) {
@@ -5001,38 +5015,41 @@ async function handleInputSend() {
  return;
  }
  // V3.3.14 Patch 2: 0ms Voice & Chat Quick Intents for Interactive 3D Showcase Capsules
- if (/(ดูตู้ซ้าย|เปิดตู้ซ้าย)/i.test(text)) {
- const leftIt = Stage3DController.CapsuleShowcase.inspectCapsule('left');
- const msg = 'เปิดตู้จัดแสดงฝั่งซ้ายแล้วค่ะ: ' + ((leftIt && leftIt.name) || 'Wardrobe');
- if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', raw, { skipDistill: true });
- addLog(escapeHtml(msg), 'nira', '0.0');
- if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('ai', msg, { skipAdapt: true });
- FallbackVoice.speak(msg); return;
+ if (/(ดูตู้ซ้าย|เปิดตู้ซ้าย|ตู้ซ้าย|left\s*capsule)/i.test(text)) {
+ const itL = Stage3DController.CapsuleShowcase.inspectSlot('capsule_left');
+ const repL = currentLang === 'en-US'
+ ? ('Opening Left Capsule: ' + (itL ? itL.name : 'Wardrobe') + '.')
+ : ('เปิดตู้แคปซูลฝั่งซ้ายแสดง ' + (itL ? itL.name : 'ชุดเกราะ') + ' แล้วค่ะ แตะปุ่มเปลี่ยนรายการหรือนำขึ้นแท่นกลางได้เลยนะคะ');
+ try { if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', raw, { skipDistill: true }); } catch (e) {}
+ addLog(escapeHtml(repL), 'nira', '0.0');
+ FallbackVoice.speak(repL);
+ return;
  }
- if (/(ดูตู้ขวา|เปิดตู้ขวา)/i.test(text)) {
- const rightIt = Stage3DController.CapsuleShowcase.inspectCapsule('right');
- const msg = 'เปิดตู้จัดแสดงฝั่งขวาแล้วค่ะ: ' + ((rightIt && rightIt.name) || 'Drone / Core');
- if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', raw, { skipDistill: true });
- addLog(escapeHtml(msg), 'nira', '0.0');
- if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('ai', msg, { skipAdapt: true });
- FallbackVoice.speak(msg); return;
+ if (/(ดูตู้ขวา|เปิดตู้ขวา|ตู้ขวา|right\s*capsule)/i.test(text)) {
+ const itR = Stage3DController.CapsuleShowcase.inspectSlot('capsule_right');
+ const repR = currentLang === 'en-US'
+ ? ('Opening Right Capsule: ' + (itR ? itR.name : 'Drone') + '.')
+ : ('เปิดตู้แคปซูลฝั่งขวาแสดง ' + (itR ? itR.name : 'โดรนสำรวจ') + ' แล้วค่ะ แตะปุ่มเปลี่ยนรายการหรือนำขึ้นแท่นกลางได้เลยนะคะ');
+ try { if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', raw, { skipDistill: true }); } catch (e) {}
+ addLog(escapeHtml(repR), 'nira', '0.0');
+ FallbackVoice.speak(repR);
+ return;
  }
- if (/(โชว์โดรนบนแท่น|นำไอเทมขึ้นแท่น)/i.test(text)) {
- const wantDrone = text.includes('โดรน');
- Stage3DController.CapsuleShowcase.promoteToCenter('right', wantDrone ? 'drone_recon_mk1' : null);
- const msg = wantDrone ? 'นำโดรนสำรวจขึ้นแสดงบนแท่นกลางแล้วค่ะ' : 'นำไอเทมจากตู้ขึ้นแสดงบนแท่นกลางแล้วค่ะ';
- if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', raw, { skipDistill: true });
- addLog(escapeHtml(msg), 'nira', '0.0');
- if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('ai', msg, { skipAdapt: true });
- FallbackVoice.speak(msg); return;
+ if (/(โชว์โดรนบนแท่น|นำไอเทมขึ้นแท่น|นำขึ้นแท่นกลาง|show\s*drone)/i.test(text)) {
+ Stage3DController.CapsuleShowcase.bringToCenterStage('capsule_right');
+ const repS = currentLang === 'en-US' ? 'Moved the showcase item onto the center pedestal.' : 'นำรายการจากตู้แคปซูลขึ้นแสดงบนแท่นกลาง Y = 0.00 แล้วค่ะ';
+ try { if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', raw, { skipDistill: true }); } catch (e) {}
+ addLog(escapeHtml(repS), 'nira', '0.0');
+ FallbackVoice.speak(repS);
+ return;
  }
- if (/(กลับร่างหลัก|คืนร่าง\s*nira|คืนร่างนิร่า)/i.test(text)) {
+ if (/(กลับร่างหลัก|คืนร่าง\s*nira|คืนร่างหลัก|restore\s*nira)/i.test(text)) {
  Stage3DController.CapsuleShowcase.restoreMainAvatar();
- const msg = 'สลับกลับสู่ร่างหลัก NIRA 01 บนแท่นกลางเรียบร้อยแล้วค่ะ';
- if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', raw, { skipDistill: true });
- addLog(escapeHtml(msg), 'nira', '0.0');
- if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('ai', msg, { skipAdapt: true });
- FallbackVoice.speak(msg); return;
+ const repB = currentLang === 'en-US' ? 'Restored NIRA 01 to the center pedestal.' : 'สลับกลับสู่ร่างหลัก NIRA 01 บนแท่นกลางเรียบร้อยแล้วค่ะ';
+ try { if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', raw, { skipDistill: true }); } catch (e) {}
+ addLog(escapeHtml(repB), 'nira', '0.0');
+ FallbackVoice.speak(repB);
+ return;
  }
  // V3.3.12 Rev.1.1 Patch: 0ms Instant Local Reply BEFORE recordTurn + { skipDistill: true } prevents double autoDistill()
  try {
@@ -5156,7 +5173,7 @@ function openSettings() {
  document.getElementById('cfgChatId').value = NiraVault.get('nira_chat_id', '');
  document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '');
  document.getElementById('vaultStatusInfo').innerHTML =
- '<b>Build:</b> NIRA V3.3.14 Interactive 3D Capsules & Hybrid Grounded Stage (VC 32)<br>' +
+ '<b>Build:</b> NIRA V3.3.14 Interactive 3D Capsules & Hybrid Grounded Lab (VC 32)<br>' +
  '<b>Whitelist:</b> <code>' + escapeHtml(SecurityGuard.getMaskedAdminChatId()) + '</code> | <b>2FA PIN:</b> ' + (SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set') + '<br>' +
  '<b>Dormant Trading Keys Preserved:</b> ' + NiraVault.countDormantTradingKeys() + ' keys (คงเดิม 100% ห้ามลบทิ้ง)';
  document.getElementById('settingsModal').classList.add('open');
@@ -5242,7 +5259,7 @@ function updateNetworkStatus() {
  document.getElementById('btnLiveToggle').classList.toggle('offline', !on);
 }
 
-/* --- MODULE 9: BOOTSTRAP NIRA V3.3.14 (VERSION CODE 32 | INTERACTIVE CAPSULES + HYBRID STAGE) --- */
+/* --- MODULE 9: BOOTSTRAP NIRA V3.3.14 (VERSION CODE 32 | INTERACTIVE 3D CAPSULES + HYBRID LAB) --- */
 (async function bootstrapNiraV3314() {
  const wm = document.getElementById('welcomeMeta');
  if (wm) wm.innerHTML = buildMetaHtml(null);
