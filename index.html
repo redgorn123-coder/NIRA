@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%230d1d33'/%3E%3Cstop offset='100%25' stop-color='%23060b14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='50' fill='none' stroke='%2338bdf8' stroke-width='4.5'/%3E%3Cellipse cx='64' cy='96' rx='36' ry='10' fill='none' stroke='%2310b981' stroke-width='3.5'/%3E%3Ccircle cx='64' cy='50' r='16' fill='none' stroke='%237dd3fc' stroke-width='3.5'/%3E%3C/svg%3E">
-<title>NIRA V3.3.11 — Cyber Lab Stage, 3-Tier Memory Brain &amp; Cloud Sync</title>
+<title>NIRA V3.3.12 — Cyber Lab Stage, 3-Tier Memory Brain &amp; Cloud Sync</title>
 <script type="importmap">
 {
  "imports": {
@@ -20,10 +20,10 @@
 </script>
 <style>
 /* ============================================================================
- * NIRA V3.3.11 — CYBER LAB CAPSULE STAGE, 3-TIER MEMORY BRAIN & CLOUD BRIDGE (VERSION CODE 29)
+ * NIRA V3.3.12 — CYBER LAB CAPSULE STAGE, 3-TIER MEMORY BRAIN & CLOUD BRIDGE (VERSION CODE 30)
  * Ref Design: 7258.png (Clear Cyber Lab Capsules + Concentric Cyan Pedestal) + Fast-Response Brain
- * Directive: NIRA-SPEC-2026-V33-11-LAB-STAGE-BRAIN-CLOUD-01 (Batch 4/4 — Single-Track PWA Surgical Patch)
- * Upgraded From: index_V3.3.10.html (VC 28 -> VC 29 | Lab Backdrop + Cyan Pedestal + Brain/Cloud)
+ * Directive: NIRA-SPEC-2026-V33-11-LAB-STAGE-BRAIN-CLOUD-01 (Rev.1.1 QA Remediation Surgical Patch)
+ * Upgraded From: index_V3.3.11.html (VC 29 -> VC 30 | Window Exports + No Double-Distill + Parity)
  * ============================================================================ */
 :root {
  --bg-core: #060b14;
@@ -804,7 +804,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="unlock-burst" id="unlockBurst" aria-hidden="true"></div>
  <div class="avatar-3d-mount" id="avatar3dMount"></div>
  <div class="avatar-fallback" id="avatarFallback">
- <b>[NIRA 01 AVATAR SLOT]</b><br>ไม่พบไฟล์ <code>nira_01_avatar.png</code><br>กรุณาซิงก์ผ่าน NIRA_Auto_Deploy_Bridge_V1.8
+ <b>[NIRA 01 AVATAR SLOT]</b><br>ไม่พบไฟล์ <code>nira_01_avatar.png</code><br>กรุณาซิงก์ผ่าน NIRA_Auto_Deploy_Bridge_V1.9
  </div>
  </div>
  </div>
@@ -895,7 +895,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="console-box" id="consoleBox">
  <div class="msg nira" id="welcomeMsg">
- <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.11 (Cyber Lab Stage • 3-Tier Brain • VC 29)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
+ <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.12 (Cyber Lab Stage • 3-Tier Brain • VC 30)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
  <div class="msg-meta" id="welcomeMeta"></div>
  </div>
  </div>
@@ -1028,8 +1028,8 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <aside class="left-drawer" id="leftDrawer" aria-label="Navigation & System Drawer">
  <div class="ld-head">
  <div>
- <div class="ld-brand">NIRA V3.3.11</div>
- <div class="ld-sub">Lab Stage • Brain &amp; Cloud • VC 29</div>
+ <div class="ld-brand">NIRA V3.3.12</div>
+ <div class="ld-sub">Lab Stage • Brain &amp; Cloud • VC 30</div>
  </div>
  <button type="button" class="btn-mini" onclick="LeftDrawerController.close()" aria-label="Close">✕</button>
  </div>
@@ -1194,7 +1194,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="modal">
  <h3>
  <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path></svg>
- <span>ตั้งค่า NIRA V3.3.11 (VC 29) &amp; 3-Layer Local Vault</span>
+ <span>ตั้งค่า NIRA V3.3.12 (VC 30) &amp; 3-Layer Local Vault</span>
  </h3>
  <div class="modal-sep">1) บุคลิกภาพ &amp; ภาษา (Zero-PII Local Vault)</div>
  <div class="field-grp"><label>ชื่อเรียกผู้บริหาร (เก็บเฉพาะในเครื่อง)</label><input type="text" class="field-in" id="cfgOwnerName" placeholder="เช่น คุณผู้บริหาร (เว้นว่างได้)" autocomplete="off"></div>
@@ -1207,7 +1207,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div style="font-size:11px;color:#bae6fd;"><b>Character Studio V3.3.7</b><br><span style="font-size:10px;color:var(--txt-dim);">ปรับเสียง นิสัย เพลงคลอ กราฟิก และความทรงจำ</span></div>
  <button type="button" class="btn-pill primary" id="btnCfgOpenCharStudio" onclick="closeModal('settingsModal'); openCharacterStudioSafely('voice');">ตั้งค่าตัวละคร</button>
  </div>
- <div class="modal-sep">1.5) เวที 3D GLB &amp; สูตรจัดแสงสว่าง (V3.3.11)</div>
+ <div class="modal-sep">1.5) เวที 3D GLB &amp; สูตรจัดแสงสว่าง (V3.3.12)</div>
  <div class="field-grp"><label>โหมดแสดงผลตัวละคร</label>
  <select class="field-sel" id="cfg3dEnabled"><option value="1">3D GLB Stage (Auto-Fallback 2D)</option><option value="0">2D Classic Stage (ประหยัดพลังงาน)</option></select>
  </div>
@@ -1278,9 +1278,9 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
 <script>
 /* ============================================================================
- * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.11 (LAB STAGE, 3-TIER BRAIN & CLOUD SYNC)
- * Delivery: index_V3.3.11.html (Runtime: index.html) | Package: com.htmltoapk.nira
- * Directive: NIRA-SPEC-2026-V33-11-LAB-STAGE-BRAIN-CLOUD-01 (Batch 4/4) | Version Code: 29 (VC 28 -> 29)
+ * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.12 (LAB STAGE, 3-TIER BRAIN & CLOUD SYNC)
+ * Delivery: index_V3.3.12.html (Runtime: index.html) | Package: com.htmltoapk.nira
+ * Directive: NIRA-SPEC-2026-V33-11-LAB-STAGE-BRAIN-CLOUD-01 (Rev.1.1) | Version Code: 30 (VC 29 -> 30)
  * Patched Summary:
  * - Fix #1: BottomDrawerController unified tap/drag threshold (< 6px tap, >= 6px drag)
  * - Fix #2: AvatarStage.init strict NaN check supporting 0/30 persistence cleanly
@@ -1455,12 +1455,12 @@ function getSystemPrompt(userText, opts) {
  }
  } catch (e) {}
  if (currentLang === 'en-US') {
- return 'You are NIRA, ' + owner + "'s calm female personal assistant on V3.3.11 (VC 29). Reply naturally in 1-2 short sentences, never output thought traces. Companion layer only (trading decoupled).";
+ return 'You are NIRA, ' + owner + "'s calm female personal assistant on V3.3.12 (VC 30). Reply naturally in 1-2 short sentences, never output thought traces. Companion layer only (trading decoupled).";
  }
  const pronoun = pStyle === 'friendly'
  ? 'ใช้ "ดิฉัน/ค่ะ" หรือ "หนู/ค่ะ" '
  : 'ใช้ "ดิฉัน/ค่ะ" เสมอ ';
- return 'คุณคือ NIRA ผู้ช่วยหญิงส่วนตัวของ ' + owner + ' (V3.3.11 VC 29) ' + pronoun +
+ return 'คุณคือ NIRA ผู้ช่วยหญิงส่วนตัวของ ' + owner + ' (V3.3.12 VC 30) ' + pronoun +
  'ตอบสั้นกระชับ 1-2 ประโยคเป็นธรรมชาติ ไม่เกริ่นยาว ไม่ถามซ้ำทุกท้ายประโยค ห้ามแสดง Thought Trace และแยกส่วนจากระบบเทรด 100%';
 }
 function sanitizeAssistantDisplayText(rawText) {
@@ -1544,6 +1544,7 @@ const NiraVault = (() => {
  }
  };
 })();
+window.NiraVault = NiraVault;
 
 /* --- MODULE 2: CORE SECURITY GUARD & DYNAMIC MANUAL 2FA CLARITY CARD --- */
 const SecurityGuard = (() => {
@@ -1922,7 +1923,7 @@ const AvatarStage = (() => {
 window.AvatarStage = AvatarStage;
 
 
-/* --- MODULE 4B: THREE.JS CYBER LAB CAPSULE STAGE & CONCENTRIC CYAN PEDESTAL (V3.3.11) --- */
+/* --- MODULE 4B: THREE.JS CYBER LAB CAPSULE STAGE & CONCENTRIC CYAN PEDESTAL (V3.3.12) --- */
 function toggleHideUi(forceVal) {
  const next = typeof forceVal === 'boolean' ? forceVal : !document.body.classList.contains('ui-hidden');
  document.body.classList.toggle('ui-hidden', next);
@@ -3651,6 +3652,7 @@ const LeftDrawerController = (() => {
  }
  return { open, close, initEdgeSwipe, isOpen: () => isOpen };
 })();
+window.LeftDrawerController = LeftDrawerController;
 
 function toggleBottomBarMode() {
  const inp = document.getElementById('quickInputRow'), nav = document.getElementById('navBottomBar');
@@ -4209,7 +4211,7 @@ window.FallbackVoice = FallbackVoice;
 /* --- MODULE 8: PERSONAL ASSISTANT CORE, NOTES, SCHEDULE & HOME ISOLATION --- */
 let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
 const appNotifications = [
- { ts: formatClockHMS(), text: 'NIRA V3.3.11 Cyber Lab Stage, 3-Tier Memory Brain & Cloud Sync (VC 29) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
+ { ts: formatClockHMS(), text: 'NIRA V3.3.12 Cyber Lab Stage, 3-Tier Memory Brain & Cloud Sync (VC 30) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
 ];
 
 function addLog(text, type, lat) {
@@ -4357,7 +4359,7 @@ function tryOfflineConversationalReply(text) {
  const t = text.trim(), h = new Date().getHours(), owner = getOwnerDisplayName();
  if (/(สวัสดี|หวัดดี|ฮัลโหล|อรุณสวัสดิ์|สบายดีไหม|อยู่ไหม|นิร่า)/i.test(t) || /^(hi|hello)\b/i.test(t)) {
  const rep = currentLang === 'en-US'
- ? 'Hello ' + owner + '. NIRA V3.3.11 is ready—would you like a daily briefing, note, or schedule update?'
+ ? 'Hello ' + owner + '. NIRA V3.3.12 is ready—would you like a daily briefing, note, or schedule update?'
  : (h < 12 ? 'สวัสดีตอนเช้าค่ะ ' : (h < 17 ? 'สวัสดีตอนบ่ายค่ะ ' : 'สวัสดีตอนเย็นค่ะ ')) + owner + ' ดิฉันพร้อมดูแลแล้วค่ะ ให้ช่วยบรีฟงาน จดโน้ต หรือดูตารางนัดหมายดีคะ';
  addLog(rep, 'nira'); FallbackVoice.speak(rep); return true;
  }
@@ -4392,19 +4394,21 @@ async function handleInputSend() {
  FallbackVoice.speak(msg);
  return;
  }
- // V3.3.11 Patch 5: 0ms Instant Local Reply + 3-Tier Memory Record & Autonomous Companion Adapt
+ // V3.3.12 Rev.1.1 Patch: 0ms Instant Local Reply BEFORE recordTurn + { skipDistill: true } prevents double autoDistill()
  try {
  if (window.NiraMemoryBrain) {
- if (typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', raw);
+ let instant = null;
  if (!LiveVoiceEngine.isActive() && typeof window.NiraMemoryBrain.tryInstantLocalReply === 'function') {
- const instant = window.NiraMemoryBrain.tryInstantLocalReply(text, { lang: currentLang, ownerName: getOwnerDisplayName() });
+ instant = window.NiraMemoryBrain.tryInstantLocalReply(text, { lang: currentLang, ownerName: getOwnerDisplayName() });
+ }
  if (instant && instant.handled && instant.reply) {
+ if (typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', raw, { skipDistill: true });
  addLog(escapeHtml(instant.reply), 'nira', '0.0');
  if (typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('ai', instant.reply, { skipAdapt: true });
  FallbackVoice.speak(instant.reply);
  return;
  }
- }
+ if (typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', raw);
  }
  } catch (e) {}
  if (LiveVoiceEngine.isActive()) { if (LiveVoiceEngine.sendTextInLive(raw)) return; }
@@ -4512,7 +4516,7 @@ function openSettings() {
  document.getElementById('cfgChatId').value = NiraVault.get('nira_chat_id', '');
  document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '');
  document.getElementById('vaultStatusInfo').innerHTML =
- '<b>Build:</b> NIRA V3.3.11 Cyber Lab Stage, 3-Tier Brain & Cloud Sync (VC 29)<br>' +
+ '<b>Build:</b> NIRA V3.3.12 Cyber Lab Stage, 3-Tier Brain & Cloud Sync (VC 30)<br>' +
  '<b>Whitelist:</b> <code>' + escapeHtml(SecurityGuard.getMaskedAdminChatId()) + '</code> | <b>2FA PIN:</b> ' + (SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set') + '<br>' +
  '<b>Dormant Trading Keys Preserved:</b> ' + NiraVault.countDormantTradingKeys() + ' keys (คงเดิม 100% ห้ามลบทิ้ง)';
  document.getElementById('settingsModal').classList.add('open');
@@ -4543,7 +4547,7 @@ async function saveSettings() {
  updateTopGreeting();
  if (lang !== currentLang) await setLanguage(lang, false);
  else if (LiveVoiceEngine.isActive()) await LiveVoiceEngine.rebindLanguageLive();
- showToast('✓ บันทึกการตั้งค่า V3.3.11 (VC 29) ลง 3-Layer Vault แล้วค่ะ');
+ showToast('✓ บันทึกการตั้งค่า V3.3.12 (VC 30) ลง 3-Layer Vault แล้วค่ะ');
 }
 function openNotifications() {
  const list = document.getElementById('notifList');
@@ -4595,8 +4599,8 @@ function updateNetworkStatus() {
  document.getElementById('btnLiveToggle').classList.toggle('offline', !on);
 }
 
-/* --- MODULE 9: BOOTSTRAP NIRA V3.3.11 (VERSION CODE 29 | LAB STAGE + 3-TIER BRAIN + CLOUD) --- */
-(async function bootstrapNiraV3311() {
+/* --- MODULE 9: BOOTSTRAP NIRA V3.3.12 (VERSION CODE 30 | LAB STAGE + 3-TIER BRAIN + CLOUD) --- */
+(async function bootstrapNiraV3312() {
  const wm = document.getElementById('welcomeMeta');
  if (wm) wm.innerHTML = buildMetaHtml(null);
 
@@ -4646,4 +4650,4 @@ function updateNetworkStatus() {
 <script src="./nira_cloud_connector.js"></script>
 </body>
 </html>
-<!-- EOF_VERIFIED: index_V3.3.11.html -->
+<!-- EOF_VERIFIED: index_V3.3.12.html -->
