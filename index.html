@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%230d1d33'/%3E%3Cstop offset='100%25' stop-color='%23060b14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='50' fill='none' stroke='%2338bdf8' stroke-width='4.5'/%3E%3Cellipse cx='64' cy='96' rx='36' ry='10' fill='none' stroke='%2310b981' stroke-width='3.5'/%3E%3Ccircle cx='64' cy='50' r='16' fill='none' stroke='%237dd3fc' stroke-width='3.5'/%3E%3C/svg%3E">
-<title>NIRA V3.3.14 — Interactive 3D Capsules, Hybrid Lab Stage &amp; 3-Tier Brain</title>
+<title>NIRA V3.3.15 — Blueprint Lore Archive, 3D Capsules &amp; Hybrid Lab Stage</title>
 <script type="importmap">
 {
  "imports": {
@@ -20,10 +20,10 @@
 </script>
 <style>
 /* ============================================================================
- * NIRA V3.3.14 — INTERACTIVE 3D SHOWCASE CAPSULES & HYBRID GROUNDED LAB STAGE (VERSION CODE 32)
- * Ref Design: Hybrid Grounded Stage (V3.3.13) + Interactive 3D Capsules Left/Right (V3.3.14)
- * Directive: NIRA-SPEC-2026-V33-14-INTERACTIVE-CAPSULES-01 (Single-Track PWA Surgical Patch)
- * Upgraded From: index_V3.3.13.html (VC 31 -> VC 32 | CapsuleShowcaseRegistry + Raycaster Tap)
+ * NIRA V3.3.15 — BLUEPRINT LORE ARCHIVE, 3D SHOWCASE CAPSULES & HYBRID LAB STAGE (VERSION CODE 33)
+ * Ref Design: Blueprint Lore Story (V3.3.15) + Interactive 3D Capsules (V3.3.14) + Hybrid Lab (V3.3.13)
+ * Directive: NIRA-SPEC-2026-V33-15-BLUEPRINT-LORE-01 (Batch 3/3 — Single-Track PWA Surgical Patch)
+ * Upgraded From: index_V3.3.14.html (VC 32 -> VC 33 | Blueprint Lore Script + Drawer + Prompt Hook)
  * ============================================================================ */
 :root {
  --bg-core: #060b14;
@@ -833,7 +833,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="unlock-burst" id="unlockBurst" aria-hidden="true"></div>
  <div class="avatar-3d-mount" id="avatar3dMount"></div>
  <div class="avatar-fallback" id="avatarFallback">
- <b>[NIRA 01 AVATAR SLOT]</b><br>ไม่พบไฟล์ <code>nira_01_avatar.png</code><br>กรุณาซิงก์ผ่าน NIRA_Auto_Deploy_Bridge_V1.9
+ <b>[NIRA 01 AVATAR SLOT]</b><br>ไม่พบไฟล์ <code>nira_01_avatar.png</code><br>กรุณาซิงก์ผ่าน NIRA_Auto_Deploy_Bridge_V1.10
  </div>
  </div>
  </div>
@@ -944,7 +944,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="console-box" id="consoleBox">
  <div class="msg nira" id="welcomeMsg">
- <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.14 (Interactive 3D Capsules • Hybrid Lab • VC 32)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
+ <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.15 (Blueprint Lore • 3D Capsules • VC 33)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
  <div class="msg-meta" id="welcomeMeta"></div>
  </div>
  </div>
@@ -1077,8 +1077,8 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <aside class="left-drawer" id="leftDrawer" aria-label="Navigation & System Drawer">
  <div class="ld-head">
  <div>
- <div class="ld-brand">NIRA V3.3.14</div>
- <div class="ld-sub">3D Capsules • Hybrid Lab • VC 32</div>
+ <div class="ld-brand">NIRA V3.3.15</div>
+ <div class="ld-sub">Blueprint Lore • 3D Capsules • VC 33</div>
  </div>
  <button type="button" class="btn-mini" onclick="LeftDrawerController.close()" aria-label="Close">✕</button>
  </div>
@@ -1187,6 +1187,10 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  </div>
  <div class="ld-row">
+ <span>เนื้อเรื่อง &amp; ความทรงจำ</span>
+ <button type="button" class="btn-pill primary" id="btnLdOpenStoryLore" onclick="openStoryLoreSafely()">สมุดพิมพ์เขียวความทรงจำ (Blueprint Lore)</button>
+ </div>
+ <div class="ld-row">
  <span>เพลงคลอเบาๆ (Ambient BGM)</span>
  <button type="button" class="btn-pill" id="btnLdBgmToggle" onclick="toggleStudioBgmSafely()">BGM OFF</button>
  </div>
@@ -1243,7 +1247,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="modal">
  <h3>
  <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path></svg>
- <span>ตั้งค่า NIRA V3.3.14 (VC 32) &amp; 3-Layer Local Vault</span>
+ <span>ตั้งค่า NIRA V3.3.15 (VC 33) &amp; 3-Layer Local Vault</span>
  </h3>
  <div class="modal-sep">1) บุคลิกภาพ &amp; ภาษา (Zero-PII Local Vault)</div>
  <div class="field-grp"><label>ชื่อเรียกผู้บริหาร (เก็บเฉพาะในเครื่อง)</label><input type="text" class="field-in" id="cfgOwnerName" placeholder="เช่น คุณผู้บริหาร (เว้นว่างได้)" autocomplete="off"></div>
@@ -1256,7 +1260,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div style="font-size:11px;color:#bae6fd;"><b>Character Studio V3.3.7</b><br><span style="font-size:10px;color:var(--txt-dim);">ปรับเสียง นิสัย เพลงคลอ กราฟิก และความทรงจำ</span></div>
  <button type="button" class="btn-pill primary" id="btnCfgOpenCharStudio" onclick="closeModal('settingsModal'); openCharacterStudioSafely('voice');">ตั้งค่าตัวละคร</button>
  </div>
- <div class="modal-sep">1.5) เวที 3D GLB &amp; ตู้แคปซูลจัดแสดง (V3.3.14)</div>
+ <div class="modal-sep">1.5) เวที 3D GLB &amp; ตู้แคปซูลจัดแสดง (V3.3.15)</div>
  <div class="field-grp"><label>โหมดแสดงผลตัวละคร</label>
  <select class="field-sel" id="cfg3dEnabled"><option value="1">3D GLB Stage (Auto-Fallback 2D)</option><option value="0">2D Classic Stage (ประหยัดพลังงาน)</option></select>
  </div>
@@ -1327,9 +1331,9 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
 <script>
 /* ============================================================================
- * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.14 (INTERACTIVE 3D CAPSULES & HYBRID GROUNDED LAB)
- * Delivery: index_V3.3.14.html (Runtime: index.html) | Package: com.htmltoapk.nira
- * Directive: NIRA-SPEC-2026-V33-14-INTERACTIVE-CAPSULES-01 | Version Code: 32 (VC 31 -> 32)
+ * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.15 (BLUEPRINT LORE, 3D CAPSULES & HYBRID LAB)
+ * Delivery: index_V3.3.15.html (Runtime: index.html) | Package: com.htmltoapk.nira
+ * Directive: NIRA-SPEC-2026-V33-15-BLUEPRINT-LORE-01 (Batch 3/3) | Version Code: 33 (VC 32 -> 33)
  * Patched Summary:
  * - Fix #1: BottomDrawerController unified tap/drag threshold (< 6px tap, >= 6px drag)
  * - Fix #2: AvatarStage.init strict NaN check supporting 0/30 persistence cleanly
@@ -1494,23 +1498,38 @@ function openCloudConnectorSafely() {
  showToast('กำลังโหลดโมดูล Cloud Connector...');
  }
 }
+function openStoryLoreSafely(focusId) {
+ if (typeof LeftDrawerController !== 'undefined') LeftDrawerController.close();
+ if (window.NiraStoryLore && typeof window.NiraStoryLore.openModal === 'function') {
+ window.NiraStoryLore.openModal(focusId);
+ } else {
+ showToast('กำลังโหลดสมุดพิมพ์เขียวความทรงจำ...');
+ }
+}
 function getSystemPrompt(userText, opts) {
  const owner = getOwnerDisplayName();
  const pStyle = NiraVault.get('nira_persona_style', 'exec');
+ let storyCtx = '';
+ try {
+ if (window.NiraStoryLore && typeof window.NiraStoryLore.getStoryPromptContext === 'function') {
+ storyCtx = String(window.NiraStoryLore.getStoryPromptContext() || '').trim();
+ }
+ } catch (e) {}
+ const appendStory = (base) => (storyCtx ? (base + '\n' + storyCtx) : base);
  // V3.3.11 Patch 5: Fast-Response & On-Demand Token Optimizer via NiraMemoryBrain
  try {
  if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.buildOptimizedPrompt === 'function') {
- return window.NiraMemoryBrain.buildOptimizedPrompt(userText || '', Object.assign({ lang: currentLang, ownerName: owner, personaStyle: pStyle }, opts || {}));
+ return appendStory(window.NiraMemoryBrain.buildOptimizedPrompt(userText || '', Object.assign({ lang: currentLang, ownerName: owner, personaStyle: pStyle }, opts || {})));
  }
  } catch (e) {}
  if (currentLang === 'en-US') {
- return 'You are NIRA, ' + owner + "'s calm female personal assistant on V3.3.14 (VC 32). Reply naturally in 1-2 short sentences, never output thought traces. Companion layer only (trading decoupled).";
+ return appendStory('You are NIRA, ' + owner + "'s calm female personal assistant on V3.3.15 (VC 33). Reply naturally in 1-2 short sentences, never output thought traces. Companion layer only (trading decoupled).");
  }
  const pronoun = pStyle === 'friendly'
  ? 'ใช้ "ดิฉัน/ค่ะ" หรือ "หนู/ค่ะ" '
  : 'ใช้ "ดิฉัน/ค่ะ" เสมอ ';
- return 'คุณคือ NIRA ผู้ช่วยหญิงส่วนตัวของ ' + owner + ' (V3.3.14 VC 32) ' + pronoun +
- 'ตอบสั้นกระชับ 1-2 ประโยคเป็นธรรมชาติ ไม่เกริ่นยาว ไม่ถามซ้ำทุกท้ายประโยค ห้ามแสดง Thought Trace และแยกส่วนจากระบบเทรด 100%';
+ return appendStory('คุณคือ NIRA ผู้ช่วยหญิงส่วนตัวของ ' + owner + ' (V3.3.15 VC 33) ' + pronoun +
+ 'ตอบสั้นกระชับ 1-2 ประโยคเป็นธรรมชาติ ไม่เกริ่นยาว ไม่ถามซ้ำทุกท้ายประโยค ห้ามแสดง Thought Trace และแยกส่วนจากระบบเทรด 100%');
 }
 function sanitizeAssistantDisplayText(rawText) {
  let txt = String(rawText || '');
@@ -1538,7 +1557,7 @@ const NiraVault = (() => {
  'nira_assembly_count', 'nira_force_solid', 'nira_theme', 'nira_audio_only',
  'nira_3d_enabled', 'nira_3d_lighting_preset', 'nira_3d_bloom_enabled', 'nira_3d_model_url',
  'nira_character_studio_v1', 'nira_screen_calib_v1', 'nira_3d_backdrop_id',
- 'nira_memory_brain_v1', 'nira_cloud_connector_v1', 'nira_capsule_showcase_v1',
+ 'nira_memory_brain_v1', 'nira_cloud_connector_v1', 'nira_capsule_showcase_v1', 'nira_story_lore_v1',
  'nira_token', 'nira_chat_id', 'nira_pin', 'nira_tg_bot_username', 'nira_cmd_queue_url',
  'nira_telemetry_url', 'nira_telemetry_token', 'nira_mask_balances',
  'nira_emergency_locked', 'nira_seen_tg_ids', 'nira_last_greet_slot'
@@ -4831,7 +4850,7 @@ window.FallbackVoice = FallbackVoice;
 /* --- MODULE 8: PERSONAL ASSISTANT CORE, NOTES, SCHEDULE & HOME ISOLATION --- */
 let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
 const appNotifications = [
- { ts: formatClockHMS(), text: 'NIRA V3.3.14 Interactive 3D Showcase Capsules & Hybrid Grounded Lab (VC 32) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
+ { ts: formatClockHMS(), text: 'NIRA V3.3.15 Blueprint Lore Archive, 3D Showcase Capsules & Hybrid Lab (VC 33) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
 ];
 
 function addLog(text, type, lat) {
@@ -4979,7 +4998,7 @@ function tryOfflineConversationalReply(text) {
  const t = text.trim(), h = new Date().getHours(), owner = getOwnerDisplayName();
  if (/(สวัสดี|หวัดดี|ฮัลโหล|อรุณสวัสดิ์|สบายดีไหม|อยู่ไหม|นิร่า)/i.test(t) || /^(hi|hello)\b/i.test(t)) {
  const rep = currentLang === 'en-US'
- ? 'Hello ' + owner + '. NIRA V3.3.14 is ready—would you like a daily briefing, note, or schedule update?'
+ ? 'Hello ' + owner + '. NIRA V3.3.15 is ready—would you like a daily briefing, note, or schedule update?'
  : (h < 12 ? 'สวัสดีตอนเช้าค่ะ ' : (h < 17 ? 'สวัสดีตอนบ่ายค่ะ ' : 'สวัสดีตอนเย็นค่ะ ')) + owner + ' ดิฉันพร้อมดูแลแล้วค่ะ ให้ช่วยบรีฟงาน จดโน้ต หรือดูตารางนัดหมายดีคะ';
  addLog(rep, 'nira'); FallbackVoice.speak(rep); return true;
  }
@@ -5049,6 +5068,17 @@ async function handleInputSend() {
  try { if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', raw, { skipDistill: true }); } catch (e) {}
  addLog(escapeHtml(repB), 'nira', '0.0');
  FallbackVoice.speak(repB);
+ return;
+ }
+ // V3.3.15 Patch 5: Local-First (0 Token) Quick Intent for Blueprint Lore Modal
+ if (/(เปิดสมุดความทรงจำ|อ่านความทรงจำนิล่า|ความทรงจำของนิล่า|อ่านความทรงจำนิร่า|ความทรงจำของนิร่า|blueprint\s*lore)/i.test(text)) {
+ openStoryLoreSafely();
+ const repLore = currentLang === 'en-US'
+ ? 'Opening the NIRA Blueprint Lore memory archive.'
+ : 'เปิดสมุดพิมพ์เขียวความทรงจำของนิล่าให้แล้วค่ะ';
+ try { if (window.NiraMemoryBrain && typeof window.NiraMemoryBrain.recordTurn === 'function') window.NiraMemoryBrain.recordTurn('user', raw, { skipDistill: true }); } catch (e) {}
+ addLog(escapeHtml(repLore), 'nira', '0.0');
+ FallbackVoice.speak(repLore);
  return;
  }
  // V3.3.12 Rev.1.1 Patch: 0ms Instant Local Reply BEFORE recordTurn + { skipDistill: true } prevents double autoDistill()
@@ -5173,7 +5203,7 @@ function openSettings() {
  document.getElementById('cfgChatId').value = NiraVault.get('nira_chat_id', '');
  document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '');
  document.getElementById('vaultStatusInfo').innerHTML =
- '<b>Build:</b> NIRA V3.3.14 Interactive 3D Capsules & Hybrid Grounded Lab (VC 32)<br>' +
+ '<b>Build:</b> NIRA V3.3.15 Blueprint Lore Archive & 3D Capsules Lab (VC 33)<br>' +
  '<b>Whitelist:</b> <code>' + escapeHtml(SecurityGuard.getMaskedAdminChatId()) + '</code> | <b>2FA PIN:</b> ' + (SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set') + '<br>' +
  '<b>Dormant Trading Keys Preserved:</b> ' + NiraVault.countDormantTradingKeys() + ' keys (คงเดิม 100% ห้ามลบทิ้ง)';
  document.getElementById('settingsModal').classList.add('open');
@@ -5204,7 +5234,7 @@ async function saveSettings() {
  updateTopGreeting();
  if (lang !== currentLang) await setLanguage(lang, false);
  else if (LiveVoiceEngine.isActive()) await LiveVoiceEngine.rebindLanguageLive();
- showToast('✓ บันทึกการตั้งค่า V3.3.14 (VC 32) ลง 3-Layer Vault แล้วค่ะ');
+ showToast('✓ บันทึกการตั้งค่า V3.3.15 (VC 33) ลง 3-Layer Vault แล้วค่ะ');
 }
 function openNotifications() {
  const list = document.getElementById('notifList');
@@ -5259,8 +5289,8 @@ function updateNetworkStatus() {
  document.getElementById('btnLiveToggle').classList.toggle('offline', !on);
 }
 
-/* --- MODULE 9: BOOTSTRAP NIRA V3.3.14 (VERSION CODE 32 | INTERACTIVE 3D CAPSULES + HYBRID LAB) --- */
-(async function bootstrapNiraV3314() {
+/* --- MODULE 9: BOOTSTRAP NIRA V3.3.15 (VERSION CODE 33 | BLUEPRINT LORE + 3D CAPSULES + HYBRID LAB) --- */
+(async function bootstrapNiraV3315() {
  const wm = document.getElementById('welcomeMeta');
  if (wm) wm.innerHTML = buildMetaHtml(null);
 
@@ -5308,6 +5338,7 @@ function updateNetworkStatus() {
 <script src="./nira_character_studio.js"></script>
 <script src="./nira_memory_brain.js"></script>
 <script src="./nira_cloud_connector.js"></script>
+<script src="./nira_story_lore.js"></script>
 </body>
 </html>
-<!-- EOF_VERIFIED: index_V3.3.14.html -->
+<!-- EOF_VERIFIED: index_V3.3.15.html -->
