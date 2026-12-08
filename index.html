@@ -2110,10 +2110,10 @@ const Stage3DController = (() => {
  };
  // V3.3.18 True-PBR Cyber Chamber: labRoomGroup + labArchGroup + capsuleCableGroup + Zero-Seam Cylinder + True-PBR Floor & Armor
  let labRoomGroup = null, labArchGroup = null, capsuleCableGroup = null, backdropCylMesh = null, backdropCylMat = null, labFloorMesh = null, labFloorMat = null;
- let armorPBR = null, floorPBR = null, telemetryTex = null, truePbrMats = [];
+ let armorPBR = null, floorPBR = null, telemetryTex = null, capsuleCableMat = null, truePbrMats = [];
  // V3.3.17 Asset 01: 3-Tier Counter-Rotating Armored Pedestal + Static-Alpha 0/1 Data Streams + 120 Zero-GC Points
  let pedestalGroup = null, pedestalRing1Mesh = null, pedestalMainMat = null, pedestalTechMesh = null, pedestalTechMat = null, pedestalRing3Mesh = null, pedestalRing3Mat = null;
- let pedestalReactorMat = null, pedestalCurtainMat = null, pedestalCurtainTex = null, pedestalCurtainAlphaTex = null;
+ let pedestalReactorMat = null, pedestalCenterPlateMat = null, pedestalCurtainMat = null, pedestalCurtainTex = null, pedestalCurtainAlphaTex = null;
  let pedestalPoints = null, pedestalPointsMat = null, pedestalPointsPos = null, pedestalPointsSpeed = null;
  let stageSubjectGroup = null, currentStageSubjectType = 'character';
  // V3.3.17 Asset 02: Pure Stasis 80-Bubble Interactive 3D Capsules + Raycaster Tap State
@@ -3124,13 +3124,17 @@ const Stage3DController = (() => {
  function rebuildCapsuleCables(capX, capZ) {
  // V3.3.18 Block 1+2: 3 Curved Ceiling Power Cables per side using True-PBR Gunmetal
  if (!THREE || !labArchGroup) return;
+ if (capsuleCableMat) {
+ truePbrMats = truePbrMats.filter((m) => m !== capsuleCableMat);
+ capsuleCableMat = null;
+ }
  if (capsuleCableGroup) {
  labArchGroup.remove(capsuleCableGroup);
  disposeGroupResources(capsuleCableGroup);
  capsuleCableGroup = null;
  }
  capsuleCableGroup = new THREE.Group();
- const cableMat = createTruePBRMetalMat(0x8899ad, 0.95);
+ capsuleCableMat = createTruePBRMetalMat(0x8899ad, 0.95);
  const xVal = Math.abs(Number(capX) || 1.12);
  const zVal = Number(capZ) || -1.25;
  [-1, 1].forEach((side) => {
@@ -3155,7 +3159,7 @@ const Stage3DController = (() => {
  [c1Pts, c2Pts, c3Pts].forEach((pts, idx) => {
  const curve = new THREE.CatmullRomCurve3(pts);
  const rad = idx === 0 ? 0.030 : (idx === 1 ? 0.024 : 0.019);
- const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 18, rad, 8, false), cableMat);
+ const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 18, rad, 8, false), capsuleCableMat);
  capsuleCableGroup.add(tube);
  });
  });
@@ -3311,7 +3315,7 @@ const Stage3DController = (() => {
  labArchGroup.add(conGrp);
  });
 
- // 5. Floor Guide Strips (2 slim glowing strips at x = +-0.72, y = 0.004, controlled emissiveIntensity = 0.85)
+ // 5. Floor Guide Strips (2 slim glowing strips at x = +-0.72, y = -0.054 flush with labFloorMesh y = -0.058)
  const guideStripMat = new THREE.MeshStandardMaterial({
  color: 0x1e3a8a, emissive: 0x3b82f6, emissiveIntensity: 0.85,
  roughness: 0.35, metalness: 0.25, transparent: true, opacity: 0.78, depthWrite: false
@@ -3319,7 +3323,7 @@ const Stage3DController = (() => {
  [-0.72, 0.72].forEach((gx) => {
  const strip = new THREE.Mesh(new THREE.PlaneGeometry(0.026, 3.2), guideStripMat);
  strip.rotation.x = -Math.PI / 2;
- strip.position.set(gx, 0.004, -0.78);
+ strip.position.set(gx, -0.054, -0.78);
  labArchGroup.add(strip);
  });
 
@@ -4170,11 +4174,11 @@ const Stage3DController = (() => {
  const armorMat = createTruePBRMetalMat(0xffffff, 1.15);
  // Center Standing Plate (Y = 0.00, Anti-Hotspot Guard: roughness = 0.65 >= 0.62, low envMapIntensity)
  const armorPbrRef = getSharedArmorPBR();
- const centerPlateMat = new THREE.MeshStandardMaterial({
+ pedestalCenterPlateMat = new THREE.MeshStandardMaterial({
  color: 0x070c14, metalness: 0.48, roughness: 0.65,
  normalMap: armorPbrRef.normalMap, normalScale: new THREE.Vector2(0.45, 0.45), envMapIntensity: 0.20
  });
- const baseCylMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.90, 0.056, 64), centerPlateMat);
+ const baseCylMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.90, 0.056, 64), pedestalCenterPlateMat);
  baseCylMesh.position.y = -0.028;
  pedestalGroup.add(baseCylMesh);
 
@@ -4361,6 +4365,7 @@ const Stage3DController = (() => {
  pedestalRing3Mesh = null;
  pedestalRing3Mat = null;
  pedestalReactorMat = null;
+ pedestalCenterPlateMat = null;
  pedestalCurtainMat = null;
  pedestalCurtainTex = null;
  pedestalCurtainAlphaTex = null;
@@ -4383,6 +4388,7 @@ const Stage3DController = (() => {
  disposeGroupResources(capsuleCableGroup);
  capsuleCableGroup = null;
  }
+ capsuleCableMat = null;
  if (labArchGroup) {
  if (labRoomGroup) labRoomGroup.remove(labArchGroup);
  disposeGroupResources(labArchGroup);
@@ -5188,6 +5194,7 @@ const Stage3DController = (() => {
  m.map = armorPBR.map; m.normalMap = armorPBR.normalMap; m.roughnessMap = armorPBR.roughnessMap;
  m.needsUpdate = true;
  });
+ if (pedestalCenterPlateMat) { pedestalCenterPlateMat.normalMap = armorPBR.normalMap; pedestalCenterPlateMat.needsUpdate = true; }
  ['map', 'normalMap', 'roughnessMap'].forEach((k) => { try { if (oldA[k]) oldA[k].dispose(); } catch (_) {} });
  }
  if (labFloorMat && floorPBR && (floorPBR.size !== pbrCfg.size || floorPBR.maxAniso !== pbrCfg.maxAniso)) {
