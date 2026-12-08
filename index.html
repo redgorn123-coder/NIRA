@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%230d1d33'/%3E%3Cstop offset='100%25' stop-color='%23060b14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='50' fill='none' stroke='%2338bdf8' stroke-width='4.5'/%3E%3Cellipse cx='64' cy='96' rx='36' ry='10' fill='none' stroke='%2310b981' stroke-width='3.5'/%3E%3Ccircle cx='64' cy='50' r='16' fill='none' stroke='%237dd3fc' stroke-width='3.5'/%3E%3C/svg%3E">
-<title>NIRA V3.3.17 — Master Cyber Chamber, 3-Ring Pedestal &amp; Pure Stasis Capsules</title>
+<title>NIRA V3.3.18 — True-PBR Metal, Custom PMREM &amp; Cyber Lab Architecture</title>
 <script type="importmap">
 {
  "imports": {
@@ -20,10 +20,10 @@
 </script>
 <style>
 /* ============================================================================
- * NIRA V3.3.17 — MASTER CYBER CHAMBER ASSEMBLY, 3-RING PEDESTAL & PURE STASIS CAPSULES (VERSION CODE 35)
- * Ref Design: 7297.png / Locked Master Assembly Spec (Asset 01 3-Rings + Asset 02 80-Bubble Stasis + PBR Chamber)
- * Directive: NIRA-SPEC-2026-V33-17-MASTER-CHAMBER-3RINGS-01 (Single-Track PWA Surgical Patch)
- * Upgraded From: index_V3.3.16.html (VC 34 -> VC 35 | Curved 8-Seg Pedestal + 3 Rings + Pure Stasis + PBR Floor)
+ * NIRA V3.3.18 — TRUE-PBR METAL, CUSTOM CYBER-LAB PMREM & ARCHITECTURE (VERSION CODE 36)
+ * Ref Design: 7297.png / V3.3.18 True-PBR Metal Spec (Sobel Normal + High-Contrast Roughness + Lightbox PMREM)
+ * Directive: NIRA-SPEC-2026-V33-18-TRUE-PBR-CHAMBER-01 (Single-Track PWA Surgical Patch)
+ * Upgraded From: index_V3.3.17.html (VC 35 -> VC 36 | True-PBR Gunmetal + 3-Bay Bulkhead + Left Drawer UI Polish)
  * ============================================================================ */
 :root {
  --bg-core: #060b14;
@@ -636,6 +636,8 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 }
 .ld-sec-title { font-size: 11px; font-weight: 700; color: #7dd3fc; letter-spacing: 0.3px; text-transform: uppercase; }
 .ld-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--txt); }
+.ld-row-stack { display: flex; flex-direction: column; align-items: stretch; gap: 6px; font-size: 12px; color: var(--txt); }
+.ld-nowrap-btn { white-space: nowrap; flex-shrink: 0; }
 .ld-slider { width: 100%; accent-color: var(--cyan); cursor: pointer; }
 .zone-pills { display: flex; flex-wrap: wrap; gap: 4px; }
 .zone-pill {
@@ -944,7 +946,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="console-box" id="consoleBox">
  <div class="msg nira" id="welcomeMsg">
- <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.17 (Master Cyber Chamber • 3-Ring Pedestal • VC 35)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
+ <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.18 (True-PBR Chamber • Custom PMREM • VC 36)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
  <div class="msg-meta" id="welcomeMeta"></div>
  </div>
  </div>
@@ -1077,8 +1079,8 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <aside class="left-drawer" id="leftDrawer" aria-label="Navigation & System Drawer">
  <div class="ld-head">
  <div>
- <div class="ld-brand">NIRA V3.3.17</div>
- <div class="ld-sub">Master Chamber 3D • 3-Rings • VC 35</div>
+ <div class="ld-brand">NIRA V3.3.18</div>
+ <div class="ld-sub">True-PBR Chamber • PMREM • VC 36</div>
  </div>
  <button type="button" class="btn-mini" onclick="LeftDrawerController.close()" aria-label="Close">✕</button>
  </div>
@@ -1180,15 +1182,15 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <button type="button" class="btn-pill primary" id="btnLdOpenCharStudio" onclick="openCharacterStudioSafely('voice')">เปิดสตูดิโอ</button>
  </div>
  <div class="ld-row">
- <span>ความจำ 3 ระดับ &amp; คลาวด์</span>
- <div class="row-inline">
- <button type="button" class="btn-pill" id="btnLdOpenMemoryBrain" onclick="openMemoryBrainSafely()">ความจำ 3 ระดับ</button>
- <button type="button" class="btn-mini" id="btnLdOpenCloudSync" onclick="openCloudConnectorSafely()">คลาวด์</button>
+ <span style="white-space:nowrap;">ความจำ &amp; คลาวด์</span>
+ <div class="row-inline" style="flex-shrink:0;">
+ <button type="button" class="btn-pill ld-nowrap-btn" id="btnLdOpenMemoryBrain" onclick="openMemoryBrainSafely()">ความจำ 3 ระดับ</button>
+ <button type="button" class="btn-mini ld-nowrap-btn" id="btnLdOpenCloudSync" onclick="openCloudConnectorSafely()">คลาวด์</button>
  </div>
  </div>
- <div class="ld-row">
- <span>เนื้อเรื่อง &amp; ความทรงจำ</span>
- <button type="button" class="btn-pill primary" id="btnLdOpenStoryLore" onclick="openStoryLoreSafely()">สมุดพิมพ์เขียวความทรงจำ (Blueprint Lore)</button>
+ <div class="ld-row-stack">
+ <span style="white-space:nowrap;">เนื้อเรื่อง &amp; ความทรงจำ</span>
+ <button type="button" class="btn-pill primary ld-nowrap-btn" style="width:100%;" id="btnLdOpenStoryLore" onclick="openStoryLoreSafely()">สมุดพิมพ์เขียวความทรงจำ (Blueprint Lore)</button>
  </div>
  <div class="ld-row">
  <span>เพลงคลอเบาๆ (Ambient BGM)</span>
@@ -1247,7 +1249,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="modal">
  <h3>
  <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path></svg>
- <span>ตั้งค่า NIRA V3.3.17 (VC 35) &amp; 3-Layer Local Vault</span>
+ <span>ตั้งค่า NIRA V3.3.18 (VC 36) &amp; 3-Layer Local Vault</span>
  </h3>
  <div class="modal-sep">1) บุคลิกภาพ &amp; ภาษา (Zero-PII Local Vault)</div>
  <div class="field-grp"><label>ชื่อเรียกผู้บริหาร (เก็บเฉพาะในเครื่อง)</label><input type="text" class="field-in" id="cfgOwnerName" placeholder="เช่น คุณผู้บริหาร (เว้นว่างได้)" autocomplete="off"></div>
@@ -1260,7 +1262,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div style="font-size:11px;color:#bae6fd;"><b>Character Studio V3.3.7</b><br><span style="font-size:10px;color:var(--txt-dim);">ปรับเสียง นิสัย เพลงคลอ กราฟิก และความทรงจำ</span></div>
  <button type="button" class="btn-pill primary" id="btnCfgOpenCharStudio" onclick="closeModal('settingsModal'); openCharacterStudioSafely('voice');">ตั้งค่าตัวละคร</button>
  </div>
- <div class="modal-sep">1.5) เวที 3D GLB &amp; ห้องปฏิบัติการไซเบอร์ (V3.3.17)</div>
+ <div class="modal-sep">1.5) เวที 3D GLB &amp; ห้องปฏิบัติการไซเบอร์ True-PBR (V3.3.18)</div>
  <div class="field-grp"><label>โหมดแสดงผลตัวละคร</label>
  <select class="field-sel" id="cfg3dEnabled"><option value="1">3D GLB Stage (Auto-Fallback 2D)</option><option value="0">2D Classic Stage (ประหยัดพลังงาน)</option></select>
  </div>
@@ -1331,9 +1333,9 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
 <script>
 /* ============================================================================
- * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.17 (MASTER CYBER CHAMBER & 3-RING ARMORED STAGE)
- * Delivery: index_V3.3.17.html (Runtime: index.html) | Package: com.htmltoapk.nira
- * Directive: NIRA-SPEC-2026-V33-17-MASTER-CHAMBER-3RINGS-01 | Version Code: 35 (VC 34 -> 35)
+ * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.18 (TRUE-PBR METAL & CYBER LAB ARCHITECTURE)
+ * Delivery: index_V3.3.18.html (Runtime: index.html) | Package: com.htmltoapk.nira
+ * Directive: NIRA-SPEC-2026-V33-18-TRUE-PBR-CHAMBER-01 | Version Code: 36 (VC 35 -> 36)
  * Patched Summary:
  * - Fix #1: BottomDrawerController unified tap/drag threshold (< 6px tap, >= 6px drag)
  * - Fix #2: AvatarStage.init strict NaN check supporting 0/30 persistence cleanly
@@ -1523,12 +1525,12 @@ function getSystemPrompt(userText, opts) {
  }
  } catch (e) {}
  if (currentLang === 'en-US') {
- return appendStory('You are NIRA, ' + owner + "'s calm female personal assistant on V3.3.17 (VC 35). Reply naturally in 1-2 short sentences, never output thought traces. Companion layer only (trading decoupled).");
+ return appendStory('You are NIRA, ' + owner + "'s calm female personal assistant on V3.3.18 (VC 36). Reply naturally in 1-2 short sentences, never output thought traces. Companion layer only (trading decoupled).");
  }
  const pronoun = pStyle === 'friendly'
  ? 'ใช้ "ดิฉัน/ค่ะ" หรือ "หนู/ค่ะ" '
  : 'ใช้ "ดิฉัน/ค่ะ" เสมอ ';
- return appendStory('คุณคือ NIRA ผู้ช่วยหญิงส่วนตัวของ ' + owner + ' (V3.3.17 VC 35) ' + pronoun +
+ return appendStory('คุณคือ NIRA ผู้ช่วยหญิงส่วนตัวของ ' + owner + ' (V3.3.18 VC 36) ' + pronoun +
  'ตอบสั้นกระชับ 1-2 ประโยคเป็นธรรมชาติ ไม่เกริ่นยาว ไม่ถามซ้ำทุกท้ายประโยค ห้ามแสดง Thought Trace และแยกส่วนจากระบบเทรด 100%');
 }
 function sanitizeAssistantDisplayText(rawText) {
@@ -1991,7 +1993,7 @@ const AvatarStage = (() => {
 window.AvatarStage = AvatarStage;
 
 
-/* --- MODULE 4B: THREE.JS MASTER CYBER CHAMBER, 3-RING PEDESTAL & STASIS CAPSULES (V3.3.17) --- */
+/* --- MODULE 4B: THREE.JS TRUE-PBR CYBER CHAMBER, CUSTOM PMREM & STASIS CAPSULES (V3.3.18) --- */
 function toggleHideUi(forceVal) {
  const next = typeof forceVal === 'boolean' ? forceVal : !document.body.classList.contains('ui-hidden');
  document.body.classList.toggle('ui-hidden', next);
@@ -2090,7 +2092,7 @@ const Stage3DController = (() => {
  let currentIsSolid = false;
 
  let mountEl = null, renderer = null, scene = null, camera = null, controls = null;
- let composer = null, bloomPass = null, envRT = null;
+ let composer = null, bloomPass = null, envRT = null, customEnvRT = null;
  let hemiLight = null, keyLight = null, fillLight = null, rimLight = null, rimLightLeft = null, rimLightRight = null, pedestalLight = null;
  let modelRoot = null, modelBaseScaleY = 1, modelBaseY = 0, measuredModelWidth = 1.38;
  let originalMatCache = new Map();
@@ -2106,9 +2108,9 @@ const Stage3DController = (() => {
  exec_night: { id: 'exec_night', label: 'Exec Night', urls: ['./scene_exec_night.jpg', './scene_tactical.jpg'], blurPx: 4, brightness: 0.68, tint: 'rgba(6, 18, 38, 0.30)' },
  cozy_night: { id: 'cozy_night', label: 'Cozy Night', urls: ['./scene_cozy_night.jpg', './scene_tactical.jpg'], blurPx: 4, brightness: 0.72, tint: 'rgba(18, 22, 46, 0.24)' }
  };
- // V3.3.17 Master Cyber Chamber PBR: labRoomGroup + labArchGroup + capsuleCableGroup + Zero-Seam Cylinder + PBR Grate Floor
+ // V3.3.18 True-PBR Cyber Chamber: labRoomGroup + labArchGroup + capsuleCableGroup + Zero-Seam Cylinder + True-PBR Floor & Armor
  let labRoomGroup = null, labArchGroup = null, capsuleCableGroup = null, backdropCylMesh = null, backdropCylMat = null, labFloorMesh = null, labFloorMat = null;
- let obsidianBumpTex = null;
+ let armorPBR = null, floorPBR = null, telemetryTex = null, truePbrMats = [];
  // V3.3.17 Asset 01: 3-Tier Counter-Rotating Armored Pedestal + Static-Alpha 0/1 Data Streams + 120 Zero-GC Points
  let pedestalGroup = null, pedestalRing1Mesh = null, pedestalMainMat = null, pedestalTechMesh = null, pedestalTechMat = null, pedestalRing3Mesh = null, pedestalRing3Mat = null;
  let pedestalReactorMat = null, pedestalCurtainMat = null, pedestalCurtainTex = null, pedestalCurtainAlphaTex = null;
@@ -2704,92 +2706,316 @@ const Stage3DController = (() => {
  return tex;
  }
 
- function getSharedObsidianBumpTex() {
- if (obsidianBumpTex) return obsidianBumpTex;
- const c = document.createElement('canvas');
- c.width = 256; c.height = 256;
- const ctx = c.getContext('2d');
- ctx.fillStyle = '#808080';
- ctx.fillRect(0, 0, 256, 256);
- // Brushed matte obsidian micro-grain + faint tactical bevel seams
- for (let i = 0; i < 1800; i++) {
- const x = (i * 73) % 256;
- const y = (i * 137) % 256;
- const v = 108 + ((i * 29) % 44);
- ctx.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')';
- ctx.fillRect(x, y, 2, 1);
- }
- ctx.strokeStyle = 'rgba(40,40,40,0.45)';
- ctx.lineWidth = 1;
- for (let p = 64; p < 256; p += 64) {
- ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, 256); ctx.stroke();
- ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(256, p); ctx.stroke();
- }
- obsidianBumpTex = new THREE.CanvasTexture(c);
- obsidianBumpTex.wrapS = THREE.RepeatWrapping;
- obsidianBumpTex.wrapT = THREE.RepeatWrapping;
- obsidianBumpTex.repeat.set(2, 2);
- return obsidianBumpTex;
+ // --- V3.3.18 BLOCK 1: PROCEDURAL TRUE-PBR METAL ENGINE (SOBEL NORMAL + ROUGHNESS) & CUSTOM CYBER-LAB PMREM ---
+ function getAdaptivePbrParams() {
+ const prof = String((appliedGraphicSpec && appliedGraphicSpec.profile) || 'balanced').toLowerCase();
+ const isEco = prof === 'eco';
+ const isUltra = prof === 'ultra';
+ const size = isEco ? 512 : 1024;
+ const capMax = (renderer && renderer.capabilities && typeof renderer.capabilities.getMaxAnisotropy === 'function')
+ ? renderer.capabilities.getMaxAnisotropy() : 4;
+ const maxAniso = Math.max(1, Math.min(capMax || 4, isUltra ? 8 : 4));
+ return { size, maxAniso, isEco, isUltra };
  }
 
- function createReflectiveLabFloorPBR() {
- // V3.3.17 Block 3: 1024x1024 PBR Industrial Floor (map + bumpMap + roughnessMap)
- // Floor plane = 9.0 x 9.0m => 113.78 px/m. Grates at real-world x = +-0.85..+-1.45m (px 348..416 & 608..676)
- const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
- const ctx = c.getContext('2d');
- const bC = document.createElement('canvas'); bC.width = 1024; bC.height = 1024;
- const bCtx = bC.getContext('2d');
- const rC = document.createElement('canvas'); rC.width = 1024; rC.height = 1024;
+ function buildNormalMapFromHeightCanvas(heightCanvas, strength, anisotropy) {
+ const w = heightCanvas.width, h = heightCanvas.height;
+ const s = (typeof strength === 'number' && !Number.isNaN(strength)) ? strength : 2.7;
+ const hCtx = heightCanvas.getContext('2d');
+ const srcData = hCtx.getImageData(0, 0, w, h).data;
+ const nC = document.createElement('canvas');
+ nC.width = w; nC.height = h;
+ const nCtx = nC.getContext('2d');
+ const outImg = nCtx.createImageData(w, h);
+ const dst = outImg.data;
+ const sampleH = (x, y) => {
+ const wx = (x + w) % w;
+ const wy = (y + h) % h;
+ return srcData[(wy * w + wx) * 4] / 255.0;
+ };
+ for (let y = 0; y < h; y++) {
+ for (let x = 0; x < w; x++) {
+ const tl = sampleH(x - 1, y - 1), tc = sampleH(x, y - 1), tr = sampleH(x + 1, y - 1);
+ const ml = sampleH(x - 1, y), mr = sampleH(x + 1, y);
+ const bl = sampleH(x - 1, y + 1), bc = sampleH(x, y + 1), br = sampleH(x + 1, y + 1);
+ const dX = (tr + 2.0 * mr + br) - (tl + 2.0 * ml + bl);
+ const dY = (bl + 2.0 * bc + br) - (tl + 2.0 * tc + tr);
+ let nx = -dX * s;
+ let ny = -dY * s;
+ let nz = 1.0;
+ const invLen = 1.0 / Math.sqrt(nx * nx + ny * ny + nz * nz);
+ nx *= invLen; ny *= invLen; nz *= invLen;
+ const idx = (y * w + x) * 4;
+ dst[idx] = Math.max(0, Math.min(255, Math.round((nx * 0.5 + 0.5) * 255)));
+ dst[idx + 1] = Math.max(0, Math.min(255, Math.round((ny * 0.5 + 0.5) * 255)));
+ dst[idx + 2] = Math.max(0, Math.min(255, Math.round((nz * 0.5 + 0.5) * 255)));
+ dst[idx + 3] = 255;
+ }
+ }
+ nCtx.putImageData(outImg, 0, 0);
+ const tex = new THREE.CanvasTexture(nC);
+ tex.wrapS = THREE.RepeatWrapping;
+ tex.wrapT = THREE.RepeatWrapping;
+ if (anisotropy) tex.anisotropy = anisotropy;
+ return tex;
+ }
+
+ function createBrushedArmorPBR(size, maxAniso) {
+ const sz = size === 512 ? 512 : 1024;
+ const aniso = Math.max(1, Number(maxAniso) || 4);
+ const sc = sz / 1024;
+
+ const aC = document.createElement('canvas'); aC.width = sz; aC.height = sz;
+ const aCtx = aC.getContext('2d');
+ const hC = document.createElement('canvas'); hC.width = sz; hC.height = sz;
+ const hCtx = hC.getContext('2d');
+ const rC = document.createElement('canvas'); rC.width = sz; rC.height = sz;
  const rCtx = rC.getContext('2d');
- const cx = 512, cy = 512;
 
- ctx.clearRect(0, 0, 1024, 1024);
- bCtx.fillStyle = '#808080'; bCtx.fillRect(0, 0, 1024, 1024);
- rCtx.fillStyle = '#a8a8a8'; rCtx.fillRect(0, 0, 1024, 1024);
+ // Base Gunmetal Albedo (#1b2432), neutral mid-high height, semi-gloss metal roughness (~0.31 / #4e4e4e)
+ aCtx.fillStyle = '#1b2432'; aCtx.fillRect(0, 0, sz, sz);
+ hCtx.fillStyle = '#a8a8a8'; hCtx.fillRect(0, 0, sz, sz);
+ rCtx.fillStyle = '#4e4e4e'; rCtx.fillRect(0, 0, sz, sz);
 
- // Dark industrial matte steel base (#03070e -> #09131f)
- const baseG = ctx.createRadialGradient(cx, cy, 40, cx, cy, 500);
- baseG.addColorStop(0.0, '#091422');
- baseG.addColorStop(0.38, '#07101c');
- baseG.addColorStop(0.76, '#040811');
- baseG.addColorStop(1.0, '#02050a');
+ // Micro horizontal brushed gunmetal grain across all 3 PBR maps
+ const grainCount = Math.round(3200 * sc);
+ for (let i = 0; i < grainCount; i++) {
+ const gx = ((i * 197) % sz);
+ const gy = ((i * 313) % sz);
+ const gw = Math.max(8, Math.round((24 + ((i * 53) % 72)) * sc));
+ const gh = Math.max(1, Math.round(1.4 * sc));
+ const delta = ((i * 17) % 19) - 9;
+ aCtx.fillStyle = delta >= 0 ? 'rgba(175, 206, 240, 0.045)' : 'rgba(6, 12, 22, 0.075)';
+ aCtx.fillRect(gx, gy, gw, gh);
+ const hv = 158 + delta * 2;
+ hCtx.fillStyle = 'rgb(' + hv + ',' + hv + ',' + hv + ')';
+ hCtx.fillRect(gx, gy, gw, gh);
+ const rv = 78 + delta;
+ rCtx.fillStyle = 'rgb(' + rv + ',' + rv + ',' + rv + ')';
+ rCtx.fillRect(gx, gy, gw, gh);
+ }
+
+ // Armor panel grid (4x4 modular plates) with deep seams, metallic edge wear & 4-corner hex bolts
+ const step = sz / 4;
+ const seamW = Math.max(2, Math.round(5 * sc));
+ const wearOff = Math.max(2, Math.round(4 * sc));
+ for (let gx = 0; gx < 4; gx++) {
+ for (let gy = 0; gy < 4; gy++) {
+ const px = gx * step, py = gy * step;
+ // Subtle plate tonal variation
+ aCtx.fillStyle = ((gx + gy) % 2 === 0) ? 'rgba(255, 255, 255, 0.022)' : 'rgba(4, 10, 18, 0.038)';
+ aCtx.fillRect(px + seamW, py + seamW, step - seamW * 2, step - seamW * 2);
+
+ // Metallic Edge Wear along panel bevel border (glossy roughness ~0.17 / #2c2c2c)
+ aCtx.strokeStyle = 'rgba(165, 200, 235, 0.26)';
+ aCtx.lineWidth = Math.max(1.2, 2.2 * sc);
+ aCtx.strokeRect(px + wearOff, py + wearOff, step - wearOff * 2, step - wearOff * 2);
+
+ rCtx.strokeStyle = '#2c2c2c';
+ rCtx.lineWidth = Math.max(2, 4 * sc);
+ rCtx.strokeRect(px + wearOff, py + wearOff, step - wearOff * 2, step - wearOff * 2);
+
+ hCtx.strokeStyle = '#d8d8d8';
+ hCtx.lineWidth = Math.max(1.5, 3 * sc);
+ hCtx.strokeRect(px + wearOff, py + wearOff, step - wearOff * 2, step - wearOff * 2);
+
+ // Deep Panel Seams (dark recessed height, matte dust-trapped roughness ~0.83 / #d4d4d4)
+ aCtx.strokeStyle = '#090e16';
+ aCtx.lineWidth = seamW;
+ aCtx.strokeRect(px, py, step, step);
+
+ hCtx.strokeStyle = '#1c1c1c';
+ hCtx.lineWidth = seamW;
+ hCtx.strokeRect(px, py, step, step);
+
+ rCtx.strokeStyle = '#d4d4d4';
+ rCtx.lineWidth = seamW + 1;
+ rCtx.strokeRect(px, py, step, step);
+
+ // 4-Corner Hexagonal Bolt Rivets
+ const inset = Math.round(22 * sc);
+ const bRad = Math.max(3, Math.round(6.5 * sc));
+ [[px + inset, py + inset], [px + step - inset, py + inset], [px + inset, py + step - inset], [px + step - inset, py + step - inset]].forEach(([bx, by]) => {
+ const drawHex = (ctxObj, rad, fill) => {
+ ctxObj.fillStyle = fill;
+ ctxObj.beginPath();
+ for (let k = 0; k < 6; k++) {
+ const a = (k / 6) * Math.PI * 2 + Math.PI / 6;
+ const vx = bx + Math.cos(a) * rad, vy = by + Math.sin(a) * rad;
+ if (k === 0) ctxObj.moveTo(vx, vy); else ctxObj.lineTo(vx, vy);
+ }
+ ctxObj.closePath(); ctxObj.fill();
+ };
+ // Recessed washer ring
+ drawHex(hCtx, bRad * 1.35, '#262626');
+ drawHex(rCtx, bRad * 1.35, '#cccccc');
+ // Raised machined hex bolt head
+ drawHex(aCtx, bRad, '#33445c');
+ drawHex(hCtx, bRad, '#f0f0f0');
+ drawHex(rCtx, bRad, '#2c2c2c');
+ // Bolt center hex socket
+ aCtx.fillStyle = '#0c131d';
+ aCtx.beginPath(); aCtx.arc(bx, by, bRad * 0.42, 0, Math.PI * 2); aCtx.fill();
+ hCtx.fillStyle = '#404040';
+ hCtx.beginPath(); hCtx.arc(bx, by, bRad * 0.42, 0, Math.PI * 2); hCtx.fill();
+ });
+ }
+ }
+
+ const map = new THREE.CanvasTexture(aC);
+ map.colorSpace = THREE.SRGBColorSpace;
+ map.wrapS = THREE.RepeatWrapping; map.wrapT = THREE.RepeatWrapping;
+ map.repeat.set(2, 2); map.anisotropy = aniso;
+
+ const normalMap = buildNormalMapFromHeightCanvas(hC, 2.7, aniso);
+ normalMap.repeat.set(2, 2);
+
+ const roughnessMap = new THREE.CanvasTexture(rC);
+ roughnessMap.wrapS = THREE.RepeatWrapping; roughnessMap.wrapT = THREE.RepeatWrapping;
+ roughnessMap.repeat.set(2, 2); roughnessMap.anisotropy = aniso;
+
+ return { map, normalMap, roughnessMap, size: sz, maxAniso: aniso };
+ }
+
+ function getSharedArmorPBR() {
+ const { size, maxAniso } = getAdaptivePbrParams();
+ if (!armorPBR) {
+ armorPBR = createBrushedArmorPBR(size, maxAniso);
+ }
+ return armorPBR;
+ }
+
+ function createTruePBRMetalMat(tintHex, envMult) {
+ const pbr = getSharedArmorPBR();
+ const mat = new THREE.MeshStandardMaterial({
+ color: tintHex !== undefined ? tintHex : 0xffffff,
+ map: pbr.map,
+ normalMap: pbr.normalMap,
+ normalScale: new THREE.Vector2(1.15, 1.15),
+ roughnessMap: pbr.roughnessMap,
+ roughness: 1.0,
+ metalness: 0.88,
+ envMapIntensity: envMult !== undefined ? envMult : 1.15
+ });
+ truePbrMats.push(mat);
+ return mat;
+ }
+
+ function createCyberLabEnvMap(targetRenderer) {
+ // V3.3.18 Block 1: Custom Cyber-Lab Lightbox PMREM Environment (0 MB Procedural HDRI)
+ const pmrem = new THREE.PMREMGenerator(targetRenderer);
+ pmrem.compileEquirectangularShader();
+ const envScene = new THREE.Scene();
+ envScene.background = new THREE.Color(0x040914);
+ const disposables = [];
+
+ const addPanel = (w, h, colorHex, intensity, pos, rot) => {
+ const geo = new THREE.PlaneGeometry(w, h);
+ const col = new THREE.Color(colorHex).multiplyScalar(intensity);
+ const mat = new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide });
+ const m = new THREE.Mesh(geo, mat);
+ m.position.set(pos[0], pos[1], pos[2]);
+ if (rot) m.rotation.set(rot[0], rot[1], rot[2]);
+ envScene.add(m);
+ disposables.push(geo, mat);
+ };
+
+ // 3 Overhead Ceiling Cool White-Blue Softbox Light Strips (#dbeeff)
+ [-3.2, 0.0, 3.2].forEach((pz) => {
+ addPanel(7.2, 0.85, 0xdbeeff, 3.2, [0, 5.2, pz], [Math.PI / 2, 0, 0]);
+ });
+ // Left & Right Vertical Cyan Capsule Glow Lightboxes (#38bdf8)
+ [-5.4, 5.4].forEach((px) => {
+ addPanel(2.6, 5.6, 0x38bdf8, 2.4, [px, 0.8, -1.2], [0, px < 0 ? Math.PI / 2 : -Math.PI / 2, 0]);
+ addPanel(1.4, 4.2, 0x60a5fa, 1.8, [px, 0.4, 2.4], [0, px < 0 ? Math.PI / 2 : -Math.PI / 2, 0]);
+ });
+ // Subtle Front-High Specular Catch Strip so brushed armor bevels & rivets glint cleanly
+ addPanel(5.2, 0.55, 0xbfdbfe, 1.65, [0, 3.2, 5.2], [0, Math.PI, 0]);
+ // Deep Blue Floor Bounce Strip (#1d4ed8)
+ addPanel(8.0, 8.0, 0x1d4ed8, 0.65, [0, -4.6, 0], [-Math.PI / 2, 0, 0]);
+
+ const rt = pmrem.fromScene(envScene, 0.04);
+ disposables.forEach((d) => { try { d.dispose(); } catch (_) {} });
+ pmrem.dispose();
+ return rt;
+ }
+
+ function createReflectiveLabFloorTex(size, maxAniso) {
+ // V3.3.18 Block 2: True-PBR Industrial Floor Deck (map + Sobel normalMap + roughnessMap)
+ // Floor plane = 9.0 x 9.0m. Grates at real-world x = +-0.85..+-1.45m (portrait framed)
+ const sz = size === 512 ? 512 : 1024;
+ const aniso = Math.max(1, Number(maxAniso) || 4);
+ const sc = sz / 1024;
+
+ const c = document.createElement('canvas'); c.width = sz; c.height = sz;
+ const ctx = c.getContext('2d');
+ const hC = document.createElement('canvas'); hC.width = sz; hC.height = sz;
+ const hCtx = hC.getContext('2d');
+ const rC = document.createElement('canvas'); rC.width = sz; rC.height = sz;
+ const rCtx = rC.getContext('2d');
+ const cx = sz * 0.5, cy = sz * 0.5;
+
+ ctx.clearRect(0, 0, sz, sz);
+ hCtx.fillStyle = '#a0a0a0'; hCtx.fillRect(0, 0, sz, sz);
+ // Brushed steel walkway base roughness ~0.30 (#4d4d4d)
+ rCtx.fillStyle = '#4d4d4d'; rCtx.fillRect(0, 0, sz, sz);
+
+ // Dark metallic steel deck albedo (#0b1522 -> #050a12)
+ const baseG = ctx.createRadialGradient(cx, cy, 40 * sc, cx, cy, 500 * sc);
+ baseG.addColorStop(0.0, '#132032');
+ baseG.addColorStop(0.38, '#0e1827');
+ baseG.addColorStop(0.76, '#070d16');
+ baseG.addColorStop(1.0, '#03060c');
  ctx.fillStyle = baseG;
- ctx.fillRect(0, 0, 1024, 1024);
+ ctx.fillRect(0, 0, sz, sz);
 
- // Subtle listening_blue ambient reflection beneath center pedestal & capsule bases (z=-1.25, x=+-1.12)
- const refCenter = ctx.createRadialGradient(cx, cy, 56, cx, cy, 210);
+ // Subtle brushed steel micro-grain on floor deck
+ const grainN = Math.round(1800 * sc);
+ for (let i = 0; i < grainN; i++) {
+ const gx = (i * 157) % sz;
+ const gy = (i * 271) % sz;
+ const gw = Math.max(6, Math.round((20 + ((i * 41) % 48)) * sc));
+ ctx.fillStyle = (i % 2 === 0) ? 'rgba(148, 190, 232, 0.032)' : 'rgba(2, 6, 12, 0.055)';
+ ctx.fillRect(gx, gy, gw, Math.max(1, Math.round(sc)));
+ }
+
+ // Soft blue reflection pool beneath center pedestal & capsule bases (z=-1.25, x=+-1.12)
+ const refCenter = ctx.createRadialGradient(cx, cy, 56 * sc, cx, cy, 210 * sc);
  refCenter.addColorStop(0.0, 'rgba(59, 130, 246, 0.16)');
  refCenter.addColorStop(0.55, 'rgba(96, 165, 250, 0.06)');
  refCenter.addColorStop(1.0, 'rgba(59, 130, 246, 0.0)');
  ctx.fillStyle = refCenter;
- ctx.fillRect(0, 0, 1024, 1024);
+ ctx.fillRect(0, 0, sz, sz);
 
- [[cx - 127, cy - 142], [cx + 127, cy - 142]].forEach(([gx, gy]) => {
- const capG = ctx.createRadialGradient(gx, gy, 12, gx, gy, 105);
- capG.addColorStop(0.0, 'rgba(59, 130, 246, 0.22)');
- capG.addColorStop(0.5, 'rgba(96, 165, 250, 0.07)');
+ [[cx - 127 * sc, cy - 142 * sc], [cx + 127 * sc, cy - 142 * sc]].forEach(([gx, gy]) => {
+ const capG = ctx.createRadialGradient(gx, gy, 12 * sc, gx, gy, 108 * sc);
+ capG.addColorStop(0.0, 'rgba(59, 130, 246, 0.24)');
+ capG.addColorStop(0.5, 'rgba(96, 165, 250, 0.08)');
  capG.addColorStop(1.0, 'rgba(59, 130, 246, 0.0)');
  ctx.fillStyle = capG;
- ctx.fillRect(0, 0, 1024, 1024);
+ ctx.fillRect(0, 0, sz, sz);
  });
 
- // Heavy steel panel seams & recessed corner rivets (synced to map + bump + roughness)
- ctx.strokeStyle = 'rgba(72, 118, 165, 0.17)'; ctx.lineWidth = 2;
- bCtx.strokeStyle = '#303030'; bCtx.lineWidth = 3;
- rCtx.strokeStyle = '#e0e0e0'; rCtx.lineWidth = 3;
- for (let p = 128; p < 1024; p += 128) {
- [ctx, bCtx, rCtx].forEach((g) => {
- g.beginPath(); g.moveTo(p, 0); g.lineTo(p, 1024); g.stroke();
- g.beginPath(); g.moveTo(0, p); g.lineTo(1024, p); g.stroke();
+ // Steel deck panel seams (matte roughness ~0.76 / #c2c2c2, deep height) + corner bolts
+ const step = 128 * sc;
+ ctx.strokeStyle = 'rgba(84, 134, 184, 0.22)'; ctx.lineWidth = Math.max(1.2, 2 * sc);
+ hCtx.strokeStyle = '#181818'; hCtx.lineWidth = Math.max(2, 4 * sc);
+ rCtx.strokeStyle = '#c2c2c2'; rCtx.lineWidth = Math.max(2, 4 * sc);
+ for (let p = step; p < sz; p += step) {
+ [ctx, hCtx, rCtx].forEach((g) => {
+ g.beginPath(); g.moveTo(p, 0); g.lineTo(p, sz); g.stroke();
+ g.beginPath(); g.moveTo(0, p); g.lineTo(sz, p); g.stroke();
  });
  }
- ctx.fillStyle = 'rgba(116, 162, 208, 0.22)';
- bCtx.fillStyle = '#c8c8c8';
- for (let rx = 128; rx < 1024; rx += 128) {
- for (let ry = 128; ry < 1024; ry += 128) {
- [[-10, -10], [10, -10], [-10, 10], [10, 10]].forEach(([ox, oy]) => {
- ctx.beginPath(); ctx.arc(rx + ox, ry + oy, 2.2, 0, Math.PI * 2); ctx.fill();
- bCtx.beginPath(); bCtx.arc(rx + ox, ry + oy, 2.4, 0, Math.PI * 2); bCtx.fill();
+ ctx.fillStyle = 'rgba(150, 192, 234, 0.30)';
+ hCtx.fillStyle = '#e8e8e8';
+ rCtx.fillStyle = '#323232';
+ for (let rx = step; rx < sz; rx += step) {
+ for (let ry = step; ry < sz; ry += step) {
+ [[-10 * sc, -10 * sc], [10 * sc, -10 * sc], [-10 * sc, 10 * sc], [10 * sc, 10 * sc]].forEach(([ox, oy]) => {
+ [ctx, hCtx, rCtx].forEach((g) => {
+ g.beginPath(); g.arc(rx + ox, ry + oy, Math.max(1.4, 2.6 * sc), 0, Math.PI * 2); g.fill();
+ });
  });
  }
  }
@@ -2797,108 +3023,106 @@ const Stage3DController = (() => {
  // Left & Right Industrial Floor Ventilation Grates framed inside Portrait Viewport (x = +-0.85..+-1.45m)
  const drawGrateStrip = (x0, y0, gw, gh) => {
  ctx.fillStyle = '#02050a'; ctx.fillRect(x0, y0, gw, gh);
- bCtx.fillStyle = '#141414'; bCtx.fillRect(x0, y0, gw, gh);
- rCtx.fillStyle = '#f2f2f2'; rCtx.fillRect(x0, y0, gw, gh);
+ hCtx.fillStyle = '#0e0e0e'; hCtx.fillRect(x0, y0, gw, gh);
+ // Deep matte roughness (~0.76 / #c2c2c2) inside grate troughs
+ rCtx.fillStyle = '#c2c2c2'; rCtx.fillRect(x0, y0, gw, gh);
 
- ctx.strokeStyle = 'rgba(84, 134, 184, 0.42)'; ctx.lineWidth = 2.6;
+ ctx.strokeStyle = 'rgba(110, 162, 214, 0.48)'; ctx.lineWidth = Math.max(1.5, 2.8 * sc);
  ctx.strokeRect(x0, y0, gw, gh);
- bCtx.strokeStyle = '#d8d8d8'; bCtx.lineWidth = 3; bCtx.strokeRect(x0, y0, gw, gh);
+ hCtx.strokeStyle = '#ececec'; hCtx.lineWidth = Math.max(2, 3.5 * sc); hCtx.strokeRect(x0, y0, gw, gh);
+ rCtx.strokeStyle = '#383838'; rCtx.lineWidth = Math.max(2, 3.5 * sc); rCtx.strokeRect(x0, y0, gw, gh);
 
- for (let sy = y0 + 8; sy < y0 + gh - 8; sy += 13) {
- ctx.fillStyle = '#0c1828'; ctx.fillRect(x0 + 6, sy, gw - 12, 6);
- ctx.fillStyle = 'rgba(120, 178, 232, 0.16)'; ctx.fillRect(x0 + 6, sy, gw - 12, 1.5);
- bCtx.fillStyle = '#dadada'; bCtx.fillRect(x0 + 6, sy, gw - 12, 6);
- rCtx.fillStyle = '#929292'; rCtx.fillRect(x0 + 6, sy, gw - 12, 6);
+ const slatStep = 13 * sc, slatH = 6 * sc, pad = 6 * sc;
+ for (let sy = y0 + 8 * sc; sy < y0 + gh - 8 * sc; sy += slatStep) {
+ ctx.fillStyle = '#122032'; ctx.fillRect(x0 + pad, sy, gw - pad * 2, slatH);
+ ctx.fillStyle = 'rgba(155, 200, 245, 0.24)'; ctx.fillRect(x0 + pad, sy, gw - pad * 2, Math.max(1, 1.5 * sc));
+ hCtx.fillStyle = '#dcdcdc'; hCtx.fillRect(x0 + pad, sy, gw - pad * 2, slatH);
+ rCtx.fillStyle = '#626262'; rCtx.fillRect(x0 + pad, sy, gw - pad * 2, slatH);
  }
- // Center spine rail down the grate strip
- ctx.fillStyle = '#0e1b2c'; ctx.fillRect(x0 + gw * 0.5 - 3, y0 + 4, 6, gh - 8);
- bCtx.fillStyle = '#e6e6e6'; bCtx.fillRect(x0 + gw * 0.5 - 3, y0 + 4, 6, gh - 8);
- ctx.strokeStyle = 'rgba(96, 165, 250, 0.20)'; ctx.lineWidth = 1.4;
- ctx.beginPath(); ctx.moveTo(x0 + gw * 0.5, y0 + 6); ctx.lineTo(x0 + gw * 0.5, y0 + gh - 6); ctx.stroke();
+ // Center spine rail down grate strip
+ ctx.fillStyle = '#162436'; ctx.fillRect(x0 + gw * 0.5 - 3 * sc, y0 + 4 * sc, 6 * sc, gh - 8 * sc);
+ hCtx.fillStyle = '#f0f0f0'; hCtx.fillRect(x0 + gw * 0.5 - 3 * sc, y0 + 4 * sc, 6 * sc, gh - 8 * sc);
+ rCtx.fillStyle = '#404040'; rCtx.fillRect(x0 + gw * 0.5 - 3 * sc, y0 + 4 * sc, 6 * sc, gh - 8 * sc);
  };
- // Real-world x = -1.45..-0.85m and +0.85..+1.45m, spanning z = -1.9m..+2.1m
- drawGrateStrip(347, 290, 68, 456);
- drawGrateStrip(609, 290, 68, 456);
+ drawGrateStrip(347 * sc, 290 * sc, 68 * sc, 456 * sc);
+ drawGrateStrip(609 * sc, 290 * sc, 68 * sc, 456 * sc);
 
- // Concentric dark industrial floor rings around center pedestal
- ctx.strokeStyle = 'rgba(96, 165, 250, 0.14)'; ctx.lineWidth = 2;
- [132, 198, 286].forEach((rad) => {
+ // Concentric industrial deck rings around center pedestal
+ ctx.strokeStyle = 'rgba(96, 165, 250, 0.16)'; ctx.lineWidth = Math.max(1.2, 2 * sc);
+ [132 * sc, 198 * sc, 286 * sc].forEach((rad) => {
  ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
- bCtx.strokeStyle = '#555555'; bCtx.lineWidth = 2;
- bCtx.beginPath(); bCtx.arc(cx, cy, rad, 0, Math.PI * 2); bCtx.stroke();
+ hCtx.strokeStyle = '#363636'; hCtx.lineWidth = Math.max(1.5, 2.5 * sc);
+ hCtx.beginPath(); hCtx.arc(cx, cy, rad, 0, Math.PI * 2); hCtx.stroke();
  });
 
- // Extra matte roughness under pedestal front to kill any residual white hotspot
- const antiHotG = rCtx.createRadialGradient(cx, cy, 40, cx, cy, 240);
- antiHotG.addColorStop(0.0, 'rgba(220, 220, 220, 0.75)');
- antiHotG.addColorStop(1.0, 'rgba(168, 168, 168, 0.0)');
+ // Matte anti-hotspot roughness halo right around center pedestal apron
+ const antiHotG = rCtx.createRadialGradient(cx, cy, 40 * sc, cx, cy, 205 * sc);
+ antiHotG.addColorStop(0.0, 'rgba(176, 176, 176, 0.85)');
+ antiHotG.addColorStop(1.0, 'rgba(77, 77, 77, 0.0)');
  rCtx.fillStyle = antiHotG;
- rCtx.fillRect(0, 0, 1024, 1024);
+ rCtx.fillRect(0, 0, sz, sz);
 
- // Soft Radial Alpha Mask so outer edges melt seamlessly into FogExp2
+ // Soft Radial Alpha Mask so outer floor edges melt seamlessly into FogExp2
  ctx.globalCompositeOperation = 'destination-in';
- const maskG = ctx.createRadialGradient(cx, cy, 220, cx, cy, 504);
+ const maskG = ctx.createRadialGradient(cx, cy, 220 * sc, cx, cy, 504 * sc);
  maskG.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
- maskG.addColorStop(0.72, 'rgba(255, 255, 255, 0.86)');
+ maskG.addColorStop(0.72, 'rgba(255, 255, 255, 0.88)');
  maskG.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
  ctx.fillStyle = maskG;
- ctx.fillRect(0, 0, 1024, 1024);
+ ctx.fillRect(0, 0, sz, sz);
  ctx.globalCompositeOperation = 'source-over';
 
- const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
- const bumpMap = new THREE.CanvasTexture(bC); bumpMap.anisotropy = 4;
- const roughnessMap = new THREE.CanvasTexture(rC); roughnessMap.anisotropy = 4;
- return { map, bumpMap, roughnessMap };
+ const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = aniso;
+ const normalMap = buildNormalMapFromHeightCanvas(hC, 2.7, aniso);
+ const roughnessMap = new THREE.CanvasTexture(rC); roughnessMap.anisotropy = aniso;
+ return { map, normalMap, roughnessMap, size: sz, maxAniso: aniso };
  }
 
- function createChamberBackWallPBR() {
- // V3.3.17 Block 3: 1024x1024 PBR Industrial Back Chamber Wall (map + bumpMap)
- const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+ function createTelemetryDisplayTex() {
+ // V3.3.18 Block 3: Subtle Holographic Telemetry Waveform & Circuit CanvasTexture (opacity 0.15)
+ const c = document.createElement('canvas');
+ c.width = 512; c.height = 512;
  const ctx = c.getContext('2d');
- const bC = document.createElement('canvas'); bC.width = 1024; bC.height = 1024;
- const bCtx = bC.getContext('2d');
-
- ctx.fillStyle = '#040911'; ctx.fillRect(0, 0, 1024, 1024);
- bCtx.fillStyle = '#808080'; bCtx.fillRect(0, 0, 1024, 1024);
-
- // Heavy ribbed modular wall panel seams
- ctx.strokeStyle = 'rgba(64, 118, 178, 0.22)'; ctx.lineWidth = 3;
- bCtx.strokeStyle = '#282828'; bCtx.lineWidth = 4;
- for (let x = 0; x <= 1024; x += 128) {
- ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1024); ctx.stroke();
- bCtx.beginPath(); bCtx.moveTo(x, 0); bCtx.lineTo(x, 1024); bCtx.stroke();
+ ctx.clearRect(0, 0, 512, 512);
+ // Faint grid
+ ctx.strokeStyle = 'rgba(96, 165, 250, 0.30)';
+ ctx.lineWidth = 1;
+ for (let p = 32; p < 512; p += 32) {
+ ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, 512); ctx.stroke();
+ ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(512, p); ctx.stroke();
  }
- for (let y = 0; y <= 1024; y += 170) {
- ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1024, y); ctx.stroke();
- bCtx.beginPath(); bCtx.moveTo(0, y); bCtx.lineTo(1024, y); bCtx.stroke();
+ // Dual frequency waveform traces
+ [150, 290, 410].forEach((by, idx) => {
+ ctx.strokeStyle = idx === 1 ? 'rgba(56, 189, 248, 0.92)' : 'rgba(96, 165, 250, 0.72)';
+ ctx.lineWidth = idx === 1 ? 2.4 : 1.6;
+ ctx.beginPath();
+ for (let x = 0; x <= 512; x += 6) {
+ const ang = (x / 512) * Math.PI * (4 + idx * 2);
+ const amp = (idx === 1 ? 26 : 16) * (0.65 + 0.35 * Math.cos(ang * 0.5));
+ const y = by + Math.sin(ang) * amp;
+ if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
  }
- // Deep central armored server bay recess behind NIRA
- const alcoveG = ctx.createLinearGradient(0, 120, 0, 980);
- alcoveG.addColorStop(0, '#02050b');
- alcoveG.addColorStop(0.5, '#071426');
- alcoveG.addColorStop(1, '#030710');
- ctx.fillStyle = alcoveG; ctx.fillRect(332, 128, 360, 860);
- bCtx.fillStyle = '#383838'; bCtx.fillRect(332, 128, 360, 860);
- ctx.strokeStyle = 'rgba(59, 130, 246, 0.30)'; ctx.lineWidth = 4;
- ctx.strokeRect(332, 128, 360, 860);
- // Horizontal louver cooling vents inside central recess
- for (let ly = 210; ly < 840; ly += 42) {
- ctx.fillStyle = 'rgba(20, 44, 76, 0.62)'; ctx.fillRect(380, ly, 264, 10);
- bCtx.fillStyle = '#c8c8c8'; bCtx.fillRect(380, ly, 264, 10);
- }
- // Subtle listening_blue status micro-indicators on flanking bays
- ctx.fillStyle = 'rgba(96, 165, 250, 0.58)';
- [96, 224, 800, 928].forEach((px) => {
- [280, 450, 620].forEach((py) => ctx.fillRect(px - 12, py, 24, 5));
+ ctx.stroke();
  });
-
- const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
- const bumpMap = new THREE.CanvasTexture(bC); bumpMap.anisotropy = 4;
- return { map, bumpMap };
+ // Telemetry data bar graph strips
+ ctx.fillStyle = 'rgba(147, 197, 253, 0.65)';
+ for (let i = 0; i < 16; i++) {
+ const bh = 16 + ((i * 29) % 48);
+ ctx.fillRect(20 + i * 30, 96 - bh, 14, bh);
+ }
+ ctx.font = 'bold 13px monospace';
+ ctx.fillStyle = 'rgba(191, 219, 254, 0.85)';
+ ctx.fillText('CHAMBER TELEMETRY // NIRA-01 SYNC', 20, 26);
+ ctx.fillText('STASIS PRESSURE: 101.4 kPa [NOMINAL]', 20, 488);
+ const tex = new THREE.CanvasTexture(c);
+ tex.colorSpace = THREE.SRGBColorSpace;
+ tex.wrapS = THREE.RepeatWrapping;
+ tex.wrapT = THREE.RepeatWrapping;
+ return tex;
  }
 
  function rebuildCapsuleCables(capX, capZ) {
- // V3.3.17 Block 2: 3 Curved Ceiling Power Cables per side (showCeilingCables = true)
+ // V3.3.18 Block 1+2: 3 Curved Ceiling Power Cables per side using True-PBR Gunmetal
  if (!THREE || !labArchGroup) return;
  if (capsuleCableGroup) {
  labArchGroup.remove(capsuleCableGroup);
@@ -2906,10 +3130,7 @@ const Stage3DController = (() => {
  capsuleCableGroup = null;
  }
  capsuleCableGroup = new THREE.Group();
- const cableMat = new THREE.MeshStandardMaterial({
- color: 0x090d14, metalness: 0.52, roughness: 0.68,
- bumpMap: getSharedObsidianBumpTex(), bumpScale: 0.012, envMapIntensity: 0.24
- });
+ const cableMat = createTruePBRMetalMat(0x8899ad, 0.95);
  const xVal = Math.abs(Number(capX) || 1.12);
  const zVal = Number(capZ) || -1.25;
  [-1, 1].forEach((side) => {
@@ -2942,28 +3163,40 @@ const Stage3DController = (() => {
  }
 
  function createIndustrialLabArchitecture() {
+ // V3.3.18 Block 3: True-PBR Cyber Lab Room Architecture (3 Ceiling Light Bays + 3-Bay Bulkhead + Telemetry + Floor Guide Strips)
  if (!THREE || !labRoomGroup) return null;
  labArchGroup = new THREE.Group();
- const bump = getSharedObsidianBumpTex();
- const darkSteelMat = new THREE.MeshStandardMaterial({ color: 0x060a11, metalness: 0.52, roughness: 0.72, bumpMap: bump, bumpScale: 0.014, envMapIntensity: 0.22 });
- const beamMat = new THREE.MeshStandardMaterial({ color: 0x090d14, metalness: 0.52, roughness: 0.68, bumpMap: bump, bumpScale: 0.014, envMapIntensity: 0.26 });
- const pipeMat = new THREE.MeshStandardMaterial({ color: 0x0c1420, metalness: 0.62, roughness: 0.52, bumpMap: bump, bumpScale: 0.010, envMapIntensity: 0.28 });
+ const armorMetalMat = createTruePBRMetalMat(0xffffff, 1.15);
+ const darkArmorMat = createTruePBRMetalMat(0x9fb2c8, 0.95);
+ const pipeMat = createTruePBRMetalMat(0xc8dcf0, 1.20);
 
- // 1. Back Industrial Chamber Wall 1024x1024 PBR (z = -2.55)
- const backWallPBR = createChamberBackWallPBR();
- const backWallMat = new THREE.MeshStandardMaterial({
- map: backWallPBR.map, bumpMap: backWallPBR.bumpMap, bumpScale: 0.014,
- color: 0xdbeafe, metalness: 0.52, roughness: 0.70, envMapIntensity: 0.20
- });
- const backWall = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 3.2), backWallMat);
- backWall.position.set(0, 1.52, -2.55);
- labArchGroup.add(backWall);
+ // 1. 3-Bay 3D Bulkhead Back Wall (z = -2.55): Recessed Center Louver Bay + Flanking Pipe/Telemetry Bays
+ // Recessed dark backing plate
+ const backDeepMat = new THREE.MeshStandardMaterial({ color: 0x050a12, metalness: 0.72, roughness: 0.56, envMapIntensity: 0.45 });
+ const backDeep = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 3.2), backDeepMat);
+ backDeep.position.set(0, 1.52, -2.68);
+ labArchGroup.add(backDeep);
 
- // Soft listening_blue ambient backlight glow behind NIRA silhouette
+ // Center Recessed Alcove Frame & 3D Horizontal Louver Cooling Slats behind NIRA
+ const alcoveTop = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.16, 0.24), armorMetalMat);
+ alcoveTop.position.set(0, 2.36, -2.52);
+ const alcoveBot = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.14, 0.24), armorMetalMat);
+ alcoveBot.position.set(0, 0.08, -2.52);
+ labArchGroup.add(alcoveTop, alcoveBot);
+
+ const slatGeo = new THREE.BoxGeometry(1.48, 0.045, 0.09);
+ for (let sy = 0.32; sy <= 2.16; sy += 0.165) {
+ const slat = new THREE.Mesh(slatGeo, darkArmorMat);
+ slat.position.set(0, sy, -2.60);
+ slat.rotation.x = 0.28;
+ labArchGroup.add(slat);
+ }
+
+ // Soft listening_blue ambient backlight glow inside center louver alcove
  const backGlowC = document.createElement('canvas');
  backGlowC.width = 256; backGlowC.height = 256;
  const bgCtx = backGlowC.getContext('2d');
- const bgGrad = bgCtx.createRadialGradient(128, 128, 12, 128, 128, 124);
+ const bgGrad = bgCtx.createRadialGradient(128, 128, 14, 128, 128, 124);
  bgGrad.addColorStop(0.0, 'rgba(59, 130, 246, 0.26)');
  bgGrad.addColorStop(0.55, 'rgba(96, 165, 250, 0.10)');
  bgGrad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
@@ -2972,50 +3205,97 @@ const Stage3DController = (() => {
  const backGlowTex = new THREE.CanvasTexture(backGlowC);
  backGlowTex.colorSpace = THREE.SRGBColorSpace;
  const backGlowMesh = new THREE.Mesh(
- new THREE.PlaneGeometry(2.5, 2.5),
+ new THREE.PlaneGeometry(2.3, 2.3),
  new THREE.MeshBasicMaterial({ map: backGlowTex, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })
  );
- backGlowMesh.position.set(0, 1.25, -2.51);
+ backGlowMesh.position.set(0, 1.24, -2.63);
  labArchGroup.add(backGlowMesh);
 
- // 2. Four Vertical Structural Pillars (x = +-0.85, +-1.95)
+ // Flanking Bulkhead Bays (Left & Right): True-PBR Armored Panels + Vertical Conduit Pipes + Holographic Telemetry Screens (opacity 0.15)
+ telemetryTex = createTelemetryDisplayTex();
+ const telemetryMat = new THREE.MeshBasicMaterial({
+ map: telemetryTex, color: 0x60a5fa, transparent: true, opacity: 0.15,
+ blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+ });
+ [-1, 1].forEach((side) => {
+ const bayPanel = new THREE.Mesh(new THREE.BoxGeometry(1.72, 2.72, 0.14), darkArmorMat);
+ bayPanel.position.set(side * 1.72, 1.40, -2.55);
+ labArchGroup.add(bayPanel);
+ // Vertical industrial conduit pipes mounted on each flanking bulkhead
+ [-0.52, -0.34, 0.42].forEach((ox, oi) => {
+ const vPipe = new THREE.Mesh(new THREE.CylinderGeometry(oi === 2 ? 0.032 : 0.022, oi === 2 ? 0.032 : 0.022, 2.56, 10), pipeMat);
+ vPipe.position.set(side * 1.72 + ox, 1.38, -2.44);
+ labArchGroup.add(vPipe);
+ });
+ // Holographic Telemetry Screen inset (slowly scrolling in renderTick)
+ const teleScreen = new THREE.Mesh(new THREE.PlaneGeometry(0.74, 0.88), telemetryMat);
+ teleScreen.position.set(side * 1.50, 1.46, -2.45);
+ labArchGroup.add(teleScreen);
+ });
+
+ // 2. Four Vertical Structural Pillars (x = +-0.85, +-1.95) in True-PBR Gunmetal
  [-1.95, -0.85, 0.85, 1.95].forEach((px, idx) => {
  const isOuter = idx === 0 || idx === 3;
- const pillar = new THREE.Mesh(new THREE.BoxGeometry(isOuter ? 0.26 : 0.16, 2.95, isOuter ? 0.34 : 0.22), beamMat);
+ const pillar = new THREE.Mesh(new THREE.BoxGeometry(isOuter ? 0.28 : 0.18, 2.95, isOuter ? 0.36 : 0.24), armorMetalMat);
  pillar.position.set(px, 1.42, isOuter ? -2.28 : -2.44);
  labArchGroup.add(pillar);
  });
 
- // 3. Overhead Ceiling Trusses & 6 Parallel Industrial Pipes (V3.3.17 upgraded from 4 to 6)
- [[-2.35, 2.48], [-1.45, 2.58], [-0.55, 2.66]].forEach(([bz, by]) => {
- const crossBeam = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.14, 0.16), beamMat);
- crossBeam.position.set(0, by, bz);
- labArchGroup.add(crossBeam);
+ // 3. Recessed Ceiling Light Bays — 3 Deep Arches at z = -0.8, -1.6, -2.4 (Leading Lines) + 6 Pipes
+ const bayLightMat = new THREE.MeshBasicMaterial({ color: 0xbfdbfe, transparent: true, opacity: 0.78 });
+ const bayAccentMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.72 });
+ [-0.8, -1.6, -2.4].forEach((az, ai) => {
+ const archY = 2.66 - ai * 0.07;
+ const archGrp = new THREE.Group();
+ archGrp.position.set(0, 0, az);
+ // Top horizontal arch span
+ const topSpan = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.13, 0.18), armorMetalMat);
+ topSpan.position.set(0, archY, 0);
+ archGrp.add(topSpan);
+ // Left & Right angled chamfered ceiling ribs (Leading Lines)
+ [-1, 1].forEach((side) => {
+ const chamfer = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.13, 0.18), armorMetalMat);
+ chamfer.position.set(side * 2.26, archY - 0.30, 0);
+ chamfer.rotation.z = side * -0.52;
+ archGrp.add(chamfer);
+ // Side accent ceiling light strip inside chamfer
+ const sideStrip = new THREE.Mesh(new THREE.PlaneGeometry(0.76, 0.055), bayAccentMat);
+ sideStrip.position.set(side * 2.18, archY - 0.34, 0.02);
+ sideStrip.rotation.x = Math.PI / 2;
+ sideStrip.rotation.y = side * 0.52;
+ archGrp.add(sideStrip);
  });
+ // Recessed central overhead cool white-blue light bay strip
+ const lightStrip = new THREE.Mesh(new THREE.PlaneGeometry(1.68, 0.085), bayLightMat);
+ lightStrip.rotation.x = Math.PI / 2;
+ lightStrip.position.set(0, archY - 0.068, 0);
+ archGrp.add(lightStrip);
+ labArchGroup.add(archGrp);
+ });
+
  [-1.75, -0.78, 0.78, 1.75].forEach((bx) => {
- const depthBeam = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, 3.2), darkSteelMat);
- depthBeam.position.set(bx, 2.64, -1.15);
+ const depthBeam = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.14, 3.2), darkArmorMat);
+ depthBeam.position.set(bx, 2.68, -1.15);
  labArchGroup.add(depthBeam);
  });
  [-1.52, -1.26, -0.96, 0.96, 1.26, 1.52].forEach((px, idx) => {
  const r = idx % 3 === 0 ? 0.042 : (idx % 3 === 1 ? 0.032 : 0.024);
  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 3.4, 12), pipeMat);
  pipe.rotation.x = Math.PI / 2;
- pipe.position.set(px, 2.32 + (idx % 3) * 0.10, -1.25);
+ pipe.position.set(px, 2.34 + (idx % 3) * 0.10, -1.25);
  labArchGroup.add(pipe);
  });
 
- // 4. Flanking Slanted-Top Server Consoles beside pedestal (x = +-0.76, z = -1.52) + AO Contact Shadows
- const ledMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.90 });
+ // 4. Flanking Slanted-Top Server Consoles beside pedestal (x = +-0.76, z = -1.52) in True-PBR Metal + AO Contact Shadows
+ const ledMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.88 });
  const conAoMat = new THREE.MeshBasicMaterial({ map: createContactShadowTex('pedestal'), transparent: true, opacity: 0.85, depthWrite: false });
  [-0.76, 0.76].forEach((cx) => {
  const conGrp = new THREE.Group();
  conGrp.position.set(cx, 0.00, -1.52);
- const box = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.40, 0.24), beamMat);
+ const box = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.40, 0.24), armorMetalMat);
  box.position.y = 0.20;
  conGrp.add(box);
- // Slanted console top hood
- const topHood = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.08, 0.25), darkSteelMat);
+ const topHood = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.08, 0.25), darkArmorMat);
  topHood.position.set(0, 0.42, -0.01);
  topHood.rotation.x = 0.24;
  conGrp.add(topHood);
@@ -3031,18 +3311,30 @@ const Stage3DController = (() => {
  labArchGroup.add(conGrp);
  });
 
- // 5. Angled Side Bulkhead Walls enclosing chamber for seamless 360° orbit
+ // 5. Floor Guide Strips (2 slim glowing strips at x = +-0.72, y = 0.004, controlled emissiveIntensity = 0.85)
+ const guideStripMat = new THREE.MeshStandardMaterial({
+ color: 0x1e3a8a, emissive: 0x3b82f6, emissiveIntensity: 0.85,
+ roughness: 0.35, metalness: 0.25, transparent: true, opacity: 0.78, depthWrite: false
+ });
+ [-0.72, 0.72].forEach((gx) => {
+ const strip = new THREE.Mesh(new THREE.PlaneGeometry(0.026, 3.2), guideStripMat);
+ strip.rotation.x = -Math.PI / 2;
+ strip.position.set(gx, 0.004, -0.78);
+ labArchGroup.add(strip);
+ });
+
+ // 6. Angled Side Bulkhead Walls enclosing chamber for seamless 360° orbit
  [-1, 1].forEach((side) => {
- const sideWall = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 3.2), darkSteelMat);
+ const sideWall = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 3.2), darkArmorMat);
  sideWall.position.set(side * 2.95, 1.52, -0.75);
  sideWall.rotation.y = side * (-Math.PI * 0.42);
  labArchGroup.add(sideWall);
- const sideRib = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.95, 0.24), beamMat);
+ const sideRib = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.95, 0.24), armorMetalMat);
  sideRib.position.set(side * 2.58, 1.42, -1.25);
  labArchGroup.add(sideRib);
  });
 
- // 6. 3 Curved Ceiling Cables per side plugging into Left & Right Stasis Capsules
+ // 7. 3 Curved Ceiling Cables per side plugging into Left & Right Stasis Capsules
  rebuildCapsuleCables(capsuleXOffset, capsuleZOffset);
 
  labRoomGroup.add(labArchGroup);
@@ -3069,17 +3361,19 @@ const Stage3DController = (() => {
  backdropCylMesh.position.y = 1.9;
  backdropCylMesh.rotation.y = 0;
  labRoomGroup.add(backdropCylMesh);
- // 2. Dark Industrial Grate Floor Plane 1024x1024 PBR (roughness 0.65, metalness 0.45, envMapIntensity 0.16, bumpScale 0.014)
+ // 2. True-PBR Industrial Floor Deck (map + Sobel normalMap + roughnessMap | metalness 0.72, envMapIntensity 0.55)
+ const { size, maxAniso } = getAdaptivePbrParams();
  const floorGeo = new THREE.PlaneGeometry(9.0, 9.0);
- const floorPBR = createReflectiveLabFloorPBR();
+ floorPBR = createReflectiveLabFloorTex(size, maxAniso);
  labFloorMat = new THREE.MeshStandardMaterial({
+ color: 0xffffff,
  map: floorPBR.map,
- bumpMap: floorPBR.bumpMap,
- bumpScale: 0.014,
+ normalMap: floorPBR.normalMap,
+ normalScale: new THREE.Vector2(1.2, 1.2),
  roughnessMap: floorPBR.roughnessMap,
- roughness: 0.65,
- metalness: 0.45,
- envMapIntensity: 0.16,
+ roughness: 1.0,
+ metalness: 0.72,
+ envMapIntensity: 0.55,
  transparent: true,
  depthWrite: false
  });
@@ -3197,7 +3491,10 @@ const Stage3DController = (() => {
  mats.forEach((m) => {
  if (!m) return;
  ['map', 'alphaMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'normalMap', 'emissiveMap', 'aoMap'].forEach((tk) => {
- if (m[tk] && m[tk] !== obsidianBumpTex && typeof m[tk].dispose === 'function') m[tk].dispose();
+ const tObj = m[tk];
+ const isSharedPbr = (armorPBR && (tObj === armorPBR.map || tObj === armorPBR.normalMap || tObj === armorPBR.roughnessMap)) ||
+ (floorPBR && (tObj === floorPBR.map || tObj === floorPBR.normalMap || tObj === floorPBR.roughnessMap));
+ if (tObj && !isSharedPbr && typeof tObj.dispose === 'function') tObj.dispose();
  });
  if (typeof m.dispose === 'function') m.dispose();
  });
@@ -3329,14 +3626,29 @@ const Stage3DController = (() => {
  return tex;
  }
 
+ function createCapsuleGaugeTex() {
+ const c = document.createElement('canvas'); c.width = 64; c.height = 256;
+ const ctx = c.getContext('2d');
+ ctx.clearRect(0, 0, 64, 256);
+ ctx.fillStyle = 'rgba(6, 16, 30, 0.72)'; ctx.fillRect(10, 6, 44, 244);
+ ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)'; ctx.lineWidth = 2; ctx.strokeRect(10, 6, 44, 244);
+ for (let y = 18; y <= 238; y += 10) {
+ const major = (y - 18) % 40 === 0;
+ ctx.fillStyle = y > 68 ? 'rgba(56, 189, 248, 0.88)' : 'rgba(148, 163, 184, 0.35)';
+ ctx.fillRect(major ? 16 : 24, y, major ? 32 : 20, major ? 3 : 2);
+ }
+ const tex = new THREE.CanvasTexture(c);
+ tex.colorSpace = THREE.SRGBColorSpace;
+ return tex;
+ }
+
  function buildSingle3DCapsule(slot, xPos, zPos) {
- // V3.3.17 Asset 02 Locked Spec: obsidian_matte, ribsCount=8, showOuterStruts, showUndersideManifold, 80 bubbles, scanner
+ // V3.3.18 Asset 02 True-PBR Upgrade: Gunmetal Normal/Roughness PBR, 8 ribs, 4 struts, 2 clamp rings, pressure gauge, 80 bubbles
  const grp = new THREE.Group();
  grp.position.set(xPos, 0.00, zPos);
 
- const bump = getSharedObsidianBumpTex();
- const metalMat = new THREE.MeshStandardMaterial({ color: 0x090d14, metalness: 0.52, roughness: 0.68, bumpMap: bump, bumpScale: 0.014, envMapIntensity: 0.28 });
- const trimMat = new THREE.MeshStandardMaterial({ color: 0x0e1520, metalness: 0.56, roughness: 0.62, bumpMap: bump, bumpScale: 0.012, envMapIntensity: 0.30 });
+ const metalMat = createTruePBRMetalMat(0xffffff, 1.15);
+ const trimMat = createTruePBRMetalMat(0xdbeafe, 1.25);
 
  // Multi-Tier Heavy Industrial Bottom Collar (3 beveled tiers)
  const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.50, 0.06, 32), metalMat);
@@ -3369,13 +3681,29 @@ const Stage3DController = (() => {
  grp.add(ribB, ribT);
  }
 
- // 4 Slim External Vertical Struts connecting base to top collar (showOuterStruts = true)
+ // 4 Slim External Vertical Struts + 2 Polished Metallic Mid-Sleeve Clamp Rings + Slim Cyan Pressure Gauge
  for (let si = 0; si < 4; si++) {
  const sang = (si / 4) * Math.PI * 2 + Math.PI / 4;
- const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 1.82, 8), trimMat);
- strut.position.set(Math.cos(sang) * 0.432, 1.03, Math.sin(sang) * 0.432);
+ const sx = Math.cos(sang) * 0.432, sz = Math.sin(sang) * 0.432;
+ const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 1.82, 8), trimMat);
+ strut.position.set(sx, 1.03, sz);
  grp.add(strut);
  }
+ [0.60, 1.46].forEach((cy) => {
+ const clampRing = new THREE.Mesh(new THREE.TorusGeometry(0.392, 0.016, 10, 36), trimMat);
+ clampRing.rotation.x = Math.PI / 2;
+ clampRing.position.y = cy;
+ grp.add(clampRing);
+ });
+ const gaugeMat = new THREE.MeshBasicMaterial({
+ map: createCapsuleGaugeTex(), color: 0x38bdf8, transparent: true, opacity: 0.85,
+ blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+ });
+ const gaugePlane = new THREE.Mesh(new THREE.PlaneGeometry(0.072, 0.46), gaugeMat);
+ const gSide = slot === 'capsule_left' ? 1 : -1;
+ gaugePlane.position.set(gSide * 0.34, 1.03, 0.25);
+ gaugePlane.rotation.y = gSide * 0.62;
+ grp.add(gaugePlane);
 
  // Underside Cooling Manifold Pipes & Collar (showUndersideManifold = true)
  const manifoldRing = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.016, 8, 24), trimMat);
@@ -3838,16 +4166,13 @@ const Stage3DController = (() => {
  pedestalGroup = new THREE.Group();
  pedestalGroup.position.set(0, 0, 0);
 
- const bump = getSharedObsidianBumpTex();
- // 1A. Obsidian Matte Locked Spec (0x090d14, metalness 0.52, roughness 0.68, bumpScale 0.014)
- const armorMat = new THREE.MeshStandardMaterial({
- color: 0x090d14, metalness: 0.52, roughness: 0.68,
- bumpMap: bump, bumpScale: 0.014, envMapIntensity: 0.28
- });
- // Center Standing Plate (Y = 0.00, centerPlateRoughness = 0.65 to eliminate bright floor bounce)
+ // 1A. V3.3.18 True-PBR Brushed Gunmetal Armor Collar (metalness 0.88, envMapIntensity 1.15)
+ const armorMat = createTruePBRMetalMat(0xffffff, 1.15);
+ // Center Standing Plate (Y = 0.00, Anti-Hotspot Guard: roughness = 0.65 >= 0.62, low envMapIntensity)
+ const armorPbrRef = getSharedArmorPBR();
  const centerPlateMat = new THREE.MeshStandardMaterial({
  color: 0x070c14, metalness: 0.48, roughness: 0.65,
- bumpMap: bump, bumpScale: 0.010, envMapIntensity: 0.20
+ normalMap: armorPbrRef.normalMap, normalScale: new THREE.Vector2(0.45, 0.45), envMapIntensity: 0.20
  });
  const baseCylMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.90, 0.056, 64), centerPlateMat);
  baseCylMesh.position.y = -0.028;
@@ -4076,14 +4401,27 @@ const Stage3DController = (() => {
  labBgTexture = null;
  }
  labBgCanvas = null;
+ if (customEnvRT) {
+ try { customEnvRT.dispose(); } catch (_) {}
+ customEnvRT = null;
+ }
  if (envRT) {
  try { envRT.dispose(); } catch (_) {}
  envRT = null;
  }
- if (obsidianBumpTex) {
- try { obsidianBumpTex.dispose(); } catch (_) {}
- obsidianBumpTex = null;
+ if (armorPBR) {
+ ['map', 'normalMap', 'roughnessMap'].forEach((k) => { try { if (armorPBR[k]) armorPBR[k].dispose(); } catch (_) {} });
+ armorPBR = null;
  }
+ if (floorPBR) {
+ ['map', 'normalMap', 'roughnessMap'].forEach((k) => { try { if (floorPBR[k]) floorPBR[k].dispose(); } catch (_) {} });
+ floorPBR = null;
+ }
+ if (telemetryTex) {
+ try { telemetryTex.dispose(); } catch (_) {}
+ telemetryTex = null;
+ }
+ truePbrMats = [];
  if (holoMatCache) {
  try { holoMatCache.dispose(); } catch (_) {}
  holoMatCache = null;
@@ -4243,7 +4581,7 @@ const Stage3DController = (() => {
  });
 
  scene = new THREE.Scene();
- // V3.3.17 Master Cyber Chamber: Deep Chamber Tone + FogExp2 + Modular 3D Chamber + PBR Grate Floor
+ // V3.3.18 True-PBR Cyber Chamber: Deep Chamber Tone + FogExp2 + Custom PMREM + True-PBR Floor & Bulkhead
  scene.background = new THREE.Color(0x03070f);
  scene.fog = new THREE.FogExp2(0x030810, 0.052);
  buildCyberLabBackdropTexture(w, h);
@@ -4253,7 +4591,11 @@ const Stage3DController = (() => {
  camera = new THREE.PerspectiveCamera(34, w / h, 0.05, 45);
  _tmpCamVec = new THREE.Vector3();
 
- // Layer 2: Procedural Studio Environment Map (PMREMGenerator + RoomEnvironment)
+ // Layer 2 (V3.3.18): Custom Cyber-Lab Lightbox PMREM Environment (0 MB HDRI, RoomEnvironment fallback)
+ try {
+ customEnvRT = createCyberLabEnvMap(renderer);
+ scene.environment = customEnvRT.texture;
+ } catch (e) {
  try {
  const pmrem = new THREE.PMREMGenerator(renderer);
  const roomEnv = new RoomEnvCls();
@@ -4261,7 +4603,8 @@ const Stage3DController = (() => {
  scene.environment = envRT.texture;
  if (typeof roomEnv.dispose === 'function') roomEnv.dispose();
  pmrem.dispose();
- } catch (e) {}
+ } catch (_) {}
+ }
 
  // Layer 3: Natural Cyber Lab Lighting (Overhead Lab Key #e6f4ff + Soft Hemi Fill)
  const presetCfg = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
@@ -4555,6 +4898,7 @@ const Stage3DController = (() => {
  if (pedestalRing3Mat) pedestalRing3Mat.opacity = Math.min(1.0, Math.max(0.60, 0.96 * (1 + pedPulse * 0.55) + currentPulse * 0.12));
  if (pedestalReactorMat) pedestalReactorMat.opacity = Math.min(0.72, 0.40 + pedPulse * 0.35 + currentPulse * 0.20);
  if (pedestalCurtainTex) pedestalCurtainTex.offset.y -= dt * 0.14;
+ if (telemetryTex) telemetryTex.offset.x += dt * 0.045;
  if (pedestalCurtainMat) pedestalCurtainMat.opacity = Math.min(0.42, 0.24 + currentPulse * 0.14 + Math.sin(t * 2.0) * 0.02);
 
  // Sync Anti-Hotspot Pedestal Light (RMS boost capped <= +0.35) & Dual listening_blue Rim Lights
@@ -4833,6 +5177,27 @@ const Stage3DController = (() => {
  }
  renderer.shadowMap.enabled = nextShadows;
  if (keyLight) keyLight.castShadow = nextShadows;
+ // V3.3.18 Block 5: Live Adaptive PBR Resolution (Eco 512px / Balanced-Ultra 1024px) & Anisotropy without GLB reload
+ if (THREE) {
+ const pbrCfg = getAdaptivePbrParams();
+ if (armorPBR && (armorPBR.size !== pbrCfg.size || armorPBR.maxAniso !== pbrCfg.maxAniso)) {
+ const oldA = armorPBR;
+ armorPBR = createBrushedArmorPBR(pbrCfg.size, pbrCfg.maxAniso);
+ truePbrMats.forEach((m) => {
+ if (!m) return;
+ m.map = armorPBR.map; m.normalMap = armorPBR.normalMap; m.roughnessMap = armorPBR.roughnessMap;
+ m.needsUpdate = true;
+ });
+ ['map', 'normalMap', 'roughnessMap'].forEach((k) => { try { if (oldA[k]) oldA[k].dispose(); } catch (_) {} });
+ }
+ if (labFloorMat && floorPBR && (floorPBR.size !== pbrCfg.size || floorPBR.maxAniso !== pbrCfg.maxAniso)) {
+ const oldF = floorPBR;
+ floorPBR = createReflectiveLabFloorTex(pbrCfg.size, pbrCfg.maxAniso);
+ labFloorMat.map = floorPBR.map; labFloorMat.normalMap = floorPBR.normalMap; labFloorMat.roughnessMap = floorPBR.roughnessMap;
+ labFloorMat.needsUpdate = true;
+ ['map', 'normalMap', 'roughnessMap'].forEach((k) => { try { if (oldF[k]) oldF[k].dispose(); } catch (_) {} });
+ }
+ }
  handleResize();
  }
  syncControlLabels();
@@ -5526,7 +5891,7 @@ window.FallbackVoice = FallbackVoice;
 /* --- MODULE 8: PERSONAL ASSISTANT CORE, NOTES, SCHEDULE & HOME ISOLATION --- */
 let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
 const appNotifications = [
- { ts: formatClockHMS(), text: 'NIRA V3.3.17 Master Cyber Chamber, 3-Ring Pedestal & Pure Stasis Capsules (VC 35) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
+ { ts: formatClockHMS(), text: 'NIRA V3.3.18 True-PBR Metal, Custom PMREM & Cyber Lab Architecture (VC 36) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
 ];
 
 function addLog(text, type, lat) {
@@ -5674,7 +6039,7 @@ function tryOfflineConversationalReply(text) {
  const t = text.trim(), h = new Date().getHours(), owner = getOwnerDisplayName();
  if (/(สวัสดี|หวัดดี|ฮัลโหล|อรุณสวัสดิ์|สบายดีไหม|อยู่ไหม|นิร่า)/i.test(t) || /^(hi|hello)\b/i.test(t)) {
  const rep = currentLang === 'en-US'
- ? 'Hello ' + owner + '. NIRA V3.3.17 is ready—would you like a daily briefing, note, or schedule update?'
+ ? 'Hello ' + owner + '. NIRA V3.3.18 is ready—would you like a daily briefing, note, or schedule update?'
  : (h < 12 ? 'สวัสดีตอนเช้าค่ะ ' : (h < 17 ? 'สวัสดีตอนบ่ายค่ะ ' : 'สวัสดีตอนเย็นค่ะ ')) + owner + ' ดิฉันพร้อมดูแลแล้วค่ะ ให้ช่วยบรีฟงาน จดโน้ต หรือดูตารางนัดหมายดีคะ';
  addLog(rep, 'nira'); FallbackVoice.speak(rep); return true;
  }
@@ -5879,7 +6244,7 @@ function openSettings() {
  document.getElementById('cfgChatId').value = NiraVault.get('nira_chat_id', '');
  document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '');
  document.getElementById('vaultStatusInfo').innerHTML =
- '<b>Build:</b> NIRA V3.3.17 Master Cyber Chamber, 3-Ring Pedestal & Pure Stasis Capsules (VC 35)<br>' +
+ '<b>Build:</b> NIRA V3.3.18 True-PBR Metal, Custom PMREM & Cyber Lab Architecture (VC 36)<br>' +
  '<b>Whitelist:</b> <code>' + escapeHtml(SecurityGuard.getMaskedAdminChatId()) + '</code> | <b>2FA PIN:</b> ' + (SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set') + '<br>' +
  '<b>Dormant Trading Keys Preserved:</b> ' + NiraVault.countDormantTradingKeys() + ' keys (คงเดิม 100% ห้ามลบทิ้ง)';
  document.getElementById('settingsModal').classList.add('open');
@@ -5910,7 +6275,7 @@ async function saveSettings() {
  updateTopGreeting();
  if (lang !== currentLang) await setLanguage(lang, false);
  else if (LiveVoiceEngine.isActive()) await LiveVoiceEngine.rebindLanguageLive();
- showToast('✓ บันทึกการตั้งค่า V3.3.17 (VC 35) ลง 3-Layer Vault แล้วค่ะ');
+ showToast('✓ บันทึกการตั้งค่า V3.3.18 (VC 36) ลง 3-Layer Vault แล้วค่ะ');
 }
 function openNotifications() {
  const list = document.getElementById('notifList');
@@ -5965,8 +6330,8 @@ function updateNetworkStatus() {
  document.getElementById('btnLiveToggle').classList.toggle('offline', !on);
 }
 
-/* --- MODULE 9: BOOTSTRAP NIRA V3.3.17 (VERSION CODE 35 | MASTER CYBER CHAMBER + 3-RINGS + LORE) --- */
-(async function bootstrapNiraV3317() {
+/* --- MODULE 9: BOOTSTRAP NIRA V3.3.18 (VERSION CODE 36 | TRUE-PBR CHAMBER + PMREM + LORE) --- */
+(async function bootstrapNiraV3318() {
  const wm = document.getElementById('welcomeMeta');
  if (wm) wm.innerHTML = buildMetaHtml(null);
 
@@ -6017,4 +6382,4 @@ function updateNetworkStatus() {
 <script src="./nira_story_lore.js"></script>
 </body>
 </html>
-<!-- EOF_VERIFIED: index_V3.3.17.html -->
+<!-- EOF_VERIFIED: index_V3.3.18.html -->
