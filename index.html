@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%230d1d33'/%3E%3Cstop offset='100%25' stop-color='%23060b14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='50' fill='none' stroke='%2338bdf8' stroke-width='4.5'/%3E%3Cellipse cx='64' cy='96' rx='36' ry='10' fill='none' stroke='%2310b981' stroke-width='3.5'/%3E%3Ccircle cx='64' cy='50' r='16' fill='none' stroke='%237dd3fc' stroke-width='3.5'/%3E%3C/svg%3E">
-<title>NIRA V3.3.16 — Dark Industrial Cyber Chamber, Stasis Capsules &amp; Armored Stage</title>
+<title>NIRA V3.3.17 — Master Cyber Chamber, 3-Ring Pedestal &amp; Pure Stasis Capsules</title>
 <script type="importmap">
 {
  "imports": {
@@ -20,10 +20,10 @@
 </script>
 <style>
 /* ============================================================================
- * NIRA V3.3.16 — DARK INDUSTRIAL CYBER CHAMBER, STASIS CAPSULES & ARMORED STAGE (VERSION CODE 34)
- * Ref Design: 7297.png (3D Cyber Chamber + Portrait Capsules + 8-Seg Armored Pedestal + Dark Grate Floor)
- * Directive: NIRA-SPEC-2026-V33-16-CYBER-CHAMBER-DETAIL-01 (Single-Track PWA Surgical Patch)
- * Upgraded From: index_V3.3.15.html (VC 33 -> VC 34 | Modular 3D Chamber + Dual Cyan Rim Lighting)
+ * NIRA V3.3.17 — MASTER CYBER CHAMBER ASSEMBLY, 3-RING PEDESTAL & PURE STASIS CAPSULES (VERSION CODE 35)
+ * Ref Design: 7297.png / Locked Master Assembly Spec (Asset 01 3-Rings + Asset 02 80-Bubble Stasis + PBR Chamber)
+ * Directive: NIRA-SPEC-2026-V33-17-MASTER-CHAMBER-3RINGS-01 (Single-Track PWA Surgical Patch)
+ * Upgraded From: index_V3.3.16.html (VC 34 -> VC 35 | Curved 8-Seg Pedestal + 3 Rings + Pure Stasis + PBR Floor)
  * ============================================================================ */
 :root {
  --bg-core: #060b14;
@@ -944,7 +944,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="console-box" id="consoleBox">
  <div class="msg nira" id="welcomeMsg">
- <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.16 (Cyber Chamber 3D • Stasis Capsules • VC 34)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
+ <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.17 (Master Cyber Chamber • 3-Ring Pedestal • VC 35)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
  <div class="msg-meta" id="welcomeMeta"></div>
  </div>
  </div>
@@ -1077,8 +1077,8 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <aside class="left-drawer" id="leftDrawer" aria-label="Navigation & System Drawer">
  <div class="ld-head">
  <div>
- <div class="ld-brand">NIRA V3.3.16</div>
- <div class="ld-sub">Cyber Chamber 3D • Capsules • VC 34</div>
+ <div class="ld-brand">NIRA V3.3.17</div>
+ <div class="ld-sub">Master Chamber 3D • 3-Rings • VC 35</div>
  </div>
  <button type="button" class="btn-mini" onclick="LeftDrawerController.close()" aria-label="Close">✕</button>
  </div>
@@ -1160,8 +1160,8 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="ld-row">
  <span>สูตรจัดแสง 3D</span>
  <select class="field-sel" id="selLdLightPreset" style="width:145px;" onchange="Stage3DController.setLightingPreset(this.value)">
- <option value="bright_studio">Bright Studio</option>
  <option value="cyber_night">Cyber Night</option>
+ <option value="bright_studio">Natural Lab</option>
  </select>
  </div>
  <div class="ld-row">
@@ -1247,7 +1247,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="modal">
  <h3>
  <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path></svg>
- <span>ตั้งค่า NIRA V3.3.16 (VC 34) &amp; 3-Layer Local Vault</span>
+ <span>ตั้งค่า NIRA V3.3.17 (VC 35) &amp; 3-Layer Local Vault</span>
  </h3>
  <div class="modal-sep">1) บุคลิกภาพ &amp; ภาษา (Zero-PII Local Vault)</div>
  <div class="field-grp"><label>ชื่อเรียกผู้บริหาร (เก็บเฉพาะในเครื่อง)</label><input type="text" class="field-in" id="cfgOwnerName" placeholder="เช่น คุณผู้บริหาร (เว้นว่างได้)" autocomplete="off"></div>
@@ -1260,12 +1260,12 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div style="font-size:11px;color:#bae6fd;"><b>Character Studio V3.3.7</b><br><span style="font-size:10px;color:var(--txt-dim);">ปรับเสียง นิสัย เพลงคลอ กราฟิก และความทรงจำ</span></div>
  <button type="button" class="btn-pill primary" id="btnCfgOpenCharStudio" onclick="closeModal('settingsModal'); openCharacterStudioSafely('voice');">ตั้งค่าตัวละคร</button>
  </div>
- <div class="modal-sep">1.5) เวที 3D GLB &amp; ห้องปฏิบัติการไซเบอร์ (V3.3.16)</div>
+ <div class="modal-sep">1.5) เวที 3D GLB &amp; ห้องปฏิบัติการไซเบอร์ (V3.3.17)</div>
  <div class="field-grp"><label>โหมดแสดงผลตัวละคร</label>
  <select class="field-sel" id="cfg3dEnabled"><option value="1">3D GLB Stage (Auto-Fallback 2D)</option><option value="0">2D Classic Stage (ประหยัดพลังงาน)</option></select>
  </div>
  <div class="field-grp"><label>พรีเซ็ตจัดแสง 5 ชั้น</label>
- <select class="field-sel" id="cfg3dLightPreset"><option value="bright_studio">Bright Studio (ค่าเริ่มต้น — สว่างคมชัด)</option><option value="cyber_night">Cyber Night (โทนเข้มเน้น Rim &amp; แท่น)</option></select>
+ <select class="field-sel" id="cfg3dLightPreset"><option value="cyber_night">Cyber Night (ค่าเริ่มต้น — โทนเข้มเน้น Rim &amp; แท่น)</option><option value="bright_studio">Natural Lab (โหมดสว่างคมชัด)</option></select>
  </div>
  <div class="field-grp"><label>Soft Selective Bloom (เส้นไฟไซบอร์ก)</label>
  <select class="field-sel" id="cfg3dBloom"><option value="1">เปิด (ON — แนะนำ)</option><option value="0">ปิด (OFF — ประหยัด GPU)</option></select>
@@ -1331,9 +1331,9 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
 <script>
 /* ============================================================================
- * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.16 (DARK INDUSTRIAL CYBER CHAMBER & ARMORED STAGE)
- * Delivery: index_V3.3.16.html (Runtime: index.html) | Package: com.htmltoapk.nira
- * Directive: NIRA-SPEC-2026-V33-16-CYBER-CHAMBER-DETAIL-01 | Version Code: 34 (VC 33 -> 34)
+ * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.17 (MASTER CYBER CHAMBER & 3-RING ARMORED STAGE)
+ * Delivery: index_V3.3.17.html (Runtime: index.html) | Package: com.htmltoapk.nira
+ * Directive: NIRA-SPEC-2026-V33-17-MASTER-CHAMBER-3RINGS-01 | Version Code: 35 (VC 34 -> 35)
  * Patched Summary:
  * - Fix #1: BottomDrawerController unified tap/drag threshold (< 6px tap, >= 6px drag)
  * - Fix #2: AvatarStage.init strict NaN check supporting 0/30 persistence cleanly
@@ -1523,12 +1523,12 @@ function getSystemPrompt(userText, opts) {
  }
  } catch (e) {}
  if (currentLang === 'en-US') {
- return appendStory('You are NIRA, ' + owner + "'s calm female personal assistant on V3.3.16 (VC 34). Reply naturally in 1-2 short sentences, never output thought traces. Companion layer only (trading decoupled).");
+ return appendStory('You are NIRA, ' + owner + "'s calm female personal assistant on V3.3.17 (VC 35). Reply naturally in 1-2 short sentences, never output thought traces. Companion layer only (trading decoupled).");
  }
  const pronoun = pStyle === 'friendly'
  ? 'ใช้ "ดิฉัน/ค่ะ" หรือ "หนู/ค่ะ" '
  : 'ใช้ "ดิฉัน/ค่ะ" เสมอ ';
- return appendStory('คุณคือ NIRA ผู้ช่วยหญิงส่วนตัวของ ' + owner + ' (V3.3.16 VC 34) ' + pronoun +
+ return appendStory('คุณคือ NIRA ผู้ช่วยหญิงส่วนตัวของ ' + owner + ' (V3.3.17 VC 35) ' + pronoun +
  'ตอบสั้นกระชับ 1-2 ประโยคเป็นธรรมชาติ ไม่เกริ่นยาว ไม่ถามซ้ำทุกท้ายประโยค ห้ามแสดง Thought Trace และแยกส่วนจากระบบเทรด 100%');
 }
 function sanitizeAssistantDisplayText(rawText) {
@@ -1991,7 +1991,7 @@ const AvatarStage = (() => {
 window.AvatarStage = AvatarStage;
 
 
-/* --- MODULE 4B: THREE.JS DARK INDUSTRIAL CYBER CHAMBER & STASIS CAPSULES (V3.3.16) --- */
+/* --- MODULE 4B: THREE.JS MASTER CYBER CHAMBER, 3-RING PEDESTAL & STASIS CAPSULES (V3.3.17) --- */
 function toggleHideUi(forceVal) {
  const next = typeof forceVal === 'boolean' ? forceVal : !document.body.classList.contains('ui-hidden');
  document.body.classList.toggle('ui-hidden', next);
@@ -2000,24 +2000,25 @@ function toggleHideUi(forceVal) {
 const Stage3DController = (() => {
  const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0';
  const DRACO_CDN = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
- const PEDESTAL_READY_HEX = 0x00e5ff;
+ const PEDESTAL_READY_HEX = 0x3b82f6;
+ const PEDESTAL_SECONDARY_HEX = 0x60a5fa;
  const AURA_COLORS = {
- ready: 0x00e5ff,
- listening: 0x38bdf8,
+ ready: 0x3b82f6,
+ listening: 0x60a5fa,
  speaking: 0xf59e0b,
  alert: 0xef4444
  };
- // V3.3.16 Block 5: Anti-Hotspot Cyber Chamber & Dual Cyan Rim Lighting Calibration (Ref: 7297.png)
+ // V3.3.17 Block 4: Master Cyber Chamber Anti-Hotspot listening_blue Lighting Spec (Locked JSON)
  const LIGHTING_PRESETS = {
  bright_studio: {
  label: 'Natural Lab', shortLabel: 'Lab',
- exposure: 1.00, hemiInt: 0.82, keyInt: 1.62, fillInt: 0.72, rimInt: 1.95,
- pedestalBase: 0.95, envInt: 0.92, bloomStrength: 0.24, bloomThreshold: 0.92, bloomRadius: 0.24
+ exposure: 0.94, hemiInt: 0.74, keyInt: 1.38, fillInt: 0.62, rimInt: 1.45,
+ pedestalBase: 0.62, envInt: 0.88, bloomStrength: 0.20, bloomThreshold: 0.90, bloomRadius: 0.25
  },
  cyber_night: {
  label: 'Cyber Night', shortLabel: 'Cyber',
- exposure: 0.96, hemiInt: 0.62, keyInt: 1.48, fillInt: 0.58, rimInt: 2.35,
- pedestalBase: 1.15, envInt: 0.88, bloomStrength: 0.28, bloomThreshold: 0.92, bloomRadius: 0.25
+ exposure: 0.82, hemiInt: 0.56, keyInt: 1.15, fillInt: 0.48, rimInt: 1.35,
+ pedestalBase: 0.55, envInt: 0.82, bloomStrength: 0.22, bloomThreshold: 0.88, bloomRadius: 0.28
  }
  };
 
@@ -2105,33 +2106,37 @@ const Stage3DController = (() => {
  exec_night: { id: 'exec_night', label: 'Exec Night', urls: ['./scene_exec_night.jpg', './scene_tactical.jpg'], blurPx: 4, brightness: 0.68, tint: 'rgba(6, 18, 38, 0.30)' },
  cozy_night: { id: 'cozy_night', label: 'Cozy Night', urls: ['./scene_cozy_night.jpg', './scene_tactical.jpg'], blurPx: 4, brightness: 0.72, tint: 'rgba(18, 22, 46, 0.24)' }
  };
- // V3.3.16 Industrial Cyber Chamber: labRoomGroup + labArchGroup + capsuleCableGroup + Zero-Seam Cylinder + Dark Grate Floor
+ // V3.3.17 Master Cyber Chamber PBR: labRoomGroup + labArchGroup + capsuleCableGroup + Zero-Seam Cylinder + PBR Grate Floor
  let labRoomGroup = null, labArchGroup = null, capsuleCableGroup = null, backdropCylMesh = null, backdropCylMat = null, labFloorMesh = null, labFloorMat = null;
- // V3.3.16 Armored 8-Segment Pedestal & Vertical Data Streams (0/1) + StageSubjectSlot
- let pedestalGroup = null, pedestalMainMat = null, pedestalTechMesh = null, pedestalTechMat = null, pedestalCurtainMat = null, pedestalCurtainTex = null;
+ let obsidianBumpTex = null;
+ // V3.3.17 Asset 01: 3-Tier Counter-Rotating Armored Pedestal + Static-Alpha 0/1 Data Streams + 120 Zero-GC Points
+ let pedestalGroup = null, pedestalRing1Mesh = null, pedestalMainMat = null, pedestalTechMesh = null, pedestalTechMat = null, pedestalRing3Mesh = null, pedestalRing3Mat = null;
+ let pedestalReactorMat = null, pedestalCurtainMat = null, pedestalCurtainTex = null, pedestalCurtainAlphaTex = null;
  let pedestalPoints = null, pedestalPointsMat = null, pedestalPointsPos = null, pedestalPointsSpeed = null;
  let stageSubjectGroup = null, currentStageSubjectType = 'character';
- // V3.3.16 Portrait-Framed High-Detail Interactive 3D Stasis Capsules + Raycaster Tap State
+ // V3.3.17 Asset 02: Pure Stasis 80-Bubble Interactive 3D Capsules + Raycaster Tap State
  const CAPSULE_VAULT_KEY = 'nira_capsule_showcase_v1';
- const RARITY_HEX = { common: 0xbae6fd, rare: 0x0284c7, epic: 0xa855f7, mythic: 0xf59e0b, mythic_ultra: 0xff1e56 };
- const RARITY_CSS = { common: '#bae6fd', rare: '#38bdf8', epic: '#c084fc', mythic: '#fbbf24', mythic_ultra: '#fb7185' };
+ const RARITY_HEX = { common: 0xbae6fd, rare: 0x3b82f6, epic: 0xa855f7, mythic: 0xf59e0b, mythic_ultra: 0xff1e56 };
+ const RARITY_CSS = { common: '#bae6fd', rare: '#60a5fa', epic: '#c084fc', mythic: '#fbbf24', mythic_ultra: '#fb7185' };
  let capsuleShowcaseGroup = null, capsuleHitMeshes = [], raycaster = null, rayPointerNdc = null;
- let capsuleXOffset = 1.08, capsuleZOffset = -0.92;
+ let capsuleXOffset = 1.12, capsuleZOffset = -1.25;
  let capsuleNodes = { capsule_left: null, capsule_right: null };
  let activePopupSlot = null, pointerDownPos = { x: 0, y: 0, t: 0 };
  const DEFAULT_CAPSULE_ITEMS = {
  capsule_left: [
+ { id: 'stasis_pure_left', name: 'Pure Stasis Mode', subtitle: 'โหมดสถิตบริสุทธิ์ (หมอกวน + ฟองอากาศ 80 ฟอง)', rarity: 'rare', stageType: 'stasis', accentHex: '#3b82f6', builtIn: true },
  { id: 'wardrobe_cyber_composite', name: 'Cyber-Composite', subtitle: 'ชุดเกราะไซเบอร์คอมโพสิต (Wardrobe)', rarity: 'rare', stageType: 'wardrobe', accentHex: '#38bdf8', builtIn: true },
  { id: 'wardrobe_aegis_valkyrie', name: 'Aegis-Valkyrie', subtitle: 'ชุดเกราะวัลคิรีเอจิส (Wardrobe)', rarity: 'epic', stageType: 'wardrobe', accentHex: '#a855f7', builtIn: true },
  { id: 'wardrobe_quantum_seraph', name: 'Quantum-Seraph', subtitle: 'ชุดเกราะควอนตัมเซราฟ (Wardrobe)', rarity: 'mythic', stageType: 'wardrobe', accentHex: '#f59e0b', builtIn: true }
  ],
  capsule_right: [
+ { id: 'stasis_pure_right', name: 'Pure Stasis Mode', subtitle: 'โหมดสถิตบริสุทธิ์ (หมอกวน + ฟองอากาศ 80 ฟอง)', rarity: 'rare', stageType: 'stasis', accentHex: '#60a5fa', builtIn: true },
  { id: 'drone_recon_mk1', name: 'Recon Drone Mk.I', subtitle: 'โดรนสำรวจอัตโนมัติ (Autonomous Scout)', rarity: 'rare', stageType: 'drone', accentHex: '#38bdf8', builtIn: true },
  { id: 'core_mx00_sovereign', name: 'MX-00 Sovereign Heart', subtitle: 'แกนพลังงานราชันย์แดง-ทอง (Mythic Ultra)', rarity: 'mythic_ultra', stageType: 'item', accentHex: '#ff1e56', builtIn: true },
  { id: 'acc_aegis_node', name: 'Aegis Holo Node', subtitle: 'อุปกรณ์เสริมม่านพลังงาน (Tactical Accessory)', rarity: 'epic', stageType: 'item', accentHex: '#a855f7', builtIn: true }
  ]
  };
- let capsuleState = { leftItemId: 'wardrobe_cyber_composite', rightItemId: 'drone_recon_mk1', customRegistry: { capsule_left: [], capsule_right: [] } };
+ let capsuleState = { leftItemId: 'stasis_pure_left', rightItemId: 'stasis_pure_right', customRegistry: { capsule_left: [], capsule_right: [] } };
  // Block 3: Close-Up Zoom, Smart Target Shift, Clamped Pan & Smooth 1-Tap Lerp State
  let isCloseUpMode = false, userPannedManually = false, cameraLerpState = null;
  let _tmpCamVec = null, _lastPanX = 0, _lastPanY = 0, _lastPanZ = 0;
@@ -2313,19 +2318,19 @@ const Stage3DController = (() => {
 
  const distV = (effectiveH / 2) / (Math.tan(vFov / 2) * b.safeFraction);
  const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect);
- const distH = (effW / 2) / (Math.tan(hFov / 2) * 0.88);
- const dist = Math.max(distV, distH) * 1.04;
+ const distH = (effW / 2) / (Math.tan(hFov / 2) * 0.92);
+ // V3.3.17 Block 4: ~9% closer framing (0.95 vs 1.04) so NIRA 01 & armored stage fill portrait screen cleanly
+ const dist = Math.max(distV, distH) * 0.95;
 
- // Shift lookAt targetY dynamically so model+pedestal center (0.80m) projects onto safeCenterY
- const modelCenterY = 0.80;
+ // Shift lookAt targetY dynamically so model+pedestal center (0.82m) projects onto safeCenterY
+ const modelCenterY = 0.82;
  const visWorldH = 2 * dist * Math.tan(vFov / 2);
  const deltaPx = b.safeCenterY - (b.stageH / 2); // negative => safe area is above canvas center
  const rawTargetY = modelCenterY + (deltaPx / b.stageH) * visWorldH;
- // V3.3.13 Perspective Camera Tilt: targetY 0.54-0.74m & camera elevated +0.52m to show grounded floor & capsules
- const targetY = Math.min(0.74, Math.max(0.54, rawTargetY));
+ const targetY = Math.min(0.84, Math.max(0.62, rawTargetY));
 
  defaultTarget = { x: 0, y: Number(targetY.toFixed(3)), z: 0 };
- defaultCamPos = { x: 0, y: Number((targetY + 0.52).toFixed(3)), z: Number(dist.toFixed(3)) };
+ defaultCamPos = { x: 0, y: Number((targetY + 0.46).toFixed(3)), z: Number(dist.toFixed(3)) };
 
  if (controls) {
  controls.enableZoom = true;
@@ -2339,14 +2344,14 @@ const Stage3DController = (() => {
  controls.maxPolarAngle = 1.58;
  }
 
- // V3.3.16 Block 2: Adaptive Portrait/Wide Framing for Interactive 3D Stasis Capsules
+ // V3.3.17 Block 2: Adaptive Portrait/Wide Framing for Interactive 3D Stasis Capsules (z = -1.25)
  if (b.deviceClass === 'vp-wide' || aspect >= 0.85) {
- capsuleXOffset = 1.48; capsuleZOffset = -1.08;
+ capsuleXOffset = 1.48; capsuleZOffset = -1.25;
  } else if (aspect < 0.62) {
- capsuleXOffset = Number(Math.max(1.04, Math.min(1.10, 1.01 + aspect * 0.14)).toFixed(3));
- capsuleZOffset = -0.92;
+ capsuleXOffset = Number(Math.max(1.08, Math.min(1.14, 1.04 + aspect * 0.16)).toFixed(3));
+ capsuleZOffset = -1.25;
  } else {
- capsuleXOffset = 1.18; capsuleZOffset = -0.96;
+ capsuleXOffset = 1.18; capsuleZOffset = -1.25;
  }
  if (capsuleNodes.capsule_left && capsuleNodes.capsule_left.group) {
  capsuleNodes.capsule_left.group.position.set(-capsuleXOffset, 0.00, capsuleZOffset);
@@ -2699,138 +2704,201 @@ const Stage3DController = (() => {
  return tex;
  }
 
- function createReflectiveLabFloorTex() {
+ function getSharedObsidianBumpTex() {
+ if (obsidianBumpTex) return obsidianBumpTex;
  const c = document.createElement('canvas');
- c.width = 1024; c.height = 1024;
+ c.width = 256; c.height = 256;
  const ctx = c.getContext('2d');
+ ctx.fillStyle = '#808080';
+ ctx.fillRect(0, 0, 256, 256);
+ // Brushed matte obsidian micro-grain + faint tactical bevel seams
+ for (let i = 0; i < 1800; i++) {
+ const x = (i * 73) % 256;
+ const y = (i * 137) % 256;
+ const v = 108 + ((i * 29) % 44);
+ ctx.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')';
+ ctx.fillRect(x, y, 2, 1);
+ }
+ ctx.strokeStyle = 'rgba(40,40,40,0.45)';
+ ctx.lineWidth = 1;
+ for (let p = 64; p < 256; p += 64) {
+ ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, 256); ctx.stroke();
+ ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(256, p); ctx.stroke();
+ }
+ obsidianBumpTex = new THREE.CanvasTexture(c);
+ obsidianBumpTex.wrapS = THREE.RepeatWrapping;
+ obsidianBumpTex.wrapT = THREE.RepeatWrapping;
+ obsidianBumpTex.repeat.set(2, 2);
+ return obsidianBumpTex;
+ }
+
+ function createReflectiveLabFloorPBR() {
+ // V3.3.17 Block 3: 1024x1024 PBR Industrial Floor (map + bumpMap + roughnessMap)
+ // Floor plane = 9.0 x 9.0m => 113.78 px/m. Grates at real-world x = +-0.85..+-1.45m (px 348..416 & 608..676)
+ const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
+ const ctx = c.getContext('2d');
+ const bC = document.createElement('canvas'); bC.width = 1024; bC.height = 1024;
+ const bCtx = bC.getContext('2d');
+ const rC = document.createElement('canvas'); rC.width = 1024; rC.height = 1024;
+ const rCtx = rC.getContext('2d');
  const cx = 512, cy = 512;
+
  ctx.clearRect(0, 0, 1024, 1024);
- // V3.3.16 Block 4: Dark Industrial Steel Floor Base (#03070e -> #07111d, zero pale washout)
+ bCtx.fillStyle = '#808080'; bCtx.fillRect(0, 0, 1024, 1024);
+ rCtx.fillStyle = '#a8a8a8'; rCtx.fillRect(0, 0, 1024, 1024);
+
+ // Dark industrial matte steel base (#03070e -> #09131f)
  const baseG = ctx.createRadialGradient(cx, cy, 40, cx, cy, 500);
- baseG.addColorStop(0.0, '#091624');
- baseG.addColorStop(0.38, '#07111d');
- baseG.addColorStop(0.76, '#040912');
+ baseG.addColorStop(0.0, '#091422');
+ baseG.addColorStop(0.38, '#07101c');
+ baseG.addColorStop(0.76, '#040811');
  baseG.addColorStop(1.0, '#02050a');
  ctx.fillStyle = baseG;
  ctx.fillRect(0, 0, 1024, 1024);
 
- // Soft cyan bounce glow beneath center pedestal & flanking capsule bases
- const refCenter = ctx.createRadialGradient(cx, cy, 58, cx, cy, 240);
- refCenter.addColorStop(0.0, 'rgba(0, 229, 255, 0.22)');
- refCenter.addColorStop(0.55, 'rgba(14, 165, 233, 0.09)');
- refCenter.addColorStop(1.0, 'rgba(0, 229, 255, 0.0)');
+ // Subtle listening_blue ambient reflection beneath center pedestal & capsule bases (z=-1.25, x=+-1.12)
+ const refCenter = ctx.createRadialGradient(cx, cy, 56, cx, cy, 210);
+ refCenter.addColorStop(0.0, 'rgba(59, 130, 246, 0.16)');
+ refCenter.addColorStop(0.55, 'rgba(96, 165, 250, 0.06)');
+ refCenter.addColorStop(1.0, 'rgba(59, 130, 246, 0.0)');
  ctx.fillStyle = refCenter;
  ctx.fillRect(0, 0, 1024, 1024);
 
- [[cx - 128, cy - 108], [cx + 128, cy - 108]].forEach(([gx, gy]) => {
- const capG = ctx.createRadialGradient(gx, gy, 14, gx, gy, 118);
- capG.addColorStop(0.0, 'rgba(0, 229, 255, 0.24)');
- capG.addColorStop(0.5, 'rgba(14, 165, 233, 0.08)');
- capG.addColorStop(1.0, 'rgba(0, 229, 255, 0.0)');
+ [[cx - 127, cy - 142], [cx + 127, cy - 142]].forEach(([gx, gy]) => {
+ const capG = ctx.createRadialGradient(gx, gy, 12, gx, gy, 105);
+ capG.addColorStop(0.0, 'rgba(59, 130, 246, 0.22)');
+ capG.addColorStop(0.5, 'rgba(96, 165, 250, 0.07)');
+ capG.addColorStop(1.0, 'rgba(59, 130, 246, 0.0)');
  ctx.fillStyle = capG;
  ctx.fillRect(0, 0, 1024, 1024);
  });
 
- // Dark heavy steel panel seams & corner rivets
- ctx.strokeStyle = 'rgba(72, 130, 178, 0.16)';
- ctx.lineWidth = 2;
+ // Heavy steel panel seams & recessed corner rivets (synced to map + bump + roughness)
+ ctx.strokeStyle = 'rgba(72, 118, 165, 0.17)'; ctx.lineWidth = 2;
+ bCtx.strokeStyle = '#303030'; bCtx.lineWidth = 3;
+ rCtx.strokeStyle = '#e0e0e0'; rCtx.lineWidth = 3;
  for (let p = 128; p < 1024; p += 128) {
- ctx.beginPath(); ctx.moveTo(p, 0); ctx.lineTo(p, 1024); ctx.stroke();
- ctx.beginPath(); ctx.moveTo(0, p); ctx.lineTo(1024, p); ctx.stroke();
+ [ctx, bCtx, rCtx].forEach((g) => {
+ g.beginPath(); g.moveTo(p, 0); g.lineTo(p, 1024); g.stroke();
+ g.beginPath(); g.moveTo(0, p); g.lineTo(1024, p); g.stroke();
+ });
  }
- ctx.fillStyle = 'rgba(120, 175, 220, 0.22)';
+ ctx.fillStyle = 'rgba(116, 162, 208, 0.22)';
+ bCtx.fillStyle = '#c8c8c8';
  for (let rx = 128; rx < 1024; rx += 128) {
  for (let ry = 128; ry < 1024; ry += 128) {
  [[-10, -10], [10, -10], [-10, 10], [10, 10]].forEach(([ox, oy]) => {
  ctx.beginPath(); ctx.arc(rx + ox, ry + oy, 2.2, 0, Math.PI * 2); ctx.fill();
+ bCtx.beginPath(); bCtx.arc(rx + ox, ry + oy, 2.4, 0, Math.PI * 2); bCtx.fill();
  });
  }
  }
 
- // Left & Right Industrial Floor Ventilation Grates (7297.png style)
+ // Left & Right Industrial Floor Ventilation Grates framed inside Portrait Viewport (x = +-0.85..+-1.45m)
  const drawGrateStrip = (x0, y0, gw, gh) => {
- ctx.fillStyle = '#02050b';
- ctx.fillRect(x0, y0, gw, gh);
- ctx.strokeStyle = 'rgba(62, 110, 152, 0.34)';
- ctx.lineWidth = 2.5;
- ctx.strokeRect(x0, y0, gw, gh);
- ctx.fillStyle = '#0a1624';
- for (let sy = y0 + 10; sy < y0 + gh - 8; sy += 14) {
- ctx.fillRect(x0 + 8, sy, gw - 16, 6);
- }
- ctx.strokeStyle = 'rgba(0, 229, 255, 0.14)';
- ctx.lineWidth = 1.5;
- ctx.beginPath();
- ctx.moveTo(x0 + gw * 0.5, y0 + 6);
- ctx.lineTo(x0 + gw * 0.5, y0 + gh - 6);
- ctx.stroke();
- };
- drawGrateStrip(200, 310, 112, 410);
- drawGrateStrip(712, 310, 112, 410);
+ ctx.fillStyle = '#02050a'; ctx.fillRect(x0, y0, gw, gh);
+ bCtx.fillStyle = '#141414'; bCtx.fillRect(x0, y0, gw, gh);
+ rCtx.fillStyle = '#f2f2f2'; rCtx.fillRect(x0, y0, gw, gh);
 
- // Concentric dark industrial floor framing rings around center pedestal
- ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
- ctx.lineWidth = 2;
- [148, 220, 310].forEach((rad) => {
+ ctx.strokeStyle = 'rgba(84, 134, 184, 0.42)'; ctx.lineWidth = 2.6;
+ ctx.strokeRect(x0, y0, gw, gh);
+ bCtx.strokeStyle = '#d8d8d8'; bCtx.lineWidth = 3; bCtx.strokeRect(x0, y0, gw, gh);
+
+ for (let sy = y0 + 8; sy < y0 + gh - 8; sy += 13) {
+ ctx.fillStyle = '#0c1828'; ctx.fillRect(x0 + 6, sy, gw - 12, 6);
+ ctx.fillStyle = 'rgba(120, 178, 232, 0.16)'; ctx.fillRect(x0 + 6, sy, gw - 12, 1.5);
+ bCtx.fillStyle = '#dadada'; bCtx.fillRect(x0 + 6, sy, gw - 12, 6);
+ rCtx.fillStyle = '#929292'; rCtx.fillRect(x0 + 6, sy, gw - 12, 6);
+ }
+ // Center spine rail down the grate strip
+ ctx.fillStyle = '#0e1b2c'; ctx.fillRect(x0 + gw * 0.5 - 3, y0 + 4, 6, gh - 8);
+ bCtx.fillStyle = '#e6e6e6'; bCtx.fillRect(x0 + gw * 0.5 - 3, y0 + 4, 6, gh - 8);
+ ctx.strokeStyle = 'rgba(96, 165, 250, 0.20)'; ctx.lineWidth = 1.4;
+ ctx.beginPath(); ctx.moveTo(x0 + gw * 0.5, y0 + 6); ctx.lineTo(x0 + gw * 0.5, y0 + gh - 6); ctx.stroke();
+ };
+ // Real-world x = -1.45..-0.85m and +0.85..+1.45m, spanning z = -1.9m..+2.1m
+ drawGrateStrip(347, 290, 68, 456);
+ drawGrateStrip(609, 290, 68, 456);
+
+ // Concentric dark industrial floor rings around center pedestal
+ ctx.strokeStyle = 'rgba(96, 165, 250, 0.14)'; ctx.lineWidth = 2;
+ [132, 198, 286].forEach((rad) => {
  ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.stroke();
+ bCtx.strokeStyle = '#555555'; bCtx.lineWidth = 2;
+ bCtx.beginPath(); bCtx.arc(cx, cy, rad, 0, Math.PI * 2); bCtx.stroke();
  });
+
+ // Extra matte roughness under pedestal front to kill any residual white hotspot
+ const antiHotG = rCtx.createRadialGradient(cx, cy, 40, cx, cy, 240);
+ antiHotG.addColorStop(0.0, 'rgba(220, 220, 220, 0.75)');
+ antiHotG.addColorStop(1.0, 'rgba(168, 168, 168, 0.0)');
+ rCtx.fillStyle = antiHotG;
+ rCtx.fillRect(0, 0, 1024, 1024);
 
  // Soft Radial Alpha Mask so outer edges melt seamlessly into FogExp2
  ctx.globalCompositeOperation = 'destination-in';
- const maskG = ctx.createRadialGradient(cx, cy, 210, cx, cy, 504);
+ const maskG = ctx.createRadialGradient(cx, cy, 220, cx, cy, 504);
  maskG.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
- maskG.addColorStop(0.70, 'rgba(255, 255, 255, 0.86)');
+ maskG.addColorStop(0.72, 'rgba(255, 255, 255, 0.86)');
  maskG.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
  ctx.fillStyle = maskG;
  ctx.fillRect(0, 0, 1024, 1024);
  ctx.globalCompositeOperation = 'source-over';
- const tex = new THREE.CanvasTexture(c);
- tex.colorSpace = THREE.SRGBColorSpace;
- tex.anisotropy = 4;
- return tex;
+
+ const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+ const bumpMap = new THREE.CanvasTexture(bC); bumpMap.anisotropy = 4;
+ const roughnessMap = new THREE.CanvasTexture(rC); roughnessMap.anisotropy = 4;
+ return { map, bumpMap, roughnessMap };
  }
 
- function createChamberBackWallTex() {
- const c = document.createElement('canvas');
- c.width = 512; c.height = 512;
+ function createChamberBackWallPBR() {
+ // V3.3.17 Block 3: 1024x1024 PBR Industrial Back Chamber Wall (map + bumpMap)
+ const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
  const ctx = c.getContext('2d');
- ctx.fillStyle = '#040a12';
- ctx.fillRect(0, 0, 512, 512);
- // Recessed dark industrial wall panels + vertical server bay seams
- ctx.strokeStyle = 'rgba(56, 118, 168, 0.24)';
- ctx.lineWidth = 2;
- for (let x = 0; x <= 512; x += 64) {
- ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 512); ctx.stroke();
+ const bC = document.createElement('canvas'); bC.width = 1024; bC.height = 1024;
+ const bCtx = bC.getContext('2d');
+
+ ctx.fillStyle = '#040911'; ctx.fillRect(0, 0, 1024, 1024);
+ bCtx.fillStyle = '#808080'; bCtx.fillRect(0, 0, 1024, 1024);
+
+ // Heavy ribbed modular wall panel seams
+ ctx.strokeStyle = 'rgba(64, 118, 178, 0.22)'; ctx.lineWidth = 3;
+ bCtx.strokeStyle = '#282828'; bCtx.lineWidth = 4;
+ for (let x = 0; x <= 1024; x += 128) {
+ ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 1024); ctx.stroke();
+ bCtx.beginPath(); bCtx.moveTo(x, 0); bCtx.lineTo(x, 1024); bCtx.stroke();
  }
- for (let y = 0; y <= 512; y += 85) {
- ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
+ for (let y = 0; y <= 1024; y += 170) {
+ ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1024, y); ctx.stroke();
+ bCtx.beginPath(); bCtx.moveTo(0, y); bCtx.lineTo(1024, y); bCtx.stroke();
  }
- // Deep central alcove / server doorway recess behind NIRA
- const alcoveG = ctx.createLinearGradient(0, 70, 0, 490);
- alcoveG.addColorStop(0, '#02060c');
- alcoveG.addColorStop(0.5, '#061524');
- alcoveG.addColorStop(1, '#030810');
- ctx.fillStyle = alcoveG;
- ctx.fillRect(166, 68, 180, 426);
- ctx.strokeStyle = 'rgba(0, 229, 255, 0.26)';
- ctx.lineWidth = 2.5;
- ctx.strokeRect(166, 68, 180, 426);
- // Subtle horizontal ventilation louver slots
- ctx.fillStyle = 'rgba(18, 46, 72, 0.55)';
- for (let ly = 110; ly < 420; ly += 22) {
- ctx.fillRect(190, ly, 132, 5);
+ // Deep central armored server bay recess behind NIRA
+ const alcoveG = ctx.createLinearGradient(0, 120, 0, 980);
+ alcoveG.addColorStop(0, '#02050b');
+ alcoveG.addColorStop(0.5, '#071426');
+ alcoveG.addColorStop(1, '#030710');
+ ctx.fillStyle = alcoveG; ctx.fillRect(332, 128, 360, 860);
+ bCtx.fillStyle = '#383838'; bCtx.fillRect(332, 128, 360, 860);
+ ctx.strokeStyle = 'rgba(59, 130, 246, 0.30)'; ctx.lineWidth = 4;
+ ctx.strokeRect(332, 128, 360, 860);
+ // Horizontal louver cooling vents inside central recess
+ for (let ly = 210; ly < 840; ly += 42) {
+ ctx.fillStyle = 'rgba(20, 44, 76, 0.62)'; ctx.fillRect(380, ly, 264, 10);
+ bCtx.fillStyle = '#c8c8c8'; bCtx.fillRect(380, ly, 264, 10);
  }
- // Tiny ambient cyan status micro-dots on flanking wall panels
- ctx.fillStyle = 'rgba(0, 229, 255, 0.55)';
- [48, 112, 400, 464].forEach((px) => {
- [140, 225, 310].forEach((py) => ctx.fillRect(px - 6, py, 12, 3));
+ // Subtle listening_blue status micro-indicators on flanking bays
+ ctx.fillStyle = 'rgba(96, 165, 250, 0.58)';
+ [96, 224, 800, 928].forEach((px) => {
+ [280, 450, 620].forEach((py) => ctx.fillRect(px - 12, py, 24, 5));
  });
- const tex = new THREE.CanvasTexture(c);
- tex.colorSpace = THREE.SRGBColorSpace;
- return tex;
+
+ const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+ const bumpMap = new THREE.CanvasTexture(bC); bumpMap.anisotropy = 4;
+ return { map, bumpMap };
  }
 
  function rebuildCapsuleCables(capX, capZ) {
+ // V3.3.17 Block 2: 3 Curved Ceiling Power Cables per side (showCeilingCables = true)
  if (!THREE || !labArchGroup) return;
  if (capsuleCableGroup) {
  labArchGroup.remove(capsuleCableGroup);
@@ -2838,26 +2906,35 @@ const Stage3DController = (() => {
  capsuleCableGroup = null;
  }
  capsuleCableGroup = new THREE.Group();
- const cableMat = new THREE.MeshStandardMaterial({ color: 0x080f18, metalness: 0.72, roughness: 0.42, envMapIntensity: 0.25 });
- const xVal = Math.abs(Number(capX) || 1.08);
- const zVal = Number(capZ) || -0.92;
+ const cableMat = new THREE.MeshStandardMaterial({
+ color: 0x090d14, metalness: 0.52, roughness: 0.68,
+ bumpMap: getSharedObsidianBumpTex(), bumpScale: 0.012, envMapIntensity: 0.24
+ });
+ const xVal = Math.abs(Number(capX) || 1.12);
+ const zVal = Number(capZ) || -1.25;
  [-1, 1].forEach((side) => {
- // Two curved industrial power conduits descending from ceiling truss into each capsule top cap
  const c1Pts = [
- new THREE.Vector3(side * (xVal + 0.42), 2.66, zVal - 0.85),
- new THREE.Vector3(side * (xVal + 0.26), 2.42, zVal - 0.36),
- new THREE.Vector3(side * (xVal + 0.10), 2.18, zVal - 0.12),
- new THREE.Vector3(side * (xVal + 0.08), 2.02, zVal - 0.02)
+ new THREE.Vector3(side * (xVal + 0.46), 2.68, zVal - 0.82),
+ new THREE.Vector3(side * (xVal + 0.28), 2.44, zVal - 0.34),
+ new THREE.Vector3(side * (xVal + 0.14), 2.20, zVal - 0.12),
+ new THREE.Vector3(side * (xVal + 0.11), 2.02, zVal - 0.02)
  ];
  const c2Pts = [
- new THREE.Vector3(side * (xVal - 0.18), 2.62, zVal - 0.92),
- new THREE.Vector3(side * (xVal - 0.14), 2.38, zVal - 0.42),
- new THREE.Vector3(side * (xVal - 0.09), 2.16, zVal - 0.14),
- new THREE.Vector3(side * (xVal - 0.08), 2.02, zVal - 0.04)
+ new THREE.Vector3(side * (xVal + 0.04), 2.66, zVal - 0.90),
+ new THREE.Vector3(side * (xVal + 0.02), 2.40, zVal - 0.44),
+ new THREE.Vector3(side * (xVal + 0.00), 2.18, zVal - 0.16),
+ new THREE.Vector3(side * (xVal + 0.00), 2.02, zVal - 0.04)
  ];
- [c1Pts, c2Pts].forEach((pts, idx) => {
+ const c3Pts = [
+ new THREE.Vector3(side * (xVal - 0.24), 2.64, zVal - 0.86),
+ new THREE.Vector3(side * (xVal - 0.18), 2.38, zVal - 0.38),
+ new THREE.Vector3(side * (xVal - 0.11), 2.16, zVal - 0.12),
+ new THREE.Vector3(side * (xVal - 0.10), 2.02, zVal - 0.02)
+ ];
+ [c1Pts, c2Pts, c3Pts].forEach((pts, idx) => {
  const curve = new THREE.CatmullRomCurve3(pts);
- const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 18, idx === 0 ? 0.032 : 0.022, 8, false), cableMat);
+ const rad = idx === 0 ? 0.030 : (idx === 1 ? 0.024 : 0.019);
+ const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 18, rad, 8, false), cableMat);
  capsuleCableGroup.add(tube);
  });
  });
@@ -2867,32 +2944,35 @@ const Stage3DController = (() => {
  function createIndustrialLabArchitecture() {
  if (!THREE || !labRoomGroup) return null;
  labArchGroup = new THREE.Group();
- const darkSteelMat = new THREE.MeshStandardMaterial({ color: 0x050b13, metalness: 0.65, roughness: 0.72, envMapIntensity: 0.24 });
- const beamMat = new THREE.MeshStandardMaterial({ color: 0x07101a, metalness: 0.78, roughness: 0.48, envMapIntensity: 0.28 });
- const pipeMat = new THREE.MeshStandardMaterial({ color: 0x0b1724, metalness: 0.82, roughness: 0.38, envMapIntensity: 0.32 });
+ const bump = getSharedObsidianBumpTex();
+ const darkSteelMat = new THREE.MeshStandardMaterial({ color: 0x060a11, metalness: 0.52, roughness: 0.72, bumpMap: bump, bumpScale: 0.014, envMapIntensity: 0.22 });
+ const beamMat = new THREE.MeshStandardMaterial({ color: 0x090d14, metalness: 0.52, roughness: 0.68, bumpMap: bump, bumpScale: 0.014, envMapIntensity: 0.26 });
+ const pipeMat = new THREE.MeshStandardMaterial({ color: 0x0c1420, metalness: 0.62, roughness: 0.52, bumpMap: bump, bumpScale: 0.010, envMapIntensity: 0.28 });
 
- // 1. Back Industrial Chamber Wall (z = -2.55) with recessed server paneling
+ // 1. Back Industrial Chamber Wall 1024x1024 PBR (z = -2.55)
+ const backWallPBR = createChamberBackWallPBR();
  const backWallMat = new THREE.MeshStandardMaterial({
- map: createChamberBackWallTex(), color: 0xd8ecff, metalness: 0.62, roughness: 0.72, envMapIntensity: 0.22
+ map: backWallPBR.map, bumpMap: backWallPBR.bumpMap, bumpScale: 0.014,
+ color: 0xdbeafe, metalness: 0.52, roughness: 0.70, envMapIntensity: 0.20
  });
- const backWall = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 3.2), backWallMat);
+ const backWall = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 3.2), backWallMat);
  backWall.position.set(0, 1.52, -2.55);
  labArchGroup.add(backWall);
 
- // Soft teal-cyan ambient backlight glow behind NIRA silhouette
+ // Soft listening_blue ambient backlight glow behind NIRA silhouette
  const backGlowC = document.createElement('canvas');
  backGlowC.width = 256; backGlowC.height = 256;
  const bgCtx = backGlowC.getContext('2d');
  const bgGrad = bgCtx.createRadialGradient(128, 128, 12, 128, 128, 124);
- bgGrad.addColorStop(0.0, 'rgba(0, 212, 255, 0.28)');
- bgGrad.addColorStop(0.55, 'rgba(8, 108, 148, 0.12)');
+ bgGrad.addColorStop(0.0, 'rgba(59, 130, 246, 0.26)');
+ bgGrad.addColorStop(0.55, 'rgba(96, 165, 250, 0.10)');
  bgGrad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
  bgCtx.fillStyle = bgGrad;
  bgCtx.fillRect(0, 0, 256, 256);
  const backGlowTex = new THREE.CanvasTexture(backGlowC);
  backGlowTex.colorSpace = THREE.SRGBColorSpace;
  const backGlowMesh = new THREE.Mesh(
- new THREE.PlaneGeometry(2.4, 2.4),
+ new THREE.PlaneGeometry(2.5, 2.5),
  new THREE.MeshBasicMaterial({ map: backGlowTex, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })
  );
  backGlowMesh.position.set(0, 1.25, -2.51);
@@ -2906,7 +2986,7 @@ const Stage3DController = (() => {
  labArchGroup.add(pillar);
  });
 
- // 3. Overhead Ceiling Trusses & 4 Parallel Industrial Pipes (y = 2.28..2.75)
+ // 3. Overhead Ceiling Trusses & 6 Parallel Industrial Pipes (V3.3.17 upgraded from 4 to 6)
  [[-2.35, 2.48], [-1.45, 2.58], [-0.55, 2.66]].forEach(([bz, by]) => {
  const crossBeam = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.14, 0.16), beamMat);
  crossBeam.position.set(0, by, bz);
@@ -2917,26 +2997,37 @@ const Stage3DController = (() => {
  depthBeam.position.set(bx, 2.64, -1.15);
  labArchGroup.add(depthBeam);
  });
- [-1.42, -1.16, 1.16, 1.42].forEach((px, idx) => {
- const pipe = new THREE.Mesh(new THREE.CylinderGeometry(idx % 2 === 0 ? 0.042 : 0.030, idx % 2 === 0 ? 0.042 : 0.030, 3.4, 12), pipeMat);
+ [-1.52, -1.26, -0.96, 0.96, 1.26, 1.52].forEach((px, idx) => {
+ const r = idx % 3 === 0 ? 0.042 : (idx % 3 === 1 ? 0.032 : 0.024);
+ const pipe = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 3.4, 12), pipeMat);
  pipe.rotation.x = Math.PI / 2;
- pipe.position.set(px, 2.34 + (idx % 2) * 0.12, -1.25);
+ pipe.position.set(px, 2.32 + (idx % 3) * 0.10, -1.25);
  labArchGroup.add(pipe);
  });
 
- // 4. Flanking Server Consoles / Power Boxes beside pedestal (x = +-0.76, z = -1.52, y = 0.00)
- const ledMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.92 });
+ // 4. Flanking Slanted-Top Server Consoles beside pedestal (x = +-0.76, z = -1.52) + AO Contact Shadows
+ const ledMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.90 });
+ const conAoMat = new THREE.MeshBasicMaterial({ map: createContactShadowTex('pedestal'), transparent: true, opacity: 0.85, depthWrite: false });
  [-0.76, 0.76].forEach((cx) => {
  const conGrp = new THREE.Group();
  conGrp.position.set(cx, 0.00, -1.52);
- const box = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.44, 0.24), beamMat);
- box.position.y = 0.22;
+ const box = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.40, 0.24), beamMat);
+ box.position.y = 0.20;
  conGrp.add(box);
+ // Slanted console top hood
+ const topHood = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.08, 0.25), darkSteelMat);
+ topHood.position.set(0, 0.42, -0.01);
+ topHood.rotation.x = 0.24;
+ conGrp.add(topHood);
  [0.34, 0.28, 0.22].forEach((ly, li) => {
- const led = new THREE.Mesh(new THREE.PlaneGeometry(0.14 - li * 0.02, 0.016), ledMat);
+ const led = new THREE.Mesh(new THREE.PlaneGeometry(0.14 - li * 0.02, 0.014), ledMat);
  led.position.set(0, ly, 0.124);
  conGrp.add(led);
  });
+ const conAo = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.52), conAoMat);
+ conAo.rotation.x = -Math.PI / 2;
+ conAo.position.y = -0.054;
+ conGrp.add(conAo);
  labArchGroup.add(conGrp);
  });
 
@@ -2951,7 +3042,7 @@ const Stage3DController = (() => {
  labArchGroup.add(sideRib);
  });
 
- // 6. Curved Ceiling Cables plugging into Left & Right Stasis Capsules
+ // 6. 3 Curved Ceiling Cables per side plugging into Left & Right Stasis Capsules
  rebuildCapsuleCables(capsuleXOffset, capsuleZOffset);
 
  labRoomGroup.add(labArchGroup);
@@ -2978,12 +3069,16 @@ const Stage3DController = (() => {
  backdropCylMesh.position.y = 1.9;
  backdropCylMesh.rotation.y = 0;
  labRoomGroup.add(backdropCylMesh);
- // 2. Dark Industrial Grate Floor Plane (9.0 x 9.0m at Y = -0.058m, low envMapIntensity = 0.16 to eliminate pale washout)
+ // 2. Dark Industrial Grate Floor Plane 1024x1024 PBR (roughness 0.65, metalness 0.45, envMapIntensity 0.16, bumpScale 0.014)
  const floorGeo = new THREE.PlaneGeometry(9.0, 9.0);
+ const floorPBR = createReflectiveLabFloorPBR();
  labFloorMat = new THREE.MeshStandardMaterial({
- map: createReflectiveLabFloorTex(),
- roughness: 0.44,
- metalness: 0.72,
+ map: floorPBR.map,
+ bumpMap: floorPBR.bumpMap,
+ bumpScale: 0.014,
+ roughnessMap: floorPBR.roughnessMap,
+ roughness: 0.65,
+ metalness: 0.45,
  envMapIntensity: 0.16,
  transparent: true,
  depthWrite: false
@@ -3101,7 +3196,9 @@ const Stage3DController = (() => {
  const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
  mats.forEach((m) => {
  if (!m) return;
- if (m.map && typeof m.map.dispose === 'function') m.map.dispose();
+ ['map', 'alphaMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'normalMap', 'emissiveMap', 'aoMap'].forEach((tk) => {
+ if (m[tk] && m[tk] !== obsidianBumpTex && typeof m[tk].dispose === 'function') m[tk].dispose();
+ });
  if (typeof m.dispose === 'function') m.dispose();
  });
  }
@@ -3162,17 +3259,22 @@ const Stage3DController = (() => {
  if (!node || !THREE) return;
  const item = getActiveSlotItem(slot);
  if (!item) return;
+ const isStasis = item.stageType === 'stasis';
  const rKey = String(item.rarity || 'rare').toLowerCase();
- const hex = RARITY_HEX[rKey] || 0x38bdf8;
+ const hex = isStasis ? PEDESTAL_READY_HEX : (RARITY_HEX[rKey] || PEDESTAL_READY_HEX);
  if (node.ringMat) node.ringMat.color.setHex(hex);
  if (node.topRingMat) node.topRingMat.color.setHex(hex);
+ if (node.scannerMat) node.scannerMat.color.setHex(isStasis ? PEDESTAL_SECONDARY_HEX : hex);
  while (node.anchor.children.length > 0) {
  const ch = node.anchor.children[0];
  node.anchor.remove(ch);
  disposeGroupResources(ch);
  }
- const itemMesh = buildShowcaseItemMesh(item, 0.92);
+ if (!isStasis) {
+ // itemScale = 1.0 when user switches from Pure Stasis to Wardrobe/Drone/Core
+ const itemMesh = buildShowcaseItemMesh(item, 1.0);
  node.anchor.add(itemMesh);
+ }
  }
 
  function createStasisMistTex() {
@@ -3181,37 +3283,62 @@ const Stage3DController = (() => {
  const ctx = c.getContext('2d');
  ctx.clearRect(0, 0, 256, 512);
  const g = ctx.createLinearGradient(0, 512, 0, 0);
- g.addColorStop(0.0, 'rgba(0, 229, 255, 0.72)');
- g.addColorStop(0.28, 'rgba(14, 165, 233, 0.42)');
- g.addColorStop(0.62, 'rgba(6, 116, 168, 0.16)');
- g.addColorStop(0.88, 'rgba(0, 229, 255, 0.24)');
- g.addColorStop(1.0, 'rgba(0, 229, 255, 0.52)');
+ g.addColorStop(0.0, 'rgba(59, 130, 246, 0.72)');
+ g.addColorStop(0.26, 'rgba(96, 165, 250, 0.44)');
+ g.addColorStop(0.58, 'rgba(37, 99, 235, 0.18)');
+ g.addColorStop(0.86, 'rgba(96, 165, 250, 0.26)');
+ g.addColorStop(1.0, 'rgba(59, 130, 246, 0.56)');
  ctx.fillStyle = g;
  ctx.fillRect(0, 0, 256, 512);
- // Soft misty vertical vapor wisps inside stasis fluid
- for (let i = 0; i < 18; i++) {
+ // Swirling volumetric stasis fluid wisps
+ for (let i = 0; i < 20; i++) {
  const vx = (i * 37) % 256;
- const vy = 120 + ((i * 83) % 320);
- const vr = 26 + ((i * 19) % 32);
+ const vy = 100 + ((i * 83) % 340);
+ const vr = 24 + ((i * 19) % 30);
  const wg = ctx.createRadialGradient(vx, vy, 2, vx, vy, vr);
- wg.addColorStop(0, 'rgba(186, 248, 255, 0.24)');
- wg.addColorStop(1, 'rgba(0, 229, 255, 0.0)');
+ wg.addColorStop(0, 'rgba(147, 197, 253, 0.26)');
+ wg.addColorStop(1, 'rgba(59, 130, 246, 0.0)');
  ctx.fillStyle = wg;
  ctx.beginPath(); ctx.arc(vx, vy, vr, 0, Math.PI * 2); ctx.fill();
  }
+ const tex = new THREE.CanvasTexture(c);
+ tex.colorSpace = THREE.SRGBColorSpace;
+ tex.wrapS = THREE.RepeatWrapping;
+ tex.wrapT = THREE.ClampToEdgeWrapping;
+ return tex;
+ }
+
+ function createCapsuleEmitterRingTex() {
+ const c = document.createElement('canvas');
+ c.width = 256; c.height = 256;
+ const ctx = c.getContext('2d');
+ const cx = 128, cy = 128;
+ ctx.clearRect(0, 0, 256, 256);
+ for (let i = 0; i < 8; i++) {
+ const a0 = (i / 8) * Math.PI * 2 + 0.08;
+ const a1 = ((i + 1) / 8) * Math.PI * 2 - 0.08;
+ ctx.strokeStyle = 'rgba(224, 242, 254, 0.95)';
+ ctx.lineWidth = 14;
+ ctx.beginPath(); ctx.arc(cx, cy, 102, a0, a1); ctx.stroke();
+ }
+ ctx.strokeStyle = 'rgba(147, 197, 253, 0.78)';
+ ctx.lineWidth = 4;
+ ctx.beginPath(); ctx.arc(cx, cy, 82, 0, Math.PI * 2); ctx.stroke();
  const tex = new THREE.CanvasTexture(c);
  tex.colorSpace = THREE.SRGBColorSpace;
  return tex;
  }
 
  function buildSingle3DCapsule(slot, xPos, zPos) {
+ // V3.3.17 Asset 02 Locked Spec: obsidian_matte, ribsCount=8, showOuterStruts, showUndersideManifold, 80 bubbles, scanner
  const grp = new THREE.Group();
  grp.position.set(xPos, 0.00, zPos);
 
- const metalMat = new THREE.MeshStandardMaterial({ color: 0x07101a, metalness: 0.86, roughness: 0.30, envMapIntensity: 0.30 });
- const trimMat = new THREE.MeshStandardMaterial({ color: 0x0f1d2e, metalness: 0.88, roughness: 0.26, envMapIntensity: 0.35 });
+ const bump = getSharedObsidianBumpTex();
+ const metalMat = new THREE.MeshStandardMaterial({ color: 0x090d14, metalness: 0.52, roughness: 0.68, bumpMap: bump, bumpScale: 0.014, envMapIntensity: 0.28 });
+ const trimMat = new THREE.MeshStandardMaterial({ color: 0x0e1520, metalness: 0.56, roughness: 0.62, bumpMap: bump, bumpScale: 0.012, envMapIntensity: 0.30 });
 
- // Multi-Tier Heavy Industrial Bottom Collar (3 beveled tiers + 6 vertical ribs)
+ // Multi-Tier Heavy Industrial Bottom Collar (3 beveled tiers)
  const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.50, 0.06, 32), metalMat);
  b1.position.y = 0.03;
  const b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.45, 0.055, 32), trimMat);
@@ -3229,76 +3356,124 @@ const Stage3DController = (() => {
  t3.position.y = 2.018;
  grp.add(t1, t2, t3);
 
- // 6 Vertical Steel Structural Ribs around base & top cap
- for (let ri = 0; ri < 6; ri++) {
- const ang = (ri / 6) * Math.PI * 2;
- const rx = Math.cos(ang) * 0.435, rz = Math.sin(ang) * 0.435;
- const ribB = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.14, 0.055), trimMat);
- ribB.position.set(rx, 0.085, rz);
+ // 8 Vertical Steel Structural Ribs around base & top cap (ribsCount = 8)
+ for (let ri = 0; ri < 8; ri++) {
+ const ang = (ri / 8) * Math.PI * 2;
+ const rx = Math.cos(ang) * 0.438, rz = Math.sin(ang) * 0.438;
+ const ribB = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.145, 0.052), trimMat);
+ ribB.position.set(rx, 0.086, rz);
  ribB.rotation.y = -ang;
- const ribT = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.14, 0.055), trimMat);
+ const ribT = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.145, 0.052), trimMat);
  ribT.position.set(rx, 1.965, rz);
  ribT.rotation.y = -ang;
  grp.add(ribB, ribT);
  }
 
- // Inner Stasis Mist Cylinder (cyan-teal glowing fluid mist)
+ // 4 Slim External Vertical Struts connecting base to top collar (showOuterStruts = true)
+ for (let si = 0; si < 4; si++) {
+ const sang = (si / 4) * Math.PI * 2 + Math.PI / 4;
+ const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 1.82, 8), trimMat);
+ strut.position.set(Math.cos(sang) * 0.432, 1.03, Math.sin(sang) * 0.432);
+ grp.add(strut);
+ }
+
+ // Underside Cooling Manifold Pipes & Collar (showUndersideManifold = true)
+ const manifoldRing = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.016, 8, 24), trimMat);
+ manifoldRing.rotation.x = Math.PI / 2;
+ manifoldRing.position.y = 0.012;
+ grp.add(manifoldRing);
+ for (let mi = 0; mi < 4; mi++) {
+ const mang = (mi / 4) * Math.PI * 2;
+ const mPipe = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.16, 8), trimMat);
+ mPipe.rotation.z = Math.PI / 2;
+ mPipe.rotation.y = -mang;
+ mPipe.position.set(Math.cos(mang) * 0.45, 0.024, Math.sin(mang) * 0.45);
+ grp.add(mPipe);
+ }
+
+ // Inner Stasis Mist Cylinder (mistOpacity = 0.36, swirls via mistSwirlSpeed = 0.08) + Internal Glow Core (0.85)
+ const mistTex = createStasisMistTex();
  const mistMat = new THREE.MeshBasicMaterial({
- map: createStasisMistTex(), color: 0x00e5ff,
- transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending,
+ map: mistTex, color: PEDESTAL_SECONDARY_HEX,
+ transparent: true, opacity: 0.36, blending: THREE.AdditiveBlending,
  depthWrite: false, side: THREE.DoubleSide
  });
- const mistTube = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 1.56, 28, 1, true), mistMat);
+ const mistTube = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 1.66, 28, 1, true), mistMat);
  mistTube.position.y = 1.03;
  grp.add(mistTube);
 
- // Outer Glass Cylinder
+ const innerGlowMat = new THREE.MeshBasicMaterial({
+ color: PEDESTAL_READY_HEX, transparent: true, opacity: 0.14 * 0.85,
+ blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+ });
+ const innerGlowTube = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 1.54, 20, 1, true), innerGlowMat);
+ innerGlowTube.position.y = 1.03;
+ grp.add(innerGlowTube);
+
+ // Outer Glass Cylinder (glassOpacity = 0.22, glassRoughness = 0.15)
  const glassMat = new THREE.MeshStandardMaterial({
- color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.22,
- roughness: 0.14, metalness: 0.12, transparent: true, opacity: 0.24,
- depthWrite: false, side: THREE.DoubleSide
+ color: 0x60a5fa, emissive: 0x1d4ed8, emissiveIntensity: 0.14,
+ roughness: 0.15, metalness: 0.10, envMapIntensity: 0.32,
+ transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide
  });
  const glassTube = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 1.74, 32, 1, true), glassMat);
  glassTube.position.y = 1.03;
  grp.add(glassTube);
 
- // Top & Bottom Emissive Rarity Rings
- const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.94, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
- const baseRing = new THREE.Mesh(new THREE.RingGeometry(0.31, 0.44, 32), ringMat);
+ // Rotating Top & Bottom Emissive Rings (emitterBrightness = 1.10, ringsRotationSpeed = 0.35)
+ const emitterTex = createCapsuleEmitterRingTex();
+ const ringMat = new THREE.MeshBasicMaterial({
+ map: emitterTex, color: PEDESTAL_READY_HEX, transparent: true, opacity: 0.92,
+ blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+ });
+ const baseRing = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 0.84), ringMat);
  baseRing.rotation.x = -Math.PI / 2;
- baseRing.position.y = 0.162;
+ baseRing.position.y = 0.164;
  grp.add(baseRing);
 
- const topRingMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
- const topRing = new THREE.Mesh(new THREE.RingGeometry(0.31, 0.43, 32), topRingMat);
+ const topRingMat = new THREE.MeshBasicMaterial({
+ map: emitterTex, color: PEDESTAL_READY_HEX, transparent: true, opacity: 0.82,
+ blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+ });
+ const topRing = new THREE.Mesh(new THREE.PlaneGeometry(0.82, 0.82), topRingMat);
  topRing.rotation.x = -Math.PI / 2;
- topRing.position.y = 1.888;
+ topRing.position.y = 1.886;
  grp.add(topRing);
 
- // Zero-GC Rising Stasis Air Bubbles (THREE.Points 36 pts per capsule)
- const B_COUNT = 36;
+ // Vertical Moving Scanner Ring (scannerEnabled = true, scannerSpeed = 0.75)
+ const scannerMat = new THREE.MeshBasicMaterial({
+ color: PEDESTAL_SECONDARY_HEX, transparent: true, opacity: 0.62,
+ blending: THREE.AdditiveBlending, depthWrite: false
+ });
+ const scannerRing = new THREE.Mesh(new THREE.TorusGeometry(0.355, 0.008, 8, 36), scannerMat);
+ scannerRing.rotation.x = Math.PI / 2;
+ scannerRing.position.y = 1.03;
+ grp.add(scannerRing);
+
+ // Zero-GC Rising Stasis Air Bubbles (bubbleCount = 80, bubbleSize = 0.026, bubbleSpeed = 0.08)
+ const B_COUNT = 80;
  const bubblesPos = new Float32Array(B_COUNT * 3);
  const bubblesSpeed = new Float32Array(B_COUNT);
  for (let bi = 0; bi < B_COUNT; bi++) {
- const ba = (bi / B_COUNT) * Math.PI * 2 + (bi % 5) * 0.41;
- const br = 0.08 + ((bi * 31) % 100) / 100 * 0.23;
+ const ba = (bi / B_COUNT) * Math.PI * 2 + (bi % 7) * 0.47;
+ const br = 0.05 + ((bi * 31) % 100) / 100 * 0.27;
  bubblesPos[bi * 3] = Math.cos(ba) * br;
- bubblesPos[bi * 3 + 1] = 0.22 + ((bi * 47) % 100) / 100 * 1.56;
+ bubblesPos[bi * 3 + 1] = 0.20 + ((bi * 47) % 100) / 100 * 1.62;
  bubblesPos[bi * 3 + 2] = Math.sin(ba) * br;
- bubblesSpeed[bi] = 0.12 + ((bi * 23) % 100) / 100 * 0.22;
+ bubblesSpeed[bi] = 0.08 * (0.72 + ((bi * 23) % 100) / 100 * 0.62);
  }
  const bGeo = new THREE.BufferGeometry();
  bGeo.setAttribute('position', new THREE.BufferAttribute(bubblesPos, 3));
  const bubblesMat = new THREE.PointsMaterial({
- color: 0x9ef6ff, size: 0.022, transparent: true, opacity: 0.78,
+ color: 0xbfdbfe, size: 0.026, transparent: true, opacity: 0.82,
  blending: THREE.AdditiveBlending, depthWrite: false
  });
  const bubbles = new THREE.Points(bGeo, bubblesMat);
  grp.add(bubbles);
 
  // Ground AO Contact Shadow under capsule base
- const shMat = new THREE.MeshBasicMaterial({ map: createContactShadowTex('pedestal'), transparent: true, opacity: 0.88, depthWrite: false });
- const shMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.30, 1.30), shMat);
+ const shMat = new THREE.MeshBasicMaterial({ map: createContactShadowTex('pedestal'), transparent: true, opacity: 0.90, depthWrite: false });
+ const shMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 1.36), shMat);
  shMesh.rotation.x = -Math.PI / 2;
  shMesh.position.y = -0.054;
  grp.add(shMesh);
@@ -3316,7 +3491,11 @@ const Stage3DController = (() => {
  grp.add(hitMesh);
  capsuleHitMeshes.push(hitMesh);
 
- capsuleNodes[slot] = { group: grp, anchor, ringMat, topRingMat, mistMat, bubbles, bubblesPos, bubblesSpeed, hitMesh };
+ capsuleNodes[slot] = {
+ group: grp, anchor, ringMat, topRingMat, baseRing, topRing,
+ mistMat, mistTex, innerGlowMat, scannerRing, scannerMat,
+ bubbles, bubblesPos, bubblesSpeed, hitMesh
+ };
  populateCapsuleSlotMesh(slot);
  return grp;
  }
@@ -3458,8 +3637,13 @@ const Stage3DController = (() => {
  },
  bringToCenterStage(slot) {
  const key = slot === 'capsule_right' ? 'capsule_right' : 'capsule_left';
- const item = getActiveSlotItem(key);
+ let item = getActiveSlotItem(key);
  if (!item) return { ok: false };
+ if (item.stageType === 'stasis') {
+ const alt = getSlotItemList(key).find((x) => x.stageType !== 'stasis');
+ if (!alt) return { ok: false };
+ item = alt;
+ }
  const res = setStageSubject(item.stageType || (key === 'capsule_left' ? 'wardrobe' : 'drone'), item);
  closeCapsulePopup();
  showToast('นำ ' + item.name + ' ขึ้นแท่นกลางแล้วค่ะ');
@@ -3485,50 +3669,31 @@ const Stage3DController = (() => {
  }
  };
 
- // --- BLOCK 3 (V3.3.16): Armored 8-Segment Pedestal & Holographic 0/1 Vertical Data Streams (7297.png) ---
+ // --- BLOCK 1 (V3.3.17 Asset 01): Curved 8-Seg Obsidian Matte Pedestal, 3 Counter-Rotating Rings & Static-Alpha 0/1 Streams ---
  function createMainRingCanvasTex() {
+ // Ring 1 (Outer 12-Segment Ring: ring1Segments=12, ring1GapWidth=0.055, brightness=0.95)
  const c = document.createElement('canvas');
  c.width = 512; c.height = 512;
  const ctx = c.getContext('2d');
  const cx = 256, cy = 256;
  ctx.clearRect(0, 0, 512, 512);
- // Dark metallic central floor disk (#06111e) to make boots & cyborg leg pop sharply
- ctx.fillStyle = 'rgba(6, 17, 30, 0.88)';
- ctx.beginPath(); ctx.arc(cx, cy, 174, 0, Math.PI * 2); ctx.fill();
- // Soft outer halo behind 8 segmented cyan-ice arc panels
- const halo = ctx.createRadialGradient(cx, cy, 150, cx, cy, 250);
- halo.addColorStop(0.0, 'rgba(0, 229, 255, 0.00)');
- halo.addColorStop(0.58, 'rgba(0, 229, 255, 0.24)');
- halo.addColorStop(0.84, 'rgba(126, 249, 255, 0.56)');
- halo.addColorStop(1.0, 'rgba(0, 229, 255, 0.00)');
+ const halo = ctx.createRadialGradient(cx, cy, 178, cx, cy, 252);
+ halo.addColorStop(0.0, 'rgba(59, 130, 246, 0.00)');
+ halo.addColorStop(0.55, 'rgba(59, 130, 246, 0.24)');
+ halo.addColorStop(0.82, 'rgba(96, 165, 250, 0.50)');
+ halo.addColorStop(1.0, 'rgba(59, 130, 246, 0.00)');
  ctx.fillStyle = halo;
  ctx.fillRect(0, 0, 512, 512);
- // 8 Thick Curved Cyan-Ice Glowing Light Panels nestled inside the armored bezel
- for (let i = 0; i < 8; i++) {
- const a0 = (i / 8) * Math.PI * 2 + 0.055;
- const a1 = ((i + 1) / 8) * Math.PI * 2 - 0.055;
- ctx.strokeStyle = '#00e5ff';
- ctx.lineWidth = 24;
- ctx.beginPath(); ctx.arc(cx, cy, 214, a0, a1); ctx.stroke();
- ctx.strokeStyle = '#d4fdff';
- ctx.lineWidth = 10;
- ctx.beginPath(); ctx.arc(cx, cy, 214, a0 + 0.025, a1 - 0.025); ctx.stroke();
- }
- // 2 Crisp Inner Cyan-White Concentric Rings
- [[176, 3.6, 'rgba(196, 252, 255, 0.94)'], [146, 2.0, 'rgba(0, 229, 255, 0.78)']].forEach(([r, lw, col]) => {
- ctx.strokeStyle = col; ctx.lineWidth = lw;
- ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
- });
- // 48 precision radial micro-ticks between inner rings
- ctx.strokeStyle = 'rgba(190, 248, 255, 0.72)';
- for (let i = 0; i < 48; i++) {
- const a = (i / 48) * Math.PI * 2;
- const major = i % 6 === 0;
- ctx.lineWidth = major ? 2.6 : 1.2;
- ctx.beginPath();
- ctx.moveTo(cx + Math.cos(a) * (major ? 148 : 156), cy + Math.sin(a) * (major ? 148 : 156));
- ctx.lineTo(cx + Math.cos(a) * 172, cy + Math.sin(a) * 172);
- ctx.stroke();
+ const segs = 12, gap = 0.055;
+ for (let i = 0; i < segs; i++) {
+ const a0 = (i / segs) * Math.PI * 2 + gap;
+ const a1 = ((i + 1) / segs) * Math.PI * 2 - gap;
+ ctx.strokeStyle = 'rgba(224, 242, 254, 0.92)';
+ ctx.lineWidth = 22;
+ ctx.beginPath(); ctx.arc(cx, cy, 224, a0, a1); ctx.stroke();
+ ctx.strokeStyle = 'rgba(255, 255, 255, 0.96)';
+ ctx.lineWidth = 8;
+ ctx.beginPath(); ctx.arc(cx, cy, 224, a0 + 0.015, a1 - 0.015); ctx.stroke();
  }
  const tex = new THREE.CanvasTexture(c);
  tex.colorSpace = THREE.SRGBColorSpace;
@@ -3536,25 +3701,59 @@ const Stage3DController = (() => {
  }
 
  function createTechRingCanvasTex() {
+ // Ring 2 (Middle Radar Scale Ring: CW +1, brightness=1.05, opacity=0.90)
  const c = document.createElement('canvas');
  c.width = 512; c.height = 512;
  const ctx = c.getContext('2d');
  const cx = 256, cy = 256;
- ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+ ctx.clearRect(0, 0, 512, 512);
+ ctx.strokeStyle = 'rgba(224, 242, 254, 0.88)';
  ctx.lineWidth = 4;
  for (let i = 0; i < 8; i++) {
- const start = (i / 8) * Math.PI * 2 + 0.08;
- const end = start + 0.44;
+ const start = (i / 8) * Math.PI * 2 + 0.09;
+ const end = start + 0.42;
+ ctx.beginPath(); ctx.arc(cx, cy, 206, start, end); ctx.stroke();
+ }
+ ctx.strokeStyle = 'rgba(255, 255, 255, 0.82)';
+ for (let i = 0; i < 60; i++) {
+ const a = (i / 60) * Math.PI * 2;
+ const major = i % 5 === 0;
+ ctx.lineWidth = major ? 3.0 : 1.4;
+ const r1 = major ? 172 : 182;
+ const r2 = 198;
  ctx.beginPath();
- ctx.arc(cx, cy, 192, start, end);
+ ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+ ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
  ctx.stroke();
  }
- ctx.lineWidth = 2;
- ctx.strokeStyle = 'rgba(186, 230, 253, 0.65)';
+ const tex = new THREE.CanvasTexture(c);
+ tex.colorSpace = THREE.SRGBColorSpace;
+ return tex;
+ }
+
+ function createInnerFocusRingCanvasTex() {
+ // Ring 3 (Inner Focus Ring: CCW -1, speed 0.44, brightness=1.15)
+ const c = document.createElement('canvas');
+ c.width = 512; c.height = 512;
+ const ctx = c.getContext('2d');
+ const cx = 256, cy = 256;
+ ctx.clearRect(0, 0, 512, 512);
+ ctx.strokeStyle = 'rgba(240, 249, 255, 0.96)';
+ ctx.lineWidth = 4.5;
+ ctx.beginPath(); ctx.arc(cx, cy, 186, 0, Math.PI * 2); ctx.stroke();
+ ctx.strokeStyle = 'rgba(186, 230, 253, 0.85)';
+ ctx.lineWidth = 2.6;
  for (let i = 0; i < 4; i++) {
- const start = (i / 4) * Math.PI * 2 + 0.2;
+ const s = (i / 4) * Math.PI * 2 + 0.16;
+ ctx.beginPath(); ctx.arc(cx, cy, 152, s, s + 1.05); ctx.stroke();
+ }
+ for (let i = 0; i < 4; i++) {
+ const a = (i / 4) * Math.PI * 2;
+ ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+ ctx.lineWidth = 3.5;
  ctx.beginPath();
- ctx.arc(cx, cy, 134, start, start + 0.85);
+ ctx.moveTo(cx + Math.cos(a) * 158, cy + Math.sin(a) * 158);
+ ctx.lineTo(cx + Math.cos(a) * 184, cy + Math.sin(a) * 184);
  ctx.stroke();
  }
  const tex = new THREE.CanvasTexture(c);
@@ -3563,41 +3762,33 @@ const Stage3DController = (() => {
  }
 
  function createCurtainCanvasTex() {
- // V3.3.16 Block 3: 512x512 Vertical Holographic 0/1 Data Streams & Micro Light Streaks
+ // V3.3.17 Asset 01: Slim Airy 0/1 Digital Streams (16 columns, zero thick band)
  const c = document.createElement('canvas');
  c.width = 512; c.height = 512;
  const ctx = c.getContext('2d');
  ctx.clearRect(0, 0, 512, 512);
- const baseGrad = ctx.createLinearGradient(0, 512, 0, 0);
- baseGrad.addColorStop(0.0, 'rgba(126, 249, 255, 0.34)');
- baseGrad.addColorStop(0.28, 'rgba(0, 229, 255, 0.14)');
- baseGrad.addColorStop(0.75, 'rgba(0, 229, 255, 0.05)');
- baseGrad.addColorStop(1.0, 'rgba(0, 229, 255, 0.0)');
- ctx.fillStyle = baseGrad;
- ctx.fillRect(0, 0, 512, 512);
-
- ctx.font = 'bold 12px monospace';
+ ctx.font = 'bold 11px monospace';
  ctx.textAlign = 'center';
- for (let col = 0; col < 32; col++) {
- const x = col * 16 + 8;
- const streamH = 180 + ((col * 67) % 300);
- const yTop = (col * 43) % 180;
+ const cols = 16;
+ for (let col = 0; col < cols; col++) {
+ const x = col * (512 / cols) + 16;
+ const streamH = 220 + ((col * 71) % 240);
+ const yTop = (col * 53) % 160;
  const sg = ctx.createLinearGradient(0, yTop + streamH, 0, yTop);
- sg.addColorStop(0.0, 'rgba(210, 253, 255, 0.68)');
- sg.addColorStop(0.45, 'rgba(0, 229, 255, 0.32)');
- sg.addColorStop(1.0, 'rgba(0, 229, 255, 0.0)');
+ sg.addColorStop(0.0, 'rgba(191, 219, 254, 0.56)');
+ sg.addColorStop(0.5, 'rgba(96, 165, 250, 0.24)');
+ sg.addColorStop(1.0, 'rgba(59, 130, 246, 0.0)');
  ctx.fillStyle = sg;
- ctx.fillRect(x - 0.8, yTop, 1.6, streamH);
- // Vertical binary 0 / 1 glyphs & glowing data micro-dots
- const steps = Math.floor(streamH / 18);
+ ctx.fillRect(x - 0.6, yTop, 1.2, streamH);
+ const steps = Math.floor(streamH / 22);
  for (let s = 0; s < steps; s++) {
- const gy = yTop + s * 18 + 12;
- const alpha = Math.max(0.08, 0.82 * (s / Math.max(1, steps)));
- ctx.fillStyle = 'rgba(186, 250, 255, ' + alpha.toFixed(2) + ')';
+ const gy = yTop + s * 22 + 12;
+ const alpha = Math.max(0.08, 0.72 * (s / Math.max(1, steps)));
+ ctx.fillStyle = 'rgba(219, 234, 254, ' + alpha.toFixed(2) + ')';
  ctx.fillText(((col + s * 3) % 2 === 0) ? '1' : '0', x, gy);
  }
- ctx.fillStyle = 'rgba(235, 254, 255, 0.92)';
- ctx.beginPath(); ctx.arc(x, Math.min(506, yTop + streamH), 2.1, 0, Math.PI * 2); ctx.fill();
+ ctx.fillStyle = 'rgba(239, 246, 255, 0.85)';
+ ctx.beginPath(); ctx.arc(x, Math.min(506, yTop + streamH), 1.6, 0, Math.PI * 2); ctx.fill();
  }
  const tex = new THREE.CanvasTexture(c);
  tex.colorSpace = THREE.SRGBColorSpace;
@@ -3606,121 +3797,177 @@ const Stage3DController = (() => {
  return tex;
  }
 
+ function createCurtainStaticAlphaTex() {
+ // V3.3.17 Asset 01: Separate Static alphaMap (ClampToEdgeWrapping — top 20% & bottom 15% fade to 0.0, kills mid-chest cutoff)
+ const c = document.createElement('canvas');
+ c.width = 64; c.height = 512;
+ const ctx = c.getContext('2d');
+ const g = ctx.createLinearGradient(0, 0, 0, 512);
+ g.addColorStop(0.00, '#000000');
+ g.addColorStop(0.20, '#ffffff');
+ g.addColorStop(0.85, '#ffffff');
+ g.addColorStop(1.00, '#000000');
+ ctx.fillStyle = g;
+ ctx.fillRect(0, 0, 64, 512);
+ const tex = new THREE.CanvasTexture(c);
+ tex.wrapS = THREE.ClampToEdgeWrapping;
+ tex.wrapT = THREE.ClampToEdgeWrapping;
+ return tex;
+ }
+
+ function createCurvedArmorArcGeometry(rInner, rOuter, arcAngle, depth) {
+ const shape = new THREE.Shape();
+ const half = arcAngle * 0.5;
+ shape.absarc(0, 0, rOuter, -half, half, false);
+ shape.absarc(0, 0, rInner, half, -half, true);
+ shape.closePath();
+ const geo = new THREE.ExtrudeGeometry(shape, {
+ depth: depth,
+ bevelEnabled: true,
+ bevelThickness: 0.010,
+ bevelSize: 0.009,
+ bevelSegments: 2,
+ curveSegments: 10
+ });
+ geo.rotateX(-Math.PI / 2);
+ return geo;
+ }
+
  function create3DHoloPedestal() {
  if (!THREE || !scene) return null;
  pedestalGroup = new THREE.Group();
  pedestalGroup.position.set(0, 0, 0);
 
- // 1A. V3.3.16 Grounded Dark Metallic Core Plinth + Armored 8-Segment Bezel Collar (r = 0.84..1.02m)
- const baseCylGeo = new THREE.CylinderGeometry(0.86, 0.92, 0.055, 64);
- const baseCylMat = new THREE.MeshStandardMaterial({ color: 0x06101b, metalness: 0.82, roughness: 0.34, envMapIntensity: 0.26 });
- const baseCylMesh = new THREE.Mesh(baseCylGeo, baseCylMat);
+ const bump = getSharedObsidianBumpTex();
+ // 1A. Obsidian Matte Locked Spec (0x090d14, metalness 0.52, roughness 0.68, bumpScale 0.014)
+ const armorMat = new THREE.MeshStandardMaterial({
+ color: 0x090d14, metalness: 0.52, roughness: 0.68,
+ bumpMap: bump, bumpScale: 0.014, envMapIntensity: 0.28
+ });
+ // Center Standing Plate (Y = 0.00, centerPlateRoughness = 0.65 to eliminate bright floor bounce)
+ const centerPlateMat = new THREE.MeshStandardMaterial({
+ color: 0x070c14, metalness: 0.48, roughness: 0.65,
+ bumpMap: bump, bumpScale: 0.010, envMapIntensity: 0.20
+ });
+ const baseCylMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.90, 0.056, 64), centerPlateMat);
  baseCylMesh.position.y = -0.028;
  pedestalGroup.add(baseCylMesh);
 
- const armorBezelMat = new THREE.MeshStandardMaterial({ color: 0x0a131e, metalness: 0.86, roughness: 0.30, envMapIntensity: 0.30 });
- const armorSegGeo = new THREE.BoxGeometry(0.62, 0.068, 0.16);
- const armorLipGeo = new THREE.BoxGeometry(0.56, 0.022, 0.09);
+ // Curved 8-Segment Armored Bezel Collar (r = 0.84..1.02m, zero boxy protruding corners)
+ const curvedSegGeo = createCurvedArmorArcGeometry(0.84, 1.02, (Math.PI * 2 / 8) - 0.085, 0.048);
+ const curvedLipGeo = createCurvedArmorArcGeometry(0.83, 0.93, (Math.PI * 2 / 8) - 0.12, 0.014);
  for (let si = 0; si < 8; si++) {
  const ang = (si / 8) * Math.PI * 2;
  const segGrp = new THREE.Group();
  segGrp.rotation.y = ang;
- const seg = new THREE.Mesh(armorSegGeo, armorBezelMat);
- seg.position.set(0, -0.022, 0.93);
- seg.rotation.x = 0.14;
- const lip = new THREE.Mesh(armorLipGeo, armorBezelMat);
- lip.position.set(0, 0.011, 0.88);
+ const seg = new THREE.Mesh(curvedSegGeo, armorMat);
+ seg.position.y = -0.048;
+ const lip = new THREE.Mesh(curvedLipGeo, armorMat);
+ lip.position.y = 0.001;
  segGrp.add(seg, lip);
  pedestalGroup.add(segGrp);
  }
 
- const topRimGeo = new THREE.RingGeometry(0.56, 0.87, 64);
- const topRimMat = new THREE.MeshStandardMaterial({ color: 0x0a1829, metalness: 0.84, roughness: 0.28, envMapIntensity: 0.26, side: THREE.DoubleSide });
- const topRimMesh = new THREE.Mesh(topRimGeo, topRimMat);
- topRimMesh.rotation.x = -Math.PI / 2;
- topRimMesh.position.y = 0.002;
- pedestalGroup.add(topRimMesh);
+ // Under-Base Cooling Fins (showCoolingFins = true) & Recessed Under-Reactor (showUnderReactor = true)
+ const finGeo = new THREE.BoxGeometry(0.022, 0.032, 0.14);
+ for (let fi = 0; fi < 16; fi++) {
+ const fang = (fi / 16) * Math.PI * 2;
+ const fin = new THREE.Mesh(finGeo, armorMat);
+ fin.position.set(Math.cos(fang) * 0.91, -0.042, Math.sin(fang) * 0.91);
+ fin.rotation.y = -fang + Math.PI / 2;
+ pedestalGroup.add(fin);
+ }
+ const initHex = overdriveMode3D ? 0xff1e56 : (AURA_COLORS[currentAuraState] || PEDESTAL_READY_HEX);
+ const initSecHex = overdriveMode3D ? 0xfbbf24 : PEDESTAL_SECONDARY_HEX;
+ pedestalReactorMat = new THREE.MeshBasicMaterial({
+ color: initHex, transparent: true, opacity: 0.42,
+ blending: THREE.AdditiveBlending, depthWrite: false
+ });
+ const underReactor = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.016, 8, 48), pedestalReactorMat);
+ underReactor.rotation.x = Math.PI / 2;
+ underReactor.position.y = -0.046;
+ pedestalGroup.add(underReactor);
 
  // 1B. Zero-GC Dual AO Contact Shadows (Pedestal Ground Shadow + Dual Foot Shadow)
  const pedShadowMat = new THREE.MeshBasicMaterial({ map: createContactShadowTex('pedestal'), transparent: true, opacity: 0.94, blending: THREE.NormalBlending, depthWrite: false });
- const pedShadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.50, 2.50), pedShadowMat);
+ const pedShadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.58, 2.58), pedShadowMat);
  pedShadowMesh.rotation.x = -Math.PI / 2;
  pedShadowMesh.position.y = -0.056;
  pedestalGroup.add(pedShadowMesh);
 
- const footShadowMat = new THREE.MeshBasicMaterial({ map: createContactShadowTex('foot'), transparent: true, opacity: 0.82, blending: THREE.NormalBlending, depthWrite: false });
+ const footShadowMat = new THREE.MeshBasicMaterial({ map: createContactShadowTex('foot'), transparent: true, opacity: 0.84, blending: THREE.NormalBlending, depthWrite: false });
  const footShadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.65), footShadowMat);
  footShadowMesh.rotation.x = -Math.PI / 2;
  footShadowMesh.position.y = 0.003;
  pedestalGroup.add(footShadowMesh);
 
- const initHex = overdriveMode3D ? 0xff1e56 : (AURA_COLORS[currentAuraState] || PEDESTAL_READY_HEX);
-
- // 2. Main 8-Segment Cyan-Ice Light Ring (1.76 x 1.76m at Y = 0.008)
- const mainGeo = new THREE.PlaneGeometry(1.76, 1.76);
+ // 2. Ring 1 (Outer 12-Segment Ring: y=0.008, CCW -1, speed=0.14*0.45, brightness=0.95)
  pedestalMainMat = new THREE.MeshBasicMaterial({
- map: createMainRingCanvasTex(),
- color: initHex,
- transparent: true,
- opacity: 0.94,
- blending: THREE.AdditiveBlending,
- depthWrite: false
+ map: createMainRingCanvasTex(), color: initHex,
+ transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false
  });
- const mainMesh = new THREE.Mesh(mainGeo, pedestalMainMat);
- mainMesh.rotation.x = -Math.PI / 2;
- mainMesh.position.y = 0.008;
- pedestalGroup.add(mainMesh);
+ pedestalRing1Mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.76, 1.76), pedestalMainMat);
+ pedestalRing1Mesh.rotation.x = -Math.PI / 2;
+ pedestalRing1Mesh.position.y = 0.008;
+ pedestalGroup.add(pedestalRing1Mesh);
 
- // 3. Rotating second tech ring (1.58 x 1.58m at Y = 0.014)
- const techGeo = new THREE.PlaneGeometry(1.58, 1.58);
+ // 3. Ring 2 (Middle Radar Scale Ring: y=0.013, CW +1, speed=0.28*0.45, opacity=0.90)
  pedestalTechMat = new THREE.MeshBasicMaterial({
- map: createTechRingCanvasTex(),
- color: overdriveMode3D ? 0xfbbf24 : initHex,
- transparent: true,
- opacity: 0.78,
- blending: THREE.AdditiveBlending,
- depthWrite: false
+ map: createTechRingCanvasTex(), color: initSecHex,
+ transparent: true, opacity: 0.90, blending: THREE.AdditiveBlending, depthWrite: false
  });
- pedestalTechMesh = new THREE.Mesh(techGeo, pedestalTechMat);
+ pedestalTechMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.52, 1.52), pedestalTechMat);
  pedestalTechMesh.rotation.x = -Math.PI / 2;
- pedestalTechMesh.position.y = 0.014;
+ pedestalTechMesh.position.y = 0.013;
  pedestalGroup.add(pedestalTechMesh);
 
- // 4. Holographic Vertical Data/Matrix Streaks Cylinder (h = 1.35m at y = 0.68m, scrolling upward in renderTick)
- const curtainGeo = new THREE.CylinderGeometry(0.84, 0.80, 1.35, 64, 1, true);
+ // 4. Ring 3 (Inner Focus Ring: y=0.017, CCW -1, speed=0.44*0.45, brightness=1.15)
+ pedestalRing3Mat = new THREE.MeshBasicMaterial({
+ map: createInnerFocusRingCanvasTex(), color: initHex,
+ transparent: true, opacity: 0.96, blending: THREE.AdditiveBlending, depthWrite: false
+ });
+ pedestalRing3Mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.18, 1.18), pedestalRing3Mat);
+ pedestalRing3Mesh.rotation.x = -Math.PI / 2;
+ pedestalRing3Mesh.position.y = 0.017;
+ pedestalGroup.add(pedestalRing3Mesh);
+
+ // 5. Vertical 0/1 Data Streams with Separate Static alphaMap (streamHeight=1.70, y=0.85, streamOpacity=0.24)
+ const curtainGeo = new THREE.CylinderGeometry(0.84, 0.80, 1.70, 48, 1, true);
  pedestalCurtainTex = createCurtainCanvasTex();
+ pedestalCurtainAlphaTex = createCurtainStaticAlphaTex();
  pedestalCurtainMat = new THREE.MeshBasicMaterial({
  map: pedestalCurtainTex,
- color: initHex,
+ alphaMap: pedestalCurtainAlphaTex,
+ color: initSecHex,
  transparent: true,
- opacity: 0.42,
+ opacity: 0.24,
  blending: THREE.AdditiveBlending,
  depthWrite: false,
  side: THREE.DoubleSide
  });
  const curtainMesh = new THREE.Mesh(curtainGeo, pedestalCurtainMat);
- curtainMesh.position.y = 0.68;
+ curtainMesh.position.y = 0.85;
  pedestalGroup.add(curtainMesh);
 
- // 5. Rising vertical digital light particles around pedestal outer rim (110 pts Zero-GC TypedArray)
- const P_COUNT = 110;
+ // 6. Zero-GC Rising Digital Light Particles (120 pts, size=0.014, opacity=0.80)
+ const P_COUNT = 120;
  pedestalPointsPos = new Float32Array(P_COUNT * 3);
  pedestalPointsSpeed = new Float32Array(P_COUNT);
  for (let i = 0; i < P_COUNT; i++) {
  const ang = (i / P_COUNT) * Math.PI * 2 + (i % 7) * 0.17;
- const rad = 0.68 + ((i * 37) % 100) / 100 * 0.18;
+ const rad = 0.66 + ((i * 37) % 100) / 100 * 0.20;
  pedestalPointsPos[i * 3] = Math.cos(ang) * rad;
- pedestalPointsPos[i * 3 + 1] = ((i * 53) % 100) / 100 * 1.55;
+ pedestalPointsPos[i * 3 + 1] = ((i * 53) % 100) / 100 * 1.66;
  pedestalPointsPos[i * 3 + 2] = Math.sin(ang) * rad;
- pedestalPointsSpeed[i] = 0.20 + ((i * 29) % 100) / 100 * 0.30;
+ pedestalPointsSpeed[i] = 0.18 + ((i * 29) % 100) / 100 * 0.26;
  }
  const ptsGeo = new THREE.BufferGeometry();
  ptsGeo.setAttribute('position', new THREE.BufferAttribute(pedestalPointsPos, 3));
  pedestalPointsMat = new THREE.PointsMaterial({
- color: initHex,
- size: 0.024,
+ color: initSecHex,
+ size: 0.014,
  transparent: true,
- opacity: 0.78,
+ opacity: 0.80,
  blending: THREE.AdditiveBlending,
  depthWrite: false
  });
@@ -3764,6 +4011,8 @@ const Stage3DController = (() => {
  stageSubjectGroup.position.set(0, nextType === 'wardrobe' ? 0.84 : 0.90, 0);
  if (pedestalMainMat) pedestalMainMat.color.setHex(hex);
  if (pedestalTechMat) pedestalTechMat.color.setHex(hex);
+ if (pedestalRing3Mat) pedestalRing3Mat.color.setHex(hex);
+ if (pedestalReactorMat) pedestalReactorMat.color.setHex(hex);
  if (pedestalPointsMat) pedestalPointsMat.color.setHex(hex);
  if (pedestalLight) pedestalLight.color.setHex(hex);
  if (nextType === 'wardrobe') {
@@ -3778,23 +4027,18 @@ const Stage3DController = (() => {
  function disposeBackdropAndPedestal() {
  if (pedestalGroup) {
  if (scene) scene.remove(pedestalGroup);
- pedestalGroup.traverse((obj) => {
- if (obj.isMesh || obj.isPoints) {
- if (obj.geometry) obj.geometry.dispose();
- const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
- mats.forEach((m) => {
- if (!m) return;
- if (m.map && typeof m.map.dispose === 'function') m.map.dispose();
- if (typeof m.dispose === 'function') m.dispose();
- });
- }
- });
+ disposeGroupResources(pedestalGroup);
  pedestalGroup = null;
+ pedestalRing1Mesh = null;
  pedestalMainMat = null;
  pedestalTechMesh = null;
  pedestalTechMat = null;
+ pedestalRing3Mesh = null;
+ pedestalRing3Mat = null;
+ pedestalReactorMat = null;
  pedestalCurtainMat = null;
  pedestalCurtainTex = null;
+ pedestalCurtainAlphaTex = null;
  pedestalPoints = null;
  pedestalPointsMat = null;
  pedestalPointsPos = null;
@@ -3835,6 +4079,10 @@ const Stage3DController = (() => {
  if (envRT) {
  try { envRT.dispose(); } catch (_) {}
  envRT = null;
+ }
+ if (obsidianBumpTex) {
+ try { obsidianBumpTex.dispose(); } catch (_) {}
+ obsidianBumpTex = null;
  }
  if (holoMatCache) {
  try { holoMatCache.dispose(); } catch (_) {}
@@ -3954,7 +4202,7 @@ const Stage3DController = (() => {
  renderer.setPixelRatio(initDpr);
  renderer.shadowMap.enabled = Boolean(appliedGraphicSpec.shadows);
  renderer.setSize(w, h);
- renderer.setClearColor(0x051020, 1);
+ renderer.setClearColor(0x03070f, 1);
 
  mountEl.innerHTML = '';
  mountEl.appendChild(renderer.domElement);
@@ -3995,7 +4243,7 @@ const Stage3DController = (() => {
  });
 
  scene = new THREE.Scene();
- // V3.3.16 Dark Industrial Cyber Chamber: Deep Chamber Tone + FogExp2 + Modular 3D Chamber + Dark Grate Floor
+ // V3.3.17 Master Cyber Chamber: Deep Chamber Tone + FogExp2 + Modular 3D Chamber + PBR Grate Floor
  scene.background = new THREE.Color(0x03070f);
  scene.fog = new THREE.FogExp2(0x030810, 0.052);
  buildCyberLabBackdropTexture(w, h);
@@ -4030,21 +4278,21 @@ const Stage3DController = (() => {
  fillLight.position.set(-2.4, 1.8, 2.2);
  scene.add(fillLight);
 
- // Layer 4 (V3.3.16): Dual Cyan Rim Lights (Left & Right) + Anti-Hotspot Pedestal Up-Light (0, 0.18, 0.06)
- rimLight = new THREE.DirectionalLight(0x38bdf8, presetCfg.rimInt * 0.55);
+ // Layer 4 (V3.3.17): Dual listening_blue Rim Lights (1.35) + Anti-Hotspot Pedestal Light (0, 0.36, -0.05, 0.55)
+ rimLight = new THREE.DirectionalLight(0x60a5fa, presetCfg.rimInt * 0.35);
  rimLight.position.set(0, 2.5, -2.6);
  scene.add(rimLight);
 
- rimLightLeft = new THREE.DirectionalLight(0x00e5ff, presetCfg.rimInt * 0.85);
+ rimLightLeft = new THREE.DirectionalLight(0x3b82f6, presetCfg.rimInt);
  rimLightLeft.position.set(-2.2, 1.9, -1.6);
  scene.add(rimLightLeft);
 
- rimLightRight = new THREE.DirectionalLight(0x38bdf8, presetCfg.rimInt * 0.85);
+ rimLightRight = new THREE.DirectionalLight(0x60a5fa, presetCfg.rimInt);
  rimLightRight.position.set(2.2, 1.9, -1.6);
  scene.add(rimLightRight);
 
- pedestalLight = new THREE.PointLight(AURA_COLORS[currentAuraState] || 0x00e5ff, presetCfg.pedestalBase, 2.4, 2);
- pedestalLight.position.set(0, 0.18, 0.06);
+ pedestalLight = new THREE.PointLight(AURA_COLORS[currentAuraState] || 0x3b82f6, presetCfg.pedestalBase, 2.4, 2);
+ pedestalLight.position.set(0, 0.36, -0.05);
  scene.add(pedestalLight);
 
  // Block 2: 3D Grounded Holographic Pedestal at Y = 0.00
@@ -4118,9 +4366,9 @@ const Stage3DController = (() => {
  if (hemiLight) hemiLight.intensity = p.hemiInt;
  if (keyLight) keyLight.intensity = p.keyInt;
  if (fillLight) fillLight.intensity = p.fillInt;
- if (rimLight) rimLight.intensity = p.rimInt * 0.55;
- if (rimLightLeft) rimLightLeft.intensity = p.rimInt * 0.85;
- if (rimLightRight) rimLightRight.intensity = p.rimInt * 0.85;
+ if (rimLight) rimLight.intensity = p.rimInt * 0.35;
+ if (rimLightLeft) rimLightLeft.intensity = p.rimInt;
+ if (rimLightRight) rimLightRight.intensity = p.rimInt;
  if (pedestalLight) pedestalLight.intensity = p.pedestalBase;
  if (bloomPass) {
  bloomPass.strength = p.bloomStrength;
@@ -4177,16 +4425,18 @@ const Stage3DController = (() => {
 
  function syncAuraColor(stateName) {
  currentAuraState = stateName || 'ready';
- const mainHex = overdriveMode3D ? 0xff1e56 : (AURA_COLORS[currentAuraState] || 0x38bdf8);
- const accentHex = overdriveMode3D ? 0xfbbf24 : mainHex;
+ const mainHex = overdriveMode3D ? 0xff1e56 : (AURA_COLORS[currentAuraState] || PEDESTAL_READY_HEX);
+ const secHex = overdriveMode3D ? 0xfbbf24 : (currentAuraState === 'ready' ? PEDESTAL_SECONDARY_HEX : mainHex);
  if (pedestalLight && THREE) pedestalLight.color.setHex(mainHex);
- if (rimLight && THREE) rimLight.color.setHex(overdriveMode3D ? 0xfbbf24 : 0x60c8ff);
- if (rimLightLeft && THREE) rimLightLeft.color.setHex(overdriveMode3D ? 0xff1e56 : 0x00e5ff);
- if (rimLightRight && THREE) rimLightRight.color.setHex(overdriveMode3D ? 0xfbbf24 : 0x38bdf8);
+ if (rimLight && THREE) rimLight.color.setHex(overdriveMode3D ? 0xfbbf24 : PEDESTAL_SECONDARY_HEX);
+ if (rimLightLeft && THREE) rimLightLeft.color.setHex(overdriveMode3D ? 0xff1e56 : PEDESTAL_READY_HEX);
+ if (rimLightRight && THREE) rimLightRight.color.setHex(overdriveMode3D ? 0xfbbf24 : PEDESTAL_SECONDARY_HEX);
  if (pedestalMainMat && THREE) pedestalMainMat.color.setHex(mainHex);
- if (pedestalTechMat && THREE) pedestalTechMat.color.setHex(accentHex);
- if (pedestalCurtainMat && THREE) pedestalCurtainMat.color.setHex(mainHex);
- if (pedestalPointsMat && THREE) pedestalPointsMat.color.setHex(accentHex);
+ if (pedestalTechMat && THREE) pedestalTechMat.color.setHex(secHex);
+ if (pedestalRing3Mat && THREE) pedestalRing3Mat.color.setHex(mainHex);
+ if (pedestalReactorMat && THREE) pedestalReactorMat.color.setHex(mainHex);
+ if (pedestalCurtainMat && THREE) pedestalCurtainMat.color.setHex(secHex);
+ if (pedestalPointsMat && THREE) pedestalPointsMat.color.setHex(secHex);
  }
 
  function setOverdriveMode(on) {
@@ -4294,44 +4544,52 @@ const Stage3DController = (() => {
  modelRoot.position.y = modelBaseY;
  }
 
- // Block 2: Rotate 3D tech ring (0.25 rad/s) & sync pedestal/curtain opacity with Audio RMS
- if (pedestalTechMesh) {
- pedestalTechMesh.rotation.z += dt * 0.25;
- }
- if (pedestalMainMat) {
- pedestalMainMat.opacity = Math.min(1.0, 0.84 + currentPulse * 0.16);
- }
- if (pedestalCurtainTex) {
- pedestalCurtainTex.offset.y -= dt * 0.14;
- }
- if (pedestalCurtainMat) {
- pedestalCurtainMat.opacity = Math.min(0.62, 0.36 + currentPulse * 0.22 + Math.sin(t * 1.8) * 0.03);
- }
+ // V3.3.17 Asset 01: 3-Tier Counter-Rotating Rings (globalSpeed=0.45: R1 CCW 0.14, R2 CW 0.28, R3 CCW 0.44)
+ const gSpd = 0.45;
+ if (pedestalRing1Mesh) pedestalRing1Mesh.rotation.z -= dt * 0.14 * gSpd;
+ if (pedestalTechMesh) pedestalTechMesh.rotation.z += dt * 0.28 * gSpd;
+ if (pedestalRing3Mesh) pedestalRing3Mesh.rotation.z -= dt * 0.44 * gSpd;
+ const pedPulse = Math.sin(t * 3.2) * 0.16;
+ if (pedestalMainMat) pedestalMainMat.opacity = Math.min(1.0, Math.max(0.55, 0.95 * (1 + pedPulse * 0.5) + currentPulse * 0.14));
+ if (pedestalTechMat) pedestalTechMat.opacity = Math.min(1.0, Math.max(0.55, 0.90 * (1 + pedPulse * 0.45) + currentPulse * 0.12));
+ if (pedestalRing3Mat) pedestalRing3Mat.opacity = Math.min(1.0, Math.max(0.60, 0.96 * (1 + pedPulse * 0.55) + currentPulse * 0.12));
+ if (pedestalReactorMat) pedestalReactorMat.opacity = Math.min(0.72, 0.40 + pedPulse * 0.35 + currentPulse * 0.20);
+ if (pedestalCurtainTex) pedestalCurtainTex.offset.y -= dt * 0.14;
+ if (pedestalCurtainMat) pedestalCurtainMat.opacity = Math.min(0.42, 0.24 + currentPulse * 0.14 + Math.sin(t * 2.0) * 0.02);
 
- // Sync Anti-Hotspot Pedestal Up-Light & Dual Cyan Rim Lights with Audio RMS pulse
+ // Sync Anti-Hotspot Pedestal Light (RMS boost capped <= +0.35) & Dual listening_blue Rim Lights
  const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.cyber_night;
- if (pedestalLight) pedestalLight.intensity = p.pedestalBase + currentPulse * 0.65;
- if (rimLight) rimLight.intensity = p.rimInt * 0.55 + currentPulse * 0.30;
- if (rimLightLeft) rimLightLeft.intensity = p.rimInt * 0.85 + currentPulse * 0.38;
- if (rimLightRight) rimLightRight.intensity = p.rimInt * 0.85 + currentPulse * 0.38;
+ if (pedestalLight) pedestalLight.intensity = p.pedestalBase + Math.min(0.35, currentPulse * 0.35);
+ if (rimLight) rimLight.intensity = p.rimInt * 0.35 + currentPulse * 0.20;
+ if (rimLightLeft) rimLightLeft.intensity = p.rimInt + currentPulse * 0.28;
+ if (rimLightRight) rimLightRight.intensity = p.rimInt + currentPulse * 0.28;
 
- // Block 3: Animate rising vertical digital particles (110 pts Zero-GC TypedArray update)
+ // V3.3.17 Asset 01: Rising Digital Light Particles (120 pts Zero-GC TypedArray)
  if (pedestalPoints && pedestalPointsPos && pedestalPointsSpeed) {
  const pCount = pedestalPointsSpeed.length;
  for (let i = 0; i < pCount; i++) {
- let py = pedestalPointsPos[i * 3 + 1] + pedestalPointsSpeed[i] * dt * (1 + currentPulse * 1.4);
- if (py > 1.55) py = 0.02;
+ let py = pedestalPointsPos[i * 3 + 1] + pedestalPointsSpeed[i] * dt * (1 + currentPulse * 1.2);
+ if (py > 1.68) py = 0.02;
  pedestalPointsPos[i * 3 + 1] = py;
  }
  pedestalPoints.geometry.attributes.position.needsUpdate = true;
  }
- // V3.3.16 Smooth 60fps continuous rotation & Zero-GC Stasis Bubbles (36 pts/capsule)
+ // V3.3.17 Asset 02: Pure Stasis 80 Bubbles/Capsule, Mist Swirl (0.08), Emitter Rings (0.35), Scanner (0.75)
+ const capPulse = Math.sin(t * 3.4) * 0.18;
  ['capsule_left', 'capsule_right'].forEach((ck, ci) => {
  const cn = capsuleNodes[ck];
  if (!cn) return;
- if (cn.anchor) {
- cn.anchor.rotation.y += (ci === 0 ? 0.48 : -0.62) * dt;
- cn.anchor.position.y = 1.03 + (ci === 0 ? Math.sin(t * 1.9) : Math.cos(t * 2.1)) * 0.025;
+ if (cn.anchor && cn.anchor.children.length > 0) {
+ cn.anchor.rotation.y += (ci === 0 ? 0.55 : -0.55) * dt;
+ cn.anchor.position.y = 1.03 + (ci === 0 ? Math.sin(t * 1.9) : Math.cos(t * 2.1)) * 0.022;
+ }
+ if (cn.mistTex) cn.mistTex.offset.x += dt * 0.08 * (ci === 0 ? 1 : -1);
+ if (cn.baseRing) cn.baseRing.rotation.z += dt * 0.35 * (ci === 0 ? 1 : -1);
+ if (cn.topRing) cn.topRing.rotation.z -= dt * 0.35 * (ci === 0 ? 1 : -1);
+ if (cn.ringMat) cn.ringMat.opacity = Math.min(1.0, 0.86 + capPulse * 0.40);
+ if (cn.topRingMat) cn.topRingMat.opacity = Math.min(1.0, 0.78 + capPulse * 0.35);
+ if (cn.scannerRing) {
+ cn.scannerRing.position.y = 1.03 + Math.sin(t * 0.75 + ci * Math.PI) * 0.76;
  }
  if (cn.bubbles && cn.bubblesPos && cn.bubblesSpeed) {
  const bLen = cn.bubblesSpeed.length;
@@ -5268,7 +5526,7 @@ window.FallbackVoice = FallbackVoice;
 /* --- MODULE 8: PERSONAL ASSISTANT CORE, NOTES, SCHEDULE & HOME ISOLATION --- */
 let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
 const appNotifications = [
- { ts: formatClockHMS(), text: 'NIRA V3.3.16 Dark Industrial Cyber Chamber, Stasis Capsules & Armored Stage (VC 34) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
+ { ts: formatClockHMS(), text: 'NIRA V3.3.17 Master Cyber Chamber, 3-Ring Pedestal & Pure Stasis Capsules (VC 35) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
 ];
 
 function addLog(text, type, lat) {
@@ -5416,7 +5674,7 @@ function tryOfflineConversationalReply(text) {
  const t = text.trim(), h = new Date().getHours(), owner = getOwnerDisplayName();
  if (/(สวัสดี|หวัดดี|ฮัลโหล|อรุณสวัสดิ์|สบายดีไหม|อยู่ไหม|นิร่า)/i.test(t) || /^(hi|hello)\b/i.test(t)) {
  const rep = currentLang === 'en-US'
- ? 'Hello ' + owner + '. NIRA V3.3.16 is ready—would you like a daily briefing, note, or schedule update?'
+ ? 'Hello ' + owner + '. NIRA V3.3.17 is ready—would you like a daily briefing, note, or schedule update?'
  : (h < 12 ? 'สวัสดีตอนเช้าค่ะ ' : (h < 17 ? 'สวัสดีตอนบ่ายค่ะ ' : 'สวัสดีตอนเย็นค่ะ ')) + owner + ' ดิฉันพร้อมดูแลแล้วค่ะ ให้ช่วยบรีฟงาน จดโน้ต หรือดูตารางนัดหมายดีคะ';
  addLog(rep, 'nira'); FallbackVoice.speak(rep); return true;
  }
@@ -5621,7 +5879,7 @@ function openSettings() {
  document.getElementById('cfgChatId').value = NiraVault.get('nira_chat_id', '');
  document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '');
  document.getElementById('vaultStatusInfo').innerHTML =
- '<b>Build:</b> NIRA V3.3.16 Dark Industrial Cyber Chamber & Stasis Capsules (VC 34)<br>' +
+ '<b>Build:</b> NIRA V3.3.17 Master Cyber Chamber, 3-Ring Pedestal & Pure Stasis Capsules (VC 35)<br>' +
  '<b>Whitelist:</b> <code>' + escapeHtml(SecurityGuard.getMaskedAdminChatId()) + '</code> | <b>2FA PIN:</b> ' + (SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set') + '<br>' +
  '<b>Dormant Trading Keys Preserved:</b> ' + NiraVault.countDormantTradingKeys() + ' keys (คงเดิม 100% ห้ามลบทิ้ง)';
  document.getElementById('settingsModal').classList.add('open');
@@ -5652,7 +5910,7 @@ async function saveSettings() {
  updateTopGreeting();
  if (lang !== currentLang) await setLanguage(lang, false);
  else if (LiveVoiceEngine.isActive()) await LiveVoiceEngine.rebindLanguageLive();
- showToast('✓ บันทึกการตั้งค่า V3.3.16 (VC 34) ลง 3-Layer Vault แล้วค่ะ');
+ showToast('✓ บันทึกการตั้งค่า V3.3.17 (VC 35) ลง 3-Layer Vault แล้วค่ะ');
 }
 function openNotifications() {
  const list = document.getElementById('notifList');
@@ -5707,8 +5965,8 @@ function updateNetworkStatus() {
  document.getElementById('btnLiveToggle').classList.toggle('offline', !on);
 }
 
-/* --- MODULE 9: BOOTSTRAP NIRA V3.3.16 (VERSION CODE 34 | CYBER CHAMBER + STASIS CAPSULES + LORE) --- */
-(async function bootstrapNiraV3316() {
+/* --- MODULE 9: BOOTSTRAP NIRA V3.3.17 (VERSION CODE 35 | MASTER CYBER CHAMBER + 3-RINGS + LORE) --- */
+(async function bootstrapNiraV3317() {
  const wm = document.getElementById('welcomeMeta');
  if (wm) wm.innerHTML = buildMetaHtml(null);
 
@@ -5759,4 +6017,4 @@ function updateNetworkStatus() {
 <script src="./nira_story_lore.js"></script>
 </body>
 </html>
-<!-- EOF_VERIFIED: index_V3.3.16.html -->
+<!-- EOF_VERIFIED: index_V3.3.17.html -->
