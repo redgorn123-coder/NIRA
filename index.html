@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%230d1d33'/%3E%3Cstop offset='100%25' stop-color='%23060b14'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='50' fill='none' stroke='%2338bdf8' stroke-width='4.5'/%3E%3Cellipse cx='64' cy='96' rx='36' ry='10' fill='none' stroke='%2310b981' stroke-width='3.5'/%3E%3Ccircle cx='64' cy='50' r='16' fill='none' stroke='%237dd3fc' stroke-width='3.5'/%3E%3C/svg%3E">
-<title>NIRA V3.3.18 — True-PBR Metal, Custom PMREM &amp; Cyber Lab Architecture</title>
+<title>NIRA V3.3.19 — Lean True-PBR Chamber &amp; Thermal Guard</title>
 <script type="importmap">
 {
  "imports": {
@@ -20,10 +20,10 @@
 </script>
 <style>
 /* ============================================================================
- * NIRA V3.3.18 — TRUE-PBR METAL, CUSTOM CYBER-LAB PMREM & ARCHITECTURE (VERSION CODE 36)
- * Ref Design: 7297.png / V3.3.18 True-PBR Metal Spec (Sobel Normal + High-Contrast Roughness + Lightbox PMREM)
- * Directive: NIRA-SPEC-2026-V33-18-TRUE-PBR-CHAMBER-01 (Single-Track PWA Surgical Patch)
- * Upgraded From: index_V3.3.17.html (VC 35 -> VC 36 | True-PBR Gunmetal + 3-Bay Bulkhead + Left Drawer UI Polish)
+ * NIRA V3.3.19 — DEAD-CODE PRUNING & LEAN GPU THERMAL OPTIMIZATION (VERSION CODE 37)
+ * Ref Design: 7297.png / V3.3.19 Lean True-PBR Spec (InstancedMesh + Half-Res Bloom + DRS + Smart Idle + Thermal Guard)
+ * Directive: NIRA-SPEC-2026-V33-19-CODE-PRUNE-LEAN-GPU-01 (Single-Track PWA Surgical Patch)
+ * Upgraded From: index_V3.3.18.html (VC 36 -> VC 37 | Dead-Code Pruned + 0 MB 3D Moods + Lean GPU/Thermal)
  * ============================================================================ */
 :root {
  --bg-core: #060b14;
@@ -103,7 +103,7 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 .top-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
 .icon-circle-btn {
  width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
- background: var(--glass-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+ background: rgba(8, 18, 34, 0.80);
  border: 1px solid var(--glass-border); color: var(--txt);
  display: flex; align-items: center; justify-content: center; cursor: pointer;
  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35); transition: transform 0.15s, border-color 0.2s;
@@ -149,8 +149,7 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 .live-capsule {
  display: inline-flex; align-items: center; gap: 5px;
  padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.42);
- background: linear-gradient(135deg, rgba(14, 42, 74, 0.85), rgba(10, 26, 48, 0.88));
- backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+ background: rgba(8, 18, 34, 0.80);
  color: #e0f2fe; font-size: 11px; font-weight: 700; cursor: pointer;
  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.38), inset 0 0 10px rgba(56, 189, 248, 0.14);
  transition: all 0.2s ease; white-space: nowrap;
@@ -185,14 +184,6 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
  overflow: hidden; z-index: 5; touch-action: pan-y;
  background: radial-gradient(ellipse 90% 62% at 50% 34%, rgba(16, 48, 86, 0.88) 0%, rgba(7, 19, 38, 0.94) 56%, #030914 100%);
 }
-.stage-ambient-glow {
- position: absolute; bottom: calc(158px + var(--bottom-clearance) + var(--safe-bottom)); left: 50%;
- transform: translateX(-50%) scale(calc(1 + var(--aura-pulse) * 0.14));
- width: min(84vw, 350px); height: min(84vw, 350px); border-radius: 50%;
- background: radial-gradient(circle, rgba(var(--aura-rgb), calc(0.20 + var(--aura-pulse) * 0.22)) 0%, rgba(56, 189, 248, 0.08) 46%, transparent 72%);
- pointer-events: none; z-index: 1; transition: background 0.3s ease;
-}
-
 /* Stage Mini Controls (360° Spin / Reset) */
 .stage-tools {
  position: absolute; top: 8px; right: 14px; z-index: 14;
@@ -201,38 +192,12 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 .stage-pill-btn {
  display: inline-flex; align-items: center; gap: 5px;
  padding: 5px 10px; border-radius: 999px;
- background: rgba(10, 22, 40, 0.56); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+ background: rgba(8, 18, 34, 0.80);
  border: 1px solid rgba(125, 211, 252, 0.24); color: #bae6fd;
  font-size: 10px; font-weight: 600; cursor: pointer; transition: all 0.18s;
 }
 .stage-pill-btn.active { background: rgba(56, 189, 248, 0.22); border-color: var(--cyan); color: #fff; }
 .stage-pill-btn:active { transform: scale(0.95); }
-
-/* Grounded Glowing Oval Pedestal (#avatarPedestal) */
-.avatar-pedestal {
- position: absolute; bottom: calc(144px + var(--bottom-clearance) + var(--safe-bottom));
- left: 50%; transform: translateX(-50%);
- width: min(74vw, 300px); height: 56px; pointer-events: none; z-index: 2;
-}
-.pedestal-outer-ring {
- position: absolute; inset: 0; border-radius: 50%;
- background: radial-gradient(ellipse at center, rgba(var(--aura-rgb), calc(0.32 + var(--aura-pulse) * 0.28)) 0%, rgba(56, 189, 248, 0.12) 52%, transparent 75%);
- border: 1.5px solid rgba(var(--aura-rgb), calc(0.68 + var(--aura-pulse) * 0.3));
- box-shadow: 0 0 calc(20px + var(--aura-pulse) * 22px) rgba(var(--aura-rgb), 0.55),
- inset 0 0 18px rgba(var(--aura-rgb), 0.35);
- transition: border-color 0.25s, box-shadow 0.18s;
-}
-.pedestal-inner-ring {
- position: absolute; inset: 10px 24px; border-radius: 50%;
- border: 1px solid rgba(186, 230, 253, 0.45);
- box-shadow: inset 0 0 14px rgba(56, 189, 248, 0.35);
-}
-.pedestal-core-shadow {
- position: absolute; left: 50%; top: 50%; width: 52%; height: 22px;
- transform: translate(-50%, -50%); border-radius: 50%;
- background: radial-gradient(ellipse at center, rgba(2, 6, 14, 0.85) 0%, transparent 75%);
- transition: transform 0.08s linear;
-}
 
 /* 360° Modular Avatar Rotator */
 .avatar-rotator {
@@ -262,50 +227,6 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
  z-index: 3;
  filter: drop-shadow(0 0 calc(12px + var(--aura-pulse) * 16px) rgba(var(--aura-rgb), 0.48));
 }
-/* Hologram Base Layer (Visible on Incomplete Zones < 30/30) */
-.avatar-img.holo-layer {
- z-index: 2;
- filter: grayscale(100%) sepia(100%) hue-rotate(162deg) saturate(3.1) brightness(1.18)
- drop-shadow(0 0 14px rgba(56, 189, 248, 0.65));
- opacity: 0.72;
-}
-.avatar-stage.is-solid .avatar-img.holo-layer,
-.avatar-stage.is-solid .holo-capsule-field,
-.avatar-stage.is-solid .holo-zone-nodes { opacity: 0; pointer-events: none; }
-
-/* Translucent Hologram Capsule & Scanlines */
-.holo-capsule-field {
- position: absolute; inset: 4% 12% 2% 12%; z-index: 4; border-radius: 140px 140px 36px 36px;
- border: 1px solid rgba(56, 189, 248, 0.32);
- background: linear-gradient(180deg, rgba(56, 189, 248, 0.12) 0%, rgba(56, 189, 248, 0.03) 50%, rgba(56, 189, 248, 0.14) 100%),
- repeating-linear-gradient(0deg, rgba(125, 211, 252, 0.09) 0px, rgba(125, 211, 252, 0.09) 1.5px, transparent 1.5px, transparent 5px);
- box-shadow: inset 0 0 28px rgba(56, 189, 248, 0.18), 0 0 22px rgba(56, 189, 248, 0.15);
- pointer-events: none; overflow: hidden; transition: opacity 0.45s ease;
-}
-.holo-capsule-field::after {
- content: ""; position: absolute; left: 0; right: 0; height: 22%;
- background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.28), transparent);
- animation: holoScan 3.2s linear infinite;
-}
-@keyframes holoScan { 0% { top: -25%; } 100% { top: 105%; } }
-
-/* 5-Zone Blinking Assembly Nodes */
-.holo-zone-nodes { position: absolute; inset: 0; z-index: 5; pointer-events: none; transition: opacity 0.35s; }
-.zone-node {
- position: absolute; width: 10px; height: 10px; border-radius: 50%;
- background: #7dd3fc; border: 2px solid #fff;
- box-shadow: 0 0 12px var(--cyan), 0 0 22px var(--cyan);
- animation: nodeBlink 1.3s ease-in-out infinite;
- transform: translate(-50%, -50%);
-}
-.zone-node.done { opacity: 0; animation: none; }
-.zone-node[data-zone="head"] { top: 16%; left: 50%; }
-.zone-node[data-zone="torso"] { top: 38%; left: 50%; }
-.zone-node[data-zone="leftArm"] { top: 43%; left: 32%; }
-.zone-node[data-zone="rightArm"] { top: 43%; left: 68%; }
-.zone-node[data-zone="legs"] { top: 74%; left: 50%; }
-@keyframes nodeBlink { 0%,100% { transform: translate(-50%,-50%) scale(0.85); opacity: 0.45; } 50% { transform: translate(-50%,-50%) scale(1.25); opacity: 1; } }
-
 /* 30/30 Unlock Light Burst Animation */
 .unlock-burst {
  position: absolute; left: 50%; top: 50%; width: 20px; height: 20px;
@@ -327,11 +248,7 @@ body.state-alert .ambient-aura-edge { animation: alertPulse 1.4s ease-in-out inf
 .avatar-3d-mount.active { display: block; }
 .avatar-3d-mount canvas { width: 100% !important; height: 100% !important; display: block; outline: none; }
 .avatar-stage.is-3d-active .avatar-figure-box > .avatar-img,
-.avatar-stage.is-3d-active .holo-capsule-field,
-.avatar-stage.is-3d-active .holo-zone-nodes,
-.avatar-stage.is-3d-active .avatar-fallback,
-.avatar-stage.is-3d-active .avatar-pedestal,
-.avatar-stage.is-3d-active .stage-ambient-glow { opacity: 0; pointer-events: none; }
+.avatar-stage.is-3d-active .avatar-fallback { opacity: 0; pointer-events: none; }
 /* V3.3.9 Patch 1: Lock .avatar-figure-box in 3D mode (disable 2.5D transform & gentleBreath) */
 .avatar-stage.is-3d-active .avatar-figure-box {
  animation: none !important;
@@ -358,7 +275,7 @@ body.vp-wide .bottom-drawer { left: 50%; right: auto; transform: translateX(-50%
 .stage-3d-badge {
  position: absolute; top: 8px; left: 14px; z-index: 14;
  padding: 4px 10px; border-radius: 999px;
- background: rgba(10, 22, 40, 0.62); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+ background: rgba(8, 18, 34, 0.80);
  border: 1px solid rgba(125, 211, 252, 0.28); color: #bae6fd;
  font-size: 9.8px; font-weight: 600; max-width: 58vw;
  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -372,7 +289,7 @@ body.ui-hidden .stage-3d-badge { opacity: 0; pointer-events: none; transition: o
 .btn-restore-ui {
  position: fixed; top: calc(12px + var(--safe-top)); right: 14px; z-index: 35;
  display: none; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 999px;
- background: rgba(10, 22, 40, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+ background: rgba(8, 18, 34, 0.80);
  border: 1px solid rgba(125, 211, 252, 0.45); color: #e0f2fe; font-size: 10.5px; font-weight: 700; cursor: pointer;
 }
 body.ui-hidden .btn-restore-ui { display: inline-flex; }
@@ -729,19 +646,6 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <div class="nira-toast" id="niraToast" role="status" aria-live="polite"></div>
 <button type="button" class="btn-restore-ui" id="btnRestoreUi" onclick="toggleHideUi(false)" aria-label="Show UI"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg><span>แสดง UI</span></button>
 
-<!-- SVG 5-ZONE PROGRESSIVE CLIP-PATH DEFINITIONS -->
-<svg width="0" height="0" style="position:absolute;" aria-hidden="true">
- <defs>
- <clipPath id="nira5ZoneClip" clipPathUnits="objectBoundingBox">
- <rect id="clipHead" x="0" y="0" width="1" height="0"></rect>
- <rect id="clipTorso" x="0.28" y="0.23" width="0.44" height="0"></rect>
- <rect id="clipLeftArm" x="0" y="0.23" width="0.30" height="0"></rect>
- <rect id="clipRightArm" x="0.70" y="0.23" width="0.30" height="0"></rect>
- <rect id="clipLegs" x="0" y="0.54" width="1" height="0"></rect>
- </clipPath>
- </defs>
-</svg>
-
 <!-- TOP BAR (MINIMAL ~58-66px) -->
 <header class="top-bar">
  <div class="top-left">
@@ -777,8 +681,6 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 
 <!-- CENTER DUAL-STATE AVATAR STAGE -->
 <main class="avatar-stage" id="avatarStage">
- <div class="stage-ambient-glow" aria-hidden="true"></div>
-
  <div class="stage-3d-badge" id="stage3dDiagBadge">2D Classic Stage</div>
  <button type="button" class="btn-restore-nira" id="btnStageRestoreNira" onclick="Stage3DController.CapsuleShowcase.restoreMainAvatar()" title="คืนร่างหลัก NIRA 01">คืนร่าง NIRA 01</button>
  <div class="stage-tools">
@@ -812,26 +714,10 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </button>
  </div>
 
- <!-- Grounded Glowing Oval Pedestal (#avatarPedestal) -->
- <div class="avatar-pedestal" id="avatarPedestal" aria-hidden="true">
- <div class="pedestal-outer-ring"></div>
- <div class="pedestal-inner-ring"></div>
- <div class="pedestal-core-shadow" id="pedestalShadow"></div>
- </div>
-
- <!-- 360° Modular Avatar Stage -->
+ <!-- 3D Stage & Simple 2D Auto-Fallback -->
  <div class="avatar-rotator" id="avatarRotator" title="ปัดซ้าย-ขวาเพื่อหมุนดู NIRA 360°">
  <div class="avatar-figure-box" id="avatarFigureBox">
- <img class="avatar-img holo-layer" id="niraHoloImg" src="nira_01_avatar.png" alt="" aria-hidden="true" onerror="this.style.display='none';">
  <img class="avatar-img solid-layer" id="niraSolidImg" src="nira_01_avatar.png" alt="NIRA 01" onerror="AvatarStage.handleImageError()">
- <div class="holo-capsule-field" id="holoCapsule" aria-hidden="true"></div>
- <div class="holo-zone-nodes" id="holoZoneNodes" aria-hidden="true">
- <span class="zone-node" data-zone="head"></span>
- <span class="zone-node" data-zone="torso"></span>
- <span class="zone-node" data-zone="leftArm"></span>
- <span class="zone-node" data-zone="rightArm"></span>
- <span class="zone-node" data-zone="legs"></span>
- </div>
  <div class="unlock-burst" id="unlockBurst" aria-hidden="true"></div>
  <div class="avatar-3d-mount" id="avatar3dMount"></div>
  <div class="avatar-fallback" id="avatarFallback">
@@ -946,7 +832,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="console-box" id="consoleBox">
  <div class="msg nira" id="welcomeMsg">
- <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.18 (True-PBR Chamber • Custom PMREM • VC 36)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
+ <div class="msg-body">สวัสดีค่ะ <b>NIRA V3.3.19 (Lean True-PBR • Thermal Guard • VC 37)</b> พร้อมดูแลในฐานะผู้ช่วยส่วนตัวแล้วค่ะ ปัดซ้าย-ขวาที่ตัวละครเพื่อหมุนดู 360° หรือลากลิ้นชักขึ้นเพื่อใช้งานแชท โน้ต และนัดหมายได้เลยค่ะ</div>
  <div class="msg-meta" id="welcomeMeta"></div>
  </div>
  </div>
@@ -992,46 +878,10 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  </div>
 
- <!-- TAB 4 (PHASE B SHELL): DRONE & INVENTORY -->
- <div class="tab-pane" id="pane-drone">
- <div class="card-box">
- <div class="card-title"><span class="ico-inline"><svg class="ui-ico" viewBox="0 0 24 24"><polygon points="12 2 19 21 12 17 5 21 12 2"></polygon></svg>โดรนเก็บกู้ชิ้นส่วน &amp; คลัง</span><span class="phase-badge">Phase B Ready</span></div>
- <p style="font-size:11.6px;color:var(--txt-dim);line-height:1.5;">ช่องสำหรับระบบส่งโดรนสำรวจเก็บชิ้นส่วน Core Assembly และกล่องสุ่มอุปกรณ์ (พร้อมเปิดใช้งานในเฟส B โดยไม่รื้อโครงสร้างหน้า Home)</p>
- </div>
- </div>
-
- <!-- TAB 5 (PHASE B SHELL + ASSEMBLY PREVIEW): UPGRADE & REPAIR -->
- <div class="tab-pane" id="pane-upgrade">
- <div class="card-box">
- <div class="card-title"><span class="ico-inline"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>ประกอบร่าง 30 ชิ้น &amp; ซ่อมบำรุง</span><span class="phase-badge" id="upgradeCountBadge">0/30</span></div>
- <p style="font-size:11.4px;color:var(--txt-dim);">ความคืบหน้าการประกอบร่าง 5 โซน (โซนละ 6 ชิ้น) — ปลดล็อกร่างจริงสีเต็ม 100% ที่ 30/30 ชิ้น</p>
- <div class="zone-pills" id="upgradeZonePills"></div>
- <div class="row-inline" style="margin-top:4px;flex-wrap:wrap;">
- <button type="button" class="btn-pill" onclick="AvatarStage.setAssemblyCount(Math.max(0, AvatarStage.getAssemblyCount() - 6))">-6 ชิ้น</button>
- <button type="button" class="btn-pill primary" onclick="AvatarStage.setAssemblyCount(Math.min(30, AvatarStage.getAssemblyCount() + 6))">+6 ชิ้น</button>
- <button type="button" class="btn-pill" onclick="AvatarStage.setAssemblyCount(30)">ปลดล็อก 30/30</button>
- </div>
- </div>
- </div>
-
- <!-- TAB 6 (PHASE B SHELL + HOLO/SOLID SWITCH): ROOM & OUTFIT -->
- <div class="tab-pane" id="pane-room">
- <div class="card-box">
- <div class="card-title"><span class="ico-inline"><svg class="ui-ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>ห้องพัก &amp; โหมดการแสดงผล</span><span class="phase-badge">Phase B Ready</span></div>
- <div class="ld-row">
- <span>โหมดตัวละคร (Hologram / Solid)</span>
- <button type="button" class="btn-pill" id="btnRoomHoloToggle" onclick="AvatarStage.toggleForceSolid()">Hologram</button>
- </div>
- <div class="ld-row">
- <span>บรรยากาศพื้นหลัง</span>
- <select class="field-sel" id="selRoomTheme" style="width:160px;" onchange="applyAmbienceTheme(this.value)">
- <option value="default">Deep Space Cyan</option>
- <option value="midnight">Midnight Executive</option>
- <option value="warm">Warm Lounge</option>
- </select>
- </div>
- </div>
- </div>
+ <!-- TAB 4-6: CLEAN PHASE B MOUNT CONTAINERS -->
+ <div class="tab-pane" id="pane-drone"></div>
+ <div class="tab-pane" id="pane-upgrade"></div>
+ <div class="tab-pane" id="pane-room"></div>
  </div>
 
  <!-- Compact Bottom Bar (FIX #4: Inline SVG Mic, Send, Mode Swap & 5-Button Nav) -->
@@ -1079,8 +929,8 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <aside class="left-drawer" id="leftDrawer" aria-label="Navigation & System Drawer">
  <div class="ld-head">
  <div>
- <div class="ld-brand">NIRA V3.3.18</div>
- <div class="ld-sub">True-PBR Chamber • PMREM • VC 36</div>
+ <div class="ld-brand">NIRA V3.3.19</div>
+ <div class="ld-sub">Lean True-PBR • Thermal Guard • VC 37</div>
  </div>
  <button type="button" class="btn-mini" onclick="LeftDrawerController.close()" aria-label="Close">✕</button>
  </div>
@@ -1126,10 +976,6 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="ld-section">
  <div class="ld-sec-title">3. ตัวละครและบรรยากาศ</div>
  <div class="ld-row">
- <span>โหมดหมุน 360°</span>
- <button type="button" class="btn-pill" id="btnRenderMode" onclick="AvatarStage.toggleTurntableProbe()">2.5D Parallax</button>
- </div>
- <div class="ld-row">
  <span>หมุนช้าอัตโนมัติ (Auto-Spin)</span>
  <button type="button" class="btn-pill" id="btnLdSpin" onclick="AvatarStage.toggleAutoSpin()">OFF</button>
  </div>
@@ -1150,11 +996,10 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <button type="button" class="btn-pill primary" id="btn3dModeToggle" onclick="Stage3DController.toggle3DEnabled()">3D GLB</button>
  </div>
  <div class="ld-row">
- <span>ฉากห้อง 3D (Backdrop)</span>
+ <span>โทนห้องแล็บ 3D (Mood)</span>
  <select class="field-sel" id="selLdBackdrop" style="width:145px;" onchange="Stage3DController.SceneBackdropRegistry.setSceneBackdrop(this.value)">
  <option value="cyber_lab_capsules">Cyber Lab Capsules</option>
  <option value="tactical_ops">Tactical Ops</option>
- <option value="morning_lounge">Morning Lounge</option>
  <option value="exec_night">Exec Night</option>
  <option value="cozy_night">Cozy Night</option>
  </select>
@@ -1168,7 +1013,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="ld-row">
  <span>Soft Selective Bloom</span>
- <button type="button" class="btn-pill" id="btnLdBloom" onclick="Stage3DController.toggleBloom()">ON</button>
+ <button type="button" class="btn-pill" id="btnLdBloom" onclick="Stage3DController.toggleBloom()">OFF</button>
  </div>
  <div class="field-grp">
  <label>Custom 3D Model URL (.glb — Worker / R2)</label>
@@ -1198,7 +1043,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  </div>
  <div class="ld-row">
  <span>กราฟิก / DPR (Auto Spec)</span>
- <button type="button" class="btn-pill" id="btnLdGfxCycle" onclick="cycleStudioDprSafely()">1.5x (Balanced)</button>
+ <button type="button" class="btn-pill" id="btnLdGfxCycle" onclick="cycleStudioDprSafely()">1.25x (Balanced)</button>
  </div>
  <div style="font-size:10px;color:var(--txt-muted);" id="stage3dDiagLine">3D Stage: Standby</div>
  <button type="button" class="btn-pill" id="btnRetry3dStage" style="display:none;" onclick="Stage3DController.retryLoad3D()">ลองโหลด 3D ใหม่</button>
@@ -1249,7 +1094,7 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div class="modal">
  <h3>
  <svg class="ui-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path></svg>
- <span>ตั้งค่า NIRA V3.3.18 (VC 36) &amp; 3-Layer Local Vault</span>
+ <span>ตั้งค่า NIRA V3.3.19 (VC 37) &amp; 3-Layer Local Vault</span>
  </h3>
  <div class="modal-sep">1) บุคลิกภาพ &amp; ภาษา (Zero-PII Local Vault)</div>
  <div class="field-grp"><label>ชื่อเรียกผู้บริหาร (เก็บเฉพาะในเครื่อง)</label><input type="text" class="field-in" id="cfgOwnerName" placeholder="เช่น คุณผู้บริหาร (เว้นว่างได้)" autocomplete="off"></div>
@@ -1262,15 +1107,15 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
  <div style="font-size:11px;color:#bae6fd;"><b>Character Studio V3.3.7</b><br><span style="font-size:10px;color:var(--txt-dim);">ปรับเสียง นิสัย เพลงคลอ กราฟิก และความทรงจำ</span></div>
  <button type="button" class="btn-pill primary" id="btnCfgOpenCharStudio" onclick="closeModal('settingsModal'); openCharacterStudioSafely('voice');">ตั้งค่าตัวละคร</button>
  </div>
- <div class="modal-sep">1.5) เวที 3D GLB &amp; ห้องปฏิบัติการไซเบอร์ True-PBR (V3.3.18)</div>
+ <div class="modal-sep">1.5) เวที 3D GLB &amp; ห้องปฏิบัติการไซเบอร์ Lean True-PBR (V3.3.19)</div>
  <div class="field-grp"><label>โหมดแสดงผลตัวละคร</label>
  <select class="field-sel" id="cfg3dEnabled"><option value="1">3D GLB Stage (Auto-Fallback 2D)</option><option value="0">2D Classic Stage (ประหยัดพลังงาน)</option></select>
  </div>
  <div class="field-grp"><label>พรีเซ็ตจัดแสง 5 ชั้น</label>
  <select class="field-sel" id="cfg3dLightPreset"><option value="cyber_night">Cyber Night (ค่าเริ่มต้น — โทนเข้มเน้น Rim &amp; แท่น)</option><option value="bright_studio">Natural Lab (โหมดสว่างคมชัด)</option></select>
  </div>
- <div class="field-grp"><label>Soft Selective Bloom (เส้นไฟไซบอร์ก)</label>
- <select class="field-sel" id="cfg3dBloom"><option value="1">เปิด (ON — แนะนำ)</option><option value="0">ปิด (OFF — ประหยัด GPU)</option></select>
+ <div class="field-grp"><label>Soft Selective Bloom (Half-Res 0.5x)</label>
+ <select class="field-sel" id="cfg3dBloom"><option value="0">ปิด (OFF — แนะนำประหยัด GPU/ลดร้อน)</option><option value="1">เปิด (ON — Half-Res 0.5x)</option></select>
  </div>
  <div class="field-grp"><label>Custom 3D Model URL (ไม่บังคับ — Cloudflare Worker / R2)</label>
  <input type="url" class="field-in" id="cfg3dModelUrl" placeholder="เว้นว่างเพื่อใช้ ./nira_01_model.glb" autocomplete="off">
@@ -1333,9 +1178,9 @@ body.ui-hidden .btn-restore-ui { display: inline-flex; }
 <audio id="rtcRemoteAudio" autoplay playsinline style="display:none;"></audio>
 <script>
 /* ============================================================================
- * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.18 (TRUE-PBR METAL & CYBER LAB ARCHITECTURE)
- * Delivery: index_V3.3.18.html (Runtime: index.html) | Package: com.htmltoapk.nira
- * Directive: NIRA-SPEC-2026-V33-18-TRUE-PBR-CHAMBER-01 | Version Code: 36 (VC 35 -> 36)
+ * NIRA — PERSONAL EXECUTIVE AI AVATAR V3.3.19 (LEAN TRUE-PBR & THERMAL GUARD)
+ * Delivery: index_V3.3.19.html (Runtime: index.html) | Package: com.htmltoapk.nira
+ * Directive: NIRA-SPEC-2026-V33-19-CODE-PRUNE-LEAN-GPU-01 | Version Code: 37 (VC 36 -> 37)
  * Patched Summary:
  * - Fix #1: BottomDrawerController unified tap/drag threshold (< 6px tap, >= 6px drag)
  * - Fix #2: AvatarStage.init strict NaN check supporting 0/30 persistence cleanly
@@ -1404,18 +1249,6 @@ function updateTopGreeting() {
  const el = document.getElementById('topGreeting');
  if (el) el.textContent = owner ? (base + ', ' + owner) : base;
 }
-function getPhaseBPromptSuffix() {
- try {
- const inst = window.NiraPhaseBEngine && window.NiraPhaseBEngine.instance;
- return (inst && typeof inst.buildAIChatSystemPrompt === 'function') ? ('\n\n' + inst.buildAIChatSystemPrompt()) : '';
- } catch (e) { return ''; }
-}
-function getCharacterStudioPromptSuffix() {
- try {
- const cs = window.NiraCharacterStudio;
- return (cs && typeof cs.buildCompanionPromptBlock === 'function') ? ('\n\n' + cs.buildCompanionPromptBlock()) : '';
- } catch (e) { return ''; }
-}
 let _csDuckNotified = false;
 function syncStudioVoiceDucking(isVoiceBusy) {
  const next = Boolean(isVoiceBusy);
@@ -1476,13 +1309,13 @@ function cycleStudioDprSafely() {
  return;
  }
  const cur = cs.getProfile();
- const steps = [{ dpr: 1.0, profile: 'eco', bloom: false, shadows: false, targetFps: 30 }, { dpr: 1.5, profile: 'balanced', bloom: true, shadows: false, targetFps: 60 }, { dpr: 2.0, profile: 'ultra', bloom: true, shadows: true, targetFps: 60 }];
- const curDpr = Number(cur.graphics && cur.graphics.dpr) || 1.5;
- const nextIdx = curDpr < 1.25 ? 1 : (curDpr < 1.75 ? 2 : 0);
+ const steps = [{ dpr: 1.0, profile: 'eco', bloom: false, shadows: false, targetFps: 30 }, { dpr: 1.25, profile: 'balanced', bloom: false, shadows: false, targetFps: 60 }, { dpr: 1.5, profile: 'ultra', bloom: false, shadows: false, targetFps: 60 }];
+ const curProf = String((cur.graphics && cur.graphics.profile) || 'balanced').toLowerCase();
+ const nextIdx = curProf === 'eco' ? 1 : (curProf === 'balanced' ? 2 : 0);
  const nextSpec = steps[nextIdx];
  cs.updateProfile({ graphics: nextSpec });
  syncCharacterStudioControlsUI();
- showToast('ปรับกราฟิกเป็น ' + nextSpec.profile.toUpperCase() + ' (DPR ' + nextSpec.dpr.toFixed(1) + 'x) แล้วค่ะ');
+ showToast('ปรับกราฟิก 3D เป็น ' + nextSpec.profile.toUpperCase() + ' (DRS ' + nextSpec.dpr + 'x) แล้วค่ะ');
 }
 function openMemoryBrainSafely(tabName) {
  if (typeof LeftDrawerController !== 'undefined') LeftDrawerController.close();
@@ -1525,12 +1358,12 @@ function getSystemPrompt(userText, opts) {
  }
  } catch (e) {}
  if (currentLang === 'en-US') {
- return appendStory('You are NIRA, ' + owner + "'s calm female personal assistant on V3.3.18 (VC 36). Reply naturally in 1-2 short sentences, never output thought traces. Companion layer only (trading decoupled).");
+ return appendStory('You are NIRA, ' + owner + "'s calm female personal assistant on V3.3.19 (VC 37). Reply naturally in 1-2 short sentences, never output thought traces. Companion layer only (trading decoupled).");
  }
  const pronoun = pStyle === 'friendly'
  ? 'ใช้ "ดิฉัน/ค่ะ" หรือ "หนู/ค่ะ" '
  : 'ใช้ "ดิฉัน/ค่ะ" เสมอ ';
- return appendStory('คุณคือ NIRA ผู้ช่วยหญิงส่วนตัวของ ' + owner + ' (V3.3.18 VC 36) ' + pronoun +
+ return appendStory('คุณคือ NIRA ผู้ช่วยหญิงส่วนตัวของ ' + owner + ' (V3.3.19 VC 37) ' + pronoun +
  'ตอบสั้นกระชับ 1-2 ประโยคเป็นธรรมชาติ ไม่เกริ่นยาว ไม่ถามซ้ำทุกท้ายประโยค ห้ามแสดง Thought Trace และแยกส่วนจากระบบเทรด 100%');
 }
 function sanitizeAssistantDisplayText(rawText) {
@@ -1760,19 +1593,16 @@ const AuraEngine = (() => {
  return { setState, bindAnalyser, startSpeaking, stopSpeaking, getState: () => state };
 })();
 
-/* --- MODULE 4: DUAL-STATE HOLOGRAM ASSEMBLY (0/30 -> 30/30, FIX #2) & 360° AVATAR STAGE --- */
+/* --- MODULE 4: ASSEMBLY STATE (0/30 -> 30/30) & SIMPLE 2D AUTO-FALLBACK STAGE --- */
 const AvatarStage = (() => {
  const ZONES = [
- { key: 'head', label: 'Head', clipId: 'clipHead', maxH: 0.24 },
- { key: 'torso', label: 'Torso', clipId: 'clipTorso', maxH: 0.32 },
- { key: 'leftArm', label: 'L-Arm', clipId: 'clipLeftArm', maxH: 0.33 },
- { key: 'rightArm', label: 'R-Arm', clipId: 'clipRightArm', maxH: 0.33 },
- { key: 'legs', label: 'Legs', clipId: 'clipLegs', maxH: 0.46 }
+ { key: 'head', label: 'Head' },
+ { key: 'torso', label: 'Torso' },
+ { key: 'leftArm', label: 'L-Arm' },
+ { key: 'rightArm', label: 'R-Arm' },
+ { key: 'legs', label: 'Legs' }
  ];
- const TURN_FRAME_COUNT = 12;
- let renderMode = 'turntable'; // 'turntable' | '3d-glb'
- let turntableFrames = [];
- let turntableReady = false;
+ let renderMode = 'turntable'; // 'turntable' (Simple 2D Fallback) | '3d-glb'
  let assemblyCount = 0; // Fix #2: Default starts at 0/30 hologram
  let forceSolid = false;
  let theta = 0;
@@ -1804,25 +1634,10 @@ const AvatarStage = (() => {
  const stage = document.getElementById('avatarStage');
  const solidImg = document.getElementById('niraSolidImg');
  if (stage) stage.classList.toggle('is-solid', isSolid);
-
  if (solidImg) {
- if (isSolid) {
- solidImg.style.clipPath = 'none';
- solidImg.style.webkitClipPath = 'none';
- } else {
- ZONES.forEach((z) => {
- const rect = document.getElementById(z.clipId);
- if (rect) rect.setAttribute('height', ((mask[z.key] / 6) * z.maxH).toFixed(3));
- });
- solidImg.style.clipPath = 'url(#nira5ZoneClip)';
- solidImg.style.webkitClipPath = 'url(#nira5ZoneClip)';
+ solidImg.style.opacity = isSolid ? '1' : (0.58 + (assemblyCount / 30) * 0.42).toFixed(2);
+ solidImg.style.filter = isSolid ? '' : 'saturate(0.72) drop-shadow(0 0 12px rgba(56, 189, 248, 0.52))';
  }
- }
-
- document.querySelectorAll('.zone-node').forEach((node) => {
- const z = node.getAttribute('data-zone');
- node.classList.toggle('done', isSolid || (mask[z] || 0) >= 6);
- });
 
  const lbl = document.getElementById('assemblyLabel');
  const fill = document.getElementById('assemblyBarFill');
@@ -1837,14 +1652,12 @@ const AvatarStage = (() => {
 
  const sl = document.getElementById('assemblySlider'); if (sl) sl.value = String(assemblyCount);
  const slLbl = document.getElementById('sliderValLabel'); if (slLbl) slLbl.textContent = assemblyCount + '/30 (' + pct + '%)';
- const upBadge = document.getElementById('upgradeCountBadge'); if (upBadge) upBadge.textContent = assemblyCount + '/30';
  const pillsHtml = ZONES.map((z) => '<span class="zone-pill' + (mask[z.key] >= 6 ? ' complete' : '') + '">' + z.label + ' ' + mask[z.key] + '/6</span>').join('');
- ['ldZonePills', 'upgradeZonePills'].forEach((id) => { const e = document.getElementById(id); if (e) e.innerHTML = pillsHtml; });
+ const ldPills = document.getElementById('ldZonePills');
+ if (ldPills) ldPills.innerHTML = pillsHtml;
 
  const btnH = document.getElementById('btnHoloToggle');
  if (btnH) btnH.textContent = isSolid ? 'Solid 100%' : 'Hologram';
- const btnRH = document.getElementById('btnRoomHoloToggle');
- if (btnRH) btnRH.textContent = isSolid ? 'Solid 100%' : 'Hologram';
 
  if (typeof Stage3DController !== 'undefined') Stage3DController.syncAssemblyVisual(assemblyCount, isSolid);
  if (typeof prevCount === 'number' && prevCount < 30 && assemblyCount === 30) {
@@ -1871,21 +1684,11 @@ const AvatarStage = (() => {
  if (badge) badge.textContent = Math.round(norm) + '°';
 
  const box = document.getElementById('avatarFigureBox');
- const shadow = document.getElementById('pedestalShadow');
-
- if (renderMode === 'turntable' && turntableReady && turntableFrames.length > 0) {
- const idx = Math.floor((norm / 360) * turntableFrames.length) % turntableFrames.length;
- const src = turntableFrames[idx];
- const sImg = document.getElementById('niraSolidImg'), hImg = document.getElementById('niraHoloImg');
- if (sImg && sImg.getAttribute('src') !== src) sImg.src = src;
- if (hImg && hImg.getAttribute('src') !== src) hImg.src = src;
- if (box) box.style.transform = 'rotateX(' + tiltX.toFixed(1) + 'deg)';
- } else if (box) {
+ if (box) {
  const rad = (norm * Math.PI) / 180;
  const rotY = Math.sin(rad) * 15;
  const shiftX = Math.sin(rad) * 8;
  box.style.transform = 'rotateY(' + rotY.toFixed(2) + 'deg) rotateX(' + tiltX.toFixed(2) + 'deg) translateX(' + shiftX.toFixed(1) + 'px)';
- if (shadow) shadow.style.transform = 'translate(calc(-50% + ' + (-shiftX * 0.9).toFixed(1) + 'px), -50%)';
  }
  }
  function bindStagePointers() {
@@ -1931,38 +1734,6 @@ const AvatarStage = (() => {
  }
  function toggleAutoSpin() { autoSpin = !autoSpin; updateSpinButtons(); if (typeof Stage3DController !== 'undefined') Stage3DController.setAutoRotate(autoSpin); }
  function resetView() { autoSpin = false; theta = 0; tiltX = 0; updateSpinButtons(); applyRotationVisual(); if (typeof Stage3DController !== 'undefined') Stage3DController.resetCamera(); }
- async function toggleTurntableProbe() {
- const btn = document.getElementById('btnRenderMode');
- if (turntableReady) {
- turntableReady = false;
- const sImg = document.getElementById('niraSolidImg'), hImg = document.getElementById('niraHoloImg');
- if (sImg) sImg.src = 'nira_01_avatar.png';
- if (hImg) hImg.src = 'nira_01_avatar.png';
- if (btn) btn.textContent = '2.5D Parallax';
- showToast('สลับเป็นโหมด 2.5D Interactive Parallax แล้วค่ะ');
- return;
- }
- try {
- const res = await fetch('./nira_01_turn_00.webp', { method: 'HEAD' });
- if (res.ok) {
- turntableFrames = [];
- for (let i = 0; i < TURN_FRAME_COUNT; i++) turntableFrames.push('./nira_01_turn_' + String(i).padStart(2, '0') + '.webp');
- turntableReady = true;
- if (btn) btn.textContent = '360° Turntable';
- applyRotationVisual();
- showToast('✓ เปิดใช้งาน 360° Multi-Angle Turntable WebP แล้วค่ะ');
- return;
- }
- } catch (e) {}
- if (btn) btn.textContent = '2.5D Parallax';
- showToast('ยังไม่พบชุดภาพ WebP หลายมุม — ใช้ 2.5D Parallax อัตโนมัติค่ะ');
- }
- function mount3DStage(container, glbUrl) {
- renderMode = '3d-glb';
- const target = container || document.getElementById('avatar3dMount');
- if (typeof Stage3DController !== 'undefined') Stage3DController.initAndLoad(glbUrl, target);
- return { mounted: true, renderMode, glbUrl: String(glbUrl || ''), container: target };
- }
  function handleImageError() {
  const s = document.getElementById('niraSolidImg'), fb = document.getElementById('avatarFallback');
  if (s) s.style.display = 'none';
@@ -1986,21 +1757,19 @@ const AvatarStage = (() => {
  get renderMode() { return renderMode; },
  set renderMode(v) { renderMode = v === '3d-glb' ? '3d-glb' : 'turntable'; },
  init, setAssemblyCount, getAssemblyCount: () => assemblyCount, setOverdriveMode,
- toggleForceSolid, toggleAutoSpin, resetView, tickSpin, toggleTurntableProbe,
- mount3DStage, handleImageError
+ toggleForceSolid, toggleAutoSpin, resetView, tickSpin, handleImageError
  };
 })();
 window.AvatarStage = AvatarStage;
 
 
-/* --- MODULE 4B: THREE.JS TRUE-PBR CYBER CHAMBER, CUSTOM PMREM & STASIS CAPSULES (V3.3.18) --- */
+/* --- MODULE 4B: THREE.JS LEAN TRUE-PBR CYBER CHAMBER, INSTANCED ARCH & THERMAL GUARD (V3.3.19) --- */
 function toggleHideUi(forceVal) {
  const next = typeof forceVal === 'boolean' ? forceVal : !document.body.classList.contains('ui-hidden');
  document.body.classList.toggle('ui-hidden', next);
 }
 
 const Stage3DController = (() => {
- const THREE_CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0';
  const DRACO_CDN = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/';
  const PEDESTAL_READY_HEX = 0x3b82f6;
  const PEDESTAL_SECONDARY_HEX = 0x60a5fa;
@@ -2084,7 +1853,7 @@ const Stage3DController = (() => {
  let enabled3D = true;
  let active3D = false;
  let lightingPreset = 'cyber_night';
- let bloomEnabled = true;
+ let bloomEnabled = false;
  let currentAuraState = 'ready';
  let overdriveMode3D = false;
  let currentPulse = 0;
@@ -2093,23 +1862,22 @@ const Stage3DController = (() => {
 
  let mountEl = null, renderer = null, scene = null, camera = null, controls = null;
  let composer = null, bloomPass = null, envRT = null, customEnvRT = null;
- let hemiLight = null, keyLight = null, fillLight = null, rimLight = null, rimLightLeft = null, rimLightRight = null, pedestalLight = null;
+ let hemiLight = null, keyLight = null, fillLight = null, rimLightLeft = null, rimLightRight = null, pedestalLight = null;
  let modelRoot = null, modelBaseScaleY = 1, modelBaseY = 0, measuredModelWidth = 1.38;
  let originalMatCache = new Map();
  let holoMatCache = null;
 
- // Block 1: Extensible SceneBackdropRegistry State
- let labBgCanvas = null, labBgTexture = null, labBgNaturalW = 768, labBgNaturalH = 1366;
- let activeBackdropId = 'cyber_lab_capsules', backdropLoadSeq = 0;
+ // V3.3.19 Block 2: 0 MB 3D Chamber Mood Presets (SceneBackdropRegistry — Zero 2D Image Downloads)
+ let activeBackdropId = 'cyber_lab_capsules';
  const BACKDROP_CATALOG = {
- cyber_lab_capsules: { id: 'cyber_lab_capsules', label: 'Cyber Lab Capsules', urls: ['./scene_lab.png', './scene_lab.jpg', './scene_tactical.jpg'], blurPx: 1.5, brightness: 0.88, tint: 'rgba(10, 32, 64, 0.10)' },
- tactical_ops: { id: 'tactical_ops', label: 'Tactical Ops', urls: ['./scene_tactical.jpg'], blurPx: 4, brightness: 0.72, tint: 'rgba(8, 28, 54, 0.26)' },
- morning_lounge: { id: 'morning_lounge', label: 'Morning Lounge', urls: ['./scene_morning.jpg', './scene_lab.jpg'], blurPx: 4, brightness: 0.80, tint: 'rgba(20, 48, 76, 0.16)' },
- exec_night: { id: 'exec_night', label: 'Exec Night', urls: ['./scene_exec_night.jpg', './scene_tactical.jpg'], blurPx: 4, brightness: 0.68, tint: 'rgba(6, 18, 38, 0.30)' },
- cozy_night: { id: 'cozy_night', label: 'Cozy Night', urls: ['./scene_cozy_night.jpg', './scene_tactical.jpg'], blurPx: 4, brightness: 0.72, tint: 'rgba(18, 22, 46, 0.24)' }
+ cyber_lab_capsules: { id: 'cyber_lab_capsules', label: 'Cyber Lab Capsules', bgHex: 0x03070f, fogHex: 0x030810, backGlowHex: 0x3b82f6, ceilingHex: 0xbfdbfe, ceilingAccentHex: 0x60a5fa },
+ tactical_ops: { id: 'tactical_ops', label: 'Tactical Ops', bgHex: 0x040b12, fogHex: 0x051018, backGlowHex: 0x0ea5e9, ceilingHex: 0xbae6fd, ceilingAccentHex: 0x22d3ee },
+ exec_night: { id: 'exec_night', label: 'Exec Night', bgHex: 0x02050c, fogHex: 0x03060f, backGlowHex: 0x1d4ed8, ceilingHex: 0x93c5fd, ceilingAccentHex: 0x3b82f6 },
+ cozy_night: { id: 'cozy_night', label: 'Cozy Night', bgHex: 0x080716, fogHex: 0x0b091c, backGlowHex: 0x818cf8, ceilingHex: 0xddd6fe, ceilingAccentHex: 0xa78bfa }
  };
- // V3.3.18 True-PBR Cyber Chamber: labRoomGroup + labArchGroup + capsuleCableGroup + Zero-Seam Cylinder + True-PBR Floor & Armor
- let labRoomGroup = null, labArchGroup = null, capsuleCableGroup = null, backdropCylMesh = null, backdropCylMat = null, labFloorMesh = null, labFloorMat = null;
+ // V3.3.19 Lean True-PBR Cyber Chamber: labRoomGroup + labArchGroup + InstancedMesh + True-PBR Floor & Armor
+ let labRoomGroup = null, labArchGroup = null, capsuleCableGroup = null, labFloorMesh = null, labFloorMat = null;
+ let chamberBackGlowMat = null, chamberCeilingLightMat = null, chamberCeilingAccentMat = null;
  let armorPBR = null, floorPBR = null, telemetryTex = null, capsuleCableMat = null, truePbrMats = [];
  // V3.3.17 Asset 01: 3-Tier Counter-Rotating Armored Pedestal + Static-Alpha 0/1 Data Streams + 120 Zero-GC Points
  let pedestalGroup = null, pedestalRing1Mesh = null, pedestalMainMat = null, pedestalTechMesh = null, pedestalTechMat = null, pedestalRing3Mesh = null, pedestalRing3Mat = null;
@@ -2152,7 +1920,9 @@ const Stage3DController = (() => {
  let lastDisplayedAngleDeg = -1;
 
  let rafId = null, isPaused = false, lastTapTime = 0, lastRenderAt = 0, lastFrameTick = 0, loadSeq = 0;
- let appliedGraphicSpec = { profile: 'balanced', dpr: Math.min(window.devicePixelRatio || 1, 1.5), shadows: false, bloom: true, targetFps: 60 };
+ let lastInteractionAt = performance.now(), lastParticleUpdateAt = 0, lastObstructCheckAt = 0, stageObstructedCached = false;
+ let thermalSlowSince = 0, thermalAvgMs = 16.6, thermalDprCap = 1.5, thermalGuarded = false;
+ let appliedGraphicSpec = { profile: 'balanced', dpr: 1.25, shadows: false, bloom: false, targetFps: 60 };
  let defaultCamPos = { x: 0, y: 0.84, z: 4.15 }, defaultTarget = { x: 0, y: 0.68, z: 0 };
 
  function update3DAngleBadge(forceDeg) {
@@ -2228,11 +1998,9 @@ const Stage3DController = (() => {
  const m = document.getElementById('avatar3dMount');
  if (stage) stage.classList.add('is-3d-active');
  if (m) m.classList.add('active');
- // V3.3.9 Patch 1: Clear any leftover 2.5D inline transform on #avatarFigureBox & #pedestalShadow
+ // V3.3.19: Clear any leftover 2D fallback inline transform on #avatarFigureBox
  const figBox = document.getElementById('avatarFigureBox');
  if (figBox) figBox.style.transform = '';
- const pedShadow = document.getElementById('pedestalShadow');
- if (pedShadow) pedShadow.style.transform = '';
  AvatarStage.renderMode = '3d-glb';
  lastDisplayedAngleDeg = -1;
  update3DAngleBadge(0);
@@ -2434,170 +2202,21 @@ const Stage3DController = (() => {
  }
  }
 
- // --- BLOCK 1: 3D Futuristic Cyber Lab Scene Background (Zero Black Cutout) ---
- function drawProceduralCyberLab(ctx, w, h) {
- // Vertical deep cyber lab gradient: #051020 -> #0c2340 -> #030914
- const grad = ctx.createLinearGradient(0, 0, 0, h);
- grad.addColorStop(0.0, '#051020');
- grad.addColorStop(0.42, '#0c2340');
- grad.addColorStop(0.76, '#07172d');
- grad.addColorStop(1.0, '#030914');
- ctx.fillStyle = grad;
- ctx.fillRect(0, 0, w, h);
-
- // Depth-of-field central soft cyan glow behind character
- const centerGlow = ctx.createRadialGradient(w * 0.5, h * 0.40, 20, w * 0.5, h * 0.42, w * 0.72);
- centerGlow.addColorStop(0, 'rgba(56, 189, 248, 0.24)');
- centerGlow.addColorStop(0.45, 'rgba(14, 165, 233, 0.10)');
- centerGlow.addColorStop(1, 'rgba(3, 9, 20, 0)');
- ctx.fillStyle = centerGlow;
- ctx.fillRect(0, 0, w, h);
-
- // Soft glowing ceiling & architectural wall light strips
- ctx.save();
- ctx.strokeStyle = 'rgba(125, 211, 252, 0.16)';
- ctx.lineWidth = 3;
- for (let i = 0; i < 4; i++) {
- const y = h * (0.09 + i * 0.055);
- const inset = w * (0.06 + i * 0.08);
- ctx.beginPath();
- ctx.moveTo(inset, y);
- ctx.lineTo(w - inset, y);
- ctx.stroke();
- }
- // Overhead Rectangular Lab Ceiling Light Panels (7258.png style)
- [[0.24, 0.04, 0.52, 0.022], [0.16, 0.09, 0.22, 0.014], [0.62, 0.09, 0.22, 0.014]].forEach(([lx, ly, lw, lh]) => {
- ctx.fillStyle = 'rgba(218, 244, 255, 0.34)';
- ctx.fillRect(lx * w, ly * h, lw * w, lh * h);
- });
- // Left & Right Cryo/Character Capsule Bays (Clear Futuristic Lab Silhouette)
- const capCoords = [[0.04, 0.19, 0.18, 0.48], [0.78, 0.19, 0.18, 0.48]];
- capCoords.forEach(([cx, cy, cw, ch]) => {
- const x = cx * w, y = cy * h, rw = cw * w, rh = ch * h;
- const cg = ctx.createLinearGradient(x, y, x, y + rh);
- cg.addColorStop(0, 'rgba(0, 229, 255, 0.32)');
- cg.addColorStop(0.18, 'rgba(56, 189, 248, 0.14)');
- cg.addColorStop(0.82, 'rgba(14, 165, 233, 0.14)');
- cg.addColorStop(1, 'rgba(0, 229, 255, 0.34)');
- ctx.fillStyle = cg;
- ctx.fillRect(x, y, rw, rh);
- ctx.strokeStyle = 'rgba(125, 211, 252, 0.44)';
- ctx.lineWidth = 2.5;
- ctx.strokeRect(x, y, rw, rh);
- // Top & bottom capsule metallic collars
- ctx.fillStyle = 'rgba(12, 34, 62, 0.85)';
- ctx.fillRect(x - 4, y - 10, rw + 8, 14);
- ctx.fillRect(x - 4, y + rh - 4, rw + 8, 16);
- ctx.fillStyle = 'rgba(0, 229, 255, 0.55)';
- ctx.fillRect(x + 4, y + 4, rw - 8, 3);
- ctx.fillRect(x + 4, y + rh - 7, rw - 8, 3);
- });
-
- // Subtle neural network grid in upper-mid background
- ctx.strokeStyle = 'rgba(56, 189, 248, 0.09)';
- ctx.lineWidth = 1.2;
- const nodes = [
- [0.14, 0.22], [0.28, 0.18], [0.22, 0.34], [0.36, 0.29],
- [0.72, 0.20], [0.86, 0.26], [0.78, 0.38], [0.64, 0.31],
- [0.18, 0.48], [0.82, 0.50]
- ];
- for (let i = 0; i < nodes.length; i++) {
- for (let j = i + 1; j < nodes.length; j++) {
- const dx = nodes[i][0] - nodes[j][0];
- const dy = nodes[i][1] - nodes[j][1];
- if (dx * dx + dy * dy < 0.055) {
- ctx.beginPath();
- ctx.moveTo(nodes[i][0] * w, nodes[i][1] * h);
- ctx.lineTo(nodes[j][0] * w, nodes[j][1] * h);
- ctx.stroke();
- }
- }
+ // --- V3.3.19 BLOCK 2: 0 MB 3D CHAMBER MOOD ENGINE (SceneBackdropRegistry — ZERO 2D BACKDROP) ---
+ function markStageActivity() {
+ lastInteractionAt = performance.now();
  }
 
- // Perspective floor grid leading to center pedestal
- const horizonY = h * 0.66;
- ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
- ctx.lineWidth = 1.2;
- for (let r = 0; r < 7; r++) {
- const t = Math.pow((r + 1) / 7, 1.55);
- const y = horizonY + t * (h - horizonY);
- ctx.beginPath();
- ctx.moveTo(0, y);
- ctx.lineTo(w, y);
- ctx.stroke();
+ function resolveLean3DDpr(spec) {
+ const prof = String((spec && spec.profile) || 'balanced').toLowerCase();
+ let base = prof === 'eco' ? 1.0 : (prof === 'ultra' ? 1.5 : 1.25);
+ const reqDpr = Number(spec && spec.dpr);
+ if (!Number.isNaN(reqDpr) && reqDpr > 0) {
+ if (reqDpr <= 1.05) base = 1.0;
+ else if (reqDpr <= 1.55) base = Math.min(base, 1.25);
+ else base = Math.min(base, 1.5);
  }
- for (let c = -6; c <= 6; c++) {
- ctx.beginPath();
- ctx.moveTo(w * 0.5 + c * 28, horizonY);
- ctx.lineTo(w * 0.5 + c * 155, h);
- ctx.stroke();
- }
-
- // Soft cyan bokeh particles (Depth-of-Field)
- const bokeh = [
- [0.15, 0.25, 22, 0.11], [0.84, 0.22, 26, 0.12], [0.24, 0.54, 16, 0.10],
- [0.77, 0.52, 20, 0.11], [0.42, 0.16, 14, 0.09], [0.60, 0.18, 18, 0.09],
- [0.11, 0.60, 12, 0.08], [0.89, 0.62, 15, 0.09], [0.32, 0.39, 10, 0.08], [0.69, 0.37, 12, 0.08]
- ];
- bokeh.forEach(([bx, by, br, ba]) => {
- const g = ctx.createRadialGradient(bx * w, by * h, 1, bx * w, by * h, br);
- g.addColorStop(0, 'rgba(125, 211, 252, ' + ba + ')');
- g.addColorStop(1, 'rgba(56, 189, 248, 0)');
- ctx.fillStyle = g;
- ctx.beginPath();
- ctx.arc(bx * w, by * h, br, 0, Math.PI * 2);
- ctx.fill();
- });
- ctx.restore();
- }
-
- function syncBackdropChamberVisibility() {
- const isCyberChamber = activeBackdropId === 'cyber_lab_capsules';
- if (labArchGroup) labArchGroup.visible = isCyberChamber;
- if (backdropCylMat && THREE) {
- backdropCylMat.color.setHex(isCyberChamber ? 0x102032 : 0xffffff);
- backdropCylMat.opacity = isCyberChamber ? 0.24 : 1.0;
- backdropCylMat.transparent = isCyberChamber;
- backdropCylMat.needsUpdate = true;
- }
- if (labBgTexture && THREE) {
- labBgTexture.wrapS = THREE.MirroredRepeatWrapping;
- labBgTexture.wrapT = THREE.ClampToEdgeWrapping;
- if (isCyberChamber) {
- labBgTexture.repeat.set(2, 1);
- labBgTexture.offset.set(0, 0);
- } else {
- labBgTexture.repeat.set(3, 1);
- labBgTexture.offset.set(0, 0);
- }
- labBgTexture.needsUpdate = true;
- }
- }
-
- function updateBackdropAspect(w, h) {
- if (!labBgTexture || !w || !h) return;
- syncBackdropChamberVisibility();
- }
-
- function buildCyberLabBackdropTexture(w, h) {
- if (!THREE) return null;
- labBgCanvas = document.createElement('canvas');
- labBgCanvas.width = 768;
- labBgCanvas.height = 1366;
- labBgNaturalW = 768;
- labBgNaturalH = 1366;
- const ctx = labBgCanvas.getContext('2d');
- if (ctx) drawProceduralCyberLab(ctx, 768, 1366);
-
- labBgTexture = new THREE.CanvasTexture(labBgCanvas);
- labBgTexture.colorSpace = THREE.SRGBColorSpace;
- labBgTexture.wrapS = THREE.MirroredRepeatWrapping;
- labBgTexture.wrapT = THREE.ClampToEdgeWrapping;
- labBgTexture.repeat.set(3, 1);
- updateBackdropAspect(w || window.innerWidth, h || window.innerHeight);
-
- applyBackdropById(activeBackdropId, false);
- return labBgTexture;
+ return Math.min(thermalDprCap, Math.min(window.devicePixelRatio || 1.5, base));
  }
 
  function applyBackdropById(sceneId, persist) {
@@ -2605,45 +2224,23 @@ const Stage3DController = (() => {
  activeBackdropId = cfg.id;
  if (persist !== false && typeof NiraVault !== 'undefined') NiraVault.set('nira_3d_backdrop_id', activeBackdropId);
  syncControlLabels();
- syncBackdropChamberVisibility();
- if (!labBgCanvas || !labBgTexture) return false;
- const reqSeq = ++backdropLoadSeq;
- const ctx0 = labBgCanvas.getContext('2d');
- if (ctx0) drawProceduralCyberLab(ctx0, labBgCanvas.width, labBgCanvas.height);
- labBgTexture.needsUpdate = true;
- const urls = Array.isArray(cfg.urls) ? cfg.urls : ['./scene_lab.jpg', './scene_tactical.jpg'];
- const tryUpgradeImg = (idx) => {
- if (reqSeq !== backdropLoadSeq || idx >= urls.length || !labBgCanvas || !labBgTexture) return;
- const img = new Image();
- img.crossOrigin = 'anonymous';
- img.onload = () => {
- if (reqSeq !== backdropLoadSeq || !labBgCanvas || !labBgTexture) return;
- const c = labBgCanvas.getContext('2d');
- if (!c) return;
- const cw = labBgCanvas.width, ch = labBgCanvas.height;
- const iw = img.naturalWidth || cw, ih = img.naturalHeight || ch;
- const scale = Math.max(cw / iw, ch / ih);
- const dw = iw * scale, dh = ih * scale;
- const dx = (cw - dw) * 0.5, dy = (ch - dh) * 0.5;
- c.save();
- const blurVal = cfg.blurPx !== undefined ? cfg.blurPx : 1.5;
- c.filter = 'blur(' + blurVal + 'px) brightness(' + (cfg.brightness || 0.88) + ') saturate(1.08)';
- c.drawImage(img, dx, dy, dw, dh);
- c.restore();
- // V3.3.11 Patch 1: Gentle edge vignette preserving left/right capsule clarity
- const vig = c.createRadialGradient(cw * 0.5, ch * 0.44, cw * 0.28, cw * 0.5, ch * 0.48, ch * 0.82);
- vig.addColorStop(0, cfg.tint || 'rgba(10, 32, 64, 0.10)');
- vig.addColorStop(0.72, 'rgba(6, 18, 36, 0.22)');
- vig.addColorStop(1, 'rgba(3, 9, 20, 0.54)');
- c.fillStyle = vig;
- c.fillRect(0, 0, cw, ch);
- labBgTexture.needsUpdate = true;
- if (mountEl) updateBackdropAspect(mountEl.clientWidth || window.innerWidth, mountEl.clientHeight || window.innerHeight);
- };
- img.onerror = () => tryUpgradeImg(idx + 1);
- img.src = urls[idx];
- };
- tryUpgradeImg(0);
+ markStageActivity();
+ if (THREE) {
+ const bgHex = typeof cfg.bgHex === 'number' ? cfg.bgHex : 0x03070f;
+ const fogHex = typeof cfg.fogHex === 'number' ? cfg.fogHex : bgHex;
+ const glowHex = typeof cfg.backGlowHex === 'number' ? cfg.backGlowHex : 0x3b82f6;
+ const ceilHex = typeof cfg.ceilingHex === 'number' ? cfg.ceilingHex : 0xbfdbfe;
+ const accHex = typeof cfg.ceilingAccentHex === 'number' ? cfg.ceilingAccentHex : 0x60a5fa;
+ if (scene) {
+ if (scene.background && scene.background.isColor) scene.background.setHex(bgHex);
+ else scene.background = new THREE.Color(bgHex);
+ if (scene.fog && scene.fog.color) scene.fog.color.setHex(fogHex);
+ }
+ if (renderer) renderer.setClearColor(bgHex, 1);
+ if (chamberBackGlowMat && chamberBackGlowMat.color) chamberBackGlowMat.color.setHex(glowHex);
+ if (chamberCeilingLightMat && chamberCeilingLightMat.color) chamberCeilingLightMat.color.setHex(ceilHex);
+ if (chamberCeilingAccentMat && chamberCeilingAccentMat.color) chamberCeilingAccentMat.color.setHex(accHex);
+ }
  return true;
  }
 
@@ -2651,13 +2248,13 @@ const Stage3DController = (() => {
  setSceneBackdrop(sceneId) {
  const ok = applyBackdropById(sceneId, true);
  const cfg = BACKDROP_CATALOG[activeBackdropId];
- if (cfg) showToast('เปลี่ยนฉากหลังเป็น ' + cfg.label + ' แล้วค่ะ');
+ if (cfg) showToast('เปลี่ยนโทนห้องแล็บ 3D เป็น ' + cfg.label + ' แล้วค่ะ');
  return ok;
  },
  registerBackdrop(id, config) {
  const key = String(id || '').trim();
  if (!key || !config || typeof config !== 'object') return false;
- BACKDROP_CATALOG[key] = Object.assign({ id: key, label: key, urls: ['./scene_lab.jpg'], blurPx: 4, brightness: 0.74, tint: 'rgba(12, 38, 72, 0.20)' }, config, { id: key });
+ BACKDROP_CATALOG[key] = Object.assign({ id: key, label: key, bgHex: 0x03070f, fogHex: 0x030810, backGlowHex: 0x3b82f6, ceilingHex: 0xbfdbfe, ceilingAccentHex: 0x60a5fa }, config, { id: key });
  const sel = document.getElementById('selLdBackdrop');
  if (sel && !Array.from(sel.options).some((o) => o.value === key)) {
  const opt = document.createElement('option');
@@ -3188,30 +2785,34 @@ const Stage3DController = (() => {
  alcoveBot.position.set(0, 0.08, -2.52);
  labArchGroup.add(alcoveTop, alcoveBot);
 
+ // V3.3.19 Block 4: InstancedMesh for 12 Horizontal Louver Cooling Slats (1 Draw Call)
  const slatGeo = new THREE.BoxGeometry(1.48, 0.045, 0.09);
- for (let sy = 0.32; sy <= 2.16; sy += 0.165) {
- const slat = new THREE.Mesh(slatGeo, darkArmorMat);
- slat.position.set(0, sy, -2.60);
- slat.rotation.x = 0.28;
- labArchGroup.add(slat);
+ const slatInst = new THREE.InstancedMesh(slatGeo, darkArmorMat, 12);
+ const slatDummy = new THREE.Object3D();
+ for (let si = 0; si < 12; si++) {
+ slatDummy.position.set(0, 0.32 + si * 0.165, -2.60);
+ slatDummy.rotation.set(0.28, 0, 0);
+ slatDummy.updateMatrix();
+ slatInst.setMatrixAt(si, slatDummy.matrix);
  }
+ slatInst.instanceMatrix.needsUpdate = true;
+ labArchGroup.add(slatInst);
 
- // Soft listening_blue ambient backlight glow inside center louver alcove
+ // Soft tintable ambient backlight glow inside center louver alcove (driven by 3D Mood Preset)
  const backGlowC = document.createElement('canvas');
  backGlowC.width = 256; backGlowC.height = 256;
  const bgCtx = backGlowC.getContext('2d');
  const bgGrad = bgCtx.createRadialGradient(128, 128, 14, 128, 128, 124);
- bgGrad.addColorStop(0.0, 'rgba(59, 130, 246, 0.26)');
- bgGrad.addColorStop(0.55, 'rgba(96, 165, 250, 0.10)');
+ bgGrad.addColorStop(0.0, 'rgba(255, 255, 255, 0.30)');
+ bgGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0.12)');
  bgGrad.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
  bgCtx.fillStyle = bgGrad;
  bgCtx.fillRect(0, 0, 256, 256);
  const backGlowTex = new THREE.CanvasTexture(backGlowC);
  backGlowTex.colorSpace = THREE.SRGBColorSpace;
- const backGlowMesh = new THREE.Mesh(
- new THREE.PlaneGeometry(2.3, 2.3),
- new THREE.MeshBasicMaterial({ map: backGlowTex, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })
- );
+ const moodCfg = BACKDROP_CATALOG[activeBackdropId] || BACKDROP_CATALOG.cyber_lab_capsules;
+ chamberBackGlowMat = new THREE.MeshBasicMaterial({ map: backGlowTex, color: moodCfg.backGlowHex || 0x3b82f6, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
+ const backGlowMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 2.3), chamberBackGlowMat);
  backGlowMesh.position.set(0, 1.24, -2.63);
  labArchGroup.add(backGlowMesh);
 
@@ -3246,8 +2847,10 @@ const Stage3DController = (() => {
  });
 
  // 3. Recessed Ceiling Light Bays — 3 Deep Arches at z = -0.8, -1.6, -2.4 (Leading Lines) + 6 Pipes
- const bayLightMat = new THREE.MeshBasicMaterial({ color: 0xbfdbfe, transparent: true, opacity: 0.78 });
- const bayAccentMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.72 });
+ chamberCeilingLightMat = new THREE.MeshBasicMaterial({ color: moodCfg.ceilingHex || 0xbfdbfe, transparent: true, opacity: 0.78 });
+ chamberCeilingAccentMat = new THREE.MeshBasicMaterial({ color: moodCfg.ceilingAccentHex || 0x60a5fa, transparent: true, opacity: 0.72 });
+ const bayLightMat = chamberCeilingLightMat;
+ const bayAccentMat = chamberCeilingAccentMat;
  [-0.8, -1.6, -2.4].forEach((az, ai) => {
  const archY = 2.66 - ai * 0.07;
  const archGrp = new THREE.Group();
@@ -3349,23 +2952,7 @@ const Stage3DController = (() => {
  if (!THREE || !scene) return null;
  labRoomGroup = new THREE.Group();
  labRoomGroup.position.set(0, 0, 0);
- // 1. Curved 3D Lab Backdrop Cylinder (rotation.y = 0 moves UV seam behind camera; MirroredRepeatWrapping kills seam)
- const cylGeo = new THREE.CylinderGeometry(7.2, 7.2, 5.2, 48, 1, true);
- backdropCylMat = new THREE.MeshBasicMaterial({
- map: labBgTexture,
- color: 0x102032,
- transparent: true,
- opacity: 0.24,
- side: THREE.DoubleSide,
- depthWrite: false,
- fog: true
- });
- backdropCylMesh = new THREE.Mesh(cylGeo, backdropCylMat);
- backdropCylMesh.scale.x = -1;
- backdropCylMesh.position.y = 1.9;
- backdropCylMesh.rotation.y = 0;
- labRoomGroup.add(backdropCylMesh);
- // 2. True-PBR Industrial Floor Deck (map + Sobel normalMap + roughnessMap | metalness 0.72, envMapIntensity 0.55)
+ // 1. True-PBR Industrial Floor Deck (map + Sobel normalMap + roughnessMap | metalness 0.72, envMapIntensity 0.55)
  const { size, maxAniso } = getAdaptivePbrParams();
  const floorGeo = new THREE.PlaneGeometry(9.0, 9.0);
  floorPBR = createReflectiveLabFloorTex(size, maxAniso);
@@ -3385,9 +2972,9 @@ const Stage3DController = (() => {
  labFloorMesh.rotation.x = -Math.PI / 2;
  labFloorMesh.position.y = -0.058;
  labRoomGroup.add(labFloorMesh);
- // 3. Procedural 3D Industrial Cyber Chamber Architecture (0 MB extra asset)
+ // 2. Procedural 3D Industrial Cyber Chamber Architecture (0 MB extra asset, InstancedMesh)
  createIndustrialLabArchitecture();
- syncBackdropChamberVisibility();
+ applyBackdropById(activeBackdropId, false);
  scene.add(labRoomGroup);
  return labRoomGroup;
  }
@@ -3490,6 +3077,7 @@ const Stage3DController = (() => {
  if (!grp) return;
  grp.traverse((obj) => {
  if (obj.isMesh || obj.isLine || obj.isPoints) {
+ if (obj.isInstancedMesh && typeof obj.dispose === 'function') obj.dispose();
  if (obj.geometry) obj.geometry.dispose();
  const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
  mats.forEach((m) => {
@@ -3672,18 +3260,23 @@ const Stage3DController = (() => {
  t3.position.y = 2.018;
  grp.add(t1, t2, t3);
 
- // 8 Vertical Steel Structural Ribs around base & top cap (ribsCount = 8)
+ // V3.3.19 Block 4: InstancedMesh for 16 Vertical Steel Structural Ribs per capsule (1 Draw Call)
+ const ribGeo = new THREE.BoxGeometry(0.036, 0.145, 0.052);
+ const ribInst = new THREE.InstancedMesh(ribGeo, trimMat, 16);
+ const ribDummy = new THREE.Object3D();
  for (let ri = 0; ri < 8; ri++) {
  const ang = (ri / 8) * Math.PI * 2;
  const rx = Math.cos(ang) * 0.438, rz = Math.sin(ang) * 0.438;
- const ribB = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.145, 0.052), trimMat);
- ribB.position.set(rx, 0.086, rz);
- ribB.rotation.y = -ang;
- const ribT = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.145, 0.052), trimMat);
- ribT.position.set(rx, 1.965, rz);
- ribT.rotation.y = -ang;
- grp.add(ribB, ribT);
+ ribDummy.position.set(rx, 0.086, rz);
+ ribDummy.rotation.set(0, -ang, 0);
+ ribDummy.updateMatrix();
+ ribInst.setMatrixAt(ri * 2, ribDummy.matrix);
+ ribDummy.position.set(rx, 1.965, rz);
+ ribDummy.updateMatrix();
+ ribInst.setMatrixAt(ri * 2 + 1, ribDummy.matrix);
  }
+ ribInst.instanceMatrix.needsUpdate = true;
+ grp.add(ribInst);
 
  // 4 Slim External Vertical Struts + 2 Polished Metallic Mid-Sleeve Clamp Rings + Slim Cyan Pressure Gauge
  for (let si = 0; si < 4; si++) {
@@ -4197,15 +3790,19 @@ const Stage3DController = (() => {
  pedestalGroup.add(segGrp);
  }
 
- // Under-Base Cooling Fins (showCoolingFins = true) & Recessed Under-Reactor (showUnderReactor = true)
+ // V3.3.19 Block 4: InstancedMesh for 16 Under-Base Cooling Fins (1 Draw Call) & Recessed Under-Reactor
  const finGeo = new THREE.BoxGeometry(0.022, 0.032, 0.14);
+ const finInst = new THREE.InstancedMesh(finGeo, armorMat, 16);
+ const finDummy = new THREE.Object3D();
  for (let fi = 0; fi < 16; fi++) {
  const fang = (fi / 16) * Math.PI * 2;
- const fin = new THREE.Mesh(finGeo, armorMat);
- fin.position.set(Math.cos(fang) * 0.91, -0.042, Math.sin(fang) * 0.91);
- fin.rotation.y = -fang + Math.PI / 2;
- pedestalGroup.add(fin);
+ finDummy.position.set(Math.cos(fang) * 0.91, -0.042, Math.sin(fang) * 0.91);
+ finDummy.rotation.set(0, -fang + Math.PI / 2, 0);
+ finDummy.updateMatrix();
+ finInst.setMatrixAt(fi, finDummy.matrix);
  }
+ finInst.instanceMatrix.needsUpdate = true;
+ pedestalGroup.add(finInst);
  const initHex = overdriveMode3D ? 0xff1e56 : (AURA_COLORS[currentAuraState] || PEDESTAL_READY_HEX);
  const initSecHex = overdriveMode3D ? 0xfbbf24 : PEDESTAL_SECONDARY_HEX;
  pedestalReactorMat = new THREE.MeshBasicMaterial({
@@ -4398,15 +3995,10 @@ const Stage3DController = (() => {
  if (scene) scene.remove(labRoomGroup);
  disposeGroupResources(labRoomGroup);
  labRoomGroup = null;
- backdropCylMesh = null; backdropCylMat = null;
  labFloorMesh = null; labFloorMat = null;
  }
+ chamberBackGlowMat = null; chamberCeilingLightMat = null; chamberCeilingAccentMat = null;
  rimLightLeft = null; rimLightRight = null;
- if (labBgTexture) {
- try { labBgTexture.dispose(); } catch (_) {}
- labBgTexture = null;
- }
- labBgCanvas = null;
  if (customEnvRT) {
  try { customEnvRT.dispose(); } catch (_) {}
  customEnvRT = null;
@@ -4542,9 +4134,9 @@ const Stage3DController = (() => {
  renderer.outputColorSpace = THREE.SRGBColorSpace;
  renderer.toneMapping = THREE.ACESFilmicToneMapping;
  renderer.toneMappingExposure = LIGHTING_PRESETS[lightingPreset].exposure;
- const initDpr = Math.min(2, Math.max(1, Number(appliedGraphicSpec.dpr) || Math.min(window.devicePixelRatio || 1, 1.5)));
+ const initDpr = resolveLean3DDpr(appliedGraphicSpec);
  renderer.setPixelRatio(initDpr);
- renderer.shadowMap.enabled = Boolean(appliedGraphicSpec.shadows);
+ renderer.shadowMap.enabled = false;
  renderer.setSize(w, h);
  renderer.setClearColor(0x03070f, 1);
 
@@ -4564,9 +4156,14 @@ const Stage3DController = (() => {
 
  // Track pointerdown for Tap vs Orbit Drag distinction (V3.3.14 Raycaster + Double-Tap Reset)
  renderer.domElement.addEventListener('pointerdown', (ev) => {
+ markStageActivity();
  if (ev.button !== 0 && ev.pointerType === 'mouse') return;
  pointerDownPos = { x: ev.clientX, y: ev.clientY, t: Date.now() };
  });
+ renderer.domElement.addEventListener('pointermove', (ev) => {
+ if (ev.buttons || ev.pointerType === 'touch') markStageActivity();
+ }, { passive: true });
+ renderer.domElement.addEventListener('wheel', markStageActivity, { passive: true });
  renderer.domElement.addEventListener('pointerup', (ev) => {
  if (ev.button !== 0 && ev.pointerType === 'mouse') return;
  const now = Date.now();
@@ -4587,10 +4184,9 @@ const Stage3DController = (() => {
  });
 
  scene = new THREE.Scene();
- // V3.3.18 True-PBR Cyber Chamber: Deep Chamber Tone + FogExp2 + Custom PMREM + True-PBR Floor & Bulkhead
+ // V3.3.19 Lean True-PBR Cyber Chamber: Deep Chamber Tone + FogExp2 + Custom PMREM + InstancedMesh + 0 MB 3D Moods
  scene.background = new THREE.Color(0x03070f);
  scene.fog = new THREE.FogExp2(0x030810, 0.052);
- buildCyberLabBackdropTexture(w, h);
  createHybridLabRoom();
  createInteractiveShowcaseCapsules();
 
@@ -4627,11 +4223,7 @@ const Stage3DController = (() => {
  fillLight.position.set(-2.4, 1.8, 2.2);
  scene.add(fillLight);
 
- // Layer 4 (V3.3.17): Dual listening_blue Rim Lights (1.35) + Anti-Hotspot Pedestal Light (0, 0.36, -0.05, 0.55)
- rimLight = new THREE.DirectionalLight(0x60a5fa, presetCfg.rimInt * 0.35);
- rimLight.position.set(0, 2.5, -2.6);
- scene.add(rimLight);
-
+ // Layer 4 (V3.3.19 Lean): Dual listening_blue Rim Lights (1.35) + Anti-Hotspot Pedestal Light (0, 0.36, -0.05, 0.55)
  rimLightLeft = new THREE.DirectionalLight(0x3b82f6, presetCfg.rimInt);
  rimLightLeft.position.set(-2.2, 1.9, -1.6);
  scene.add(rimLightLeft);
@@ -4662,15 +4254,16 @@ const Stage3DController = (() => {
  controls.maxDistance = 6.5;
  controls.autoRotate = false;
  controls.autoRotateSpeed = 1.6;
- controls.addEventListener('start', () => { cameraLerpState = null; });
+ controls.addEventListener('start', () => { cameraLerpState = null; markStageActivity(); });
+ controls.addEventListener('change', markStageActivity);
 
- // Layer 5: Soft Selective Bloom Composer (Anti-Blowout threshold 0.93 / strength 0.24)
+ // Layer 5 (V3.3.19 Lean): Half-Res Soft Selective Bloom Composer (0.5x resolution, OFF by default)
  if (EffectComposerCls && RenderPassCls && UnrealBloomPassCls) {
  try {
  composer = new EffectComposerCls(renderer);
  if (typeof composer.setPixelRatio === 'function') composer.setPixelRatio(initDpr);
  composer.addPass(new RenderPassCls(scene, camera));
- bloomPass = new UnrealBloomPassCls(new THREE.Vector2(w, h), presetCfg.bloomStrength, presetCfg.bloomRadius, presetCfg.bloomThreshold);
+ bloomPass = new UnrealBloomPassCls(new THREE.Vector2(Math.max(120, Math.round(w * 0.5)), Math.max(160, Math.round(h * 0.5))), presetCfg.bloomStrength, presetCfg.bloomRadius, presetCfg.bloomThreshold);
  composer.addPass(bloomPass);
  if (OutputPassCls) composer.addPass(new OutputPassCls());
  } catch (e) {
@@ -4706,7 +4299,7 @@ const Stage3DController = (() => {
  camera.updateProjectionMatrix();
  renderer.setSize(w, h);
  if (composer) composer.setSize(w, h);
- updateBackdropAspect(w, h);
+ if (bloomPass && typeof bloomPass.setSize === 'function') bloomPass.setSize(Math.max(120, Math.round(w * 0.5)), Math.max(160, Math.round(h * 0.5)));
  }
 
  function applyLightingPresetInternal() {
@@ -4715,7 +4308,6 @@ const Stage3DController = (() => {
  if (hemiLight) hemiLight.intensity = p.hemiInt;
  if (keyLight) keyLight.intensity = p.keyInt;
  if (fillLight) fillLight.intensity = p.fillInt;
- if (rimLight) rimLight.intensity = p.rimInt * 0.35;
  if (rimLightLeft) rimLightLeft.intensity = p.rimInt;
  if (rimLightRight) rimLightRight.intensity = p.rimInt;
  if (pedestalLight) pedestalLight.intensity = p.pedestalBase;
@@ -4777,7 +4369,6 @@ const Stage3DController = (() => {
  const mainHex = overdriveMode3D ? 0xff1e56 : (AURA_COLORS[currentAuraState] || PEDESTAL_READY_HEX);
  const secHex = overdriveMode3D ? 0xfbbf24 : (currentAuraState === 'ready' ? PEDESTAL_SECONDARY_HEX : mainHex);
  if (pedestalLight && THREE) pedestalLight.color.setHex(mainHex);
- if (rimLight && THREE) rimLight.color.setHex(overdriveMode3D ? 0xfbbf24 : PEDESTAL_SECONDARY_HEX);
  if (rimLightLeft && THREE) rimLightLeft.color.setHex(overdriveMode3D ? 0xff1e56 : PEDESTAL_READY_HEX);
  if (rimLightRight && THREE) rimLightRight.color.setHex(overdriveMode3D ? 0xfbbf24 : PEDESTAL_SECONDARY_HEX);
  if (pedestalMainMat && THREE) pedestalMainMat.color.setHex(mainHex);
@@ -4795,6 +4386,7 @@ const Stage3DController = (() => {
 
  function setAudioPulse(pulse) {
  currentPulse = Number(pulse) || 0;
+ if (currentPulse > 0.015) markStageActivity();
  }
 
  function frameModelOnPedestal(root) {
@@ -4827,6 +4419,7 @@ const Stage3DController = (() => {
 
  function startCameraLerp(toPos, toTarget, closeUpFlag) {
  if (!camera || !controls) return;
+ markStageActivity();
  isCloseUpMode = Boolean(closeUpFlag);
  userPannedManually = false;
  cameraLerpState = {
@@ -4853,6 +4446,7 @@ const Stage3DController = (() => {
 
  function resetCamera() {
  if (!camera || !controls) return;
+ markStageActivity();
  cameraLerpState = null;
  isCloseUpMode = false;
  userPannedManually = false;
@@ -4872,15 +4466,67 @@ const Stage3DController = (() => {
  if (controls) controls.autoRotate = !!on;
  }
 
+ function isStageObstructed(now) {
+ if ((now - lastObstructCheckAt) < 160) return stageObstructedCached;
+ lastObstructCheckAt = now;
+ const dr = document.getElementById('bottomDrawer');
+ if (dr && dr.classList.contains('snap-full')) { stageObstructedCached = true; return true; }
+ const ao = document.getElementById('audioOnlyOverlay');
+ if (ao && ao.classList.contains('active')) { stageObstructedCached = true; return true; }
+ stageObstructedCached = Boolean(document.querySelector('.modal-backdrop.open, .mb-backdrop.open, .cc-backdrop.open, .sl-backdrop.open, .cs-backdrop.open, .cs-modal-backdrop.open, .pb-modal-backdrop.open'));
+ return stageObstructedCached;
+ }
+
+ function triggerThermalGuardStep() {
+ if (thermalGuarded) return;
+ thermalGuarded = true;
+ const curDpr = resolveLean3DDpr(appliedGraphicSpec);
+ thermalDprCap = curDpr > 1.25 ? 1.25 : 1.0;
+ bloomEnabled = false;
+ if (renderer) {
+ const nextDpr = resolveLean3DDpr(appliedGraphicSpec);
+ renderer.setPixelRatio(nextDpr);
+ if (composer && typeof composer.setPixelRatio === 'function') composer.setPixelRatio(nextDpr);
+ handleResize();
+ }
+ syncControlLabels();
+ showToast('Thermal Guard: ลด DPR/ปิด Bloom อัตโนมัติเพื่อคุมความร้อนค่ะ');
+ }
+
  function renderTick(now) {
  if (isPaused || !active3D || !renderer || !scene || !camera) {
  rafId = null;
  return;
  }
- if (appliedGraphicSpec.targetFps <= 30 && (now - lastRenderAt) < 31) {
+ // V3.3.19 Block 4: Pause 3D WebGL draw when obstructed by Full Drawer, Audio-Only or any full-screen Modal
+ if (isStageObstructed(now)) {
+ lastFrameTick = 0;
+ thermalSlowSince = 0;
  rafId = requestAnimationFrame(renderTick);
  return;
  }
+ // Smart Idle 24fps <-> 60fps: 60fps during interaction/lerp/voice/autoRotate, 24fps after 3.5s idle
+ const isVoiceActive = currentPulse > 0.015 || (typeof LiveVoiceEngine !== 'undefined' && LiveVoiceEngine.isActive());
+ const isActive60 = (now - lastInteractionAt) < 3500 || cameraLerpState !== null || isVoiceActive || Boolean(controls && controls.autoRotate);
+ const minInterval = appliedGraphicSpec.targetFps <= 30 ? (isActive60 ? 33 : 41.6) : (isActive60 ? 0 : 41.6);
+ if (minInterval > 0 && (now - lastRenderAt) < minInterval) {
+ rafId = requestAnimationFrame(renderTick);
+ return;
+ }
+ // Auto Thermal Guard: track rolling frame time during active 60fps (> 28ms for >= 5s -> downstep DPR & disable Bloom)
+ const rawFrameMs = lastRenderAt ? (now - lastRenderAt) : 16.6;
+ if (isActive60 && appliedGraphicSpec.targetFps > 30 && rawFrameMs > 4 && rawFrameMs < 250) {
+ thermalAvgMs = thermalAvgMs * 0.90 + rawFrameMs * 0.10;
+ if (thermalAvgMs > 28) {
+ if (thermalSlowSince === 0) thermalSlowSince = now;
+ else if ((now - thermalSlowSince) >= 5000 && !thermalGuarded) triggerThermalGuardStep();
+ } else {
+ thermalSlowSince = 0;
+ }
+ } else {
+ thermalSlowSince = 0;
+ }
+
  const dt = lastFrameTick ? Math.min(0.05, Math.max(0.001, (now - lastFrameTick) * 0.001)) : 0.016;
  lastFrameTick = now;
  lastRenderAt = now;
@@ -4910,21 +4556,24 @@ const Stage3DController = (() => {
  // Sync Anti-Hotspot Pedestal Light (RMS boost capped <= +0.35) & Dual listening_blue Rim Lights
  const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.cyber_night;
  if (pedestalLight) pedestalLight.intensity = p.pedestalBase + Math.min(0.35, currentPulse * 0.35);
- if (rimLight) rimLight.intensity = p.rimInt * 0.35 + currentPulse * 0.20;
  if (rimLightLeft) rimLightLeft.intensity = p.rimInt + currentPulse * 0.28;
  if (rimLightRight) rimLightRight.intensity = p.rimInt + currentPulse * 0.28;
 
- // V3.3.17 Asset 01: Rising Digital Light Particles (120 pts Zero-GC TypedArray)
- if (pedestalPoints && pedestalPointsPos && pedestalPointsSpeed) {
+ // V3.3.19 Block 4: Throttle Pedestal Particles & Capsule Bubbles Buffer Uploads to 30Hz (Zero-GC)
+ const doParticleStep = (now - lastParticleUpdateAt) >= 33;
+ const pDt = doParticleStep ? (lastParticleUpdateAt ? Math.min(0.1, (now - lastParticleUpdateAt) * 0.001) : 0.033) : 0;
+ if (doParticleStep) lastParticleUpdateAt = now;
+
+ if (doParticleStep && pedestalPoints && pedestalPointsPos && pedestalPointsSpeed) {
  const pCount = pedestalPointsSpeed.length;
  for (let i = 0; i < pCount; i++) {
- let py = pedestalPointsPos[i * 3 + 1] + pedestalPointsSpeed[i] * dt * (1 + currentPulse * 1.2);
+ let py = pedestalPointsPos[i * 3 + 1] + pedestalPointsSpeed[i] * pDt * (1 + currentPulse * 1.2);
  if (py > 1.68) py = 0.02;
  pedestalPointsPos[i * 3 + 1] = py;
  }
  pedestalPoints.geometry.attributes.position.needsUpdate = true;
  }
- // V3.3.17 Asset 02: Pure Stasis 80 Bubbles/Capsule, Mist Swirl (0.08), Emitter Rings (0.35), Scanner (0.75)
+ // V3.3.17 Asset 02: Pure Stasis 80 Bubbles/Capsule (30Hz), Mist Swirl (0.08), Emitter Rings (0.35), Scanner (0.75)
  const capPulse = Math.sin(t * 3.4) * 0.18;
  ['capsule_left', 'capsule_right'].forEach((ck, ci) => {
  const cn = capsuleNodes[ck];
@@ -4941,10 +4590,10 @@ const Stage3DController = (() => {
  if (cn.scannerRing) {
  cn.scannerRing.position.y = 1.03 + Math.sin(t * 0.75 + ci * Math.PI) * 0.76;
  }
- if (cn.bubbles && cn.bubblesPos && cn.bubblesSpeed) {
+ if (doParticleStep && cn.bubbles && cn.bubblesPos && cn.bubblesSpeed) {
  const bLen = cn.bubblesSpeed.length;
  for (let bi = 0; bi < bLen; bi++) {
- let by = cn.bubblesPos[bi * 3 + 1] + cn.bubblesSpeed[bi] * dt;
+ let by = cn.bubblesPos[bi * 3 + 1] + cn.bubblesSpeed[bi] * pDt;
  if (by > 1.82) by = 0.20;
  cn.bubblesPos[bi * 3 + 1] = by;
  }
@@ -5032,7 +4681,7 @@ const Stage3DController = (() => {
  activeBackdropId = BACKDROP_CATALOG[savedBd] ? savedBd : 'cyber_lab_capsules';
  enabled3D = NiraVault.get('nira_3d_enabled', '1') !== '0';
  lightingPreset = LIGHTING_PRESETS[NiraVault.get('nira_3d_lighting_preset', 'cyber_night')] ? NiraVault.get('nira_3d_lighting_preset', 'cyber_night') : 'cyber_night';
- bloomEnabled = NiraVault.get('nira_3d_bloom_enabled', '1') !== '0';
+ bloomEnabled = NiraVault.get('nira_3d_bloom_enabled', '0') === '1';
  syncControlLabels();
 
  if (!enabled3D) {
@@ -5163,26 +4812,25 @@ const Stage3DController = (() => {
 
  function applyGraphicSpec(spec) {
  if (!spec || typeof spec !== 'object') return;
- const nextDpr = Math.min(2, Math.max(1, Number(spec.dpr) || appliedGraphicSpec.dpr || 1.5));
- const nextShadows = Boolean(spec.shadows);
- const nextBloom = spec.bloom !== undefined ? Boolean(spec.bloom) : bloomEnabled;
+ const nextProf = String(spec.profile || appliedGraphicSpec.profile || 'balanced').toLowerCase();
+ thermalGuarded = false; thermalDprCap = 1.5; thermalSlowSince = 0;
+ const nextDpr = resolveLean3DDpr({ profile: nextProf, dpr: spec.dpr });
+ const nextBloom = NiraVault.get('nira_3d_bloom_enabled', '0') === '1';
  const nextFps = Number(spec.targetFps) === 30 ? 30 : 60;
  appliedGraphicSpec = {
- profile: String(spec.profile || appliedGraphicSpec.profile || 'balanced'),
+ profile: nextProf,
  dpr: nextDpr,
- shadows: nextShadows,
+ shadows: false,
  bloom: nextBloom,
  targetFps: nextFps
  };
  bloomEnabled = nextBloom;
  if (renderer) {
  renderer.setPixelRatio(nextDpr);
- // V3.3.9 Patch 5: Sync DPR to EffectComposer
  if (composer && typeof composer.setPixelRatio === 'function') {
  composer.setPixelRatio(nextDpr);
  }
- renderer.shadowMap.enabled = nextShadows;
- if (keyLight) keyLight.castShadow = nextShadows;
+ renderer.shadowMap.enabled = false;
  // V3.3.18 Block 5: Live Adaptive PBR Resolution (Eco 512px / Balanced-Ultra 1024px) & Anisotropy without GLB reload
  if (THREE) {
  const pbrCfg = getAdaptivePbrParams();
@@ -5352,7 +5000,7 @@ function applyAmbienceTheme(theme) {
  if (theme === 'midnight') document.body.classList.add('theme-midnight');
  else if (theme === 'warm') document.body.classList.add('theme-warm');
  NiraVault.set('nira_theme', theme || 'default');
- ['selLdTheme', 'selRoomTheme'].forEach((id) => { const s = document.getElementById(id); if (s) s.value = theme || 'default'; });
+ const sLd = document.getElementById('selLdTheme'); if (sLd) sLd.value = theme || 'default';
 }
 function toggleAudioOnlyMode(forceVal) {
  const ov = document.getElementById('audioOnlyOverlay');
@@ -5898,7 +5546,7 @@ window.FallbackVoice = FallbackVoice;
 /* --- MODULE 8: PERSONAL ASSISTANT CORE, NOTES, SCHEDULE & HOME ISOLATION --- */
 let autoSendEnabled = true, autoSendTimer = null, keyboardListenMode = false;
 const appNotifications = [
- { ts: formatClockHMS(), text: 'NIRA V3.3.18 True-PBR Metal, Custom PMREM & Cyber Lab Architecture (VC 36) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
+ { ts: formatClockHMS(), text: 'NIRA V3.3.19 Lean True-PBR • Thermal Guard (VC 37) พร้อมใช้งานแล้วค่ะ (Zero Background Trading Traffic)' }
 ];
 
 function addLog(text, type, lat) {
@@ -6046,7 +5694,7 @@ function tryOfflineConversationalReply(text) {
  const t = text.trim(), h = new Date().getHours(), owner = getOwnerDisplayName();
  if (/(สวัสดี|หวัดดี|ฮัลโหล|อรุณสวัสดิ์|สบายดีไหม|อยู่ไหม|นิร่า)/i.test(t) || /^(hi|hello)\b/i.test(t)) {
  const rep = currentLang === 'en-US'
- ? 'Hello ' + owner + '. NIRA V3.3.18 is ready—would you like a daily briefing, note, or schedule update?'
+ ? 'Hello ' + owner + '. NIRA V3.3.19 is ready—would you like a daily briefing, note, or schedule update?'
  : (h < 12 ? 'สวัสดีตอนเช้าค่ะ ' : (h < 17 ? 'สวัสดีตอนบ่ายค่ะ ' : 'สวัสดีตอนเย็นค่ะ ')) + owner + ' ดิฉันพร้อมดูแลแล้วค่ะ ให้ช่วยบรีฟงาน จดโน้ต หรือดูตารางนัดหมายดีคะ';
  addLog(rep, 'nira'); FallbackVoice.speak(rep); return true;
  }
@@ -6242,7 +5890,7 @@ function openSettings() {
  document.getElementById('cfgLang').value = currentLang;
  document.getElementById('cfg3dEnabled').value = NiraVault.get('nira_3d_enabled', '1');
  document.getElementById('cfg3dLightPreset').value = NiraVault.get('nira_3d_lighting_preset', 'cyber_night');
- document.getElementById('cfg3dBloom').value = NiraVault.get('nira_3d_bloom_enabled', '1');
+ document.getElementById('cfg3dBloom').value = NiraVault.get('nira_3d_bloom_enabled', '0');
  document.getElementById('cfg3dModelUrl').value = NiraVault.get('nira_3d_model_url', '');
  document.getElementById('cfgLiveProvider').value = NiraVault.get('nira_live_provider', 'gemini');
  document.getElementById('cfgLiveKey').value = NiraVault.get('nira_live_key', '') || NiraVault.get('nira_ai_key', '');
@@ -6251,7 +5899,7 @@ function openSettings() {
  document.getElementById('cfgChatId').value = NiraVault.get('nira_chat_id', '');
  document.getElementById('cfgPin').value = NiraVault.get('nira_pin', '');
  document.getElementById('vaultStatusInfo').innerHTML =
- '<b>Build:</b> NIRA V3.3.18 True-PBR Metal, Custom PMREM & Cyber Lab Architecture (VC 36)<br>' +
+ '<b>Build:</b> NIRA V3.3.19 Lean True-PBR • Thermal Guard (VC 37)<br>' +
  '<b>Whitelist:</b> <code>' + escapeHtml(SecurityGuard.getMaskedAdminChatId()) + '</code> | <b>2FA PIN:</b> ' + (SecurityGuard.getConfiguredPin() ? 'Configured ✓' : 'Not Set') + '<br>' +
  '<b>Dormant Trading Keys Preserved:</b> ' + NiraVault.countDormantTradingKeys() + ' keys (คงเดิม 100% ห้ามลบทิ้ง)';
  document.getElementById('settingsModal').classList.add('open');
@@ -6282,7 +5930,7 @@ async function saveSettings() {
  updateTopGreeting();
  if (lang !== currentLang) await setLanguage(lang, false);
  else if (LiveVoiceEngine.isActive()) await LiveVoiceEngine.rebindLanguageLive();
- showToast('✓ บันทึกการตั้งค่า V3.3.18 (VC 36) ลง 3-Layer Vault แล้วค่ะ');
+ showToast('✓ บันทึกการตั้งค่า V3.3.19 (VC 37) ลง 3-Layer Vault แล้วค่ะ');
 }
 function openNotifications() {
  const list = document.getElementById('notifList');
@@ -6337,8 +5985,8 @@ function updateNetworkStatus() {
  document.getElementById('btnLiveToggle').classList.toggle('offline', !on);
 }
 
-/* --- MODULE 9: BOOTSTRAP NIRA V3.3.18 (VERSION CODE 36 | TRUE-PBR CHAMBER + PMREM + LORE) --- */
-(async function bootstrapNiraV3318() {
+/* --- MODULE 9: BOOTSTRAP NIRA V3.3.19 (VERSION CODE 37 | LEAN TRUE-PBR + THERMAL GUARD + LORE) --- */
+(async function bootstrapNiraV3319() {
  const wm = document.getElementById('welcomeMeta');
  if (wm) wm.innerHTML = buildMetaHtml(null);
 
@@ -6389,4 +6037,4 @@ function updateNetworkStatus() {
 <script src="./nira_story_lore.js"></script>
 </body>
 </html>
-<!-- EOF_VERIFIED: index_V3.3.18.html -->
+<!-- EOF_VERIFIED: index_V3.3.19.html -->
