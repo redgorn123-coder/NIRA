@@ -2209,13 +2209,7 @@ const Stage3DController = (() => {
 
  function resolveLean3DDpr(spec) {
  const prof = String((spec && spec.profile) || 'balanced').toLowerCase();
- let base = prof === 'eco' ? 1.0 : (prof === 'ultra' ? 1.5 : 1.25);
- const reqDpr = Number(spec && spec.dpr);
- if (!Number.isNaN(reqDpr) && reqDpr > 0) {
- if (reqDpr <= 1.05) base = 1.0;
- else if (reqDpr <= 1.55) base = Math.min(base, 1.25);
- else base = Math.min(base, 1.5);
- }
+ const base = prof === 'eco' ? 1.0 : (prof === 'ultra' ? 1.5 : 1.25);
  return Math.min(thermalDprCap, Math.min(window.devicePixelRatio || 1.5, base));
  }
 
@@ -4483,13 +4477,19 @@ const Stage3DController = (() => {
  const curDpr = resolveLean3DDpr(appliedGraphicSpec);
  thermalDprCap = curDpr > 1.25 ? 1.25 : 1.0;
  bloomEnabled = false;
- if (renderer) {
  const nextDpr = resolveLean3DDpr(appliedGraphicSpec);
+ appliedGraphicSpec.dpr = nextDpr;
+ appliedGraphicSpec.bloom = false;
+ if (renderer) {
  renderer.setPixelRatio(nextDpr);
  if (composer && typeof composer.setPixelRatio === 'function') composer.setPixelRatio(nextDpr);
  handleResize();
  }
  syncControlLabels();
+ if (active3D) {
+ const p = LIGHTING_PRESETS[lightingPreset] || LIGHTING_PRESETS.bright_studio;
+ setDiag('3D GLB • ' + p.label, 'is-3d', (activeProviderName ? ('CDN: ' + activeProviderName + ' • ') : '') + 'DPR ' + nextDpr + 'x/' + appliedGraphicSpec.targetFps + 'fps • Thermal Guard');
+ }
  showToast('Thermal Guard: ลด DPR/ปิด Bloom อัตโนมัติเพื่อคุมความร้อนค่ะ');
  }
 
