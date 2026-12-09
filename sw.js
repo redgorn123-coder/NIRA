@@ -1,14 +1,14 @@
 /* ============================================================================
- * NIRA — Personal Executive AI Avatar V3.3.15 (Blueprint Lore & Story Archive SW)
- * Delivery File : sw_V3.2.12.js (Runtime: sw.js)
- * Directive : NIRA-SPEC-2026-V33-15-BLUEPRINT-LORE-01 (Batch 2/3)
- * Upgraded From : sw_V3.2.11.js (Modified-Only Stepwise Versioning)
+ * NIRA — Personal Executive AI Avatar V3.3.19 (Lean True-PBR & Thermal Guard SW)
+ * Delivery File : sw_V3.2.13.js (Runtime: sw.js)
+ * Directive : NIRA-SPEC-2026-V33-19-CODE-PRUNE-LEAN-GPU-01
+ * Upgraded From : sw_V3.2.12.js (Modified-Only Stepwise Versioning)
  * Policy:
- * - Precache lightweight App Shell + nira_01_avatar.png (2D Auto-Fallback)
+ * - Precache lightweight App Shell (11 active assets) + nira_01_avatar.png (2D Auto-Fallback)
  * + Phase B External Modules (engine, ui, views) + Character Studio
- * + V3.3.11 Brain/Cloud Modules (./nira_memory_brain.js, ./nira_cloud_connector.js)
- * + Cyber Lab Capsule Backdrop (./scene_lab.png) using Network-First strategy.
- * - Automatically purges all legacy caches (nira-pwa-v337-studio-shell and
+ * + Brain/Cloud/Story Lore Modules using Network-First strategy.
+ * - Pruned obsolete 2D scene backdrop (1.69 MB) after moving to 0 MB 3D Chamber Moods.
+ * - Automatically purges all legacy caches (nira-pwa-v3315-lore-shell and
  * earlier) during the activate event.
  * - Strictly BYPASSES Shell Cache for heavy 3D assets (.glb / .gltf / .bin /
  * .wasm / .hdr / .exr) and all cross-origin CDNs / Proxy / Workers / R2 /
@@ -17,14 +17,13 @@
  * Privilege Wall (Zero Auto-Execute).
  * ============================================================================ */
 
-const SHELL_CACHE = 'nira-pwa-v3315-lore-shell';
+const SHELL_CACHE = 'nira-pwa-v3319-lean-shell';
 
 const APP_SHELL = [
  './',
  './index.html',
  './manifest.json',
  './nira_01_avatar.png',
- './scene_lab.png',
  './nira_phase_b_engine.js',
  './nira_phase_b_ui.js',
  './nira_phase_b_views.js',
@@ -77,7 +76,7 @@ self.addEventListener('fetch', (event) => {
  return;
  }
 
- // Network-First for lightweight App Shell, Brain/Cloud/Phase B/Character Studio modules, nira_01_avatar.png & scene_lab.png
+ // Network-First for lightweight App Shell, Brain/Cloud/Story Lore/Phase B/Character Studio modules & nira_01_avatar.png
  event.respondWith(
  fetch(req)
  .then((res) => {
@@ -112,7 +111,7 @@ self.addEventListener('message', (event) => {
  const title = String(data.title || 'NIRA Executive AI').slice(0, 80);
  const body = String(data.body || '').slice(0, 180);
  const level = data.level === 'critical' ? 'critical' : 'routine';
- const tag = String(data.tag || ('nira-v3315-' + level));
+ const tag = String(data.tag || ('nira-v3319-' + level));
  const safePanel = ['home', 'notifications', 'plugin'].includes(data.openPanel) ? data.openPanel : 'home';
 
  event.waitUntil(
@@ -151,4 +150,4 @@ self.addEventListener('notificationclick', (event) => {
  })
  );
 });
-// EOF_VERIFIED: sw_V3.2.12.js
+// EOF_VERIFIED: sw_V3.2.13.js
